@@ -1,0 +1,22 @@
+{
+  "_note": "Tracks from Harish's Drive folder 'background music (1)' that plans use, by short key. The Engine downloads missing ones (engine/drive/drive.py sync-music). Add a line when a plan uses a new track.",
+  "folder_id": "DRIVE-ID-REMOVED",
+  "tracks": {
+    "the_story":         { "drive_id": "DRIVE-ID-REMOVED", "title": "The Story", "mood": "intrigue, builds" },
+    "villains_strategy": { "drive_id": "DRIVE-ID-REMOVED", "title": "Villain's Strategy", "mood": "tension" },
+    "climax_theme":      { "drive_id": "DRIVE-ID-REMOVED", "title": "The Climax Theme", "mood": "big release" },
+    "giant_emerges":     { "drive_id": "DRIVE-ID-REMOVED", "title": "The Giant Emerges", "mood": "epic build (quiet first 6 s)" },
+    "lone_wolf":         { "drive_id": "DRIVE-ID-REMOVED", "title": "The Lone Wolf", "mood": "cool, moody" },
+    "plan_is_on":        { "drive_id": "DRIVE-ID-REMOVED", "title": "The Plan is ON", "mood": "heist, fun" },
+    "under_attack":      { "drive_id": "DRIVE-ID-REMOVED", "title": "Under Attack", "mood": "urgent stinger (silent first 2 s)" },
+    "hunt_begins":       { "drive_id": "DRIVE-ID-REMOVED", "title": "The Hunt Begins", "mood": "chase tension" },
+    "suspects":          { "drive_id": "DRIVE-ID-REMOVED", "title": "Suspects", "mood": "investigation" },
+    "whats_cookin":      { "drive_id": "DRIVE-ID-REMOVED", "title": "What's Cookin' (Background Score)", "mood": "quirky, bold (review: worked)" },
+    "threat_north":      { "drive_id": "DRIVE-ID-REMOVED", "title": "Threat from the North", "mood": "ominous" },
+    "true_love":         { "drive_id": "DRIVE-ID-REMOVED", "title": "True Love", "mood": "romance" },
+    "feeling_of_love":   { "drive_id": "DRIVE-ID-REMOVED", "title": "The Feeling of Love", "mood": "romance (silent first second)" },
+    "vintage_arjun":     { "drive_id": "DRIVE-ID-REMOVED", "title": "Vintage Arjun Is Back", "mood": "bold mass theme, loud from frame 1" },
+    "vip_gathering":     { "drive_id": "DRIVE-ID-REMOVED", "title": "VIP The Gathering", "mood": "swagger, dips mid-track" },
+    "varun_intro":       { "drive_id": "DRIVE-ID-REMOVED", "title": "Varun Intro", "mood": "bold, catchy, punchy" }
+  }
+}
