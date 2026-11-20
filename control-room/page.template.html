@@ -261,7 +261,9 @@ function payload(r) { let p = r && r.payload; if (typeof p === "string") { try {
 /* The Engine's Drive can move (new Google account): use the newest panel.txt this Drive can see, not a fixed id. */
 function findPanel() {
   return mcp.callTool(CFG.server, "search_files", { query: "title = 'panel.txt' and trashed = false", orderBy: "modifiedTime desc", pageSize: 3, excludeContentSnippets: true })
-    .then(r => { const f = (payload(r).files || [])[0]; if (f && f.id) { SRC = f.id; save("panel", SRC); } }, () => {});
+    .then(r => { const fs = (payload(r).files || []).slice().sort((a, b) => String(b.modifiedTime || "").localeCompare(String(a.modifiedTime || "")));
+      const f = fs[0]; if (f && f.id) { SRC = f.id; save("panel", SRC); } },
+      () => { if (SRC !== CFG.panel) { SRC = CFG.panel; save("panel", SRC); } });   // search failed: the Engine's current file, never a stale one
 }
 const inbox = () => (live && P.inbox) || CFG.inbox;
 function refresh() {
