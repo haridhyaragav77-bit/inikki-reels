@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 29 Nov 2026, night — Reviews are Trial Reels too (Harish)
+`post.trial_reels.series` adds movie-review and trusted-review; only movie updates and breaking news go to followers first.
+
 ## 29 Nov 2026, evening — Heat, followers first for news, no repeats, no length rejections, YouTube fetch (Harish)
 | Piece | Where | In one line |
 | --- | --- | --- |
