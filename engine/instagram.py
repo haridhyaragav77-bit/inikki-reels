@@ -244,7 +244,9 @@ class Instagram:
             params["thumb_offset"] = str(int(thumb_offset_ms))
         if trial:     # Trial Reels: shown to non-followers first (AGENT.md 5.5)
             # 30 Nov: on API v23 Instagram took trial_params without an error and posted a normal reel to the grid. Meta's own
-            # Trial Reels examples use v25+ and no share_to_feed, so a Trial Reel is created on the trial API version, without it.
+            # Trial Reels examples use v25+. Left out, share_to_feed counts as true and the reel went to the grid again (Makkal
+            # Kaavalan, 30 Nov: is_shared_to_feed true); the one real trial on the account reads is_shared_to_feed false.
+            params["share_to_feed"] = "false"
             params["trial_params"] = json.dumps({"graduation_strategy": trial if isinstance(trial, str) else "SS_PERFORMANCE"})
             j = self.post_v(TRIAL_VERSION, f"{self.user_id}/media", **params)
         else:
