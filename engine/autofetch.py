@@ -100,7 +100,7 @@ def run(drive, dry=False):
     os.makedirs(out)
     cookies = cookies_file(tmp)
     h, cmd, t0 = helper(), ytdlp_cmd(cookies), time.time()
-    tried, got, kinds, stop = 0, 0, {}, None
+    tried, got, kinds, stop, last_error = 0, 0, {}, None, ""
     try:
         for kind, item in todo:
             if got >= int(CFG["max_files"]) or time.time() - t0 > 60 * float(CFG["max_minutes"]):
@@ -111,7 +111,11 @@ def run(drive, dry=False):
             if ok:
                 got += 1
                 kinds[kind] = kinds.get(kind, 0) + 1
-            elif refused(said):
+            else:                                   # say why (29 Nov: four silent failed nights); yt-dlp's own words, no cookies in them
+                why = " | ".join(l.strip() for l in str(said or "").strip().splitlines()[-2:] if l.strip())[:300]
+                last_error = why or last_error
+                print(f"  {kind} not fetched: {why or 'no reason given'}")
+            if not ok and refused(said):
                 stop = ("YouTube refused this cloud computer" + (" even signed in: the YOUTUBE_COOKIES may have expired"
                         if cookies else " (no YOUTUBE_COOKIES secret yet)") + "; the laptop run does the rest")
                 break
@@ -125,7 +129,8 @@ def run(drive, dry=False):
             laptop.sort_drop(drive)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)          # the cookies file goes with it
-    return {"tried": tried, "got": got, "kinds": kinds, "signed_in": bool(cookies), "waiting": len(todo) - got, "note": stop or "done"}
+    return {"tried": tried, "got": got, "kinds": kinds, "signed_in": bool(cookies), "waiting": len(todo) - got, "note": stop or "done",
+            "last_error": last_error}
 
 
 def main():
