@@ -1,87 +1,91 @@
-# Week table · 2026-11-22 (computed by the Engine; rates per reach)
+# Week table · 2026-11-29 (computed by the Engine; rates per reach)
 
-Small numbers rule: 55 reels measured over 9 days (need 10 reels and 14 days). No rule changes this week.
 
-## Whole page · 47 reels · median views 203
+## Whole page · 39 reels · median views 202
 Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 65.7% | 66.7% | green |
-| watch_through | 23.2% | 22.9% | green |
+| skip_rate | 62.6% | 64.0% | green |
+| watch_through | 25.3% | 24.7% | green |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 1.4% | 1.4% | green |
+| like_rate | 2.2% | 1.8% | green |
 | save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.6% | 0.5% | green |
-| repost_rate | 0.0% | 0.0% | grey |
-
-## film-breakdown · 14 reels · median views 183
-Weakest priority metric: none below median
-| metric | this week | 14-day median | health |
-| --- | --- | --- | --- |
-| skip_rate | 64.6% | 67.3% | green |
-| watch_through | 16.4% | 16.2% | green |
-| share_rate | 0.0% | 0.0% | grey |
-| like_rate | 1.9% | 1.8% | green |
-| save_rate | 0.4% | 0.3% | green |
 | comment_rate | 0.6% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-recommendations · 1 reels · median views 125
+## film-breakdown · 11 reels · median views 231
+Weakest priority metric: comment_rate
+| metric | this week | 14-day median | health |
+| --- | --- | --- | --- |
+| skip_rate | 60.2% | 61.3% | green |
+| watch_through | 20.7% | 18.1% | green |
+| share_rate | 0.6% | 0.0% | grey |
+| like_rate | 2.9% | 2.3% | green |
+| save_rate | 0.5% | 0.5% | green |
+| comment_rate | 0.5% | 0.6% | amber |
+| repost_rate | 0.0% | 0.0% | grey |
+
+## movie-review · 1 reels · median views 211
 Weakest priority metric: skip_rate
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 81.1% | 69.6% | amber |
-| watch_through | 14.2% | 23.8% | red |
+| skip_rate | 69.1% | 67.6% | amber |
+| watch_through | 17.2% | 20.6% | amber |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 0.0% | 0.0% | grey |
-| save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 1.0% | 1.0% | green |
-| repost_rate | 0.0% | 0.0% | grey |
-
-## movie-review · 2 reels · median views 282
-Weakest priority metric: none below median
-| metric | this week | 14-day median | health |
-| --- | --- | --- | --- |
-| skip_rate | 62.3% | 62.3% | green |
-| watch_through | 24.4% | 24.4% | green |
-| share_rate | 0.0% | 0.0% | grey |
-| like_rate | 3.2% | 3.2% | green |
+| like_rate | 0.0% | 2.8% | red |
 | save_rate | 0.0% | 0.0% | grey |
 | comment_rate | 0.5% | 0.5% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-updates · 30 reels · median views 222
+## movie-updates · 26 reels · median views 188
 Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 65.6% | 66.5% | green |
-| watch_through | 31.8% | 29.5% | green |
+| skip_rate | 62.7% | 64.0% | green |
+| watch_through | 29.1% | 28.5% | green |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 1.4% | 1.3% | green |
+| like_rate | 2.2% | 1.7% | green |
 | save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.5% | 0.5% | green |
+| comment_rate | 0.7% | 0.5% | green |
+| repost_rate | 0.0% | 0.0% | grey |
+
+## trusted-review · 1 reels · median views 194
+Weakest priority metric: none below median
+| metric | this week | 14-day median | health |
+| --- | --- | --- | --- |
+| skip_rate | 70.1% | 70.1% | green |
+| watch_through | 18.8% | 18.8% | green |
+| share_rate | 0.0% | 0.0% | grey |
+| like_rate | 4.0% | 4.0% | green |
+| save_rate | 0.0% | 0.0% | grey |
+| comment_rate | 0.6% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
 ## Did the recent changes help? (14 days before vs after, each series' own number)
-- #17 (film-breakdown): share rate 0.0% → 0.0% (+0%) · keep
+- #17 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
 - #16 (all series): share rate 0.0% → 0.0% (+0%) · keep
 - #15 (movie-updates): share rate 0.0% → 0.0% (+0%) · keep
-- #14 (all series): too early to judge (2 reels before, 53 after; 5 each needed)
-- #13 (all series): too early to judge (2 reels before, 53 after; 5 each needed)
-- #12 (all series): too early to judge (2 reels before, 53 after; 5 each needed)
+- #14 (all series): too early to judge (2 reels before, 87 after; 5 each needed)
+- #13 (all series): too early to judge (2 reels before, 87 after; 5 each needed)
+- #12 (all series): too early to judge (2 reels before, 87 after; 5 each needed)
 - #11 (movie-recommendations): too early to judge (1 reels before, 2 after; 5 each needed)
 - #10 (voice): too early to judge (0 reels before, 0 after; 5 each needed)
 - #9 (movie-recommendations): too early to judge (0 reels before, 3 after; 5 each needed)
-- #8 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #7 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #6 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #5 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #4 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
+- #8 (all series): too early to judge (0 reels before, 83 after; 5 each needed)
+- #7 (all series): too early to judge (0 reels before, 83 after; 5 each needed)
+- #6 (all series): too early to judge (0 reels before, 83 after; 5 each needed)
+- #5 (all series): too early to judge (0 reels before, 83 after; 5 each needed)
+- #4 (all series): too early to judge (0 reels before, 83 after; 5 each needed)
 - #3 (viral-story): too early to judge (0 reels before, 0 after; 5 each needed)
-- #2 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #1 (all series): too early to judge (0 reels before, 55 after; 5 each needed)
-- #18 (film-breakdown): too early to judge (12 reels before, 3 after; 5 each needed)
-- #19 (film-breakdown): too early to judge (12 reels before, 3 after; 5 each needed)
+- #2 (all series): too early to judge (0 reels before, 75 after; 5 each needed)
+- #1 (all series): too early to judge (0 reels before, 75 after; 5 each needed)
+- #18 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
+- #19 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
+- #20 (all series): share rate 0.0% → 0.0% (+0%) · keep
+- #21 (breaking-news): too early to judge (0 reels before, 0 after; 5 each needed)
+- #22 (film-breakdown): share rate 0.0% → 0.6% (+0%) · keep
+- #23 (movie-recommendations): too early to judge (3 reels before, 0 after; 5 each needed)
+- #24 (movie-review): too early to judge (2 reels before, 1 after; 5 each needed)
 
 ## Changes in force (newest first)
 - #17 · 19 Nov 2026 · series (film-breakdown) · stock graphics reused across reels, scripts that let viewers drift → illustrated graphics drawn for the film's idea (at most
