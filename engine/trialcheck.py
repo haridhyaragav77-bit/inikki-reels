@@ -2,7 +2,8 @@
 Publishes NOTHING: it only opens empty reel containers (they expire by themselves) with a deliberately wrong trial value.
 If Instagram answers with an error about it, the setting is read on that route and version; if it answers with an id,
 the setting is silently ignored there.
-    python -m engine.trialcheck"""
+    python -m engine.trialcheck
+    python -m engine.trialcheck --post <drive file id>   one test Trial Reel, posted by hand only (Harish, 30 Nov)"""
 import json
 
 import requests
@@ -56,5 +57,23 @@ def main():
           "'accepted' with a wrong value means it is ignored there.")
 
 
+def post_test(drive_id):
+    """Posts one made reel again as a Trial Reel, the same way the Post run does, and reads back how Instagram filed it."""
+    from .drive import Drive
+    from .settings import OUT
+    ig = Instagram()
+    local = Drive().download(drive_id, str(OUT / "trial-test.mp4"))
+    cid = ig.create_reel(local, "Trial Reel test #iNiKKiReels", thumb_offset_ms=2600, trial="SS_PERFORMANCE")
+    ig.wait_ready(cid)
+    mid, info = ig.publish(cid, trial=True)
+    m = ig.get(mid, fields="permalink,media_product_type,is_shared_to_feed")
+    print(f"posted {m.get('permalink')} product={m.get('media_product_type')} shared_to_feed={m.get('is_shared_to_feed')} "
+          "(a real Trial Reel reads shared_to_feed False, like the Top Gun trial)")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--post":
+        post_test(sys.argv[2])
+    else:
+        main()

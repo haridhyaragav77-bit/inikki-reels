@@ -7,8 +7,11 @@ on:
       job:
         description: "Which job"
         type: choice
-        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check]
+        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, trial-post]
         default: brief-plan
+      reel:
+        description: "trial-post only: the Drive file id of a made reel to post once as a test Trial Reel"
+        default: ""
   schedule:
     # GitHub's timer runs about 7 hours late here (found 14 Nov 2026), so the briefs and the nightly job are started on
     # time by the Claude clock tasks (AGENT.md 4.3, runs/README.md). The briefs have no line here on purpose: a late
@@ -96,6 +99,10 @@ jobs:
       - name: Trial Reel check (publishes nothing; empty containers expire)
         if: env.JOB == 'trial-check'
         run: python -m engine.trialcheck
+      - name: One test Trial Reel (by hand only)
+        if: env.JOB == 'trial-post' && inputs.reel != ''
+        env: { REEL: "${{ inputs.reel }}" }
+        run: python -m engine.trialcheck --post "$REEL"
       - name: YouTube sign-in check (uploads nothing)
         if: env.JOB == 'youtube-check'
         run: python -m engine.youtube --check
@@ -103,7 +110,7 @@ jobs:
         if: env.JOB == 'watch-test'
         run: python -m engine.watch --test
       - name: Save the text results (brief, Control Room copy, metrics, packed plans)
-        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'done'
+        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'trial-post' && env.JOB != 'done'
         run: |
           git add -A data plans niches/*/series
           git diff --cached --quiet && exit 0
