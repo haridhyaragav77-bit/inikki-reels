@@ -84,17 +84,22 @@ def resolve_scouts(src, ig, found, report, today):
         f = found.get(name) or {}
         if f.get("account") or f.get("tried") == today:
             continue
-        f.update(tried=today, account=None)
+        f.update(tried=today, account=None, thin=[])
+        need = int(sc.get("min_posts", 3))            # a fast page posts every day: an account with a post or two is not it
         for cand in sc["try"]:
             try:
-                trailers.page(ig, cand, links=False, limit=1)
-                f["account"] = cand
-                break
+                m = trailers.page(ig, cand, links=False, limit=6)
             except Exception as e:
                 if trailers.limited(e) or "OutOfCalls" in type(e).__name__:
                     break
+                continue
+            if sum(1 for p in m.get("data", []) if str(p.get("caption") or "").strip()) >= need:
+                f["account"] = cand
+                break
+            f["thin"].append(cand)
         found[name] = f
-        report[f"{name} (fast page)"] = f"found as @{f['account']}" if f.get("account") else f"not found yet (tried {', '.join(sc['try'])})"
+        report[f"{name} (fast page)"] = (f"found as @{f['account']}" if f.get("account") else f"not found yet (tried {', '.join(sc['try'])}"
+                                         + (f"; {', '.join('@' + x for x in f['thin'])} exists but has almost no posts" if f["thin"] else "") + ")")
     return found
 
 

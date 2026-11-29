@@ -516,7 +516,9 @@ def build(drive, run, date):
                          + f"kinds {pg.get('kinds')}; accounts it names most: {', '.join(f'{a} ({n})' for a, n in top) or 'none yet'}.")
             for name, f in (sc.get("found") or {}).items():
                 if not f.get("account"):
-                    L.append(f"- Fast page {name}: its Instagram name is not found yet (tried {f.get('tried')}); ask Harish for the exact name.")
+                    L.append(f"- Fast page {name}: its Instagram name is not found yet (tried {f.get('tried')}"
+                             + (f"; {', '.join('@' + x for x in f.get('thin') or [])} exists but has almost no posts" if f.get("thin") else "")
+                             + "); ask Harish for the exact name.")
             if sc.get("learned"):
                 L.append(f"- Accounts learned from the fast pages (the trailer search looks there first; add the good ones to sources.yaml): {', '.join(sc['learned'])}")
         except Exception as e:
