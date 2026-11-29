@@ -28,6 +28,7 @@ def plain_error(j):
     return msg
 
 
+TRIAL_VERSION = (ENGINE.get("instagram") or {}).get("trial_api_version", "v25.0")   # Trial Reels need a newer API (30 Nov)
 ROUTES = {"instagram_login": "https://graph.instagram.com", "facebook_login": "https://graph.facebook.com"}
 
 
@@ -218,9 +219,12 @@ class Instagram:
 
     # ------------------------------------------------------------------ publishing (resumable upload: no public link needed)
     def post(self, path, **params):
+        return self.post_v(self.version, path, **params)
+
+    def post_v(self, version, path, **params):
         Instagram.calls += 1
         params["access_token"] = self.token
-        r = requests.post(f"{self.base}/{self.version}/{path.lstrip('/')}", data=params, timeout=120)
+        r = requests.post(f"{self.base}/{version}/{path.lstrip('/')}", data=params, timeout=120)
         try:
             j = r.json()
         except ValueError:
@@ -235,12 +239,17 @@ class Instagram:
 
     def create_reel(self, video_path, caption, thumb_offset_ms=None, share_to_feed=True, trial=None):
         """Make an unpublished reel container and upload the video into it. Nothing is visible until publish()."""
-        params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true" if share_to_feed else "false"}
+        params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption}
         if thumb_offset_ms is not None:
             params["thumb_offset"] = str(int(thumb_offset_ms))
-        if trial:     # Trial Reels: shown to non-followers first (AGENT.md 7)
+        if trial:     # Trial Reels: shown to non-followers first (AGENT.md 5.5)
+            # 30 Nov: on API v23 Instagram took trial_params without an error and posted a normal reel to the grid. Meta's own
+            # Trial Reels examples use v25+ and no share_to_feed, so a Trial Reel is created on the trial API version, without it.
             params["trial_params"] = json.dumps({"graduation_strategy": trial if isinstance(trial, str) else "SS_PERFORMANCE"})
-        j = self.post(f"{self.user_id}/media", **params)
+            j = self.post_v(TRIAL_VERSION, f"{self.user_id}/media", **params)
+        else:
+            params["share_to_feed"] = "true" if share_to_feed else "false"
+            j = self.post(f"{self.user_id}/media", **params)
         cid = j["id"]
         uri = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.version}/{cid}"
         size = os.path.getsize(video_path)
@@ -280,8 +289,8 @@ class Instagram:
         except InstagramError:
             return None
 
-    def publish(self, cid):
-        j = self.post(f"{self.user_id}/media_publish", creation_id=cid)
+    def publish(self, cid, trial=False):
+        j = self.post_v(TRIAL_VERSION if trial else self.version, f"{self.user_id}/media_publish", creation_id=cid)
         mid = j["id"]
         try:
             info = self.get(mid, fields="permalink,shortcode,timestamp")

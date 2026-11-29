@@ -43,7 +43,7 @@ def main():
         def wait_ready(self, cid, timeout=900): return {"status_code": "FINISHED"}
         def copyright_status(self, cid): return {"status": "complete"}
         def get(self, cid, fields=""): return {"status_code": "FINISHED"}
-        def publish(self, cid):
+        def publish(self, cid, trial=False):
             if cid == "trial-c":
                 raise I.InstagramError("Trial reels are not available for this account")
             return "m1", {"permalink": "https://www.instagram.com/reel/x/"}
