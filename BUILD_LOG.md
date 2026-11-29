@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, 00:10 — Trial Reels: the real cause (Harish's tests)
+A reel sent straight up (resumable upload) posts as a normal reel even with `trial_params` and `share_to_feed: false`.
+Sent as a link (`video_url`), the same reel landed in Trial reels (test DgVea23hnBD, confirmed by Harish). Now every Trial Reel
+goes up from a Drive link that is open only until Instagram has fetched it (`post.create_from_link`,
+`Instagram.create_reel_from_url`). If that fails, the reel posts normally in its slot.
+
 ## 30 Nov 2026, past midnight — Trial Reels really trial (Harish: "it posted on my main grid")
 Instagram reads `trial_params` (a wrong value is refused) but the reels kept going to the grid: `share_to_feed` was sent as true,
 or left out (it then counts as true). The one real trial on the account (made in the app) reads `is_shared_to_feed: false`.

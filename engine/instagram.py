@@ -272,6 +272,16 @@ class Instagram:
             raise InstagramError(f"The video upload to Instagram failed: {r.text[:200]}")
         return cid
 
+    def create_reel_from_url(self, video_url, caption, thumb_offset_ms=None, trial=None):
+        """A reel container Instagram fills by fetching video_url. The only way a Trial Reel is filed as one (30 Nov)."""
+        params = {"media_type": "REELS", "video_url": video_url, "caption": caption}
+        if thumb_offset_ms is not None:
+            params["thumb_offset"] = str(int(thumb_offset_ms))
+        if trial:
+            params["share_to_feed"] = "false"
+            params["trial_params"] = json.dumps({"graduation_strategy": trial if isinstance(trial, str) else "SS_PERFORMANCE"})
+        return self.post_v(TRIAL_VERSION, f"{self.user_id}/media", **params)["id"]
+
     def wait_ready(self, cid, timeout=900):
         t0, last = time.time(), None
         while time.time() - t0 < timeout:

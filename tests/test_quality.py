@@ -40,6 +40,9 @@ def main():
         def create_reel(self, local, cap, thumb_offset_ms=None, trial=None):
             FakeIG.made.append(trial)
             return "trial-c" if trial else "normal-c"
+        def create_reel_from_url(self, url, cap, thumb_offset_ms=None, trial=None):
+            FakeIG.made.append(("link", trial))
+            return "trial-c"
         def wait_ready(self, cid, timeout=900): return {"status_code": "FINISHED"}
         def copyright_status(self, cid): return {"status": "complete"}
         def get(self, cid, fields=""): return {"status_code": "FINISHED"}
@@ -50,7 +53,20 @@ def main():
         def comment(self, mid, text): return {}
 
     class Drive:
+        links = []
         def download(self, fid, out): return out
+
+        class svc:
+            @staticmethod
+            def permissions():
+                class P:
+                    def create(self, **k):
+                        Drive.links.append("open")
+                        return type("X", (), {"execute": lambda self: {"id": "p1"}})()
+                    def delete(self, **k):
+                        Drive.links.append("closed")
+                        return type("X", (), {"execute": lambda self: {}})()
+                return P()
 
     class Day:
         rec = {}
@@ -65,8 +81,8 @@ def main():
     P._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all"}}
     ok = P.publish(Drive(), Day(), {"reel_id": "r2", "series": "movie-updates", "drive_reel": "f1", "caption": "c #iNiKKi"}, Ctl())
     I.Instagram, P.Control, P._append_line = keep
-    check(ok and Day.rec.get("state") == "posted" and Day.rec.get("trial_used") is False and FakeIG.made == ["SS_PERFORMANCE", None],
-          "if Instagram will not publish a Trial Reel, it posts as a normal reel in the same slot")
+    check(ok and Day.rec.get("state") == "posted" and Day.rec.get("trial_used") is False and FakeIG.made == [("link", "SS_PERFORMANCE"), None] and Drive.links == ["open", "closed"],
+          "a Trial Reel goes up from a link that is closed again; if Instagram will not publish it, it posts as a normal reel in the same slot")
     P._post_cfg = real
     return 1 if check.failed else 0
 
