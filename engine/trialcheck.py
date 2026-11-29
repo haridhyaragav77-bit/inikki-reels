@@ -71,8 +71,39 @@ def post_test(drive_id):
           "(a real Trial Reel reads shared_to_feed False, like the Top Gun trial)")
 
 
+def post_test_url(drive_id):
+    """The same test, but Instagram fetches the video from a link (Meta's own Trial Reel examples use video_url, not the
+    direct upload). The Drive file is readable by link only for the minute this takes; the link is removed after."""
+    import time
+    from .drive import Drive
+    from .instagram import TRIAL_VERSION, InstagramError
+    ig, d = Instagram(), Drive()
+    perm = d.svc.permissions().create(fileId=drive_id, body={"type": "anyone", "role": "reader"}, supportsAllDrives=True).execute()
+    try:
+        url = f"https://drive.usercontent.google.com/download?id={drive_id}&export=download&confirm=t"
+        j = ig.post_v(TRIAL_VERSION, f"{ig.user_id}/media", media_type="REELS", video_url=url, caption="Trial Reel test 2 #iNiKKiReels",
+                      share_to_feed="false", trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))
+        cid = j["id"]
+        for _ in range(60):
+            st = ig.get(cid, fields="status_code,status")
+            if st.get("status_code") == "FINISHED":
+                break
+            if st.get("status_code") in ("ERROR", "EXPIRED"):
+                raise InstagramError(f"Instagram could not fetch or process it: {st}")
+            time.sleep(8)
+        mid, _ = ig.publish(cid, trial=True)
+        m = ig.get(mid, fields="permalink,media_product_type,is_shared_to_feed")
+        print(f"posted (from a link) {m.get('permalink')} product={m.get('media_product_type')} shared_to_feed={m.get('is_shared_to_feed')}")
+    finally:
+        d.svc.permissions().delete(fileId=drive_id, permissionId=perm["id"], supportsAllDrives=True).execute()
+        print("the Drive link was removed again")
+
+
 if __name__ == "__main__":
     import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--post-url":
+        post_test_url(sys.argv[2])
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[1] == "--post":
         post_test(sys.argv[2])
     else:
