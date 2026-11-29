@@ -8,10 +8,10 @@ from tests.test_control_room import check
 
 def main():
     real = P._post_cfg                                  # the real file, as YAML reads it (29 Nov: a bare "on:" key read as True)
-    check(P.trial_of({"series": "film-breakdown"}) == "SS_PERFORMANCE" and P.trial_of({"series": "movie-recommendations"}) == "SS_PERFORMANCE",
-          "the real settings: breakdowns and Watch This Next are Trial Reels")
-    check(all(P.trial_of({"series": s}) is None for s in ("movie-updates", "breaking-news", "movie-review", "trusted-review")),
-          "the real settings: news goes to followers first (Harish, 29 Nov)")
+    check(all(P.trial_of({"series": s}) == "SS_PERFORMANCE" for s in ("film-breakdown", "movie-recommendations", "movie-review", "trusted-review")),
+          "the real settings: breakdowns, Watch This Next and reviews are Trial Reels")
+    check(all(P.trial_of({"series": s}) is None for s in ("movie-updates", "breaking-news")),
+          "the real settings: updates and breaking news go to followers first (Harish, 29 Nov)")
     P._post_cfg = real
     P._post_cfg = lambda: {"trial_reels": {"on": True, "series": "all", "graduation": "SS_PERFORMANCE"}, "cover_fallback_s": 2.6}
     check(P.trial_of({"series": "movie-updates"}) == "SS_PERFORMANCE", "every reel goes to non-followers first")
