@@ -10,21 +10,22 @@
  "dateline": "MOVIE UPDATE · 29 NOV 2026",
  "lead": {
   "film": "om",
-  "new_event": "O.M's second Sunday (day 10): about ₹111 Cr worldwide after 8 days; the second-weekend total lands today (draft for the Refresh run).",
-  "topic": "O.M day 10: second Sunday",
+  "new_event": "O.M's second Saturday (day 9) numbers are final: up about 35% on Friday, about ₹119 Cr worldwide in 9 days (trade estimates).",
+  "topic": "O.M jumps on its second Saturday",
   "facts": [
-   "About ₹111 Cr worldwide after 8 days (The Week, 27 Nov)",
-   "Week one near ₹69 Cr India net (Sacnilk)",
-   "Sacnilk, 26 Nov: about 53% of the reported Tamil Nadu rights value recovered so far"
+   "Day 9 (Sat 28 Nov): about ₹3.33 Cr net, up 34.8% from day 8's ₹2.47 Cr (Sacnilk)",
+   "About ₹118.65 Cr worldwide gross after 9 days (Sacnilk); about ₹120.7 Cr (Urallnews); Pinkvilla: up about 50% on the 2nd Saturday",
+   "About ₹75.1 Cr India net after 9 days (Sacnilk)"
   ],
   "sources": [
-   "https://www.theweek.in/news/entertainment/2026/11/18/om-chapter-1-udhiram-box-office-advance-booking-dhanush-mammootty.amp.html",
-   "https://www.sacnilk.com/news/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_Wise_Worldwide"
+   "https://www.sacnilk.com/quicknews/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_9",
+   "https://kiosknews.app/article/acc765c87edcefe8 (Pinkvilla: spikes by 50 per cent on 2nd Saturday, Rs 80 crore India gross in 9 days)",
+   "https://urallnews.com/bollywood-update-om-worldwide-box-office-day-9-becomes-dhanushs-4th-highest-grossing-film-of-all-time-what-happened/"
   ],
-  "note": "DRAFT for the Refresh run: rewrite with today's day 10 / second-weekend figures from 2 sources (Sacnilk + The Week or Pinkvilla). Trade estimates."
+  "note": "Refresh run 29 Nov: day 9 final numbers replace the draft. Trackers differ (Sacnilk ₹118.65 Cr, Urallnews ₹120.7 Cr worldwide), so the reel says ABOUT ₹119 CR and TRADE ESTIMATE. Day 10 is still a live partial estimate, not used."
  },
  "worth_it": {
-  "fan_opens_because": "Is O.M a hit? The second Sunday decides.",
+  "fan_opens_because": "O.M went UP on its second Saturday: is it a hit?",
   "spoilers": "None: dates, names and numbers only.",
   "voice": "Off: updates are music-only."
  },
@@ -87,7 +88,7 @@
      "y": 1310
     },
     {
-     "text": "THE SECOND SUNDAY",
+     "text": "SECOND SATURDAY JUMP",
      "size": 90,
      "y": 1470,
      "color": "#F8C028",
@@ -116,35 +117,8 @@
    "fx": 0.5,
    "fy": 0.4,
    "dur": 3.9,
-   "kicker": "WORLDWIDE, 8 DAYS",
-   "value": 111,
-   "unit": " CR",
-   "land": 1.6,
-   "tag": [
-    "DHANUSH · MAMMOOTTY",
-    "THE WEEK"
-   ],
-   "sfx": [
-    {
-     "at": 0.3,
-     "type": "whoosh"
-    },
-    {
-     "at": 1.6,
-     "type": "impact"
-    }
-   ],
-   "money": true
-  },
-  {
-   "kind": "number",
-   "in": "push",
-   "image": "s3",
-   "fx": 0.5,
-   "fy": 0.4,
-   "dur": 3.9,
-   "kicker": "WEEK ONE, INDIA NET",
-   "value": 69,
+   "kicker": "WORLDWIDE, 9 DAYS (ABOUT)",
+   "value": 119,
    "unit": " CR",
    "land": 1.6,
    "tag": [
@@ -165,18 +139,18 @@
   },
   {
    "kind": "number",
-   "in": "whip",
-   "image": "key",
+   "in": "push",
+   "image": "s3",
    "fx": 0.5,
    "fy": 0.4,
    "dur": 3.9,
-   "kicker": "TN RIGHTS RECOVERED",
-   "value": 53,
+   "kicker": "2ND SATURDAY VS FRIDAY",
+   "value": 35,
    "unit": " %",
    "land": 1.6,
    "tag": [
-    "BY DAY 7",
-    "SACNILK"
+    "UP, NET",
+    "SACNILK · PINKVILLA"
    ],
    "sfx": [
     {
@@ -191,11 +165,38 @@
    "money": false
   },
   {
+   "kind": "number",
+   "in": "whip",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "INDIA NET, 9 DAYS",
+   "value": 75,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "TRADE ESTIMATE",
+    "SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
    "kind": "end",
    "in": "zoom",
    "bg": "poster",
    "dur": 3.4,
-   "echo": "O.M · ₹111 CR",
+   "echo": "O.M · ABOUT ₹119 CR",
    "question": [
     {
      "text": "HIT",
@@ -207,7 +208,7 @@
      "color": "#F8C028"
     }
    ],
-   "sub": "Tonight: the second-Sunday number.",
+   "sub": "Tonight: does Sunday hold the jump?",
    "cta": "SEND TO THAT FRIEND",
    "sfx": [
     {
@@ -219,12 +220,12 @@
  ],
  "package": {
   "caption": [
-   "O.M crossed about ₹111 Cr worldwide in 8 days (trade estimates).",
-   "Week one closed near ₹69 Cr India net.",
-   "Today is its second Sunday: the day that decides the run.",
+   "O.M went up about 35% on its second Saturday (Sacnilk).",
+   "About ₹119 Cr worldwide in 9 days, about ₹75 Cr India net (trade estimates).",
+   "Tonight is the second Sunday: does it hold?",
    "Hit or not yet?"
   ],
-  "cover": "O.M · SECOND SUNDAY",
+  "cover": "O.M · SECOND SATURDAY JUMP",
   "slot": "18:00",
   "first_comment": "Hit, average or not yet: what do you say about O.M?",
   "hashtags": [
@@ -235,7 +236,7 @@
    "#reels"
   ]
  },
- "slot_reason": "Evening update slot, a draft: the Refresh run rewrites it with the day's fresh numbers (second-weekend totals).",
+ "slot_reason": "Evening update slot: rewritten by the Refresh run with the final day 9 numbers (2 trackers).",
  "virality": {
   "value": 6,
   "hook": 7,
