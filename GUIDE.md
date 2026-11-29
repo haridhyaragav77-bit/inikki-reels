@@ -72,7 +72,11 @@ Open the page's **Insights** tab any day: it says which series earn their slot, 
 ### News speed and picture checks (since 29 Nov)
 - **News within minutes.** The Engine now reads the studios' and music labels' own YouTube channels (34 of them) and their Instagram accounts every 20 minutes from 5 AM to midnight. A new trailer, teaser, first look or release date of a Tamil film with a big name, or one on the release calendar, wakes the Breaking run at once: the official upload is its own proof. Up to 3 a day. Before, the watch ran only with the posts, so the Train trailer (out at 5:03 PM on 27 Nov) was seen at 9:31 PM and missed.
 - **Off-screen industry news** (deals, OTT rights, salaries, a star's next film, milestones, council and ticket rules) is now its own list in the brief and on the page. Never gossip, never politics.
-- **Fast pages:** Chennaiist, Karanta and Update Machi. If Karanta or Update Machi shows "name not found" under Insights → Fast pages study, tell the Control Room chat their exact Instagram name.
+- **Fast page: Update Machi only** (@update.machi; Chennaiist and Karanta are paused). Only its film posts count, not its personal posts.
+- **Post what people already like.** Every news story gets a "heat": how fast people are liking it on Update Machi or the official channel, against that page's usual (2× = twice as fast). The news list the runs read is ordered by importance and heat, and updates and off-screen news are picked from the top. A very hot, important post (2× or more, 500+ likes) wakes the Breaking run by itself. Insights → Fast pages study shows what people like most (box office, trailers, OTT...).
+- **Followers first for news.** Movie updates, breaking news and reviews go to your followers first; breakdowns and Watch This Next go as Trial Reels (non-followers first). Setup shows which. (Trial Reels had in fact never been switched on because of a settings typo; fixed 29 Nov.)
+- **No repeated breakdowns.** A film that already has a breakdown (posted, in the bank, or a reference reel) is never broken down again; the bank never posts a film that already posted. Next tab → Bank shows "film already posted: not used" when it skips one.
+- **No length rejections for breakdowns** (29 Nov): whatever gets made posts; every other check stays.
 - **Picture checks on every reel:** the cover is checked (not blank, dark or blurred, the face in view); every crop keeps faces inside the frame; ₹ appears only on money, never on a date or a count. What the Engine fixed by itself is listed in the reel's notes under "Fixed by itself"; anything worth a look under "Worth a look". The full study: `lab/results/2026-11-29-news-speed.md`.
 
 ### Manual work: the laptop run, now only a rare fallback (since 25 Nov)
@@ -86,6 +90,10 @@ are not signed in, so it needs one thing from you, once:
   `YOUTUBE_COOKIES`, paste the whole file, Save. Delete the file from your computer.
 - **If it stops working** (the sign-in lasts weeks to months): an alert says so; export the cookies again and replace the
   secret. Until then nothing breaks: the list simply waits for the laptop run below.
+- **Export it so it lasts (29 Nov: the sign-in stopped after a day because YouTube rotates cookies of an open browser):**
+  open a **private (incognito) window**, sign in to youtube.com with the spare account, open `youtube.com/robots.txt`,
+  export the cookies with the extension (allow it in private windows), then **close the private window** without signing
+  out. If YouTube says "This content isn't available" for every video, that account is flagged: make a new spare account.
 - Instagram song links still need the laptop.
 - **The laptop run is now only a fallback:** the Manual work tab shows it only when the cloud has failed 3 nights in a
   row and something is still waiting (an alert tells you). Everything below applies only then.

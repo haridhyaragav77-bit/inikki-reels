@@ -97,7 +97,7 @@ def fresh_first():
     bank.upsert("bank-short", series="film-breakdown", state="ready", drive_reel="b1", seconds=43.0)
     bank.upsert("bank-long", series="film-breakdown", state="ready", drive_reel="b2", seconds=47.0)
     kind, x = post.pick_filler(day, bank, "20:00", series="film-breakdown", now=now)
-    check(x and x["reel_id"] == "bank-long", "a saved breakdown under the 45 s floor is never used")
+    check(x and x["reel_id"] == "bank-short", "a saved breakdown is used whatever its length (Harish, 29 Nov: no length rejections)")
 
 
 if __name__ == "__main__":

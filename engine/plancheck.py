@@ -701,6 +701,15 @@ def check_look(plan, series):
     E += check_spine(plan, series, screens)
     E += check_point(plan, series, screens)
     if not plan.get("reference"):                    # a reference plan is an example, not a reel in the day's sequence
+        try:                                         # never the same breakdown film again (Harish, 29 Nov; engine/history.py)
+            from . import history
+            r = history.repeat_of(plan)
+            if r:
+                where = {"bank": "is waiting in the bank", "reference": "is a reference reel"}.get(r["where"], f"posted {r['posted'] or r['date']}")
+                E.append(f"{r['film']} already has a breakdown ({r['id']}, {where}). Never the same film twice: pick a film not in the brief's "
+                         "\"already done\" line (a declared part 2/3 within a week is the only exception, lead.part).")
+        except Exception as e:
+            W.append(f"The repeat check was skipped: {str(e)[:80]}")
         E += check_cooldown(plan, series, screens)
         E += check_variety(plan, series)
         E += check_rotation(plan, series)
@@ -746,7 +755,9 @@ def check_look(plan, series):
             if "screen" in sec and not 0 <= int(sec["screen"]) < len(screens):
                 E.append(f"Music track '{sec.get('track')}' starts on screen {sec['screen']}, which does not exist.")
 
-    # length: set by the content, inside the series range (AGENT.md 5.9)
+    # length: set by the content, inside the series range (AGENT.md 5.9). A series with length_free (breakdowns, Harish
+    # 29 Nov) is never refused for its length: what would have been an error is only a note.
+    n_len = len(E)
     lo, hi = series.get("length_s") or [10, 75]
     top = series.get("length_max_s", hi)
     pl = plan.get("length_s") or [lo, hi]
@@ -773,6 +784,9 @@ def check_look(plan, series):
                      "the payoff (a new screen or fuller lines), never padding.")
         elif est > top + 3:
             W.append(f"The reel will run about {est} s (its voice has {letters} letters); this series allows {top} s at most. Tighten a line or two.")
+    if series.get("length_free"):
+        W += E[n_len:]
+        del E[n_len:]
 
     # series rules that code can check
     if sid == "film-breakdown":

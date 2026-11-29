@@ -22,6 +22,7 @@ from . import status
 
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
 A = "{http://www.w3.org/2005/Atom}"
+M = "{http://search.yahoo.com/mrss/}"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; iNiKKi-news-watch/1.0)"}
 TAMIL = re.compile(r"[஀-௿]")
 # what kind of drop a title is, most specific first; points are the default weight of each kind (settings can change them)
@@ -32,6 +33,24 @@ KINDS = [("release date", ["release date", "release announcement", "in cinemas f
 POINTS = {"trailer": 3, "teaser": 3, "first look": 3, "release date": 3, "glimpse": 2, "song": 1, "promo": 1}
 GENERIC = {"official", "tamil", "new", "the", "full", "video", "song", "lyric", "lyrical", "trailer", "teaser", "glimpse", "promo",
            "first", "look", "single", "4k", "hd", "out", "now"}
+
+
+def velocity(likes, comments, age_h, comment_weight=3):
+    """How fast a post gathers reactions: (likes + 3 x comments) over its age, softened so a new post is not over-counted."""
+    return (float(likes or 0) + comment_weight * float(comments or 0)) / (max(0.0, float(age_h)) + 2.0) ** 0.7
+
+
+def heat_batch(items, key="_v"):
+    """Heat of each item against the others from the same page or channel (its usual): 1.0 = usual, 2.0 = twice as fast.
+    Same call, no saved history, so the first read of a page already has an answer (Harish, 29 Nov: post what people like)."""
+    vs = sorted(i[key] for i in items if i.get(key) is not None)
+    if len(vs) < 3:
+        return items
+    med = vs[len(vs) // 2] or max(vs) or 1.0
+    for i in items:
+        if i.get(key) is not None:
+            i["heat"] = round(i[key] / med, 2) if med else None
+    return items
 
 
 def load():
@@ -142,12 +161,17 @@ def youtube(src, report, cal, now=None, since_h=48):
             ok += 1
         except Exception:
             continue
+        batch, keep = [], []
         for e in ET.fromstring(r.content).findall(A + "entry"):
             title = (e.findtext(A + "title") or "").strip()
             try:
                 at = dt.datetime.fromisoformat(e.findtext(A + "published")).astimezone(status.IST)
             except (TypeError, ValueError):
                 continue
+            stats = e.find(f"{M}group/{M}community/{M}statistics")
+            views = int(stats.attrib.get("views", 0)) if stats is not None else None
+            b = {"_v": velocity(views, 0, (now - at).total_seconds() / 3600) if views is not None else None}
+            batch.append(b)
             if now - at > dt.timedelta(hours=since_h) or any(w in title.lower() for w in skip):
                 continue
             kind = kind_of(title)
@@ -160,7 +184,13 @@ def youtube(src, report, cal, now=None, since_h=48):
             s, names = score(title, kind, film, src, cal)
             if s < float(fs.get("min_score", 2)):          # an old film's song re-uploaded is not news: songs count with a name or a calendar film
                 continue
-            out.append(item(title, ln.get("href") if ln is not None else "", at, ch.get("name", "YouTube"), kind, film, s, names, "youtube"))
+            it = item(title, ln.get("href") if ln is not None else "", at, ch.get("name", "YouTube"), kind, film, s, names, "youtube")
+            it["views"] = views
+            keep.append((b, it))
+        heat_batch(batch)                                   # views per hour against this channel's other recent uploads
+        for b, it in keep:
+            it["heat"] = b.get("heat")
+            out.append(it)
     report["First sources: YouTube"] = f"ok ({ok}/{len(chans)} channels, {len(out)} drops in 48 h)" if ok else "failed: no channel answered"
     return out
 
@@ -186,11 +216,19 @@ def instagram(src, report, cal, state, now=None, since_h=48):
     out, read = [], 0
     for acct in turn:
         try:
-            m = trailers.page(ig, acct, links=False, limit=6)
+            m = trailers.page(ig, acct, links=False, limit=6, engage=True)
         except Exception as e:                  # out of calls or Meta's meter: stop here, the rest wait for the next pass
             report["First sources: Instagram"] = f"stopped after {read}: {str(e)[:80]}"
             break
         read += 1
+        cw = float(((src.get("watch") or {}).get("heat") or {}).get("comment_weight", 3))
+        for p in m.get("data", []):
+            try:
+                age = (now - dt.datetime.fromisoformat(str(p.get("timestamp") or "").replace("+0000", "+00:00"))).total_seconds() / 3600
+                p["_v"] = velocity(p.get("like_count"), p.get("comments_count"), age, cw)
+            except ValueError:
+                p["_v"] = None
+        heat_batch(m.get("data", []))
         for p in m.get("data", []):
             cap = " ".join(str(p.get("caption") or "").split())
             try:
@@ -205,8 +243,10 @@ def instagram(src, report, cal, state, now=None, since_h=48):
             s, names = score(cap, kind, film, src, cal)
             if s < float(fs.get("min_score", 2)):
                 continue
-            out.append(item(re.split(r"(?<=[.!?|])\s|\s#", cap)[0][:160], f"https://www.instagram.com/{acct}/", at, "@" + acct,
-                            kind, film, s, names, "instagram"))
+            it = item(re.split(r"(?<=[.!?|])\s|\s#", cap)[0][:160], f"https://www.instagram.com/{acct}/", at, "@" + acct,
+                      kind, film, s, names, "instagram")
+            it.update(likes=p.get("like_count"), comments=p.get("comments_count"), heat=p.get("heat"))
+            out.append(it)
     state["ig_next"] = (start + read) % len(accts)
     report.setdefault("First sources: Instagram", f"ok ({read} accounts this pass, {len(out)} drops)")
     return out
