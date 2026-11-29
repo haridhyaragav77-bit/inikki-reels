@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 import requests
 import yaml
 
-from .settings import niche_dir, secret
+from .settings import ROOT, niche_dir, secret
 from . import status
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; iNiKKi-news-watch/1.0)"}
@@ -307,14 +307,62 @@ def story_key(names, hits, title, item=None):
     return "t|" + hashlib.md5(" ".join(sorted(toks)).encode()).hexdigest()[:10]
 
 
+LEADS = ROOT / "data" / "control" / "breaking.json"
+
+
 def fire_breaking(text):
+    """Wake the Breaking run (AGENT.md 10.2; 30 Nov: no key needed). The lead is saved in data/control/breaking.json, which the
+    watch job commits to main; the hourly check (tools/run_due.py, "RUN catchup") starts the Breaking run with it within the
+    hour. Only with the optional BRAIN_FIRE_URL and BRAIN_FIRE_TOKEN secrets is it woken at once (then it is marked fired, so
+    the check does not start it twice)."""
+    now = status.now()
+    try:
+        book = json.loads(LEADS.read_text(encoding="utf-8")) if LEADS.exists() else {}
+    except ValueError:
+        book = {}
+    today = now.date().isoformat()
+    leads = [x for x in (book.get("leads") or []) if str(x.get("at", ""))[:10] == today][-5:]
+    lead = {"id": hashlib.md5(text.encode()).hexdigest()[:10], "at": now.isoformat(timespec="minutes"), "text": text[:4000], "fired": False}
+    msg = "saved for the hourly check (the Breaking run starts within the hour)"
     url, tok = secret("BRAIN_FIRE_URL"), secret("BRAIN_FIRE_TOKEN")
-    if not (url and tok):
-        return "no fire link yet (the 16:37 Refresh run will see it)"
-    r = requests.post(url, headers={"Authorization": f"Bearer {tok}", "anthropic-version": "2023-06-01",
-                                    "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"},
-                      json={"text": text[:4000]}, timeout=30)
-    return "woke the Breaking run" if r.ok else f"could not wake the Breaking run ({r.status_code})"
+    if url and tok:
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {tok}", "anthropic-version": "2023-06-01",
+                                            "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"},
+                              json={"text": text[:4000]}, timeout=30)
+            lead["fired"], msg = (True, "woke the Breaking run") if r.ok else (False, f"{msg}; the quick wake failed ({r.status_code})")
+        except Exception as e:
+            msg = f"{msg}; the quick wake failed ({str(e)[:60]})"
+    LEADS.parent.mkdir(parents=True, exist_ok=True)
+    LEADS.write_text(json.dumps({"updated": lead["at"], "leads": leads + [lead]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    saved = save_leads()
+    return msg if saved in ("saved", "not on GitHub") else f"{msg}, but it was not saved to the repository ({saved})"
+
+
+def save_leads():
+    """On GitHub only: commit the lead file to the branch this job runs on (main), where the hourly check reads it. The repository
+    is public, so the Guard masks and checks it first (AGENT.md 21)."""
+    import os
+    import subprocess
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return "not on GitHub"
+    ref, rel = os.environ.get("GITHUB_REF_NAME", "main"), str(LEADS.relative_to(ROOT))
+    run = lambda *a: subprocess.run(a, capture_output=True, text=True, cwd=ROOT)
+    run("git", "add", rel)
+    if not run("git", "diff", "--cached", "--quiet").returncode:
+        return "saved"
+    from . import guard
+    guard.mask_staged()
+    if guard.scan_repo(staged=True):
+        run("git", "reset", "-q", rel)
+        return "the Guard found key-like text"
+    me = ("-c", "user.name=iNiKKi Engine", "-c", "user.email=41898283+github-actions[bot]@users.noreply.github.com")
+    run("git", *me, "commit", "-q", "-m", f"engine: breaking lead {status.now():%Y-%m-%d %H:%M}")
+    for _ in range(4):
+        if run("git", "push", "-q", "origin", f"HEAD:{ref}").returncode == 0:
+            return "saved"
+        run("git", *me, "pull", "-q", "--rebase", "origin", ref)
+    return "the push to GitHub failed"
 
 
 def run(drive=None, ctl=None, test=False):

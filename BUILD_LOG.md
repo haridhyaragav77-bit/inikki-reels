@@ -1,5 +1,18 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026 (night of 29 Nov) — Audit; every reel a Trial Reel; Breaking with no key; on-time trailers (Harish)
+Report: `lab/results/2026-11-30-audit.md`. Claude use on 29 Nov about $7.20 (list prices); the dispatcher alone $1.46.
+| Piece | Where | In one line |
+| --- | --- | --- |
+| Every reel a Trial Reel | `config/engine.yaml` `post.trial_reels.series: all`; `post.publish`, `post.create`; page Setup; tests | Hashtags stay in every caption; refused at upload or at publish → the same reel posts normally in its slot |
+| Breaking with no key | `engine/watch.py` (`fire_breaking`, `save_leads`), `watch.yml` (may save), `tools/run_due.py` (`breaking`), `runs/breaking.md`, `config/agent.yaml` | The wake keys were never set and the task's chat was gone: no lead ever woke it. Now the lead is saved in `data/control/breaking.json` and the hourly check starts the run |
+| Hourly check | `runs/renew/tasks.json` (07:37-22:37) | Missed runs start sooner; Breaking rides on it |
+| One-line dispatcher | `runs/renew/dispatcher.md`; `runs/renew.md` (40 chats, old tasks cleared) | It read old reports: 285,000 tokens a message by evening |
+| On-time trailers and fetch | `runs/renew/tasks.json` clock (`TICK trailers` 04:52, `TICK fetch` 23:05); `fetch.yml` (no GitHub timer) | They ran 4-7 hours late, after the Plan run they feed |
+| Advisor voice by name | `runs/refresh.md`, `weekly.md`, `monthly.md` | Digest and reports use skill `advisor-voice` |
+| Anthropic's advisor | AGENT.md 15.1 | Measured: it would add use here, not save it; left off |
+| Tests | `tests/test_run_due.py` (new), `tests/test_quality.py` | |
+
 ## 29 Nov 2026, night — Reviews are Trial Reels too (Harish)
 `post.trial_reels.series` adds movie-review and trusted-review; only movie updates and breaking news go to followers first.
 

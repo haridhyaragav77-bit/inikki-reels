@@ -3,8 +3,8 @@ The dispatcher re-reads its whole chat at every message, and its messages are ho
 expired each time and the whole chat is paid for again. A fresh chat every day keeps each message small.
 The clock is no longer a chat: the GitHub metronome starts the timed jobs (tools/metronome.py, AGENT.md 4.3).
 This card writes no files and pushes nothing. Make the new first, remove the old last, so no message is lost.
-Never touch a task that is not named in `runs/renew/tasks.json` (for example "iNiKKi Brain · Breaking (on demand)",
-one-time reminders, other projects).
+Never touch a task that is not named in `runs/renew/tasks.json` (one-time reminders, other projects), except the
+"OLD (off) · iNiKKi" tasks of step 5. Never consult the advisor. Do not open other chats' reports: titles and status are enough.
 
 1. Read `runs/renew/dispatcher.md`, `runs/renew/renewer.md`, `runs/renew/tasks.json` and `runs/renew/chats.json`. Load the claude-code-remote
    tools you need with ToolSearch: create_session, list_sessions, list_triggers, create_trigger, update_trigger,
@@ -20,9 +20,10 @@ one-time reminders, other projects).
    wait a minute and go on.
 5. Only after step 4 fully worked: delete_trigger every task bound to an OLD id (whatever its name: old catch-up times
    included), and every task named in the "clock" list (any chat). If a delete is refused, switch that task off instead:
-   update_trigger enabled false, name prefixed "OLD (off) · ". An old task must never stay on. Then archive_session each
-   OLD and CLOCK chat.
-6. Tidy the chats (chats.json): list_sessions (mine, limit 100). Archive each chat its rules say to archive, oldest
+   update_trigger enabled false, name prefixed "OLD (off) · ". An old task must never stay on. Also delete every task whose
+   name starts with "OLD (off) · iNiKKi" that is switched off (yesterday's chat manager could not delete its own). Then
+   archive_session each OLD and CLOCK chat.
+6. Tidy the chats (chats.json): list_sessions (mine, limit 40). Archive each chat its rules say to archive, oldest
    first, and nothing else. Read only titles, status, updated time; never open a chat's transcript. Archive, never delete.
 7. Renew yourself last: create_session like step 3 with title "iNiKKi · chat manager · <today>" and append_system_prompt =
    renewer.md's text; create_trigger for the "renewer" entry bound to it; delete_trigger (or switch off) the task bound
