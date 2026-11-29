@@ -5,6 +5,7 @@ These are starting rules taken from Harish's 11 sample reels, the page as it sto
 ## What the page has proven so far
 - An interactive guess format (**Guess the Tamil Movie #3**, 3D style) reached **104K views**. The newest cinematic stories got 203 and 17. Early evidence that **play-along formats travel to non-followers**. Treat this as one data point, not a law.
 - Week of 15 Nov (8 reels, median 599 views, small sample): money and big-star news win (Suriya ₹200 cr 1704, OM trailer 1101); the Kaithi breakdown got 1237. Small films' trailers lose (119 and 457). No rule changes until 10 reels over 14 days.
+- Week of 29 Nov (35 reels, middle reel 197 views): breakdowns of loved Tamil films win (Virumaandi 2524, Master 1593, Viduthalai 1289); the big film's first weekend wins on the morning after (O.M 1875). Late-night 21:30 breakdowns of Hollywood films lose (Shawshank 19, Fallout 36, Prestige 124).
 - Breakdowns are the page's identity (Kaithi, Jigarthanda, Ratsasan). What makes them worth watching is the insight, explained with motion graphics.
 
 ## Approved style (Harish, 13 Nov)
@@ -58,6 +59,10 @@ Every reel in every series is made the same way: worth it → script first → c
 - Cover title inside the middle 3:4 area of the frame.
 - Soft rule, movie-updates (change #15, test on the next 5 reels from 16 Nov): keep faces and the key subject whole; crop only to cut baked-in text or channel marks, never into heads. The title says the news in plain words: who + what, with a number if there is one.
 
+- Soft rule, film-breakdown (change #30, test on 1 breakdown in 5, from 30 Nov, until 10 reels): the last screen shows an easy 1/2/3 choice about the reel's point, on screen and as the pinned first comment ("Which detail got you? 1, 2 or 3"). About the craft or the story, never about stars. The voice does not read it, so the loop (#28) stays seamless.
+
+- Soft rule, film-breakdown (change #31, from 30 Nov, judged after 10 breakdowns): at least 4 of every 5 breakdowns are on Tamil films (cult classics or films in the news). A Hollywood film only when it is in this week's Tamil news (a Tamil-dub release, a Tamil star or crew link).
+
 ## Endings that invite sends
 - "Send this to your cinema friend." · "Know someone starting over?" · "Which scene would you try on mute?" · "Got it at clue 1 or 2? Comment."
 
@@ -66,6 +71,11 @@ Every reel in every series is made the same way: worth it → script first → c
 - breaking-news (#21): every picture must pass an image check before use: it shows the named film or person, comes from an official or trusted source, and is never a random search hit. No checked picture → lead with the biggest name on a graphic instead.
 - film-breakdown (#22): music sits clearly under the voice (quieter, never drowning it) but stays present; the voice is natural, paced to be understood, loud and clear. Music and voice must play well together.
 - movie-recommendations (#23): reels run a little longer, paced to how fast a person reads; each film gets a motion-graphics plot beat (no spoilers) to get people excited, and the length grows to fit.
+- film-breakdown (#25): a reel may make several points, but each is clear, focused, worth the viewer's time and said in plain words ("In the film, Maara is an Air Force officer. In real life, Captain G.R. Gopinath was an Army officer."). The hook tells the viewer what the reel is about.
+- film-breakdown (#26): motion graphics are drawn fresh for each reel (like the Joker and F1 samples) and each screen shows exactly what its line says. The visual suits the subject: a person gets a person-style visual (a portrait card with name and role), never a grid or diagram used just because it is there.
+- film-breakdown (#27): a real person behind a character is introduced simply by who they are ("Bommi is based on Bhargavi, Gopinath's wife"), so the name never feels strange.
+- film-breakdown (#28): the loop is seamless: the last spoken line runs straight into the hook, no extra bridging line, and a reel never ends on a dangling word like "yenna".
+- film-breakdown (#29): no word is said twice in a row, in the script or in the ElevenLabs voice. Listen back to the finished voice track and redo any line where a word repeats.
 - movie-review (#24): say plainly on screen 1 that it is a movie review, so nobody skips thinking it is something else; the first frame shows a popular element (the lead actor's face or the poster), richer visual hook and design.
 
 ## Avoid

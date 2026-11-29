@@ -25,3 +25,10 @@ releases:
   - { film: "Moonwalk", date: "2026-12-24", where: theatres, status: confirmed, note: "Prabhudeva, A.R. Rahman; moved from Deepavali; DT Next + Telangana Today, trailer 27 Nov (checked 28 Nov)" }
   - { film: "Raawadi", date: "2026-12-24", where: theatres, status: confirmed, note: "Basil Joseph; Daily Thanthi + official date video (checked 23 Nov)" }
   - { film: "Genie", date: "2026-12-25", where: theatres, status: tentative, note: "Ravi Mohan, Krithi Shetty; Filmibeat calendar only" }
+  - { film: "Scene", date: "2026-12-04", where: Netflix, status: tentative, note: "OTT; Netflix date reported by Cinejosh + Jay-Ho (28 Nov); news watch 29 Nov says 'OTT date confirmed' (16 sources) but no official post seen yet" }
+  - { film: "Thagappan", date: "2026-12-24", where: theatres, status: confirmed, note: "Jiiva, dir. Ra. Venkat; makers' announcement via DT Next + NewKerala (checked 29 Nov)" }
+  - { film: "Coimbatore Mappillaii", date: "2026-12-24", where: theatres, status: tentative, note: "Anna Ben; NewKerala only (26 Oct), AGS releasing in Tamil Nadu" }
+  - { film: "Pocket Novel", date: "2027-01-14", where: theatres, status: confirmed, note: "Vijay Sethupathi, dir. Thiagarajan Kumararaja; Pongal; Outlook India + DT Next + The Hollywood Reporter India (checked 29 Nov)" }
+  - { film: "Vettuvam", date: "2027-01-14", where: theatres, status: tentative, note: "Pa. Ranjith, Arya; Pongal 2027 window in five languages (DT Next + NewKerala), no exact day yet" }
+  - { film: "Demonte Colony 3", date: "2027-01-14", where: theatres, status: tentative, note: "Arulnithi; Pongal poster 9 Nov (NewKerala), no exact day yet" }
+  - { film: "Thalaivar 173", date: "2027-01-14", where: theatres, status: tentative, note: "Rajinikanth (working title); Pongal window reported (LatestLY, NewKerala), not confirmed by a date" }

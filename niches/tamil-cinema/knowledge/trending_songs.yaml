@@ -2,12 +2,16 @@
 # (py clip_helper.py) downloads each song's audio, the music job tags it and lists it in data/music/trending.json.
 # Plans use them on music-only reels (updates, Watch This Next, reviews, breaking), from the song's hook. Organic posts only.
 # Format: - {song: "...", film: "...", why: "...", search: "words that find its official audio on YouTube"}
-# Week of 22 Nov 2026: from viral Tamil reels playlists (Spotify, Filtr India); none dated this month, so check the Reels audio count before use.
+# Week of 29 Nov 2026: no dated November chart for Tamil reels was found; this list comes from Instagram-trending Tamil playlists
+# (Filtr India and others) and news of reel trends. Check the Reels audio count before use.
+# Dropped this week (no fresh sign): Pattampoochi, Mutta Kalakki, Oorum Blood, Monica.
 songs:
-  - {song: "Veezha Veera", film: "O.M: Operation Mole", why: "new release this week; on several viral Tamil reels playlists", search: "Veezha Veera O.M Operation Mole official lyric video"}
-  - {song: "God Mode", film: "Karuppu", why: "2026 hit on Filtr's Instagram viral Tamil list", search: "God Mode Karuppu Suriya official video song"}
-  - {song: "Pattampoochi", film: "Vishwanath & Sons", why: "2026 track on Filtr's Instagram viral Tamil list", search: "Pattampoochi Vishwanath and Sons official song"}
-  - {song: "Mutta Kalakki", film: "Youth", why: "on two viral Tamil reels playlists", search: "Mutta Kalakki Youth official video song"}
-  - {song: "Raga of Revenge", film: "DC", why: "on viral Tamil reels playlists; strong for tense updates", search: "Raga of Revenge DC official audio"}
-  - {song: "Oorum Blood", film: "Dude", why: "still used on Tamil reels from 2025", search: "Oorum Blood Dude official video song"}
-  - {song: "Monica", film: "Coolie", why: "still used on Tamil reels from 2025", search: "Monica Coolie official video song Anirudh"}
+  - {song: "Veezha Veera", film: "O.M: Operation Mole", why: "the month's biggest release, still in theatres; on Instagram-trending Tamil playlists", search: "Veezha Veera O.M Operation Mole official lyric video"}
+  - {song: "God Mode", film: "Karuppu", why: "still on Instagram-trending Tamil playlists", search: "God Mode Karuppu Suriya official video song"}
+  - {song: "Raga of Revenge", film: "DC", why: "still on Instagram-trending Tamil playlists; strong for tense updates", search: "Raga of Revenge DC official audio"}
+  - {song: "Pesamale", film: "independent single (Siri Xander, Arra Aria Khayal)", why: "on two Instagram-trending Tamil playlists", search: "Pesamale Siri Xander official song"}
+  - {song: "Pavazha Malli", film: "Sai Abhyankkar single", why: "over 357K reels this year; still a go-to soft track", search: "Pavazha Malli Sai Abhyankkar official video"}
+  - {song: "Adiye Sonali", film: "A.R. Ameen single", why: "reported as a trending reels song, 2M plays in 4 days", search: "Adiye Sonali AR Ameen official video"}
+  - {song: "Don'u Don'u Don'u", film: "Maari", why: "Anirudh classic still on Instagram-trending Tamil playlists; playful updates", search: "Donu Donu Donu Maari official video song"}
+  - {song: "Tum Tum", film: "Enemy", why: "long-running reels dance trend", search: "Tum Tum Enemy official video song"}
+  - {song: "Bullet Song", film: "The Warrior", why: "still listed as a go-to for intense reels", search: "Bullet Song The Warrior Tamil official video"}
