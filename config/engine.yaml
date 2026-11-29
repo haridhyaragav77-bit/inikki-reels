@@ -137,6 +137,7 @@ openai:
 instagram:
   base: "https://graph.instagram.com"
   api_versions: ["v23.0", "v22.0", "v21.0"]        # first that works is used
+  trial_api_version: "v25.0"   # Trial Reels are created on this version (30 Nov: on v23 the trial setting was ignored and the reel went to the grid)
   reel_metrics_wanted: [views, reach, likes, comments, shares, saved, reposts, total_interactions, ig_reels_avg_watch_time, ig_reels_video_view_total_time, reels_skip_rate, ig_reels_skip_rate, skip_rate]
 
 voice:
