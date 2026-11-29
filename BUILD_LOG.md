@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, past midnight — Trial Reels really trial (Harish: "it posted on my main grid")
+Instagram reads `trial_params` (a wrong value is refused) but the reels kept going to the grid: `share_to_feed` was sent as true,
+or left out (it then counts as true). The one real trial on the account (made in the app) reads `is_shared_to_feed: false`.
+Now a Trial Reel is created on API v25 with `share_to_feed: false` (`engine/instagram.py`). Check without posting:
+daily job `trial-check` (`engine/trialcheck.py`). First real test: the 08:30 post on 30 Nov.
+
 ## 30 Nov 2026 (night of 29 Nov) — Audit; every reel a Trial Reel; Breaking with no key; on-time trailers (Harish)
 Report: `lab/results/2026-11-30-audit.md`. Claude use on 29 Nov about $7.20 (list prices); the dispatcher alone $1.46.
 | Piece | Where | In one line |
