@@ -1,0 +1,251 @@
+{
+ "id": "2026-11-29-update-scene-last-weekend-netflix",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 29 NOV 2026",
+ "lead": {
+  "film": "scene",
+  "new_event": "Scene's last weekend before its reported Netflix date (4 Dec); Netflix reportedly paid about ₹88 Cr for the rights, and the film is near ₹267 Cr worldwide.",
+  "topic": "Scene: last theatre weekend, ₹88 Cr Netflix deal",
+  "facts": [
+   "Netflix bought the rights for about ₹88 Cr (Filmibeat via Sakshi Post)",
+   "Netflix premiere reported for 4 Dec after a 4-week window, not yet confirmed (Sacnilk)",
+   "About ₹267 Cr worldwide after 22-23 days (The Week, 28 Nov)"
+  ],
+  "sources": [
+   "https://www.sakshipost.com/news/ott/suriyas-scene-ott-release-date-when-and-where-watch-483146",
+   "https://www.sacnilk.com/news/scene-ott-release-date-suriyas-film-set-for-netflix-debut-as-four-week-theatrical-window-sparks-discussion",
+   "https://www.theweek.in/news/entertainment/2026/11/28/scene-movie-worldwide-box-office-day-23-ott-release.html"
+  ],
+  "note": "Rights price and Netflix date are reported, not official: the reel says REPORTED. New today: the ₹88 Cr deal and 'last weekend' angle."
+ },
+ "worth_it": {
+  "fan_opens_because": "Last Sunday to see Scene on a big screen?",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_monica",
+    "from": 74.9,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres1.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres3.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "SCENE",
+     "size": 230,
+     "y": 1310
+    },
+    {
+     "text": "LAST THEATRE SUNDAY?",
+     "size": 90,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "NETFLIX PAID (REPORTED)",
+   "value": 88,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "FOR STREAMING RIGHTS",
+    "FILMIBEAT · SAKSHI POST"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "ON NETFLIX (REPORTED)",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "5 DAYS AWAY",
+    "SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "whip",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "WORLDWIDE SO FAR",
+   "value": 267,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "IN 23 DAYS",
+    "THE WEEK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "SCENE · NETFLIX 4 DEC?",
+   "question": [
+    {
+     "text": "THEATRE",
+     "size": 150
+    },
+    {
+     "text": "TODAY?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Tonight: still in theatres.",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Scene's Netflix date is reported for 4 Dec, and Netflix reportedly paid about ₹88 Cr.",
+   "That makes today maybe the last Sunday to see it in a theatre.",
+   "About ₹267 Cr worldwide so far.",
+   "Going today or waiting for Netflix?"
+  ],
+  "cover": "SCENE · LAST THEATRE SUNDAY?",
+  "slot": "12:30",
+  "first_comment": "Going to the theatre today, or waiting for Netflix?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Afternoon slot: a 'go today' story for people planning their Sunday evening show. Refresh: if Netflix or the makers confirm the date, change REPORTED to the confirmed date.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 64
+ }
+}

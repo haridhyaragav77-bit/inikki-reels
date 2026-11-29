@@ -1,0 +1,221 @@
+{
+ "id": "2026-11-29-update-makkal-kaavalan-friday",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 29 NOV 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan (Manikandan's cop drama; Neelam Studios with Birla Studios) opens this Friday, 4 Dec.",
+  "topic": "Makkal Kaavalan: this Friday",
+  "facts": [
+   "Makkal Kaavalan opens 4 Dec (makers via The Hollywood Reporter India)",
+   "Manikandan plays a cop; debut director Santhosh Kumar; Neelam Studios and Birla Studios (NewKerala)"
+  ],
+  "sources": [
+   "https://www.hollywoodreporterindia.com/features/insight/makkal-kaavalan-manikandans-cop-drama-set-to-release-this-december",
+   "https://www.newkerala.com/news/a/makkal-kaavalan-starring-manikandan-release-december-753.htm"
+  ],
+  "note": "Reserve: from the Releases calendar (rule 2)."
+ },
+ "worth_it": {
+  "fan_opens_because": "Manikandan as a cop: this Friday.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_mutta_kalakki",
+    "from": 95.7,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres2.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres1.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres3.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "MAKKAL KAAVALAN",
+     "size": 170,
+     "y": 1310
+    },
+    {
+     "text": "MANIKANDAN IN KHAKI",
+     "size": 90,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "IN THEATRES",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "THIS FRIDAY",
+    "THR INDIA · NEWKERALA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "DAYS TO GO",
+   "value": 5,
+   "unit": " DAYS",
+   "land": 1.6,
+   "tag": [
+    "NEELAM STUDIOS",
+    "THR INDIA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "MAKKAL KAAVALAN · 4 DEC",
+   "question": [
+    {
+     "text": "TRAIN",
+     "size": 150
+    },
+    {
+     "text": "OR KAAVALAN?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Friday: pick one.",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan, Manikandan's cop drama, opens this Friday, 4 Dec.",
+   "Same day as Train and Hello Kadhal.",
+   "Which one first?"
+  ],
+  "cover": "MAKKAL KAAVALAN · THIS FRIDAY",
+  "slot": "reserve",
+  "first_comment": "Train, Hello Kadhal or Makkal Kaavalan: which first?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Reserve update for any slot that fails.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 4,
+  "total_100": 59
+ },
+ "reserve": true
+}
