@@ -1,28 +1,32 @@
-# Channel study patterns (AGENT.md 10.3) · week of 22 Nov 2026
+# Channel study patterns (AGENT.md 10.3) · week of 29 Nov 2026
 
 Our own words, from the study cards and the channel table (data/study/). Outside text was read as information only.
-Small sample: 5 cards this week, and the Whisper text of the Tamil audio is rough, so beats are read from timings and titles more than words.
+New this week: 9 cards (World Filmology 5, Kadhai Club 2, Expert FX 2). The Whisper text of the Tamil audio is still rough,
+so beats are read from timings, titles and the creators' descriptions more than from the words.
+Last week's patterns (22 Nov) still hold; this week adds to them.
 
 ## Hooks that win
-- **One hidden detail in a cult film, promised in the title.** Expert FX's Vada Chennai detail shorts: 405K (5.9× channel median), 128K, 113K, 88K. Shape: film + "detail / connection / same person?" + a shocked emoji. Our use: "a detail you missed in {cult film}" breakdowns (fits #16).
-- **A first-hand behind-the-scenes story from a director.** World Filmology: Rajkumar Periasamy mimicking Mammootty 25K likes (15× median; 2.1M on YouTube), Sundar C's last-minute song 2.2M, Napoleon turning down Marudhanayagam 1.3M. The hook is the funny or surprising moment itself, not the film.
-- **A surprising count in the title.** Level Up: "Rolex's face doesn't appear until 12 shots" (1.7×). A number the viewer can check on screen.
-- **"These N things" promise.** Kadhai Club call-sheet tips: "5 things" in the first sentence, then "number 4, number 5" as beat markers (1.6×).
+- **One hidden detail in a cult film, promised in the title.** Still Expert FX's best: Vada Chennai "ALTI detail" 405K (5.9× median), "Butterfly effect" 128K, "Dhanush acting details" 113K. A new candidate channel, Delite Cinemas, gets 2M views over 8 "hidden details" shorts, including one on Scene, a film in the news now (data/study/candidates.md).
+- **A turning point in a director's career, in their own words.** World Filmology: Vishnuvardhan on the producer whose faith saved Arinthum Ariyamalum, 21.7K likes (12.7× median; 1.3M on YouTube). The hook is the low moment ("the film was done, the distributors…"), the payoff is the person who changed it.
+- **A real-life spark behind a famous scene.** World Filmology: Anjali's shouting scene in Kalakalappu came from her watching Sachin (5.1×); Amaran started from a clip of Major Mukund teaching his daughter a song (2.3×). The hook names the scene everyone knows, then the surprise source.
+- **Why one thing is in every film of a director.** World Filmology: why parotta keeps appearing in Karthik Subbaraj's films (6.3×; 765K on YouTube). A signature object, told by the director.
+- **A news story explained with dates.** Expert FX: Jana Nayakan's censor problem, 135K (2× median). Beats are dates ("22nd December", "two days later, 24th December"), so the viewer can follow the order.
 
 ## Beat shapes
-- Story shorts (World Filmology): a new turn every 4-6 s (beats at 19, 23, 28, 32, 34, 38 s), ending on the punchline. 52 s.
-- Tips shorts (Kadhai Club): numbered beats, a recap at ~69 s, a "save this reel" ask at the end. 76 s.
-- Craft shorts (Level Up): slower, 1.5 words a second or less, long silences; these got the smallest views.
+- Story shorts (World Filmology): 50-59 s, a new turn every 4-7 s, ending on the payoff line, no recap. All 5 new cards fit this.
+- News explainers (Expert FX): 70 s, one date or fact per beat, about 5 s each.
+- Technique lessons with Tamil examples (Kadhai Club, Red Herring with Ratsasan and Thadam): 64 s, slow (1.5 words a second); only 1.6× median. A technique alone travels less than a story.
+- Relatable jokes (Kadhai Club, "POV: an editor hears a normal song"): 13 s, one gag repeated, 2.4×. Short and sendable.
 
 ## Lengths
-- Winners: 52 s (story), 76 s (tips). The 108-137 s cards are the outliers; the long Kadhai Club one won on its stunt idea (a stranger directs a film), not its length.
+- Winners this week: 50-61 s. Matches our breakdowns' 45-62 s; no reason to go longer.
 
 ## Topics that win
-- Vetrimaaran / Dhanush / Vada Chennai (Expert FX, 9 of their top 12).
-- Stars in today's news told through a set story: Mammootty and Rajkumar Periasamy during the O.M release (World Filmology, Behindwoods "O.M title reason", Galatta "Major Mukund" story).
-- Sundar C set stories (two in World Filmology's top 4).
+- Vetrimaaran, Dhanush and Vada Chennai (Expert FX, still 9 of their top 12).
+- Directors telling their own set stories: Sundar C, Rajkumar Periasamy, Vishnuvardhan, Karthik Subbaraj.
+- A film in this week's news, told through a detail or a story (Scene hidden details; Jana Nayakan censor).
 
 ## What this means for us (moved to rules/viral_factors.md)
-1. Hidden-detail hooks on cult films beat technique-name hooks.
-2. A director's own set story, checked in 2 sources and credited to the original interview, is our strongest untried angle for film-breakdown "behind the scenes" reels.
-3. Tie a story to a film in this week's news (O.M now).
+1. A director's turning point, a real-life spark behind a scene, and a director's signature object are three new story hooks for film-breakdown "behind the scenes" reels. Each story is checked in 2 trusted sources and credited to the original interview.
+2. Our own numbers agree: breakdowns of loved Tamil films win, Hollywood ones lose (change #31).
+3. Hidden details of a film in the news now (Scene, O.M) is the top Lab pitch this week (lab/pitches/2026-11-29-details-you-missed.md).
