@@ -131,10 +131,34 @@ def thumb_ms(r):
         return int(float(_post_cfg().get("cover_fallback_s", 2.6)) * 1000)
 
 
-def create(ig, local, r):
-    """Upload one reel container. If Instagram refuses it as a Trial Reel, it is uploaded once more as a normal reel
-    (fail soft: the slot still posts) and the reel record says so. Returns (container id, trial used)."""
+def create_from_link(ig, drive, r, tr):
+    """A Trial Reel, made the only way Instagram files it as one (30 Nov, proven by a test post): Instagram fetches the video
+    from a link. A file sent straight up (resumable upload) posts as a normal reel even with the trial setting. The Drive
+    file is readable by link only until Instagram has fetched it; the link is removed straight after."""
+    rid = r["drive_reel"]
+    perm = drive.svc.permissions().create(fileId=rid, body={"type": "anyone", "role": "reader"}, supportsAllDrives=True).execute()
+    try:
+        cid = ig.create_reel_from_url(f"https://drive.usercontent.google.com/download?id={rid}&export=download&confirm=t",
+                                      r.get("caption") or "", thumb_offset_ms=thumb_ms(r), trial=tr)
+        ig.wait_ready(cid)
+        return cid
+    finally:
+        try:
+            drive.svc.permissions().delete(fileId=rid, permissionId=perm["id"], supportsAllDrives=True).execute()
+        except Exception as e:
+            print(f"[{r.get('reel_id')}] the Drive link could not be removed: {str(e)[:120]}", file=sys.stderr)
+
+
+def create(ig, local, r, drive=None):
+    """Upload one reel container. A Trial Reel goes up from a link (create_from_link); if that fails it is uploaded as a
+    normal reel (fail soft: the slot still posts) and the reel record says so. Returns (container id, trial used)."""
     tr = trial_of(r)
+    if tr and drive is not None and r.get("drive_reel"):
+        try:
+            return create_from_link(ig, drive, r, tr), tr
+        except Exception as e:
+            print(f"[{r.get('reel_id')}] the Trial Reel from a link failed ({str(e)[:160]}); uploading as a normal reel", file=sys.stderr)
+            tr = None
     try:
         return ig.create_reel(local, r.get("caption") or "", thumb_offset_ms=thumb_ms(r), trial=tr), tr
     except Exception as e:
@@ -146,7 +170,7 @@ def create(ig, local, r):
 
 def prep_key(r):
     """What an early upload was made from. Any change to the reel (made again, new words, new cover) changes the key."""
-    parts = [r.get("drive_reel"), r.get("made_at"), r.get("caption") or "", thumb_ms(r), trial_of(r), "trial-v25-nofeed"]   # 30 Nov: older uploads were not real trials
+    parts = [r.get("drive_reel"), r.get("made_at"), r.get("caption") or "", thumb_ms(r), trial_of(r), "trial-link"]   # 30 Nov: older uploads were not real trials
     return hashlib.sha1(json.dumps(parts, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
 
@@ -176,7 +200,7 @@ def prepare(drive, ledger, rid, local=None, now=None):
         from .instagram import Instagram
         if not (local and os.path.exists(local)):
             local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
-        cid, tr = create(Instagram(), local, r)
+        cid, tr = create(Instagram(), local, r, drive)
         ledger.upsert(rid, ig_prepared={"id": cid, "at": now.isoformat(timespec="seconds"), "key": prep_key(r), "trial": tr})
         print(f"[{rid}] uploaded to Instagram ahead of its slot (unpublished)")
         return cid
@@ -211,7 +235,7 @@ def publish(drive, day, r, ctl, dry=False, forced=False):
             local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
             for attempt in (1, 2):                      # Instagram's "ProcessingFailedError" often clears on a fresh upload
                 try:                                    # (the second try as a normal reel, in case the Trial Reel was the cause)
-                    cid, used_trial = create(ig, local, r if attempt == 1 else dict(r, trial=False))
+                    cid, used_trial = create(ig, local, r if attempt == 1 else dict(r, trial=False), drive)
                     ig.wait_ready(cid)
                     break
                 except Exception as e:
