@@ -107,8 +107,7 @@ def _post_cfg():
 
 
 def trial_of(r):
-    """Trial Reels (Harish, 26 Nov; 29 Nov: breakdowns and Watch This Next only, news goes to followers first): non-followers
-    first (config post.trial_reels). A plan can still
+    """Trial Reels (Harish, 26 Nov; 30 Nov: every reel): non-followers first (config post.trial_reels). A plan can still
     say trial: false. Instagram's own test then shares it with followers only if non-followers liked it (SS_PERFORMANCE)."""
     if r.get("trial") is False:
         return None
@@ -211,8 +210,8 @@ def publish(drive, day, r, ctl, dry=False, forced=False):
         if not cid:
             local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
             for attempt in (1, 2):                      # Instagram's "ProcessingFailedError" often clears on a fresh upload
-                try:
-                    cid, used_trial = create(ig, local, r)
+                try:                                    # (the second try as a normal reel, in case the Trial Reel was the cause)
+                    cid, used_trial = create(ig, local, r if attempt == 1 else dict(r, trial=False))
                     ig.wait_ready(cid)
                     break
                 except Exception as e:
@@ -245,7 +244,20 @@ def publish(drive, day, r, ctl, dry=False, forced=False):
         if mode == "sleep" or (mode != "run" and not forced):
             day.upsert(rid, state="held", reason="The master switch changed just before posting.")
             return False
-        mid, info = ig.publish(cid)
+        try:
+            mid, info = ig.publish(cid)
+        except InstagramError as e:
+            if not used_trial:
+                raise
+            if (ig.get(cid, fields="status_code") or {}).get("status_code") == "PUBLISHED":
+                day.upsert(rid, state="posted", posted_at=status.now().isoformat(timespec="seconds"), trial_used=True,
+                           reason="Instagram published it as a Trial Reel after an error; marked as posted.")
+                return True
+            print(f"{rid}: Instagram would not publish it as a Trial Reel ({str(e)[:120]}); posting it as a normal reel", file=sys.stderr)
+            local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
+            cid, used_trial = create(ig, local, dict(r, trial=False))
+            ig.wait_ready(cid)
+            mid, info = ig.publish(cid)
         note = None
         if r.get("first_comment"):
             try:

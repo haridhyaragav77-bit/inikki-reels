@@ -8,10 +8,9 @@ from tests.test_control_room import check
 
 def main():
     real = P._post_cfg                                  # the real file, as YAML reads it (29 Nov: a bare "on:" key read as True)
-    check(all(P.trial_of({"series": s}) == "SS_PERFORMANCE" for s in ("film-breakdown", "movie-recommendations", "movie-review", "trusted-review")),
-          "the real settings: breakdowns, Watch This Next and reviews are Trial Reels")
-    check(all(P.trial_of({"series": s}) is None for s in ("movie-updates", "breaking-news")),
-          "the real settings: updates and breaking news go to followers first (Harish, 29 Nov)")
+    check(all(P.trial_of({"series": s}) == "SS_PERFORMANCE" for s in ("film-breakdown", "trailer-breakdown", "movie-recommendations",
+                                                                      "movie-review", "trusted-review", "movie-updates", "breaking-news")),
+          "the real settings: every reel is a Trial Reel (Harish, 30 Nov)")
     P._post_cfg = real
     P._post_cfg = lambda: {"trial_reels": {"on": True, "series": "all", "graduation": "SS_PERFORMANCE"}, "cover_fallback_s": 2.6}
     check(P.trial_of({"series": "movie-updates"}) == "SS_PERFORMANCE", "every reel goes to non-followers first")
@@ -31,6 +30,44 @@ def main():
     P._post_cfg = lambda: {"trial_reels": {"on": True}}
     cid, tr = P.create(IG(), "x.mp4", {"reel_id": "r", "series": "s"})
     check(cid == "c1" and tr is None and IG.calls == ["SS_PERFORMANCE", None], "if Instagram refuses a Trial Reel, it posts as a normal reel")
+
+    # 30 Nov: Instagram takes the upload as a Trial Reel but will not publish it as one -> the slot still posts, as a normal reel
+    from engine import instagram as I
+
+    class FakeIG:
+        made = []
+        def me(self): return {}
+        def create_reel(self, local, cap, thumb_offset_ms=None, trial=None):
+            FakeIG.made.append(trial)
+            return "trial-c" if trial else "normal-c"
+        def wait_ready(self, cid, timeout=900): return {"status_code": "FINISHED"}
+        def copyright_status(self, cid): return {"status": "complete"}
+        def get(self, cid, fields=""): return {"status_code": "FINISHED"}
+        def publish(self, cid):
+            if cid == "trial-c":
+                raise I.InstagramError("Trial reels are not available for this account")
+            return "m1", {"permalink": "https://www.instagram.com/reel/x/"}
+        def comment(self, mid, text): return {}
+
+    class Drive:
+        def download(self, fid, out): return out
+
+    class Day:
+        rec = {}
+        def upsert(self, rid, **kw): Day.rec.update(kw)
+
+    class Ctl:
+        mode = "run"
+        def __init__(self, *a): pass
+
+    keep = (I.Instagram, P.Control, P._append_line)
+    I.Instagram, P.Control, P._append_line = FakeIG, Ctl, (lambda *a, **k: None)
+    P._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all"}}
+    ok = P.publish(Drive(), Day(), {"reel_id": "r2", "series": "movie-updates", "drive_reel": "f1", "caption": "c #iNiKKi"}, Ctl())
+    I.Instagram, P.Control, P._append_line = keep
+    check(ok and Day.rec.get("state") == "posted" and Day.rec.get("trial_used") is False and FakeIG.made == ["SS_PERFORMANCE", None],
+          "if Instagram will not publish a Trial Reel, it posts as a normal reel in the same slot")
+    P._post_cfg = real
     return 1 if check.failed else 0
 
 

@@ -37,6 +37,16 @@
       "prompt": "TICK daily brief-monthly"
     },
     {
+      "name": "iNiKKi Clock · Trailers (04:52)",
+      "cron": "CRON_TZ=Asia/Kolkata 52 4 * * *",
+      "prompt": "TICK trailers"
+    },
+    {
+      "name": "iNiKKi Clock · Cloud fetch (23:05)",
+      "cron": "CRON_TZ=Asia/Kolkata 5 23 * * *",
+      "prompt": "TICK fetch"
+    },
+    {
       "name": "iNiKKi Clock · Nightly (23:40)",
       "cron": "CRON_TZ=Asia/Kolkata 40 23 * * *",
       "prompt": "TICK daily nightly"
@@ -71,8 +81,8 @@
       "prompt": "RUN monthly"
     },
     {
-      "name": "iNiKKi Brain · Catch-up check (09:37, 18:37 IST)",
-      "cron": "CRON_TZ=Asia/Kolkata 37 9,18 * * *",
+      "name": "iNiKKi Brain · Catch-up and breaking check (hourly 07:37-22:37 IST)",
+      "cron": "CRON_TZ=Asia/Kolkata 37 7-22 * * *",
       "prompt": "RUN catchup"
     },
     {

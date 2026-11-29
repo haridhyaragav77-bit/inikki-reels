@@ -8,6 +8,9 @@ master switch is not Sleep, and it is not too late to be useful.
     python tools/run_due.py plan       # one run
     python tools/run_due.py --now 2026-11-14T10:05   # for tests (IST)
 
+The Breaking run (30 Nov) is owed when the news watch saved a lead today in data/control/breaking.json that is under
+3 hours old, arrived after main last took a Breaking run's work, and was not already woken by the optional key.
+
 Proof that a run happened comes from main only: the Sync job commits "brain: <run> <date>" there, and a
 Plan run's files land in plans/<date>/. A pushed claude/brain-<run>-<date> branch still waiting for Sync
 also counts. Settings: config/agent.yaml (thinking_runs, slots, catch_up)."""
@@ -21,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-RUNS = ("plan", "refresh", "weekly", "monthly")
+RUNS = ("plan", "refresh", "weekly", "monthly", "breaking")
 
 
 def git(*a):
@@ -101,8 +104,45 @@ def switch_mode():
         return "run"
 
 
+def breaking_leads():
+    try:
+        return json.loads(git("show", "origin/main:data/control/breaking.json") or "{}").get("leads") or []
+    except ValueError:
+        return []
+
+
+def last_breaking_done():
+    """When main last took a Breaking run's work (Sync commits "brain: breaking ...")."""
+    for line in git("log", "origin/main", "-300", "--format=%ct %s").splitlines():
+        t, _, subject = line.partition(" ")
+        if subject.startswith("brain: breaking") and t.isdigit():
+            return dt.datetime.fromtimestamp(int(t), IST)
+    return None
+
+
+def breaking_state(leads, done_at, now, waiting, fresh_minutes=180):
+    """due: a lead from today, under fresh_minutes old, newer than the last Breaking work main took, not woken by the key."""
+    if waiting:
+        return "done", "a Breaking run's work is waiting for Sync"
+    open_leads = []
+    for x in leads:
+        try:
+            at = dt.datetime.fromisoformat(str(x["at"]))
+        except (KeyError, ValueError):
+            continue
+        at = at if at.tzinfo else at.replace(tzinfo=IST)
+        if x.get("fired") or at.date() != now.date() or now - at > dt.timedelta(minutes=fresh_minutes) or (done_at and done_at >= at):
+            continue
+        open_leads.append(at)
+    if not open_leads:
+        return "none", ""
+    return "due", f"lead from {max(open_leads):%H:%M}; the run reads data/control/breaking.json"
+
+
 def check(run, now, s):
     today = now.date()
+    if run == "breaking":
+        return breaking_state(breaking_leads(), last_breaking_done(), now, branch_waiting("breaking", today))
     if run == "plan":
         start = at(today, hm(s["runs"].get("plan", "05:37")))
         if now < start:
