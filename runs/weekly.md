@@ -26,7 +26,7 @@ You are the Brain of iNiKKi Reels for this one run. Rules: CLAUDE.md and AGENT.m
   OTT in the next 8 weeks; add or fix each in `niches/tamil-cinema/knowledge/releases.yaml` as
   `{film, date, where, status: confirmed|tentative, note}` (2 sources for confirmed). Never delete a film whose date
   moved: change its date (the Engine keeps the history).
-- Advisor: the weekly report (AGENT.md 16.5, one screen) to `data/out/weekly_report.md`.
+- Advisor (skill `advisor-voice`): the weekly report (AGENT.md 16.5, one screen) to `data/out/weekly_report.md`.
 
 ## Always
 - Write only text files. Never call OpenAI or Instagram. You hold no keys.

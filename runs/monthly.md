@@ -17,7 +17,7 @@ Analyst, Marketing, Branding:
 - Prune the playbook to one page per series.
 - Cost, runner minutes and storage review, from the brief's "Money and limits".
 - At most 3 strategy changes, each as a tap-to-answer decision for Harish.
-Write `data/out/monthly_review.md` (one screen).
+Write `data/out/monthly_review.md` (one screen; skill `advisor-voice`).
 
 ## Always
 - Write only text files. Never call OpenAI or Instagram. You hold no keys.

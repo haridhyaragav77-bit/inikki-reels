@@ -1,7 +1,8 @@
 name: watch
 # The news watch every 20 minutes by day (AGENT.md 10.2, Harish 29 Nov: news speed). Started by the metronome
 # ("TICK watch" in runs/renew/tasks.json). Reads the first sources (official channels and accounts), the news feeds and
-# the fast pages, and wakes the Breaking run within minutes of an official drop. Light: no browser, no video tools.
+# the fast pages; a strong lead is saved to data/control/breaking.json and the hourly check starts the Breaking run.
+# Light: no browser, no video tools.
 # The Post run reads the news too, but only when this job has not run for 50 minutes (a fallback, never a second read).
 on:
   workflow_dispatch:
@@ -12,7 +13,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write       # a breaking lead is saved to data/control/breaking.json, where the hourly check reads it (30 Nov)
 
 concurrency:
   group: watch
