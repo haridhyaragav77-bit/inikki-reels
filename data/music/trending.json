@@ -1,94 +1,94 @@
 {
- "updated": "2026-11-25 10:29 UTC",
+ "updated": "2026-11-29 17:52 UTC",
  "note": "Trending songs from the laptop run (AGENT.md 5.4). Music-only reels; organic posts only, never boosted.",
  "tracks": [
   {
-   "key": "song_veezha_veera",
-   "title": "Veezha Veera (O.M  Operation Mole)",
-   "film": "O.M  Operation Mole",
+   "key": "song_tum_tum",
+   "title": "Tum Tum (Enemy)",
+   "film": "Enemy",
    "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 238.4,
-   "best": [
-    "confident_mid",
-    "upbeat_percussive"
-   ],
-   "hook_at": 154.1,
-   "added": "2026-11-25",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_raga_of_revenge",
-   "title": "Raga of Revenge (DC)",
-   "film": "DC",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 133.4,
-   "best": [
-    "confident_mid",
-    "upbeat_percussive"
-   ],
-   "hook_at": 87.8,
-   "added": "2026-11-25",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_pattampoochi",
-   "title": "Pattampoochi (Vishwanath & Sons)",
-   "film": "Vishwanath & Sons",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 245.3,
-   "best": [
-    "upbeat_percussive",
-    "stinger"
-   ],
-   "hook_at": 161.5,
-   "added": "2026-11-25",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_oorum_blood",
-   "title": "Oorum Blood (Dude)",
-   "film": "Dude",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 239.7,
-   "best": [
-    "confident_mid",
-    "tension_pulse"
-   ],
-   "hook_at": 94.2,
-   "added": "2026-11-25",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_mutta_kalakki",
-   "title": "Mutta Kalakki (Youth)",
-   "film": "Youth",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 166.1,
-   "best": [
-    "confident_mid",
-    "tension_pulse"
-   ],
-   "hook_at": 95.7,
-   "added": "2026-11-25",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_monica",
-   "title": "Monica (Coolie)",
-   "film": "Coolie",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 214.5,
+   "seconds": 225.3,
    "best": [
     "upbeat_percussive",
     "confident_mid"
    ],
-   "hook_at": 74.9,
-   "added": "2026-11-25",
+   "hook_at": 142.5,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_pesamale",
+   "title": "Pesamale (independent single (Siri Xander, Arra Aria Khayal))",
+   "film": "",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 178.2,
+   "best": [
+    "emotional_build",
+    "confident_mid"
+   ],
+   "hook_at": 69.4,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_pavazha_malli",
+   "title": "Pavazha Malli (Sai Abhyankkar single)",
+   "film": "Sai Abhyankkar single",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 252.7,
+   "best": [
+    "upbeat_percussive",
+    "confident_mid"
+   ],
+   "hook_at": 120.0,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_don_u_don_u_don_u",
+   "title": "Don'u Don'u Don'u (Maari)",
+   "film": "Maari",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 198.2,
+   "best": [
+    "confident_mid",
+    "upbeat_percussive"
+   ],
+   "hook_at": 105.7,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_bullet_song",
+   "title": "Bullet Song (The Warrior)",
+   "film": "The Warrior",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 239.9,
+   "best": [
+    "upbeat_percussive",
+    "stinger"
+   ],
+   "hook_at": 40.9,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_adiye_sonali",
+   "title": "Adiye Sonali (A.R. Ameen single)",
+   "film": "A.R. Ameen single",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 60.1,
+   "best": [
+    "confident_mid",
+    "tension_pulse"
+   ],
+   "hook_at": 36.4,
+   "added": "2026-11-29",
    "fresh": true,
    "uses": 0
   },
@@ -105,7 +105,97 @@
    "hook_at": 44.9,
    "added": "2026-11-25",
    "fresh": true,
-   "uses": 0
+   "uses": 2
+  },
+  {
+   "key": "song_monica",
+   "title": "Monica (Coolie)",
+   "film": "Coolie",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 214.5,
+   "best": [
+    "upbeat_percussive",
+    "confident_mid"
+   ],
+   "hook_at": 74.9,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 4
+  },
+  {
+   "key": "song_mutta_kalakki",
+   "title": "Mutta Kalakki (Youth)",
+   "film": "Youth",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 166.1,
+   "best": [
+    "confident_mid",
+    "tension_pulse"
+   ],
+   "hook_at": 95.7,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 3
+  },
+  {
+   "key": "song_oorum_blood",
+   "title": "Oorum Blood (Dude)",
+   "film": "Dude",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 239.7,
+   "best": [
+    "confident_mid",
+    "tension_pulse"
+   ],
+   "hook_at": 94.2,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 3
+  },
+  {
+   "key": "song_pattampoochi",
+   "title": "Pattampoochi (Vishwanath & Sons)",
+   "film": "Vishwanath & Sons",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 245.3,
+   "best": [
+    "upbeat_percussive",
+    "stinger"
+   ],
+   "hook_at": 161.5,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 3
+  },
+  {
+   "key": "song_raga_of_revenge",
+   "title": "Raga of Revenge (DC)",
+   "film": "DC",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 133.4,
+   "best": [
+    "confident_mid",
+    "upbeat_percussive"
+   ],
+   "hook_at": 87.8,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 5
+  },
+  {
+   "key": "song_veezha_veera",
+   "title": "Veezha Veera (O.M  Operation Mole)",
+   "film": "O.M  Operation Mole",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 238.4,
+   "best": [
+    "confident_mid",
+    "upbeat_percussive"
+   ],
+   "hook_at": 154.1,
+   "added": "2026-11-25",
+   "fresh": true,
+   "uses": 4
   }
  ]
 }
