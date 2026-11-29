@@ -6,6 +6,9 @@ feeds:
   - { name: "Google News: Kollywood", kind: aggregator, url: "https://news.google.com/rss/search?q=Kollywood+when:2d&hl=en-IN&gl=IN&ceid=IN:en" }
   - { name: "Google News: தமிழ் சினிமா", kind: aggregator, url: "https://news.google.com/rss/search?q=%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D+%E0%AE%9A%E0%AE%BF%E0%AE%A9%E0%AE%BF%E0%AE%AE%E0%AE%BE+when:2d&hl=ta&gl=IN&ceid=IN:ta" }
   - { name: "The Hindu: Movies", tier: 1, url: "https://www.thehindu.com/entertainment/movies/feeder/default.rss" }
+  # off-screen industry news (29 Nov, Harish's priority 3): deals, rights, money, new projects, people; never politics or gossip
+  - { name: "Google News: Kollywood business", kind: aggregator, industry: true, url: "https://news.google.com/rss/search?q=Kollywood+(OTT+rights+OR+producer+OR+remuneration+OR+signs+OR+deal+OR+council)+when:2d&hl=en-IN&gl=IN&ceid=IN:en" }
+  - { name: "Google News: Tamil film industry", kind: aggregator, industry: true, url: "https://news.google.com/rss/search?q=%22Tamil+film+industry%22+when:2d&hl=en-IN&gl=IN&ceid=IN:en" }
 publishers:
   "The Hindu": 1
   "The New Indian Express": 1
@@ -36,10 +39,62 @@ default_tier: 3
 official:            # verified accounts of production houses and stars (signals; Researcher proposes, Harish confirms)
   - { name: "Production houses and stars' verified accounts", tier: 1, note: "add handles here" }
 youtube_official: ["sun tv", "sun pictures", "sony music south", "think music", "saregama", "lahari", "lyca", "red giant", "dream warrior", "raaj kamal", "rkfi", "2d entertainment", "studio green", "seven screen", "ags", "kvn", "vels", "wunderbar", "zee music south", "u1 records", "divo", "aditya music", "madras talkies", "y not", "passion studios", "think studios", "netflix", "prime video", "hotstar", "sun nxt", "trend music", "muzik247", "t-series tamil", "tips tamil", "ayngaran", "pyramid", "star music", "vijay television", "kalaignar", "thinkmusicindia", "onlysun", "shemaroo", "mass audios", "v creations", "kalaippuli", "grass root", "ynot", "sri thenandal", "gemini", "ap international", "kamal haasan", "sathya jyothi", "escape artists", "fox star", "reliance", "eros", "rajshri tamil", "warner bros", "universal pictures", "sony pictures", "paramount", "20th century", "disney", "a24", "neon", "lionsgate", "focus features", "searchlight", "mubi", "criterion", "movieclips trailers", "rotten tomatoes trailers"]   # a YouTube upload counts as official when its channel name contains one of these (frames for plans, AGENT.md 5.11)
-youtube_channels: [] # official channels: { name, channel_id }; their trailer and song drops are read from YouTube's free feed
+youtube_channels: [] # (older setting, still read) official channels: { name, channel_id }; first_sources.youtube below is the full list
+
+# First sources (Harish, 29 Nov: news speed). The official upload IS the news: a trailer on the studio's own channel is out
+# before any news site writes about it. The news watch reads these at every pass (every 20 minutes by day, AGENT.md 10.2).
+# An official upload is its own proof (one source is enough); everything else still needs 2 trusted sources.
+# lang: tamil = the channel also posts other languages, so only titles that say Tamil (or are in Tamil script, or name a
+# film on the release calendar) count. kinds: what counts from this channel (TV channels: trailers and teasers only).
+first_sources:
+  wake_score: 4          # an official drop wakes the Breaking run at this score: kind (trailer 3, teaser 3, first look 3, glimpse 2,
+                         # release date 3, song 1) + a big name (2) + a film on the release calendar (2)
+  min_score: 2          # below this an upload is not news (an old film's song re-uploaded); it is not even put on the radar
+  fresh_minutes: 180     # only uploads from the last 3 hours can wake it (older ones still go on the radar)
+  instagram_per_pass: 6  # official Instagram accounts read per pass, in turn (trailers.instagram_accounts); Meta's meter is respected
+  skip_words: [serial, episode, full movie, jukebox, bigg boss, super singer, reaction, shorts compilation, behind the scenes of serial, "#shorts"]
+  youtube:
+    - { name: "Sun TV", channel_id: UCBnxEdpoZwstJqC1yZpOjRA, kinds: [trailer, teaser, glimpse, first look] }   # Sun Pictures' trailers drop here
+    - { name: "Sony Music South", channel_id: UCn4rEMqKtwBQ6-oEwbd4PcA, lang: tamil }
+    - { name: "Sony Music South VEVO", channel_id: UCTNtRdBAiZtHP9w7JinzfUg, lang: tamil }
+    - { name: "Think Music India", channel_id: UCLbdVvreihwZRL6kwuEUYsA, lang: tamil }
+    - { name: "Saregama Tamil", channel_id: UCzee67JnEcuvjErRyWP3GpQ }
+    - { name: "Lahari Music Tamil", channel_id: UCN5cwheKFtBXLQCss18UgpA }
+    - { name: "Zee Music South", channel_id: UCLsSLka8jODBozvi5VTQeaQ, lang: tamil }
+    - { name: "T-Series Tamil", channel_id: UCAEv0ANkT221wXsTnxFnBsQ }
+    - { name: "Tips Tamil", channel_id: UC48pE7QE4NZFTCsHT-IRxJw }
+    - { name: "Junglee Music Tamil", channel_id: UCXS0LXj5BO9CS8uVBFPBvrg }
+    - { name: "U1 Records", channel_id: UCf0KybguYN3FqbRoxCbR6kw }
+    - { name: "Divo Music", channel_id: UC5rGGthSt-CQue8V0bj1bWg, lang: tamil }
+    - { name: "Aditya Music Tamil", channel_id: UCo_iDY0qQ4d4ad3zRAZtPsg }
+    - { name: "Ayngaran Music", channel_id: UCtNRjebs9fLsQf9TZFLhDsg }
+    - { name: "Lyca Productions", channel_id: UCA7gwgLgmCZ8DSmdf2bhb8g }
+    - { name: "Red Giant Movies", channel_id: UCciiOyy3uemzbp6_gSMcSwA }
+    - { name: "Dream Warrior Pictures", channel_id: UCbpjEr8lHlnkf1SQ5tnDEYw }
+    - { name: "Raaj Kamal Films International", channel_id: UC_gXhnzeF5_XIFn4gx_bocg }
+    - { name: "2D Entertainment", channel_id: UCj6rqKA33Ywu2GTFRDxHhnA }
+    - { name: "AGS Entertainment", channel_id: UC9WXzTgk10ncJX1eOxHElCg }
+    - { name: "KVN Productions", channel_id: UC3DOgauBYLQQXdH1siGjfpw, lang: tamil }
+    - { name: "Vels Music International", channel_id: UCMsAo0XUISOL6O1ek_3QWfg }
+    - { name: "Wunderbar Films", channel_id: UCIx3RWYwikMlDiJeCEUbfEA }
+    - { name: "YNOT Studios", channel_id: UCqVDSxEb7MNfYvddpbri4TA }
+    - { name: "Seven Screen Studio", channel_id: UCVQOvjbw_Fjjscg1d4Y-LVQ }
+    - { name: "Sathya Jyothi Films", channel_id: UCdbalkQDqCcOsYG5c4L8TAw }
+    - { name: "Kalaippuli S Thanu", channel_id: UClqoU3DHuKFsYCCLXUNUE1g }
+    - { name: "Passion Studios", channel_id: UCDPWa-mWO2ePeErjHcWnHLw }
+    - { name: "Anirudh Ravichander", channel_id: UC1mupr-2YbkxQVmcO3ve6SA }
+    - { name: "Netflix India", channel_id: UCZSNzBgFub_WWil6TOTYwAg, lang: tamil, kinds: [trailer, teaser, first look, release date] }
+    - { name: "Prime Video India", channel_id: UC4zWG9LccdWGUlF77LZ8toA, lang: tamil, kinds: [trailer, teaser, first look, release date] }
+    - { name: "JioHotstar Tamil", channel_id: UC8lPjTzRiG37n1Q2kpz3Rfg, kinds: [trailer, teaser, first look, release date] }
+    - { name: "Sun NXT", channel_id: UCials1wQnEN_NykYZr1048w, lang: tamil, kinds: [trailer, teaser, first look, release date] }
+    - { name: "ahaTamil", channel_id: UCqyZfPcrNtfbpmygFSRj-_A, kinds: [trailer, teaser, first look, release date] }
 scouts:              # fast pages the news watch reads at every pass, through Instagram's own API (signals, never proof).
-  # The watch also studies them (Drive status/scouts.json): what they post, which official accounts they name, how early they are.
+  # The watch also studies them (Drive status/scouts.json): what they post, which official accounts they name, how many minutes
+  # after the official upload they post (AGENT.md 10.3). A page with "try" and no confirmed account: the watch tries each name
+  # once a day until Instagram knows one, keeps the one that works (status/scouts.json "found") and says so in the brief.
   - { account: chennaiist, tier: 1, posts: 12, note: "Chennai city page; quick with trailers, teasers and release news (Harish, 14 Nov 2026)" }
+  - { name: "Karanta", try: [karanta, karanta.in, karanta_official, karantaa, karanta.tamil], tier: 2, posts: 12, note: "fast film page to study (Harish, 29 Nov 2026); exact Instagram name not confirmed yet" }
+  - { name: "Update Machi", try: [updatemachi, update_machi, updatemachi_, update.machi, updatemachiofficial], tier: 2, posts: 12, note: "fast film page to study (Harish, 29 Nov 2026); exact Instagram name not confirmed yet" }
 audience_signal:     # never proof, only trend signal
   - { name: "r/kollywood", url: "https://www.reddit.com/r/kollywood/", tier: 3 }
 
@@ -86,12 +141,23 @@ watch:
   name_bonus: 2
   drop_words: [trailer, teaser, first look, glimpse, release date, postponed, டிரெய்லர், டீசர், ரிலீஸ்]   # news that is worth minutes
   fire_score_drop: 2     # a drop wakes the Breaking run with 2 trusted sources, or one scout that names the film's official account
-  max_wakes_per_day: 2
+  max_wakes_per_day: 3      # 29 Nov: 2 → 3, so a big drop late in the day still wakes it (each wake is one Breaking run)
   learn_after_mentions: 3   # an account a scout names this often in film posts is learned: the trailer search looks there first
   fire_score: 8          # a story at or above this, confirmed by 2 trusted publishers, wakes the Breaking run
   fresh_hours: 6         # only stories first published in the last 6 hours can wake it
   breaking_min_keyword: 3   # and only with a breaking word (trailer, release date, passes away ...), not just "box office"
-  hours: [8, 22]         # the watcher wakes the Breaking run only between these hours (IST)
+  hours: [7, 23]         # the watcher wakes the Breaking run only between these hours (IST); 29 Nov: 8-22 → 7-23 (trailers drop at 6 PM and later)
+  film_words: [film, movie, cinema, trailer, teaser, glimpse, first look, song, single, box office, ott, release, shooting, director, actor, actress,
+               படம், திரைப்படம், சினிமா, டிரெய்லர், டீசர், பாடல், ரிலீஸ்]   # a fast page's post counts as film news only with one of these or a known name
+  # Off-screen industry news (29 Nov): the people and business of Tamil cinema, not what is on screen. Each topic is a label
+  # the brief and the Control Room show; a story with one of these words gets the topic and these points on top of its score.
+  industry:
+    deals: { points: 2, words: [ott rights, satellite rights, digital rights, music rights, theatrical rights, overseas rights, bags rights, acquires, acquired, distribution rights, deal] }
+    money: { points: 2, words: [remuneration, salary, paid, budget, highest-paid, pay cut, fee] }
+    projects: { points: 2, words: [next film, signs, signed, joins hands, teams up, collaboration, new project, sequel, launched with pooja, pooja ceremony, shooting begins, wraps up shooting, announces his next, announces her next] }
+    people: { points: 1, words: [wedding, married, engaged, birthday, blessed with, welcomes baby, milestone, years in cinema, honoured, honorary doctorate, padma] }
+    rules: { points: 2, words: [producers council, producers' council, fefsi, strike, ticket price, theatre owners, censor, cbfc, certificate, court, stay on release, ban, piracy] }
+  gossip_words: [divorce, affair, dating, link-up, leaked video, troll, slams, spat, feud]   # off-screen is never gossip: these stories are left out
 
 # Official Instagram accounts the Engine reads for trailers, teasers and glimpses (engine/trailers.py).
 # Public posts of business accounts, read through Instagram's own API. Names that turn out wrong are reported by the

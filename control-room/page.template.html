@@ -394,14 +394,15 @@ function digestCard() {
   return `<div class="card"><h3>Today in short</h3>${rows.map(([k, t]) => { const [a, more] = cut(t);
     return `<div class="dg"><span class="k">${esc(k || "")}</span>${more ? `<details><summary>${esc(a)}</summary><div class="sub">${esc(more)}</div></details>` : `<span>${esc(a)}</span>`}</div>`; }).join("")}</div>`;
 }
-/* News: what the radar and the fast pages (Chennaiist) see now, and how fresh it is. */
+/* News: what the radar, the first sources (official uploads) and the fast pages see now, and how fresh it is. */
+const newsTag = x => (x.first ? ` · official upload: ${esc(x.first)}` : "") + (x.industry ? ` · off-screen: ${esc(x.industry)}` : "");
 const ago = iso => { const t = Date.parse(String(iso || "").replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) IST$/, "$1T$2:00+05:30")); return isNaN(t) ? "" : span(Date.now() - t) + " ago"; };
 function newsCard() {
   const rd = P.radar || [], sc = P.scouts; if (!rd.length && !sc) return "";
-  const when = [P.radar_checked && "radar " + ago(P.radar_checked), sc && sc.checked && "Chennaiist " + ago(sc.checked)].filter(Boolean).join(" · ");
+  const when = [P.radar_checked && "news " + ago(P.radar_checked), sc && sc.checked && "fast pages " + ago(sc.checked)].filter(Boolean).join(" · ");
   return `<div class="card"><div class="inline" style="align-items:center"><h3 style="flex:1">News now</h3><a class="btn quiet" href="#insights">More</a></div>${when ? `<div class="sub">Checked ${esc(when)}</div>` : ""}
-    ${rd.slice(0, 3).map(x => `<div class="dg"><span class="dot ${x.fired ? "green" : ""}"></span><span>${esc(x.title)} <span class="sub">· ${num(x.sources)} source${x.sources === 1 ? "" : "s"}${x.fired ? " · breaking reel asked" : ""}</span></span></div>`).join("") || `<div class="sub">No big story right now.</div>`}
-    ${sc && (sc.latest || []).length ? `<div class="sub">Latest on @chennaiist: ${sc.latest.slice(0, 2).map(x => esc(x.text) + (x.at ? " (" + esc(ago(x.at)) + ")" : "")).join(" · ")}</div>` : ""}</div>`;
+    ${rd.slice(0, 3).map(x => `<div class="dg"><span class="dot ${x.fired ? "green" : ""}"></span><span>${esc(x.title)} <span class="sub">· ${num(x.sources)} source${x.sources === 1 ? "" : "s"}${x.fired ? " · breaking reel asked" : ""}${newsTag(x)}</span></span></div>`).join("") || `<div class="sub">No big story right now.</div>`}
+    ${sc && (sc.latest || []).length ? `<div class="sub">Latest film news on the fast pages: ${sc.latest.slice(0, 2).map(x => esc(x.text) + (x.at ? " (" + esc(ago(x.at)) + ")" : "")).join(" · ")}</div>` : ""}</div>`;
 }
 /* ---------- Manual work: jobs only Harish's laptop can do (AGENT.md 16.6) ---------- */
 const MW = () => ((P.manual || {}).jobs || []).filter(j => !askedFor("mw:" + j.id).length);
@@ -675,8 +676,8 @@ function vInsights() {
   if ((I.series || []).length) h += `<div class="tablewrap"><table>${head("Series")}${I.series.map(row).join("")}</table></div>`;
   if ((I.slots || []).length > 1) h += `<div class="tablewrap"><table>${head("Posted around")}${I.slots.map(row).join("")}</table></div>`;
   const sc = P.scouts, rd = P.radar || [];
-  if (sc || rd.length) h += `<div class="grid">${rd.length ? `<div class="card"><h3>News radar now</h3>${rd.map(x => `<div class="sub"><span class="dot ${x.fired ? "green" : ""}"></span>${esc(x.title)} · ${num(x.sources)} source${x.sources === 1 ? "" : "s"}${x.fired ? " · sent to the Breaking run" : ""}</div>`).join("")}</div>` : ""}
-    ${sc ? `<div class="card"><h3>Fast pages study</h3><div class="sub">Since ${esc(sc.since || "")}. Which pages are early, and which official accounts they name.</div>${sc.pages.map(x => `<div><b>@${esc(x.page)}</b> · ${num(x.film_posts)} film posts of ${num(x.posts)} · first with a story ${num(x.first)} times${x.lead_min != null ? ` · middle lead ${num(x.lead_min)} min` : ""}<div class="sub">${(x.names || []).map(a => "@" + esc(a[0]) + " (" + a[1] + ")").join(" · ") || "No accounts named yet."}</div></div>`).join("")}${(sc.learned || []).length ? `<div class="sub">Learned accounts (the trailer search looks there first): ${sc.learned.map(esc).join(" · ")}</div>` : ""}</div>` : ""}</div>`;
+  if (sc || rd.length) h += `<div class="grid">${rd.length ? `<div class="card"><h3>News radar now</h3>${rd.map(x => `<div class="sub"><span class="dot ${x.fired ? "green" : ""}"></span>${esc(x.title)} · ${num(x.sources)} source${x.sources === 1 ? "" : "s"}${x.fired ? " · sent to the Breaking run" : ""}${newsTag(x)}</div>`).join("")}</div>` : ""}
+    ${sc ? `<div class="card"><h3>Fast pages study</h3><div class="sub">Since ${esc(sc.since || "")}. Which pages are early, and which official accounts they name.</div>${sc.pages.map(x => `<div><b>@${esc(x.page)}</b> · ${num(x.film_posts)} film posts of ${num(x.posts)} · first with a story ${num(x.first)} times${x.lead_min != null ? ` · middle lead ${num(x.lead_min)} min` : ""}${x.after_official_min != null ? ` · posts a drop ${num(x.after_official_min)} min after the official upload (${num(x.drops)} drops)` : ""}<div class="sub">${(x.names || []).map(a => "@" + esc(a[0]) + " (" + a[1] + ")").join(" · ") || "No accounts named yet."}</div></div>`).join("")}${(sc.missing || []).length ? `<div class="sub">Instagram name not found yet: ${sc.missing.map(esc).join(" · ")}. Tell the Control Room chat the exact name.</div>` : ""}${(sc.learned || []).length ? `<div class="sub">Learned accounts (the trailer search looks there first): ${sc.learned.map(esc).join(" · ")}</div>` : ""}</div>` : ""}</div>`;
   return b + h + n.slice(b.length);
 }
 function vSetup() {

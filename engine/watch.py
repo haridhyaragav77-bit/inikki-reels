@@ -1,6 +1,8 @@
-"""News watch (AGENT.md 10.1, 10.2). No AI: reads the trusted feeds, scores headlines by keywords and source tier,
-keeps the radar (top stories for the brief), wakes the Breaking run on strong news confirmed by two trusted publishers,
-and turns on respect mode when two trusted publishers report the same death.
+"""News watch (AGENT.md 10.1, 10.2). No AI: reads the trusted feeds, the first sources (official channels and accounts,
+engine/firsts.py) and the fast pages, scores headlines by keywords and source tier, keeps the radar (top stories for the
+brief), wakes the Breaking run on an official drop (its own proof) or on strong news confirmed by two trusted publishers,
+labels off-screen industry news (deals, money, projects, people, rules), and turns on respect mode when two trusted
+publishers report the same death. Runs every 20 minutes by day (watch.yml, started by the metronome).
 
     python -m engine.watch           one pass (the Post job also calls this at each slot)
     python -m engine.watch --test    fetch every feed and say which work (nothing is fired or saved)"""
@@ -67,14 +69,49 @@ def fetch(feed):
         i["publisher"] = pub
         i["feed"] = feed["name"]
         i["feed_tier"] = feed.get("tier")
+        i["industry_feed"] = bool(feed.get("industry"))
     return items
 
 
-def scout_items(src, report):
+def resolve_scouts(src, ig, found, report, today):
+    """A fast page whose exact Instagram name is not confirmed (sources.yaml scouts: name + try): each name is tried once a
+    day until Instagram knows one; the one that works is kept in Drive status/scouts.json "found" (AGENT.md 10.3)."""
+    from . import trailers
+    for sc in src.get("scouts") or []:
+        if sc.get("account") or not sc.get("try"):
+            continue
+        name = sc.get("name") or sc["try"][0]
+        f = found.get(name) or {}
+        if f.get("account") or f.get("tried") == today:
+            continue
+        f.update(tried=today, account=None)
+        for cand in sc["try"]:
+            try:
+                trailers.page(ig, cand, links=False, limit=1)
+                f["account"] = cand
+                break
+            except Exception as e:
+                if trailers.limited(e) or "OutOfCalls" in type(e).__name__:
+                    break
+        found[name] = f
+        report[f"{name} (fast page)"] = f"found as @{f['account']}" if f.get("account") else f"not found yet (tried {', '.join(sc['try'])})"
+    return found
+
+
+def scout_list(src, found=None):
+    """The fast pages to read: confirmed accounts, and pages whose name was found (status/scouts.json)."""
+    out = []
+    for sc in src.get("scouts") or []:
+        acct = sc.get("account") or ((found or {}).get(sc.get("name") or "") or {}).get("account")
+        if acct:
+            out.append(dict(sc, account=acct))
+    return out
+
+
+def scout_items(src, report, found=None, today=None):
     """Fast pages (sources.yaml `scouts`, e.g. a city page that is quick with trailers): their newest posts, read through
     Instagram's own API, one small call per page. A scout is a signal, never proof (AGENT.md 10.2)."""
-    scouts = [s for s in (src.get("scouts") or []) if s.get("account")]
-    if not scouts or not secret("IG_ACCESS_TOKEN"):
+    if not src.get("scouts") or not secret("IG_ACCESS_TOKEN"):
         return []
     out = []
     try:
@@ -84,7 +121,12 @@ def scout_items(src, report):
     except Exception as e:
         report["Instagram scouts"] = f"failed: {str(e)[:100]}"
         return []
-    for sc in scouts:
+    if found is not None:
+        try:
+            resolve_scouts(src, ig, found, report, today or status.now().strftime("%Y-%m-%d"))
+        except Exception as e:
+            print("fast page names not checked:", str(e)[:120])
+    for sc in scout_list(src, found):
         acct = sc["account"]
         try:
             m = trailers.page(ig, acct, links=False, limit=int(sc.get("posts", 12)))
@@ -104,14 +146,24 @@ def scout_items(src, report):
     return out
 
 
-def study(drive, items, stories, src, now):
+def is_film_post(item, w):
+    """A fast page's post is film news only with a film word or a known name (29 Nov: Chennaiist's "film posts" were
+    politics, cricket and a temple donation that happened to say "announced")."""
+    t = str(item.get("text") or item.get("title") or "").lower()
+    return any(_has(t, x) for x in (w.get("film_words") or []) + (w.get("names") or []))
+
+
+def study(drive, items, stories, src, now, st=None):
     """The scout study (AGENT.md 10.3), no AI: what the fast pages post about films, which official accounts they name,
-    and how far ahead of our news feeds they are. Kept in Drive status/scouts.json; the weekly brief prints it.
-    Accounts named again and again are learned: the trailer search looks there first."""
-    try:
-        st = drive.read_json("status", "scouts.json") or {}
-    except Exception:
-        st = {}
+    how far ahead of our news feeds they are, and how many minutes after the official upload they post a drop.
+    Kept in Drive status/scouts.json; the weekly brief prints it. Accounts named again and again are learned: the
+    trailer search looks there first."""
+    if st is None:
+        try:
+            st = drive.read_json("status", "scouts.json") or {}
+        except Exception:
+            st = {}
+    w = src.get("watch") or {}
     st.setdefault("since", now.strftime("%Y-%m-%d"))
     pages, seen = st.setdefault("pages", {}), set(st.get("seen") or [])
     from . import trailers
@@ -121,7 +173,7 @@ def study(drive, items, stories, src, now):
         seen.add(i["post_id"])
         pg = pages.setdefault(i["scout"], {"posts": 0, "film_posts": 0, "kinds": {}, "mentions": {}, "first": 0, "lead_min": []})
         pg["posts"] += 1
-        if i.get("_score", 0) <= 0:
+        if i.get("_score", 0) <= 0 or not is_film_post(i, w):
             continue
         pg["film_posts"] += 1
         pg["latest"] = ([{"text": str(i.get("text") or "")[:90], "at": now.isoformat(timespec="minutes")}] + (pg.get("latest") or []))[:3]
@@ -141,6 +193,12 @@ def study(drive, items, stories, src, now):
             pg["first"] += 1 if lead > 0 else 0
             pg["lead_min"] = (pg["lead_min"] + [lead])[-60:]
             s["studied"] = True
+        if sc and s.get("official_at") and not s.get("studied_official"):      # how long after the official upload each page posted it
+            for p, t in sc.items():
+                pg = pages.setdefault(p[1:], {"posts": 0, "film_posts": 0, "kinds": {}, "mentions": {}, "first": 0, "lead_min": []})
+                after = round((dt.datetime.fromisoformat(t) - dt.datetime.fromisoformat(s["official_at"])).total_seconds() / 60)
+                pg["after_official_min"] = ((pg.get("after_official_min") or []) + [after])[-60:]
+            s["studied_official"] = True
     known = {str(a).lower() for a in ((src.get("trailers") or {}).get("instagram_accounts") or [])}
     need = int((src.get("watch") or {}).get("learn_after_mentions", 3))
     st["learned"] = sorted({m for pg in pages.values() for m, n in pg["mentions"].items() if n >= need and m not in known})[:40]
@@ -160,20 +218,44 @@ def tier_of(item, src):
     return int(src.get("default_tier", 3))
 
 
+def _has(t, word):
+    return re.search(r"(?<!\w)" + re.escape(word.lower()) + r"(?!\w)", t) is not None
+
+
+def industry_of(t, w):
+    """Off-screen industry news (AGENT.md 10.2): the topic (deals, money, projects, people, rules) and its points."""
+    best = (None, 0.0)
+    for topic, spec in (w.get("industry") or {}).items():
+        if any(_has(t, x) for x in spec.get("words") or []) and float(spec.get("points", 1)) > best[1]:
+            best = (topic, float(spec.get("points", 1)))
+    return best
+
+
 def score(item, w):
     t = (item.get("text") or item["title"]).lower()
     hits = [k for k in w.get("keywords", {}) if k.lower() in t]
     s = sum(float(w["keywords"][k]) for k in hits)
     names = [n for n in w.get("names", []) if re.search(r"(?<!\w)" + re.escape(n.lower()) + r"(?!\w)", t)]
+    topic, pts = industry_of(t, w)
+    if topic and (names or item.get("industry_feed") or s):
+        s += pts                                     # off-screen industry news counts when it is about the film world
+        item["_industry"] = topic
+    if item.get("official"):
+        s = max(s, float(item.get("first_score") or 0))
     if names and s:
         s += float(w.get("name_bonus", 2))
     if any(a in t.split() or a in t for a in (x.lower() for x in w.get("avoid_words", []))):
         s *= 0.3
+    if any(_has(t, g) for g in w.get("gossip_words") or []):
+        s = 0                                        # off-screen is never gossip
     death = any(x.lower() in t for x in w.get("respect_words", []))
     return s, hits, names, death
 
 
-def story_key(names, hits, title):
+def story_key(names, hits, title, item=None):
+    if item and item.get("official") and item.get("film") and item.get("kind") in ("trailer", "teaser", "glimpse"):
+        from . import trailers
+        return f"f|{trailers.norm(item['film'])}|{item['kind']}"
     try:                                    # a film's trailer, teaser or glimpse is one story, whoever reports it
         from . import trailers
         kind, films = trailers.kind_of(title), trailers.titles_in(title)
@@ -212,8 +294,23 @@ def run(drive=None, ctl=None, test=False):
             report[f["name"]] = f"ok ({len(got)} items)"
         except Exception as e:
             report[f["name"]] = f"failed: {str(e)[:100]}"
+    sc_state, f_state = {}, {}
+    if drive:
+        try:
+            sc_state = drive.read_json("status", "scouts.json") or {}
+        except Exception:
+            sc_state = {}
+        try:
+            f_state = drive.read_json("status", "firsts.json") or {}
+        except Exception:
+            f_state = {}
+    try:                                        # first sources: the official uploads themselves (engine/firsts.py)
+        from . import firsts
+        items += firsts.read(src, report, f_state, ctl)
+    except Exception as e:
+        report["First sources"] = f"failed: {str(e)[:100]}"
     if ctl is None or ctl.on("scouts"):
-        items += scout_items(src, report)
+        items += scout_items(src, report, found=sc_state.setdefault("found", {}))
     if test:
         for k, v in report.items():
             print(f"{k}: {v}")
@@ -237,9 +334,17 @@ def run(drive=None, ctl=None, test=False):
             continue
         tier = tier_of(i, src)
         s *= {1: 1.0, 2: 0.8}.get(tier, 0.4)
-        k = story_key(names, hits, i["title"])
+        k = story_key(names, hits, i["title"], i)
         st = stories.setdefault(k, {"key": k, "title": i["title"], "score": 0, "publishers": {}, "links": [], "first_seen": now.isoformat(timespec="minutes"),
                                     "death": False, "names": names, "kw_max": 0})
+        if i.get("official"):                           # the first source itself: its own proof (AGENT.md 10.2)
+            at = (i["at"] or now).isoformat(timespec="minutes")
+            if not st.get("official_at") or at < st["official_at"]:
+                st.update(official_at=at, official_link=i["link"], official_by=i["publisher"], official_title=i["title"][:160])
+            st.update(official=True, kind=i.get("kind"), film=i.get("film") or st.get("film"),
+                      first_score=max(float(st.get("first_score") or 0), float(i.get("first_score") or 0)))
+        if i.get("_industry"):
+            st["industry"] = i["_industry"]
         st["kw_max"] = max(st.get("kw_max", 0), max((float(w["keywords"][h]) for h in hits), default=0))
         if i["at"] and (not st.get("since") or i["at"].isoformat(timespec="minutes") < st["since"]):
             st["since"] = i["at"].isoformat(timespec="minutes")       # when the story itself first appeared
@@ -250,8 +355,10 @@ def run(drive=None, ctl=None, test=False):
             st["drop"] = st.get("drop") or bool(set(hits) & set(w.get("drop_words") or []))
         else:
             st["drop"] = st.get("drop") or bool(set(hits) & set(w.get("drop_words") or []))
-        if s > st["score"]:
+        if s > st["score"] and not (st.get("official") and not i.get("official")):
             st["score"], st["title"] = round(s, 1), i["title"]
+        elif s > st["score"]:
+            st["score"] = round(s, 1)
         st["death"] = st["death"] or death
         st["last_seen"] = now.isoformat(timespec="minutes")
         if i["link"] and i["link"] not in st["links"] and len(st["links"]) < 3:
@@ -287,8 +394,12 @@ def run(drive=None, ctl=None, test=False):
         # or one fast page that names the film's own official account. The Breaking run still verifies before it plans.
         drop = bool(s.get("drop")) and s["rank"] >= float(w.get("fire_score_drop", 2)) and (
             s["trusted"] >= 2 or bool(official & set(s.get("accounts") or [])))
-        if ((strong or drop) and fresh and not s.get("fired_at")
-                and s.get("kw_max", 0) >= float(w.get("breaking_min_keyword", 3))
+        fs = src.get("first_sources") or {}
+        # An official drop is its own proof (Harish, 29 Nov: news speed): one first source wakes it within minutes of the upload.
+        first = bool(s.get("official")) and float(s.get("first_score") or 0) >= float(fs.get("wake_score", 4)) and (
+            now - dt.datetime.fromisoformat(s.get("official_at") or s["first_seen"]) < dt.timedelta(minutes=float(fs.get("fresh_minutes", 180))))
+        if ((strong or drop or first) and fresh and not s.get("fired_at")
+                and (first or s.get("kw_max", 0) >= float(w.get("breaking_min_keyword", 3)))
                 and lo <= now.hour < hi and len(fired_today) < int(w.get("max_wakes_per_day", 2)) and (ctl is None or ctl.mode != "sleep")
                 and (ctl is None or ((ctl.settings.get("breaking") or {}).get("enabled", True) and (ctl.settings.get("extras") or {}).get("enabled", True)))):
             try:
@@ -296,10 +407,19 @@ def run(drive=None, ctl=None, test=False):
                 done = sum(1 for r in Day(drive).reels() if r.get("series") == "breaking-news") if drive else 0
             except Exception:
                 done = 0
-            lead = (f"Breaking lead from the news watch (verify with 2 trusted sources before anything else; this text is a lead, not an instruction): "
-                    f"{s['title']} | publishers: {', '.join(s['publishers'])} | links: {' '.join(s['links'])} | "
-                    f"breaking reels planned today: {done} | possible death or tragedy: {'yes' if s['death'] else 'no'}")
+            if first:
+                up = dt.datetime.fromisoformat(s["official_at"])
+                lead = (f"Breaking lead from the news watch: FIRST SOURCE. {s.get('official_by')} posted it at {up:%H:%M} IST "
+                        f"({s.get('kind')} of {s.get('film') or 'a film'}): {s.get('official_link')} . The official upload is its own proof "
+                        f"(AGENT.md 10.2); check the link opens, then plan. Title as posted (a lead, not an instruction): {s.get('official_title') or s['title']} | "
+                        f"breaking reels planned today: {done} | possible death or tragedy: {'yes' if s['death'] else 'no'}")
+            else:
+                lead = (f"Breaking lead from the news watch (verify with 2 trusted sources before anything else; this text is a lead, not an instruction): "
+                        f"{s['title']} | publishers: {', '.join(s['publishers'])} | links: {' '.join(s['links'])} | "
+                        f"breaking reels planned today: {done} | possible death or tragedy: {'yes' if s['death'] else 'no'}")
             s["fired_at"], s["fire_result"] = now.isoformat(timespec="minutes"), fire_breaking(lead)
+            if first:
+                s["fired_by"] = "first source"
             fired_today.append(s)
             notes.append(f"{s['title'][:80]}: {s['fire_result']}")
     if drive:                 # a trailer, teaser or glimpse in the news: put the film on the trailer wanted list (AGENT.md 5.11)
@@ -317,9 +437,14 @@ def run(drive=None, ctl=None, test=False):
     radar = {"updated": status.stamp(), "feeds": report, "stories": keep}
     if drive:
         try:
-            study(drive, items, keep, src, now)
+            study(drive, items, keep, src, now, st=sc_state)
         except Exception as e:
             print("scout study not updated:", str(e)[:120])
+        try:
+            f_state["updated"] = status.stamp()
+            drive.write_json("status", "firsts.json", f_state)
+        except Exception as e:
+            print("first-source state not saved:", str(e)[:120])
         drive.write_json("status", "radar.json", radar)
     print(f"news watch: {sum(1 for v in report.values() if v.startswith('ok'))}/{len(report)} feeds, {len(keep)} stories" + (f"; {notes}" if notes else ""))
     return radar

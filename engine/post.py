@@ -516,11 +516,19 @@ def apply_commands(ctl, day):
             day.upsert(r["reel_id"], state="ready", reason=None, post_at=status.now().isoformat(timespec="seconds"), reserve=False, now_done=True)
 
 
-def watch_due(ck, now):
-    """The news watch runs with the Post run at every slot. A second run close behind it (GitHub's late timer, a button)
-    skips it: the same feeds were read minutes ago. The gap is shorter than the shortest gap between two slots."""
+def watch_due(ck, now, drive=None):
+    """The news watch has its own job every 20 minutes by day (watch.yml, AGENT.md 10.2); the Post run reads the news
+    only as a fallback, when neither that job nor an earlier Post run has read it for watch_gap_minutes (50)."""
+    gap = dt.timedelta(minutes=float(_post_cfg().get("watch_gap_minutes", 50)))
+    if drive is not None:
+        try:
+            up = str((drive.read_json("status", "radar.json") or {}).get("updated") or "")
+            if up and now - dt.datetime.strptime(up, "%Y-%m-%d %H:%M IST").replace(tzinfo=status.IST) < gap:
+                return False
+        except Exception:
+            pass
     try:
-        return now - dt.datetime.fromisoformat(ck["watch_at"]) >= dt.timedelta(minutes=float(_post_cfg().get("watch_gap_minutes", 50)))
+        return now - dt.datetime.fromisoformat(ck["watch_at"]) >= gap
     except Exception:
         return True
 
@@ -529,7 +537,7 @@ def extras(drive, ctl, ck=None, tick=False):
     now, ck = status.now(), dict(ck if ck is not None else clock_file(drive))
     ck.pop("updated", None)
     jobs = [("2-hour stats", "engine.measure", "checkpoints")]
-    if watch_due(ck, now):
+    if watch_due(ck, now, drive):
         jobs.insert(0, ("news watch", "engine.watch", "run"))
         ck["watch_at"] = now.isoformat(timespec="seconds")
     else:

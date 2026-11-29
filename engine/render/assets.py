@@ -5,6 +5,8 @@ A still named <youtube_id>_<frame>.jpg is fetched from YouTube's official frames
 the video). Other stills say where they come from in the plan:
   "fetch": {"youtube": "<id>", "frame": "maxresdefault"}   or   "fetch": {"url": "https://..."}
   "prep":  {"crop_px": [x0, y0, x1, y1], "scale": 2, "resize": [w, h], "sharpen": true}
+It also finds the faces in every still (engine/faces.py) and writes engine/.work/<reel>/faces.json, which render.mjs hands
+to the templates: every crop then keeps the main faces inside the frame.
 Usage: python3 engine/render/assets.py plan.json
 """
 import sys, os, re, json, subprocess, tempfile
@@ -44,7 +46,18 @@ def main(plan_path):
         if p.get("sharpen"):
             im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=85, threshold=2))
         im.save(dst, quality=93); os.remove(tmp); made.append(key)
-    print(json.dumps({"ok": True, "fetched": made}))
+    found = {}
+    try:                       # faces in each still, so every crop keeps them in frame (Harish, 29 Nov); fail soft
+        sys.path.insert(0, ROOT)
+        from engine import faces
+        found = faces.for_plan(plan, ROOT)
+    except Exception as e:
+        print("faces: not read:", str(e)[:120], file=sys.stderr)
+    work = os.path.join(ROOT, "engine", ".work", str(plan.get("id") or plan.get("reel_id")))
+    os.makedirs(work, exist_ok=True)
+    with open(os.path.join(work, "faces.json"), "w", encoding="utf-8") as f:
+        json.dump(found, f)
+    print(json.dumps({"ok": True, "fetched": made, "faces": len(found)}))
 
 
 if __name__ == "__main__":
