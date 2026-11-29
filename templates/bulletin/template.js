@@ -37,6 +37,10 @@ function splitStill(env, ctx, img, lt, o = {}) {
   bands(ctx, lt);
   dust(env, ctx, lt + 3, { n: 26, color: TEAL, alpha: .25, min: 2, max: 6, seed: 4 });
 }
+// the ₹ sign only for money (Harish, 19 and 29 Nov): a money unit (crore, lakh, thousand, million) or money: true
+const MONEY_UNIT = /^\s*(CR|CRORE|CRORES|L|LAKH|LAKHS|K|M|MN|B|BN)\b\+?/i;
+const isMoneyUnit = (unit, money) => money ?? MONEY_UNIT.test(unit);
+const amount = (v, unit, money) => (isMoneyUnit(unit, money) ? '₹' : '') + v + unit;
 function money(ctx, value, lt, d, x, y, o = {}) {
   const p = E.outExpo(prog(lt, 0, d)), v = value * p, dec = o.decimals || 0;
   const num = v.toFixed(dec), big = o.size || 300;
@@ -107,7 +111,7 @@ const KINDS = {
         rrect(ctx, 110, y, 860, 70, 35); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
         ctx.save(); ctx.shadowColor = b.color || YEL; ctx.shadowBlur = 30 + 20 * beatPulse(env, t);
         rrect(ctx, 110, y, Math.max(70, w), 70, 35); ctx.fillStyle = b.color || YEL; ctx.fill(); ctx.restore();
-        txt(ctx, '₹' + (b.value * p).toFixed(b.decimals || 0) + ' CR', 110 + Math.max(70, w) - 24, y + 52, { size: 46, family: 'Anton', weight: 400, color: NAVY, align: 'right' });
+        txt(ctx, amount((b.value * p).toFixed(b.decimals || 0), b.unit ?? s.unit ?? ' CR', b.money ?? s.money), 110 + Math.max(70, w) - 24, y + 52, { size: 46, family: 'Anton', weight: 400, color: NAVY, align: 'right' });
         sweep(ctx, lt, st + 1.1, .7, { alpha: .18, width: 120 });
       });
       if (s.note) txt(ctx, s.note, W / 2, 1520, { size: 28, weight: 700, color: rgba('#ffffff', .6 * ep(lt, 1.6, 2.2)) });
@@ -128,7 +132,7 @@ const KINDS = {
       for (let v = s.step; v <= top; v += s.step) {
         const y = y0 - (y0 - y1) * v / top; const hitStop = stops.find(st => st.value === v), lit = hitStop && lt >= hitStop.t;
         ctx.fillStyle = lit ? YEL : 'rgba(255,255,255,.3)'; ctx.fillRect(x - 60, y - 4, 120, 8);
-        txt(ctx, `₹${v} CR`, x - 80, y + 14, { size: 40, family: 'Anton', weight: 400, color: lit ? YEL : 'rgba(255,255,255,.45)', align: 'right' });
+        txt(ctx, amount(v, s.unit ?? ' CR', s.money), x - 80, y + 14, { size: 40, family: 'Anton', weight: 400, color: lit ? YEL : 'rgba(255,255,255,.45)', align: 'right' });
         if (hitStop) {
           ring(ctx, x, y, lt - hitStop.t, { color: YEL, r0: 30, r1: 260, w: 10 });
           pill(ctx, hitStop.label, x + 210, y, lt - hitStop.t - .05, { size: 34, bg: YEL, color: NAVY });
@@ -139,7 +143,7 @@ const KINDS = {
       const ty = y0 - (y0 - y1) * v / top;
       ctx.save(); ctx.shadowColor = YEL; ctx.shadowBlur = 40 + 30 * beatPulse(env, t);
       ctx.beginPath(); ctx.arc(x, ty, 34, 0, 7); ctx.fillStyle = YEL; ctx.fill(); ctx.restore();
-      txt(ctx, '₹', x, ty + 15, { size: 42, family: 'Anton', weight: 400, color: NAVY });
+      if (isMoneyUnit(s.unit ?? ' CR', s.money)) txt(ctx, '₹', x, ty + 15, { size: 42, family: 'Anton', weight: 400, color: NAVY });
       if (s.footer) wordsIn(ctx, s.footer, W / 2, 1520, lt - (stops[stops.length - 1].t + .5), { size: 44, weight: 900, color: '#fff', stagger: .06 });
     };
   },

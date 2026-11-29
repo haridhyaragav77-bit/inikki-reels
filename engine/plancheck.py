@@ -554,6 +554,72 @@ def check_cooldown(plan, series, screens):
     return E
 
 
+MONEY_UNIT = re.compile(r"(?i)^\s*(cr|crore|crores|l|lakh|lakhs|k|m|mn|b|bn)\b\+?")
+MONEY_WORDS = re.compile(r"(?i)(₹|\brs\.?\s?\d|\brupees?\b|\bcrores?\b|\bcr\b|\blakhs?\b|box office|collections?\b|\bgross\b|\bnet\b|budget|salary|"
+                         r"remuneration|\bprice|ticket|\bearn|\brights\b|\bdeal\b|worldwide|overseas|opening|business|கோடி|வசூல்|லட்சம்|பட்ஜெட்|சம்பளம்)")
+RUPEE_NOT_MONEY = re.compile(r"(?i)₹\s*[\d.,]+\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|days?\b|films?\b|movies?\b|screens?\b|years?\b|yrs?\b|"
+                             r"mins?\b|minutes|hours?\b|hrs?\b|shows?\b|theatres?\b|%|x\b|times\b|languages?\b|views\b|million views|likes\b|songs?\b|"
+                             r"weeks?\b|th\b|st\b|nd\b|rd\b|நாள்|படங்கள்)")
+MONEY_SINCE = "2026-11-30"
+
+
+def _strings(o, skip=("image", "src", "posters", "track", "in", "kind", "fetch")):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            if k not in skip:
+                yield from _strings(v, skip)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v, skip)
+
+
+def check_money(plan, tpl, rid):
+    """The ₹ sign only for money (Harish, 19 and 29 Nov; AGENT.md 5.3): never on a date, a day count or a film count; a money
+    unit only on a money fact; from 30 Nov every number, bars and ladder screen names its unit."""
+    E = []
+    lead = plan.get("lead") or {}
+    lead_text = " ".join(str(lead.get(k) or "") for k in ("topic", "point", "new_event", "film"))
+    for n, s in enumerate(plan.get("screens") or [], 1):
+        for t in _strings(s):
+            m = RUPEE_NOT_MONEY.search(t)
+            if m:
+                E.append(f"Screen {n}: '{m.group(0).strip()}' puts the ₹ sign on something that is not money (a date, a day or a count). "
+                         "The ₹ is only for money (AGENT.md 5.3).")
+        if tpl != "bulletin" or s.get("kind") not in ("number", "bars", "ladder"):
+            continue
+        units = [b.get("unit", s.get("unit")) for b in s.get("items") or []] if s.get("kind") == "bars" else [s.get("unit")]
+        if rid[:10] >= MONEY_SINCE and any(u is None for u in units):
+            E.append(f"Screen {n} ({s['kind']}): name the unit in 'unit' (\" CR\", \" L\" for money; \" DAYS\", \" SCREENS\", \" FILMS\", \"%\" for the rest). "
+                     "Without it the screen shows ₹ … CR (Harish, 29 Nov).")
+        money = [s.get("money") if s.get("money") is not None else bool(MONEY_UNIT.match(" CR" if u is None else str(u))) for u in units]
+        context = " ".join(_strings(s)) + " " + lead_text
+        if any(money) and not MONEY_WORDS.search(context):
+            E.append(f"Screen {n} ({s['kind']}): it shows ₹ and a money unit, but nothing on the screen or in the lead says this is money "
+                     "(box office, gross, budget, salary, price, rights...). Give a count its own unit, e.g. \" DAYS\", or say what the money is.")
+    return E
+
+
+def check_first_source(fs):
+    """lead.first_source = {"by": <an official channel or account in sources.yaml first_sources / trailers>, "link": <its upload>}."""
+    if not isinstance(fs, dict) or not fs.get("by") or not fs.get("link"):
+        return "'lead.first_source' is {\"by\": <official channel or account>, \"link\": <the upload's link>}."
+    try:
+        src = yaml.safe_load((niche_dir() / "knowledge" / "sources.yaml").read_text(encoding="utf-8")) or {}
+    except Exception:
+        src = {}
+    names = {str(c.get("name", "")).lower() for c in ((src.get("first_sources") or {}).get("youtube") or []) + (src.get("youtube_channels") or [])}
+    accts = {str(a).lower().lstrip("@") for a in ((src.get("trailers") or {}).get("instagram_accounts") or [])}
+    by = str(fs["by"]).strip().lower()
+    if by not in names and by.lstrip("@") not in accts:
+        return (f"'lead.first_source.by' is '{fs['by']}', which is not an official channel or account in sources.yaml (first_sources.youtube, "
+                "trailers.instagram_accounts). Only the official upload is its own proof; otherwise list 2 trusted sources.")
+    if not re.match(r"https://(www\.|m\.)?(youtube\.com|youtu\.be|instagram\.com)/", str(fs["link"])):
+        return "'lead.first_source.link' must be the YouTube or Instagram link of the official upload."
+    return None
+
+
 def check_look(plan, series):
     """A plan in an approved look, against the standard for every reel (AGENT.md 5.10). Returns (errors, notes)."""
     E, W = [], []
@@ -587,6 +653,15 @@ def check_look(plan, series):
     need = int(series.get("proof_required") or 0)
     if sid == "movie-recommendations" and not lead.get("person"):
         need = 0                                            # proof of the list itself is only for "They recommend"
+    fsrc = lead.get("first_source")
+    if fsrc:                                                # the official upload is its own proof (AGENT.md 10.2, 29 Nov)
+        err = check_first_source(fsrc)
+        if err:
+            E.append(err)
+        else:
+            need = min(need, 1)
+            if fsrc.get("link") not in (lead.get("sources") or []):
+                lead.setdefault("sources", []).append(fsrc.get("link"))
     if need and len(lead.get("sources") or []) < need:
         E.append(f"This series needs {need} trusted sources that agree; 'lead.sources' lists {len(lead.get('sources') or [])}.")
 
@@ -618,11 +693,23 @@ def check_look(plan, series):
             if isinstance(cue, dict) and cue.get("word") and cue["word"] not in str(s.get("voice") or ""):
                 E.append(f"Screen {n}: a graphic waits for the word '{cue['word']}', which the voice line does not say.")
 
+    # the ₹ sign only for money (AGENT.md 5.3, Harish 29 Nov)
+    E += check_money(plan, tpl, rid)
+
     # the breakdown graphics added on 19 Nov (AGENT.md 5.8) and the film-week badge (5.7)
     E += check_new_graphics(plan, screens)
     E += check_spine(plan, series, screens)
     E += check_point(plan, series, screens)
     if not plan.get("reference"):                    # a reference plan is an example, not a reel in the day's sequence
+        try:                                         # never the same breakdown film again (Harish, 29 Nov; engine/history.py)
+            from . import history
+            r = history.repeat_of(plan)
+            if r:
+                where = {"bank": "is waiting in the bank", "reference": "is a reference reel"}.get(r["where"], f"posted {r['posted'] or r['date']}")
+                E.append(f"{r['film']} already has a breakdown ({r['id']}, {where}). Never the same film twice: pick a film not in the brief's "
+                         "\"already done\" line (a declared part 2/3 within a week is the only exception, lead.part).")
+        except Exception as e:
+            W.append(f"The repeat check was skipped: {str(e)[:80]}")
         E += check_cooldown(plan, series, screens)
         E += check_variety(plan, series)
         E += check_rotation(plan, series)
@@ -668,7 +755,9 @@ def check_look(plan, series):
             if "screen" in sec and not 0 <= int(sec["screen"]) < len(screens):
                 E.append(f"Music track '{sec.get('track')}' starts on screen {sec['screen']}, which does not exist.")
 
-    # length: set by the content, inside the series range (AGENT.md 5.9)
+    # length: set by the content, inside the series range (AGENT.md 5.9). A series with length_free (breakdowns, Harish
+    # 29 Nov) is never refused for its length: what would have been an error is only a note.
+    n_len = len(E)
     lo, hi = series.get("length_s") or [10, 75]
     top = series.get("length_max_s", hi)
     pl = plan.get("length_s") or [lo, hi]
@@ -695,6 +784,9 @@ def check_look(plan, series):
                      "the payoff (a new screen or fuller lines), never padding.")
         elif est > top + 3:
             W.append(f"The reel will run about {est} s (its voice has {letters} letters); this series allows {top} s at most. Tighten a line or two.")
+    if series.get("length_free"):
+        W += E[n_len:]
+        del E[n_len:]
 
     # series rules that code can check
     if sid == "film-breakdown":

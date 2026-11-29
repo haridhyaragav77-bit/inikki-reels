@@ -273,6 +273,16 @@ def main():
             ledger.upsert(rid, **base, state="skipped", reason=why)
             skipped.append(rid)
             continue
+        fixed = []
+        try:                                                 # the fix-it loop, step 1: a ₹ on a date or count is fixed by itself (AGENT.md 5.3)
+            from . import visual
+            fixed = visual.fix_plan(plan)
+            if fixed:
+                with open(path, "w", encoding="utf-8") as f:  # this run's copy only; the plan in the repository is not changed
+                    json.dump(plan, f, ensure_ascii=False, indent=1)
+                print(f"[{rid}] fixed by itself: " + " ".join(fixed))
+        except Exception as e:
+            print(f"[{rid}] plan fixes skipped: {str(e)[:120]}", file=sys.stderr)
         errors, _ = plancheck.check(plan)
         card = ctl.series(series, niche_dir())
         visuals, draft = card.get("visuals"), card.get("status") == "draft"
@@ -303,7 +313,8 @@ def main():
                       reason=(DRAFT_NOTE if draft else None) if ok else held_reason(r["qc"].get("problems") or ["not uploaded"]),
                       seconds=round(r["total_s"], 1), cover_t=r["cover_t"], music=r["music"], drive_reel=r["ids"].get("reel"),
                       drive_cover=r["ids"].get("cover"), link=r["link"], caption=cap, first_comment=comment,
-                      images_made=r["images_made"], made_at=status.now().isoformat(timespec="seconds"))
+                      images_made=r["images_made"], made_at=status.now().isoformat(timespec="seconds"),
+                      fixed=(fixed + list(r.get("fixed") or [])) or None)
         ledger.save()
         (made if ok else held).append(rid)
         if ok and not draft and not is_bank and series == "breaking-news" and ctl.can_post:     # cannot wait for a slot

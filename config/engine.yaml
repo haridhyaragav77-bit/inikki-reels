@@ -41,8 +41,20 @@ post:
   early_upload: true          # a made reel is uploaded to Instagram at once, unpublished; its slot's run only publishes it
   early_upload_max_hours: 20  # Instagram keeps an unpublished upload for 24 hours; older ones are uploaded again at the slot
   watch_gap_minutes: 50
-  trial_reels: { on: true, series: all, graduation: SS_PERFORMANCE }   # Harish, 26 Nov: every reel shown to non-followers first; Instagram shares it with followers only if non-followers liked it. on: false turns it off
+  trial_reels: { enabled: true, series: [film-breakdown, trailer-breakdown, movie-recommendations], graduation: SS_PERFORMANCE }   # shown to non-followers first; Instagram shares it with followers only if non-followers liked it. Harish, 29 Nov: news (movie updates, breaking, reviews) goes to followers first; breakdowns and Watch This Next stay Trial Reels. enabled: false turns it off (29 Nov: the old key "on" is read by YAML as a yes/no word, so Trial Reels had never been on)
   cover_fallback_s: 2.6       # cover frame when a reel has no cover time (late in the title screen, never mid-entrance)       # a Post run this soon after the last news watch does not read the same feeds again
+# The brief each thinking run reads first (AGENT.md 15.1): its size is the floor of every run's cost. Over budget, the
+# brief job says so in its log and the Control Room shows it (Usage), so it is trimmed before it grows.
+brief:
+  max_tokens: 7000
+# Visual guardrails and the fix-it loop (AGENT.md 5.10, Harish 29 Nov; engine/visual.py, engine/faces.py)
+visual:
+  fix_rounds: 1               # how many times a reel is made again after a fix (a lost face); then it is held or noted
+  face_min_height: 0.15       # a face this tall (part of the picture) must still be found in the made reel
+  cover_moments: [0.86, 0.72, 0.95, 0.6, 0.5]   # moments of the title screen tried for the cover, the usual one first
+  cover_min_contrast: 0.05    # below this the cover is one flat colour (blank)
+  cover_min_bright: 0.07      # below this the cover is too dark
+  cover_min_sharp: 0.012      # below this the cover is blurred (caught mid-move)
 # YouTube Shorts (AGENT.md 5.15): each reel Instagram posted also goes to YouTube in the same Post run. Free.
 youtube:
   enabled: true               # needs the secret YOUTUBE_OAUTH_REFRESH_TOKEN; without it nothing is tried

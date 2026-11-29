@@ -1,5 +1,35 @@
 # Build log (plain words, newest first)
 
+## 29 Nov 2026, evening — Heat, followers first for news, no repeats, no length rejections, YouTube fetch (Harish)
+| Piece | Where | In one line |
+| --- | --- | --- |
+| Update Machi only | `sources.yaml` `scouts` (@update.machi; Chennaiist, Karanta paused) | Only its film posts count |
+| Heat | `engine/firsts.py` `velocity`, `heat_batch`; `watch.py` (likes, comments, views; rank + heat; HOT wake; `liked_by_kind`); `sources.yaml` `watch.heat` | News ranked by importance and how fast people like it; hot posts wake the Breaking run |
+| One news list | `brief.news_lines`, `runs/plan.md`, `runs/refresh.md`, updates card | Top 8 with tags replaces three sections (fewer tokens); updates and industry news picked from the top |
+| Followers first for news | `config/engine.yaml` `post.trial_reels` (`enabled`, series), `post.trial_of`, `tests/test_quality.py` | Trial Reels had never been on (YAML read `on:` as a yes/no word); now breakdowns and Watch This Next only |
+| No repeats | `engine/history.py`, plan check, `post.repeat` in the filler, brief line, bank on the page | Vikram Vedha: reference reel 13 Nov, posted again 28 Nov; nothing checked breakdown films |
+| No length rejections | series cards `length_free`, plan check, `render.py`, `post.long_enough` | Only the breakdowns' length rule goes |
+| YouTube fetch | `tools/clip_helper.py` (titles of any length), `engine/autofetch.py` (reasons kept, flagged sign-in = refusal), GUIDE | 0 of 8 for 5 nights: a matching bug, and YouTube blocking the saved sign-in (Harish: new cookies from a private window) |
+| Tokens | `config/engine.yaml` `brief.max_tokens`, `status/brief.json`, Usage tab | Brief size shown; the Breaking routine must start a fresh session (it is bound to a 13 Nov long chat) |
+
+## 29 Nov 2026 — Priority 3: news speed; Priority 4: visual guardrails (Harish)
+Study: `lab/results/2026-11-29-news-speed.md`. The Train trailer was on Saregama Tamil's channel at 17:03 on 27 Nov; the watch
+(then only with the posts) saw it at 21:31 and never woke the Breaking run. Chennaiist: 266 posts in 15 days, few film news,
+first once. Karanta and Update Machi: names not confirmed (live check: no Karanta name exists; @updatemachi exists but has 1
+post, so a name now needs 3+ recent posts); the watch tries likely names daily; Harish to send the exact names.
+| Piece | Where | In one line |
+| --- | --- | --- |
+| First sources | `engine/firsts.py`, `sources.yaml` `first_sources` | 34 official YouTube channels (free feed) every pass, 6 official Instagram accounts a pass in turn; kind + big name + calendar film = score |
+| Official proof, fast wake | `engine/watch.py`, `runs/breaking.md`, `plancheck.check_first_source` | An official drop at score 4, within 3 h, wakes the Breaking run with the link; `lead.first_source` counts as proof; 3 wakes a day, 07-23 |
+| Watch every 20 min | `.github/workflows/watch.yml`, `runs/renew/tasks.json` ("TICK watch"), `post.watch_due` | 05:00-23:40 by the metronome; the Post run reads the news only if the watch is over 50 min old |
+| Off-screen industry news | `sources.yaml` `watch.industry`, `gossip_words`, 2 news searches; brief, panel, page | Deals, money, projects, people, rules; gossip dropped, politics as before |
+| Fast pages | `watch.resolve_scouts`, `is_film_post`, `after_official_min`; panel and page | Karanta, Update Machi by candidate names; film posts counted strictly; minutes after the official upload |
+| Face-safe crops | `engine/faces.py` (OpenCV YuNet, fetched with a checksum), `engine/render/assets.py`, `render.mjs`, `templates/_shared/runtime.js` `keepFaces` | Every crop in every look keeps the main faces inside; doubtful boxes and crowds left out; golden check passes on 5 looks |
+| ₹ only for money | `templates/bulletin/template.js`, `plancheck.check_money`, series card | Bars and ladder honour `unit`; plan check refuses ₹ on dates/counts and a money unit on a non-money fact; unit required from 30 Nov (caught the 22 Nov Pongal ladder: ₹1 CR, ₹2 CR, ₹3 CR for a count of films) |
+| Cover on every reel, fix-it loop | `engine/visual.py`, `engine/render.py`, `engine/make.py`, `config/engine.yaml` `visual` | Cover moment checked (blank, dark, blurred, face), best title moment if not; ₹ fixed before the plan check; a lost face re-centred and the reel made once more with the same voice; notes list "Fixed by itself" |
+| Tests | `tests/test_watch.py` (extended), `tests/test_visual.py` (new) | |
+| Found on the way: music | `engine/music_index.json`, `drive.sync_music` | All 16 library tracks still pointed at the old Google account's files (deleted): today's 20:00 and 21:30 breakdowns failed ("File not found"). New ids from the music folder; a missing track is now named, not a crash of the whole step |
+
 ## 26 Nov 2026, evening — Updates built as on 20-21 Nov (Harish)
 Skill `plan-reel` now spells out the 20-21 Nov update build (title, 2-3 moving fact screens, end; 6-9 hits), used by
 the Plan run and the evening Refresh rewrite alike (`runs/refresh.md`).

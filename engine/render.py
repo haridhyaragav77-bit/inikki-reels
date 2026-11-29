@@ -70,30 +70,81 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
         print("stills:", *stills, sep="\n  ")
         return {"ok": True, "snapshots": stills, "reel_id": rid}
     final = ROOT / "engine" / ".work" / "out" / f"{rid}.mp4"
-    with open(work / "inspect.json", encoding="utf-8") as f:
-        checks = json.load(f)
     with open(work / "timeline.json", encoding="utf-8") as f:
         tl = json.load(f)
+    # the fix-it loop (Harish, 29 Nov; engine/visual.py): a face that went out of frame gets its crop centred on it and the
+    # reel is made once more, with the same voice and timing (--skip-audio: no new voice credits)
+    from . import visual
+    fixed, faces_by = [], {}
+    try:
+        faces_by = json.loads((work / "faces.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    lost = []
+    for _ in range(visual.rounds()):
+        try:
+            lost = visual.faces_report(plan, tl, final, work, faces_by) if faces_by else []
+            notes_f = visual.fix_faces(plan, lost) if lost else []
+        except Exception as e:
+            print("faces check skipped:", str(e)[:120])
+            lost, notes_f = [], []
+        if not notes_f:
+            break
+        fixed += notes_f
+        fixed_path = work / "plan_fixed.json"
+        fixed_path.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+        print("fix-it loop: making the reel again:", " ".join(notes_f))
+        subprocess.run(["node", str(ROOT / "engine" / "render" / "render.mjs"), str(fixed_path), "--skip-audio"], cwd=str(ROOT), check=True)
+        with open(work / "timeline.json", encoding="utf-8") as f:
+            tl = json.load(f)
+        lost = []
+    with open(work / "inspect.json", encoding="utf-8") as f:
+        checks = json.load(f)
     plain = {"sound_in_first_half_second": "no sound in the first half-second", "no_silence_over_1s": "a silence longer than 1 s",
              "no_frozen_picture_over_1s": "the picture stands still for over 1 s", "no_black_frames": "black frames",
              "length": "length outside the series range", "loudness": "too quiet or too loud"}
+    if series_for(plan).get("length_free") and not (checks["checks"].get("length") or {}).get("ok", True):
+        checks["checks"]["length"]["ok"] = True                 # breakdowns: never held for their length (Harish, 29 Nov)
+        checks["checks"]["length"]["note"] = "length is free for this series"
+        checks["pass"] = all(c.get("ok") for c in checks["checks"].values())
     problems = [plain.get(k, k) + (f" (at {', '.join(str(t) + ' s' for t in c['at'])})" if c.get("at") else "")
                 for k, c in checks["checks"].items() if not c.get("ok")]
     report = {"pass": bool(checks.get("pass")), "problems": problems, "warnings": [], "checks": checks["checks"]}
-    with open(outdir / "qc.json", "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=1)
+    if lost:
+        report["warnings"].append("a face may be out of frame on screen " + ", ".join(str(i + 1) for i, _ in lost))
     if tl.get("voice_note"):
         notes.append(tl["voice_note"])
-    title = tl["screens"][0]                                # the cover: the title screen once everything has landed
-    cover_t = round(max(title["start"], min(title["start"] + (title["end"] - title["start"]) * 0.86, title["end"] - 0.35)), 2)   # clear of the next screen's transition
-    subprocess.run([_ffmpeg(), "-y", "-v", "error", "-ss", str(cover_t), "-i", str(final), "-frames:v", "1", "-q:v", "2",
-                    str(outdir / "cover.jpg")], check=True)
+    # a cover on every reel (Harish, 29 Nov): the title screen once everything has landed, clear of the next transition,
+    # checked (not blank, dark or blurred, the face in view); a better moment of the title screen when it is not
+    title = tl["screens"][0]
+    cover_t, crep = None, {}
+    try:
+        cover_t, crep = visual.pick_cover(final, tl, outdir / "cover.jpg", bool(faces_by.get(str((plan.get("screens") or [{}])[0].get("image")))))
+    except Exception as e:
+        print("cover check skipped:", str(e)[:120])
+    if cover_t is None:
+        cover_t = round(max(title["start"], min(title["start"] + (title["end"] - title["start"]) * 0.86, title["end"] - 0.35)), 2)
+        subprocess.run([_ffmpeg(), "-y", "-v", "error", "-ss", str(cover_t), "-i", str(final), "-frames:v", "1", "-q:v", "2",
+                        str(outdir / "cover.jpg")], check=True)
+    if crep.get("moved"):
+        fixed.append(f"The cover moved to {cover_t} s of the title screen (the usual moment: {', '.join(crep.get('why') or ['not the best'])}).")
+    if crep and not crep.get("ok"):
+        report["warnings"].append("cover: " + "; ".join(crep.get("why") or []))
+    if not (os.path.exists(outdir / "cover.jpg") and os.path.getsize(outdir / "cover.jpg") > 5000):
+        report["problems"].append("the cover is missing")
+        report["pass"] = False
+    report["fixed"] = fixed
+    with open(outdir / "qc.json", "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
+    problems = report["problems"]
     total = float(tl["duration"])
     music = " → ".join(s.get("track", "") for s in (plan.get("music") or {}).get("sections", []))
     lines = [f"# {rid}", "", f"Look: {template_of(plan)}. Length: {total:.1f} seconds. Music: {music or 'none'}.", "",
              "Inspection: " + ("PASSED" if report["pass"] else "HELD (would not post)") + ". "
              + ("; ".join(problems) if problems else "Every check passed."), ""]
     lines += (["Notes:"] + ["- " + n for n in notes]) if notes else []
+    lines += (["Fixed by itself (the fix-it loop):"] + ["- " + n for n in fixed]) if fixed else []
+    lines += (["Worth a look:"] + ["- " + n for n in report["warnings"]]) if report["warnings"] else []
     with open(outdir / "notes.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -109,7 +160,7 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
         print("uploaded to Drive", folder, "→", link)
     first = (plan.get("screens") or [{}])[0]
     return {"ok": report["pass"], "reel": str(final), "qc": report, "total_s": total, "reel_id": rid, "link": link, "ids": ids,
-            "cover_t": cover_t, "music": music, "images_made": 0, "notes": notes,
+            "cover_t": cover_t, "music": music, "images_made": 0, "notes": notes, "fixed": fixed,
             "hook": (plan.get("package") or {}).get("cover") or first.get("film")}
 
 

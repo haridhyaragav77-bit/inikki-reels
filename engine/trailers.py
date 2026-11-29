@@ -135,7 +135,7 @@ def budget():
     return int(settings().get("max_calls_per_run", 60))
 
 
-def page(ig, acct, after=None, links=None, limit=None):
+def page(ig, acct, after=None, links=None, limit=None, engage=False):
     """One page of an official account (page_size posts). Stops the run before it nears Meta's hourly meter.
     Meta's meter counts processing time, so a normal page reads only captions; the video link is asked for later,
     for the one post that matches (`links=True`, a page of `limit` posts from the same place)."""
@@ -149,7 +149,7 @@ def page(ig, acct, after=None, links=None, limit=None):
         links = not settings().get("scan_without_links", True)
     size = int(limit or settings().get("page_size", 25))
     media = f"media.limit({size})" + (f".after({after})" if after else "")
-    fields = "id,caption,media_type,timestamp" + (",media_url,permalink,thumbnail_url" if links else "")
+    fields = "id,caption,media_type,timestamp" + (",media_url,permalink,thumbnail_url" if links else "") + (",like_count,comments_count" if engage else "")
     try:
         j = ig.get(ig.user_id, fields=f"business_discovery.username({acct}){{username,{media}{{{fields}}}}}")
     except Exception as e:

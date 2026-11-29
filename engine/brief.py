@@ -11,7 +11,7 @@ import statistics
 
 import yaml
 
-from .settings import AGENT, ROOT, niche_dir
+from .settings import AGENT, ENGINE, ROOT, niche_dir
 from . import dayplan, status
 from .control import Control
 from .day import Bank, Day, load_json_lines, today
@@ -500,6 +500,11 @@ def build(drive, run, date):
         except Exception as e:
             print("designs left out:", str(e)[:100])
     if run in ("plan", "refresh"):
+        try:                                             # one line, about 100 tokens: never the same breakdown film twice (29 Nov)
+            from . import history
+            L += ["", "## Breakdown films already done (engine/history.py; the plan check refuses a repeat)", history.brief_line(date)]
+        except Exception as e:
+            print("done films left out:", str(e)[:100])
         songs = trending_songs()
         if songs:
             L += ["", "## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)"] + songs
@@ -510,8 +515,15 @@ def build(drive, run, date):
             sc = safe_json(drive, "status", "scouts.json", {})
             for name, pg in (sc.get("pages") or {}).items():
                 top = sorted((pg.get("mentions") or {}).items(), key=lambda kv: -kv[1])[:6]
+                aft = sorted(pg.get("after_official_min") or [])
                 L.append(f"- Fast page @{name} since {sc.get('since')}: {pg.get('film_posts')} film posts of {pg.get('posts')}; first with the story {pg.get('first')} times; "
-                         f"kinds {pg.get('kinds')}; accounts it names most: {', '.join(f'{a} ({n})' for a, n in top) or 'none yet'}.")
+                         + (f"posts a drop a median {aft[len(aft) // 2]} min after the official upload ({len(aft)} drops); " if aft else "")
+                         + f"kinds {pg.get('kinds')}; accounts it names most: {', '.join(f'{a} ({n})' for a, n in top) or 'none yet'}.")
+            for name, f in (sc.get("found") or {}).items():
+                if not f.get("account"):
+                    L.append(f"- Fast page {name}: its Instagram name is not found yet (tried {f.get('tried')}"
+                             + (f"; {', '.join('@' + x for x in f.get('thin') or [])} exists but has almost no posts" if f.get("thin") else "")
+                             + "); ask Harish for the exact name.")
             if sc.get("learned"):
                 L.append(f"- Accounts learned from the fast pages (the trailer search looks there first; add the good ones to sources.yaml): {', '.join(sc['learned'])}")
         except Exception as e:
@@ -602,9 +614,8 @@ def build(drive, run, date):
     if run == "refresh" and checks.get("reels"):
         L += ["", "## Early numbers (2 hours after posting)"] + [f"- {v['reel_id']}: {v.get('views')} views, share {pct(v['rates'].get('share_rate'))}, skip {pct(v['rates'].get('skip_rate'))}"
                                                                   for v in list(checks["reels"].values())[-6:]]
-    top = sorted(radar.get("stories", []), key=lambda s: -s.get("rank", 0))[:5]
-    L += ["", "## Trends from the news watch (top 5, no AI; verify before use)"]
-    L += [f"- [{s.get('rank')}] {s['title'][:110]} · {len(s.get('publishers', {}))} publishers ({s.get('trusted', 0)} trusted)" for s in top] or ["- No feed stories yet."]
+    L += news_lines(radar, safe_json(drive, "status", "scouts.json", {}), date) if run in ("plan", "refresh", "weekly") else [
+        "", "## News now"] + [f"- {s['title'][:100]}" for s in sorted(radar.get("stories", []), key=lambda s: -s.get("rank", 0))[:3]]
     L += ["", "## Changes in force (newest first)"] + ([f"- {c}" for c in changes(5)] or ["- none"])
     if feedback:
         L += ["", "## New feedback from Harish"] + [f"- {f.get('reel_id') or f.get('series') or 'page'}: " + " · ".join(x for x in (f"rated {f['rating']}/5" if f.get("rating") else "", ", ".join(f.get("reasons") or []),
@@ -616,9 +627,44 @@ def build(drive, run, date):
            if minutes.get("free") else f"- Runner minutes: {minutes.get('minutes', '?')} of {minutes.get('limit', 2000)} this month"),
           f"- Storage: {storage.get('gb', '?')} GB of {ctl.settings.get('budgets', {}).get('storage_gb', 15)} GB",
           "", "Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>"]
-    (OUT / "brief.md").write_text("\n".join(l for l in L if l is not None) + "\n", encoding="utf-8")
-    status.write(drive, "brief.json", {"run": run, "date": date, "nothing_to_do": bool(nothing)})
+    text = "\n".join(l for l in L if l is not None)
+    (OUT / "brief.md").write_text(text + "\n", encoding="utf-8")
+    budget = int((ENGINE.get("brief") or {}).get("max_tokens", 7000))   # the runs read the brief first: its size is their floor (AGENT.md 15.1)
+    toks = round(len(text) / 4)
+    if toks > budget:
+        print(f"brief: about {toks} tokens, over the {budget} budget: the longest sections need trimming (Workshop)")
+    status.write(drive, "brief.json", {"run": run, "date": date, "nothing_to_do": bool(nothing), "tokens": toks, "budget": budget})
     print("\n".join(L[:12]))
+
+
+def news_lines(radar, scouts, date, n=8):
+    """One short news list for the thinking runs (Harish, 29 Nov: post what people already like; few tokens): the radar's
+    stories ranked by importance and heat, each with its tags, plus one line on what people like on the fast page."""
+    def tags(s):
+        t = []
+        if s.get("official"):
+            t.append(f"FIRST SOURCE {s.get('official_by')} {str(s.get('official_at', ''))[11:16]} {s.get('official_link') or ''}".strip())
+        if s.get("heat"):
+            t.append(f"heat {s['heat']}x" + (f" ({s['likes']} likes)" if s.get("likes") else f" ({s['views']} views)" if s.get("views") else ""))
+        if s.get("industry"):
+            t.append(f"off-screen: {s['industry']}")
+        if s.get("fired_at"):
+            t.append("breaking asked")
+        return " · ".join(t)
+    top = sorted(radar.get("stories", []), key=lambda s: -s.get("rank", 0))[:n]
+    L = ["", "## News now: hot and important first (no AI; rank = importance + heat; heat = how fast people like it against "
+             "the page's usual; FIRST SOURCE = the official upload, its own proof). Movie updates pick from the top (AGENT.md 10.2)"]
+    L += [f"- [{s.get('rank')}] {s['title'][:100]} · {len(s.get('publishers', {}))} src ({s.get('trusted', 0)} trusted)"
+          + (f" · {tags(s)}" if tags(s) else "") for s in top] or ["- No feed stories yet."]
+    try:
+        from .watch import liked_by_kind
+        for page, pg in (scouts.get("pages") or {}).items():
+            lk = liked_by_kind(pg, today=date)[:6]
+            if lk:
+                L.append(f"- What people like on @{page} (14 days, middle heat): " + ", ".join(f"{k} {h:.1f}x ({c})" for k, h, c in lk))
+    except Exception as e:
+        print("liked line left out:", str(e)[:80])
+    return L
 
 
 def main():
