@@ -38,6 +38,20 @@ def main():
         for version in ("v23.0", "v25.0", "v26.0"):
             for how in ("json-string", "json-body", "brackets"):
                 print(f"{name:16} {version} {how:11} wrong value -> {try_one(base, version, ig.user_id, ig.token, how, 'NOT_A_VALUE')}")
+    for version in ("v23.0", "v25.0"):
+        print(f"facebook_login   {version} valid value SS_PERFORMANCE, no share_to_feed -> "
+              f"{try_one(ROUTES['facebook_login'], version, ig.user_id, ig.token, 'json-string', 'SS_PERFORMANCE')}")
+    base = ROUTES["facebook_login"]
+    for version in ("v23.0", "v25.0"):
+        r = requests.get(f"{base}/{version}/{ig.user_id}/media", params={"fields": "id,permalink,timestamp,media_product_type,is_shared_to_feed",
+                         "limit": 4, "access_token": ig.token}, timeout=60).json()
+        for m in r.get("data", []):
+            print(f"recent {version}: {m.get('timestamp')} {m.get('permalink')} product={m.get('media_product_type')} shared_to_feed={m.get('is_shared_to_feed')}")
+            for f in ("trial_params", "is_trial", "is_trial_reel", "trial_reel_status", "graduation_strategy"):
+                j = requests.get(f"{base}/{version}/{m['id']}", params={"fields": f, "access_token": ig.token}, timeout=60).json()
+                print(f"    field {f}: {str(j.get('error', {}).get('message') if 'error' in j else j)[:150]}")
+        if "error" in r:
+            print(f"recent {version}: error {str(r['error'].get('message'))[:150]}")
     print("Read: an ERROR naming trial_params or graduation_strategy means Instagram reads the setting there; "
           "'accepted' with a wrong value means it is ignored there.")
 
