@@ -4,9 +4,8 @@ name: fetch
 # (a spare account's cookies.txt). A refusal stops it at once and the list waits for the laptop run, as before.
 # What it gets goes into Drive from-laptop/, is sorted, and the trailer, study and music pick-ups start at once.
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "35 17 * * *"     # 23:05 IST, before the nightly list is written (23:40)
+  workflow_dispatch:      # 23:05 IST, started on time by the metronome ("TICK fetch", runs/renew/tasks.json). No GitHub timer:
+                          # it ran 5-7 hours late, and a second run a night would count one failed night twice (30 Nov)
 
 permissions:
   contents: read
