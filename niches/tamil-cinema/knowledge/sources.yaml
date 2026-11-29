@@ -92,9 +92,10 @@ scouts:              # fast pages the news watch reads at every pass, through In
   # The watch also studies them (Drive status/scouts.json): what they post, which official accounts they name, how many minutes
   # after the official upload they post (AGENT.md 10.3). A page with "try" and no confirmed account: the watch tries each name
   # once a day until Instagram knows one, keeps the one that works (status/scouts.json "found") and says so in the brief.
-  - { account: chennaiist, tier: 1, posts: 12, note: "Chennai city page; quick with trailers, teasers and release news (Harish, 14 Nov 2026)" }
-  - { name: "Karanta", try: [karanta, karanta.in, karanta_official, karantaa, karanta.tamil], tier: 2, posts: 12, note: "fast film page to study (Harish, 29 Nov 2026); exact Instagram name not confirmed yet" }
-  - { name: "Update Machi", try: [updatemachi, update_machi, updatemachi_, update.machi, updatemachiofficial], tier: 2, posts: 12, note: "fast film page to study (Harish, 29 Nov 2026); exact Instagram name not confirmed yet" }
+  # Harish, 29 Nov: Update Machi only for now; the others are kept, paused (paused: false brings one back).
+  - { account: update.machi, name: "Update Machi", tier: 2, posts: 12, note: "fast film page (Harish, 29 Nov 2026); also posts personal things: only its film posts count; its likes tell what people want" }
+  - { account: chennaiist, tier: 1, posts: 12, paused: true, note: "Chennai city page; mostly city news, late on film stories (study 29 Nov); paused 29 Nov" }
+  - { name: "Karanta", try: [karanta, karanta.in, karanta_official, karantaa, karanta.tamil], tier: 2, posts: 12, paused: true, note: "name not found on Instagram (29 Nov); paused" }
 audience_signal:     # never proof, only trend signal
   - { name: "r/kollywood", url: "https://www.reddit.com/r/kollywood/", tier: 3 }
 
@@ -158,6 +159,14 @@ watch:
     people: { points: 1, words: [wedding, married, engaged, birthday, blessed with, welcomes baby, milestone, years in cinema, honoured, honorary doctorate, padma] }
     rules: { points: 2, words: [producers council, producers' council, fefsi, strike, ticket price, theatre owners, censor, cbfc, certificate, court, stay on release, ban, piracy] }
   gossip_words: [divorce, affair, dating, link-up, leaked video, troll, slams, spat, feud]   # off-screen is never gossip: these stories are left out
+  # Heat (Harish, 29 Nov): what people are already liking. Each fast-page and official Instagram post is read with its likes
+  # and comments, each official YouTube upload with its views; heat = how fast it gathers them against that page's own
+  # usual (1.0 = usual, 2.0 = twice as fast). The radar ranks news by importance and heat; the brief lists the hottest first.
+  heat:
+    comment_weight: 3       # a comment counts as 3 likes
+    hot: 2.0                # a fast-page film post this hot, and important (a trailer, release, box office, a big name), wakes the Breaking run
+    hot_min_likes: 500      # ...with at least this many likes
+    rank_weight: 3          # rank points added per 1.0 of heat above usual (at most 3.0 counted)
 
 # Official Instagram accounts the Engine reads for trailers, teasers and glimpses (engine/trailers.py).
 # Public posts of business accounts, read through Instagram's own API. Names that turn out wrong are reported by the

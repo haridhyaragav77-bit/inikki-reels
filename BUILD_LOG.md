@@ -1,5 +1,17 @@
 # Build log (plain words, newest first)
 
+## 29 Nov 2026, evening — Heat, followers first for news, no repeats, no length rejections, YouTube fetch (Harish)
+| Piece | Where | In one line |
+| --- | --- | --- |
+| Update Machi only | `sources.yaml` `scouts` (@update.machi; Chennaiist, Karanta paused) | Only its film posts count |
+| Heat | `engine/firsts.py` `velocity`, `heat_batch`; `watch.py` (likes, comments, views; rank + heat; HOT wake; `liked_by_kind`); `sources.yaml` `watch.heat` | News ranked by importance and how fast people like it; hot posts wake the Breaking run |
+| One news list | `brief.news_lines`, `runs/plan.md`, `runs/refresh.md`, updates card | Top 8 with tags replaces three sections (fewer tokens); updates and industry news picked from the top |
+| Followers first for news | `config/engine.yaml` `post.trial_reels` (`enabled`, series), `post.trial_of`, `tests/test_quality.py` | Trial Reels had never been on (YAML read `on:` as a yes/no word); now breakdowns and Watch This Next only |
+| No repeats | `engine/history.py`, plan check, `post.repeat` in the filler, brief line, bank on the page | Vikram Vedha: reference reel 13 Nov, posted again 28 Nov; nothing checked breakdown films |
+| No length rejections | series cards `length_free`, plan check, `render.py`, `post.long_enough` | Only the breakdowns' length rule goes |
+| YouTube fetch | `tools/clip_helper.py` (titles of any length), `engine/autofetch.py` (reasons kept, flagged sign-in = refusal), GUIDE | 0 of 8 for 5 nights: a matching bug, and YouTube blocking the saved sign-in (Harish: new cookies from a private window) |
+| Tokens | `config/engine.yaml` `brief.max_tokens`, `status/brief.json`, Usage tab | Brief size shown; the Breaking routine must start a fresh session (it is bound to a 13 Nov long chat) |
+
 ## 29 Nov 2026 — Priority 3: news speed; Priority 4: visual guardrails (Harish)
 Study: `lab/results/2026-11-29-news-speed.md`. The Train trailer was on Saregama Tamil's channel at 17:03 on 27 Nov; the watch
 (then only with the posts) saw it at 21:31 and never woke the Breaking run. Chennaiist: 266 posts in 15 days, few film news,

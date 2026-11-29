@@ -395,7 +395,8 @@ function digestCard() {
     return `<div class="dg"><span class="k">${esc(k || "")}</span>${more ? `<details><summary>${esc(a)}</summary><div class="sub">${esc(more)}</div></details>` : `<span>${esc(a)}</span>`}</div>`; }).join("")}</div>`;
 }
 /* News: what the radar, the first sources (official uploads) and the fast pages see now, and how fresh it is. */
-const newsTag = x => (x.first ? ` · official upload: ${esc(x.first)}` : "") + (x.industry ? ` · off-screen: ${esc(x.industry)}` : "");
+const newsTag = x => (x.first ? ` · official upload: ${esc(x.first)}` : "") + (x.industry ? ` · off-screen: ${esc(x.industry)}` : "")
+  + (x.heat ? ` · ${x.heat >= 2 ? "🔥 " : ""}liked ${esc(x.heat)}× faster than usual${x.likes ? " (" + num(x.likes) + " likes)" : ""}` : "");
 const ago = iso => { const t = Date.parse(String(iso || "").replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) IST$/, "$1T$2:00+05:30")); return isNaN(t) ? "" : span(Date.now() - t) + " ago"; };
 function newsCard() {
   const rd = P.radar || [], sc = P.scouts; if (!rd.length && !sc) return "";
@@ -430,6 +431,7 @@ function mwCard(j) {
 function vManual() {
   const js = MW(), sent = ((P.manual || {}).jobs || []).filter(j => askedFor("mw:" + j.id).length);
   let h = banners() + `<div><h2>Manual work</h2><div class="sub">The cloud downloads the trailers, competitor shorts and trending songs by itself every night at 11:05 PM. A laptop run appears here only as a rare fallback: when the cloud has failed 3 nights in a row and something is still waiting. You get a notice ${esc((P.manual || {}).warn_days ?? 2)} days before it turns urgent. Nothing stops while you wait: the Engine uses its fallback.</div></div>`;
+  const fx = P.fetch; if (fx && fx.at) h += `<div class="banner${fx.got ? "" : " bad"}">Cloud fetch, ${esc(fx.at)}: ${num(fx.got || 0)} of ${num(fx.tried || 0)} fetched.${fx.got ? "" : " " + esc(/refused|isn.t available|expired/i.test((fx.note || "") + (fx.last_error || "")) ? "YouTube is blocking the saved sign-in: export new cookies from a private window (Guide → Manual work) and replace the GitHub secret YOUTUBE_COOKIES." : (fx.last_error || fx.note || ""))}</div>`;
   h += `<details class="blk"${js.length ? "" : " open"}><summary><span class="t">How to do the laptop run</span><span class="peek">Set up once, then double-click every 15 to 20 days</span></summary><div class="blkbody">
     <h3>Set up once (about 10 minutes)</h3>
     <ol class="plain" style="color:var(--fg)">
@@ -458,8 +460,8 @@ function fillsCard() {
   let h = "";
   if (f.length) h += `<div class="card"><h3>Slots with no plan: what posts there</h3><div class="sub">No reel was planned for these times. At each time the Engine posts the reel shown: a reserve first, else a bank reel.</div><div class="list">` +
     f.map(x => `<div class="row"><div><b>${esc(x.time)}</b> · ${x.id ? `${x.from === "bank" ? "Bank" : x.from === "fresh" ? "Made today, missed its time" : "Reserve"} · ${esc(x.series || "")} · “${esc(x.hook || x.id)}”` : "Nothing to post: no reserve and the bank is empty"}</div><div class="acts">${watch(x.video)}</div></div>`).join("") + `</div></div>`;
-  if (bk.length) h += `<div class="card"><h3>Bank reels ready (${bk.length})</h3><div class="sub">Finished reels kept for empty or failed slots, used from the top.</div><div class="list">` +
-    bk.map((x, i) => `<div class="row"><div>${i + 1}. ${esc(x.series || "")} · “${esc(x.hook || x.id)}”</div><div class="acts">${watch(x.video)}</div></div>`).join("") + `</div></div>`;
+  if (bk.length) h += `<div class="card"><h3>Bank reels ready (${bk.length})</h3><div class="sub">Finished reels kept for empty or failed slots, used from the top. Never a film already posted${P.done_films != null ? ` (${num(P.done_films)} breakdown films done so far)` : ""}.</div><div class="list">` +
+    bk.map((x, i) => `<div class="row"><div>${i + 1}. ${esc(x.series || "")} · “${esc(x.hook || x.id)}”${x.repeat ? ` <span class="pill skipped">film already posted: not used</span>` : ""}</div><div class="acts">${watch(x.video)}</div></div>`).join("") + `</div></div>`;
   return h;
 }
 function vToday() {
@@ -661,6 +663,7 @@ function vUsage() {
       <div class="sub">Runs each day: ${(c.runs || []).map(x => esc(x.name) + " " + esc(x.at)).join(" · ") || "—"} (India time).</div>
       ${(c.quiet || []).length ? `<div>Keep Claude free around <b>${c.quiet.map(esc).join("</b> and <b>")}</b>: a heavy chat just before a run can use up the limit the run needs.</div>` : ""}
       <div class="sub">${esc(c.note || "")}</div>
+      ${c.brief ? `<div>The ${esc(c.brief.run || "")} brief, which each run reads first: about <b>${num(c.brief.tokens)}</b> tokens (budget ${num(c.brief.budget)}). The news watch every 20 minutes, the heat ranking and the repeat check are code: 0 tokens.</div>` : ""}
       <div class="sub">${esc(c.line || "Not measured yet. In a Workshop session say: measure thinking cost.")}</div>
       <div class="sub">This page uses 0 tokens: it reads one small file from your Drive and writes one small note per button.</div></div>`;
   return h;
@@ -677,13 +680,14 @@ function vInsights() {
   if ((I.slots || []).length > 1) h += `<div class="tablewrap"><table>${head("Posted around")}${I.slots.map(row).join("")}</table></div>`;
   const sc = P.scouts, rd = P.radar || [];
   if (sc || rd.length) h += `<div class="grid">${rd.length ? `<div class="card"><h3>News radar now</h3>${rd.map(x => `<div class="sub"><span class="dot ${x.fired ? "green" : ""}"></span>${esc(x.title)} · ${num(x.sources)} source${x.sources === 1 ? "" : "s"}${x.fired ? " · sent to the Breaking run" : ""}${newsTag(x)}</div>`).join("")}</div>` : ""}
-    ${sc ? `<div class="card"><h3>Fast pages study</h3><div class="sub">Since ${esc(sc.since || "")}. Which pages are early, and which official accounts they name.</div>${sc.pages.map(x => `<div><b>@${esc(x.page)}</b> · ${num(x.film_posts)} film posts of ${num(x.posts)} · first with a story ${num(x.first)} times${x.lead_min != null ? ` · middle lead ${num(x.lead_min)} min` : ""}${x.after_official_min != null ? ` · posts a drop ${num(x.after_official_min)} min after the official upload (${num(x.drops)} drops)` : ""}<div class="sub">${(x.names || []).map(a => "@" + esc(a[0]) + " (" + a[1] + ")").join(" · ") || "No accounts named yet."}</div></div>`).join("")}${(sc.missing || []).length ? `<div class="sub">Instagram name not found yet: ${sc.missing.map(esc).join(" · ")}. Tell the Control Room chat the exact name.</div>` : ""}${(sc.learned || []).length ? `<div class="sub">Learned accounts (the trailer search looks there first): ${sc.learned.map(esc).join(" · ")}</div>` : ""}</div>` : ""}</div>`;
+    ${sc ? `<div class="card"><h3>Fast pages study</h3><div class="sub">Since ${esc(sc.since || "")}. Which pages are early, and which official accounts they name.</div>${sc.pages.map(x => `<div><b>@${esc(x.page)}</b> · ${num(x.film_posts)} film posts of ${num(x.posts)} · first with a story ${num(x.first)} times${x.lead_min != null ? ` · middle lead ${num(x.lead_min)} min` : ""}${x.after_official_min != null ? ` · posts a drop ${num(x.after_official_min)} min after the official upload (${num(x.drops)} drops)` : ""}${(x.liked || []).length ? `<div class="sub">What people like most (last 14 days): ${x.liked.map(l => esc(l[0]) + " " + esc(l[1]) + "×").join(" · ")}</div>` : ""}<div class="sub">${(x.names || []).map(a => "@" + esc(a[0]) + " (" + a[1] + ")").join(" · ") || "No accounts named yet."}</div></div>`).join("")}${(sc.missing || []).length ? `<div class="sub">Instagram name not found yet: ${sc.missing.map(esc).join(" · ")}. Tell the Control Room chat the exact name.</div>` : ""}${(sc.learned || []).length ? `<div class="sub">Learned accounts (the trailer search looks there first): ${sc.learned.map(esc).join(" · ")}</div>` : ""}</div>` : ""}</div>`;
   return b + h + n.slice(b.length);
 }
 function vSetup() {
   const base = (P.volume || {}).base, acts = P.actions || [];
   let h = banners() + `<div><h2>Setup</h2><div class="sub">Changes count from the next plan. Brand, niche and safety rules are changed in the Workshop.</div></div><div class="grid">
     <div class="card"><div class="sub">Phase</div><div class="big">${esc(P.phase || "—")}</div><div class="inline"><button type="button" data-act="phase" data-id="${P.phase === "live" ? "rehearsal" : "live"}">${P.phase === "live" ? "Back to rehearsal" : "Go live"}</button></div><div class="sub">Rehearsal makes every reel and posts nothing.</div></div>
+    <div class="card"><div class="sub">Trial Reels (non-followers first)</div><div style="font-weight:700">${esc(Array.isArray(P.trial_series) ? P.trial_series.map(s => ser(s).name || s).join(", ") : P.trial_series || "—")}</div><div class="sub">Every other series goes to your followers first: movie updates, breaking news and reviews (Harish, 29 Nov).</div></div>
     <div class="card"><div class="sub">Lineup</div><div style="font-weight:700">${esc(P.lineup || "—")}</div><div class="sub">Approval: ${esc(P.approval || "—")}. Use Hold posts to approve each reel yourself.</div></div></div>`;
   h = h.replace('<div class="grid">', vDayPlan() + '<div class="grid">');
   const sws = FW().switches || [], swHtml = x => { const cur = x.value, opts = x.type === "bool" ? [true, false] : x.options || [], name = o => x.type === "bool" ? (o ? "On" : "Off") : x.key.endsWith("elevenlabs_voice") ? voiceName(o).split(" · ")[0] : nice(o, x.key);

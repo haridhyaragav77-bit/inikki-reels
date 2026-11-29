@@ -25,7 +25,8 @@ from . import laptop, status
 
 CFG = {"max_files": 25, "max_minutes": 40, "fallback_after": 3, **(ENGINE.get("autofetch") or {})}
 REFUSED = ("sign in to confirm", "not a bot", "http error 429", "too many requests", "login required",
-           "this video is unavailable in your country", "use --cookies")
+           "this video is unavailable in your country", "use --cookies",
+           "this content isn’t available", "this content isn't available")    # 29 Nov: YouTube's answer to a signed-in account it has flagged
 
 
 def helper():
@@ -163,8 +164,9 @@ def main():
         if res.get("signed_in") and "expired" in str(res.get("note")):
             status.alert(drive, "YouTube sign-in for the cloud fetch has expired",
                          "Tonight YouTube refused the cloud even with the saved sign-in, so trailers, shorts and songs wait for the laptop run.",
-                         "Nothing else stops.", "Export the spare account's cookies again and replace the GitHub secret YOUTUBE_COOKIES "
-                         "(GUIDE.md, laptop run section).", level="info")
+                         "Nothing else stops.", "Export the spare account's cookies again, from a private window that you then close (YouTube "
+                         "rotates the cookies of an open browser), and replace the GitHub secret YOUTUBE_COOKIES. If YouTube says \"This content "
+                         "isn't available\" for every video, make a new spare account (GUIDE.md, laptop run section).", level="warn")
         if res.get("got"):
             from .manual import start_after
             print("pick-up:", start_after("laptop"))

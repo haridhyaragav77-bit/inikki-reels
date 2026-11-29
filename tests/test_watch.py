@@ -120,7 +120,33 @@ def main():
     check("an account with almost no posts is not taken for the page", found["Update Machi"]["thin"] == ["updatemachi"])
     check("a found page is read from then on", [x["account"] for x in watch.scout_list({"scouts": [{"name": "Update Machi", "try": ["x"]}]}, found)] == ["update_machi"])
 
-    # 9. The first-source title reader.
+    # 9. Heat (Harish, 29 Nov): what people already like. A fast-page film post liked far faster than the page's usual, with a
+    #    big name or a breaking word, wakes the Breaking run (it still verifies); a cold one stays on the radar.
+    from engine import firsts as F
+    batch = [{"_v": v} for v in (10, 12, 11, 9, 60)]
+    F.heat_batch(batch)
+    check("heat is against the page's own usual", batch[-1]["heat"] > 4 and 0.8 < batch[1]["heat"] < 1.3)
+    fired.clear()
+    d = FakeDrive()
+    hotp = {"title": "Jana Nayagan release date out", "text": "Jana Nayagan release date out! Thalapathy Vijay #JanaNayagan", "link": "https://www.instagram.com/update.machi/",
+            "at": ago(25), "publisher": "@update.machi", "feed": "@update.machi", "feed_tier": 2, "scout": "update.machi", "post_id": "u1",
+            "mentions": [], "likes": 4200, "comments": 300, "heat": 3.4}
+    watch.scout_items = lambda s, report, **k: [hotp]
+    radar = watch.run(d)
+    st = radar["stories"][0]
+    check("a hot, important post wakes the Breaking run, marked HOT", len(fired) == 1 and "HOT" in fired[0] and st.get("fired_by") == "hot")
+    check("heat raises the story's rank", st.get("heat") == 3.4 and st["rank"] > st["score"])
+    fired.clear()
+    d = FakeDrive()
+    watch.scout_items = lambda s, report, **k: [{**hotp, "post_id": "u2", "heat": 0.9, "likes": 200}]
+    watch.run(d)
+    check("a cold post does not wake it", not fired)
+    pg = {"liked": [["a", "2026-11-28", "box office", 2.4, 900], ["b", "2026-11-28", "box office", 2.0, 800],
+                    ["c", "2026-11-28", "trailer", 1.1, 300], ["d", "2026-11-29", "trailer", 1.3, 400], ["e", "2026-11-29", "ott", 0.5, 90]]}
+    lk = watch.liked_by_kind(pg, today="2026-11-29")
+    check("what people like is worked out by kind, hottest first", lk[0][0] == "box office" and [k for k, _, _ in lk] == ["box office", "trailer"])
+
+    # 10. The first-source title reader.
     check("a film is read from an official title", firsts.film_of("Train - Official Trailer | Vijay Sethupathi") == "Train"
           and firsts.film_of("Kombendhi - Video Song | Scene | Suriya") == "Scene" and firsts.kind_of("Makkal Kaavalan - Release Date Announcement") == "release date")
     check("a channel that posts other languages counts only Tamil", not firsts.tamil_ok("Hanuman Ansh | Telugu Trailer", "Hanuman Ansh", {"lang": "tamil"}, set())

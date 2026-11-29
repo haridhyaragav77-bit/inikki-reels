@@ -107,7 +107,8 @@ def _post_cfg():
 
 
 def trial_of(r):
-    """Trial Reels (Harish, 26 Nov): every reel goes to non-followers first (config post.trial_reels). A plan can still
+    """Trial Reels (Harish, 26 Nov; 29 Nov: breakdowns and Watch This Next only, news goes to followers first): non-followers
+    first (config post.trial_reels). A plan can still
     say trial: false. Instagram's own test then shares it with followers only if non-followers liked it (SS_PERFORMANCE)."""
     if r.get("trial") is False:
         return None
@@ -115,7 +116,8 @@ def trial_of(r):
         return r["trial"]
     tc = _post_cfg().get("trial_reels") or {}
     ser = tc.get("series", "all")
-    if tc.get("on") and (ser == "all" or r.get("series") in (ser or [])):
+    on = tc.get("enabled", tc.get("on", tc.get(True)))       # YAML reads a bare `on:` key as True (29 Nov: it was never on)
+    if on and (ser == "all" or r.get("series") in (ser or [])):
         return tc.get("graduation") or "SS_PERFORMANCE"
     return None
 
@@ -348,11 +350,22 @@ def long_enough(x):
     try:
         from .render import series_for
         card = series_for(x)
+        if card.get("length_free"):
+            return True                                  # Harish, 29 Nov: breakdowns are never held back for their length
         st = card.get("strict_length")
         floor = float(st.get("floor_s") or 0) if isinstance(st, dict) else 0
         return not (floor and x.get("seconds") and float(x["seconds"]) < floor)
     except Exception:
         return True
+
+
+def repeat(x):
+    """A bank breakdown whose film was already posted under another id is never used (Harish, 29 Nov: no repeats)."""
+    try:
+        from . import history
+        return history.posted_film_of_bank(x["reel_id"]) is not None
+    except Exception:
+        return False
 
 
 def pick_filler(day, bank, t, skip=(), series=None, now=None, for_id=None):
@@ -378,7 +391,7 @@ def pick_filler(day, bank, t, skip=(), series=None, now=None, for_id=None):
         next((x for x in reserves if x.get("series") == series or not series), None)     # slot's series unknown: any reserve (made today)
     if mine:
         return "reserve", mine
-    b = next((x for x in bank.reels("ready") if x.get("drive_reel") and x["reel_id"] not in skip and long_enough(x)), None)
+    b = next((x for x in bank.reels("ready") if x.get("drive_reel") and x["reel_id"] not in skip and long_enough(x) and not repeat(x)), None)
     if b:
         return "bank", b
     return ("reserve", reserves[0]) if reserves else (None, None)
