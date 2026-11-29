@@ -7,7 +7,7 @@ on:
       job:
         description: "Which job"
         type: choice
-        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, trial-post]
+        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, trial-post, trial-post-link]
         default: brief-plan
       reel:
         description: "trial-post only: the Drive file id of a made reel to post once as a test Trial Reel"
@@ -103,6 +103,10 @@ jobs:
         if: env.JOB == 'trial-post' && inputs.reel != ''
         env: { REEL: "${{ inputs.reel }}" }
         run: python -m engine.trialcheck --post "$REEL"
+      - name: One test Trial Reel sent as a link (by hand only)
+        if: env.JOB == 'trial-post-link' && inputs.reel != ''
+        env: { REEL: "${{ inputs.reel }}" }
+        run: python -m engine.trialcheck --post-url "$REEL"
       - name: YouTube sign-in check (uploads nothing)
         if: env.JOB == 'youtube-check'
         run: python -m engine.youtube --check
@@ -110,7 +114,7 @@ jobs:
         if: env.JOB == 'watch-test'
         run: python -m engine.watch --test
       - name: Save the text results (brief, Control Room copy, metrics, packed plans)
-        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'trial-post' && env.JOB != 'done'
+        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'trial-post' && env.JOB != 'trial-post-link' && env.JOB != 'done'
         run: |
           git add -A data plans niches/*/series
           git diff --cached --quiet && exit 0
