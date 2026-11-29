@@ -31,6 +31,8 @@ const log = (...a) => console.log(`[${plan.id}]`, ...a);
 // 0. fonts and stills on disk (any cloud machine can render any plan)
 if (!fs.existsSync(path.join(ROOT, 'engine/.cache/fonts/fonts.local.css'))) execFileSync('python3', [path.join(ROOT, 'engine/tools/fetch_fonts.py')], { stdio: 'inherit' });
 execFileSync('python3', [path.join(ROOT, 'engine/render/assets.py'), planPath], { stdio: 'inherit' });
+// faces in each still (engine/faces.py, via assets.py): every crop keeps them in frame (Harish, 29 Nov)
+try { const fc = JSON.parse(fs.readFileSync(path.join(work, 'faces.json'), 'utf8')); for (const [k, f] of Object.entries(fc)) if (plan.assets && plan.assets[k]) plan.assets[k].faces = f; } catch (e) { /* no faces file: drawn as before */ }
 
 // 1. audio + timeline
 if (!flag('--skip-audio') || !fs.existsSync(path.join(work, 'timeline.json'))) {

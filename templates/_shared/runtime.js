@@ -103,7 +103,7 @@ export async function createEnv(canvas, plan, timeline) {
   await Promise.all(FONT_LOADS.map(([f, s]) => document.fonts.load(f, s).catch(() => null)));
   const env = { canvas, ctx, plan, tl: timeline, W, H, warnings: [], img: {}, seed: hash(plan.id), fps: timeline.fps || 30 };
   for (const [k, a] of Object.entries(plan.assets || {})) {
-    try { const im = await loadImage('/' + a.src); env.img[k] = prepare(im, a.crop); }
+    try { const im = await loadImage('/' + a.src); env.img[k] = prepare(im, a.crop); if (a.faces && a.faces.length) env.img[k].faces = a.faces; }
     catch (e) { env.warnings.push(`image missing: ${k} (${a.src})`); env.img[k] = makeCanvas(16, 9); }
   }
   env.grain = makeGrain(env.seed); env.dot = makeSoftDot();
@@ -165,10 +165,24 @@ export function cover(ctx, img, x, y, w, h, o = {}) {
   const iw = img.width, ih = img.height, s = Math.max(w / iw, h / ih) * (o.zoom || 1);
   const dw = iw * s, dh = ih * s, fx = o.fx ?? .5, fy = o.fy ?? .5;
   let dx = x + w / 2 - fx * dw + (o.px || 0) * w, dy = y + h / 2 - fy * dh + (o.py || 0) * h;
+  if (img.faces && o.faces !== false) [dx, dy] = keepFaces(img.faces, dx, dy, dw, dh, x, y, w, h);
   dx = Math.min(x, Math.max(x + w - dw, dx)); dy = Math.min(y, Math.max(y + h - dh, dy));
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   ctx.drawImage(img, dx, dy, dw, dh);
   ctx.restore();
+}
+// Face-safe crop (Harish, 29 Nov): move the picture the least needed so the main faces (engine/faces.py: [x, y, w, h, score]
+// as parts of the picture) sit inside the window with a small margin. If they cannot all fit, the biggest face is centred.
+function keepFaces(faces, dx, dy, dw, dh, x, y, w, h) {
+  const fit = (b0, b1, at, size, d) => { const m = size * .05;
+    if (b1 - b0 > size - 2 * m) return d + (at + size / 2) - (b0 + b1) / 2;
+    if (b0 < at + m) return d + (at + m - b0);
+    if (b1 > at + size - m) return d - (b1 - (at + size - m));
+    return d; };
+  const bx = fs => [Math.min(...fs.map(f => f[0])), Math.min(...fs.map(f => f[1])), Math.max(...fs.map(f => f[0] + f[2])), Math.max(...fs.map(f => f[1] + f[3]))];
+  let [u0, v0, u1, v1] = bx(faces);
+  if ((u1 - u0) * dw > w * .9 || (v1 - v0) * dh > h * .9) [u0, v0, u1, v1] = bx([faces[0]]);
+  return [fit(dx + u0 * dw, dx + u1 * dw, x, w, dx), fit(dy + v0 * dh, dy + v1 * dh, y, h, dy)];
 }
 export function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 

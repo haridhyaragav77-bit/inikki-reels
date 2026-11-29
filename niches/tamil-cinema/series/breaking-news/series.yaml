@@ -19,6 +19,7 @@ meme_use: never
 success_metric: reach
 rules:
   - "Only real, confirmed, time-sensitive news."
+  - "Speed (Harish, 29 Nov): a trailer, teaser, first look or release date on the official channel or account is posted within the hour. The official upload is its own proof: name it in lead.first_source {by, link}."
   - "Respect mode overrides: deaths and tragedies are handled as tributes, never as 'breaking'."
   - "Always scout the official poster and stills first: release-date news nearly always comes with them. The poster leads."
   - "No visuals at all: lead with the biggest name (director, music director or star) and their picture, e.g. NEW MANI RATNAM FILM."
@@ -26,7 +27,7 @@ captions: none
 music: stinger            # hits on frame 1 with the headline
 motion_presets: [live_dot, headline_slam, fact_blocks, ticker, glitch_cut, still_reframe]
 worth_it_extra:
-  - "Is it confirmed by 2 trusted sources?"
+  - "Is it confirmed by 2 trusted sources, or is it the official upload itself (lead.first_source: {by, link}, AGENT.md 10.2)?"
   - "Would a fan want to know this today, not tomorrow?"
 reference:   # approved 13 Nov 2026; replaces the earlier reference reels
   plan: plans/reference/breaking-inji-vellam-date.json

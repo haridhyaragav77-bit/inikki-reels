@@ -510,8 +510,13 @@ def build(drive, run, date):
             sc = safe_json(drive, "status", "scouts.json", {})
             for name, pg in (sc.get("pages") or {}).items():
                 top = sorted((pg.get("mentions") or {}).items(), key=lambda kv: -kv[1])[:6]
+                aft = sorted(pg.get("after_official_min") or [])
                 L.append(f"- Fast page @{name} since {sc.get('since')}: {pg.get('film_posts')} film posts of {pg.get('posts')}; first with the story {pg.get('first')} times; "
-                         f"kinds {pg.get('kinds')}; accounts it names most: {', '.join(f'{a} ({n})' for a, n in top) or 'none yet'}.")
+                         + (f"posts a drop a median {aft[len(aft) // 2]} min after the official upload ({len(aft)} drops); " if aft else "")
+                         + f"kinds {pg.get('kinds')}; accounts it names most: {', '.join(f'{a} ({n})' for a, n in top) or 'none yet'}.")
+            for name, f in (sc.get("found") or {}).items():
+                if not f.get("account"):
+                    L.append(f"- Fast page {name}: its Instagram name is not found yet (tried {f.get('tried')}); ask Harish for the exact name.")
             if sc.get("learned"):
                 L.append(f"- Accounts learned from the fast pages (the trailer search looks there first; add the good ones to sources.yaml): {', '.join(sc['learned'])}")
         except Exception as e:
@@ -603,8 +608,19 @@ def build(drive, run, date):
         L += ["", "## Early numbers (2 hours after posting)"] + [f"- {v['reel_id']}: {v.get('views')} views, share {pct(v['rates'].get('share_rate'))}, skip {pct(v['rates'].get('skip_rate'))}"
                                                                   for v in list(checks["reels"].values())[-6:]]
     top = sorted(radar.get("stories", []), key=lambda s: -s.get("rank", 0))[:5]
-    L += ["", "## Trends from the news watch (top 5, no AI; verify before use)"]
-    L += [f"- [{s.get('rank')}] {s['title'][:110]} · {len(s.get('publishers', {}))} publishers ({s.get('trusted', 0)} trusted)" for s in top] or ["- No feed stories yet."]
+    L += ["", "## Trends from the news watch (top 5, no AI; verify before use; FIRST SOURCE = the official upload itself, its own proof)"]
+    L += [f"- [{s.get('rank')}] {s['title'][:110]} · {len(s.get('publishers', {}))} publishers ({s.get('trusted', 0)} trusted)"
+          + (f" · FIRST SOURCE: {s.get('official_by')} at {str(s.get('official_at', ''))[11:16]} {s.get('official_link') or ''}" if s.get("official") else "")
+          for s in top] or ["- No feed stories yet."]
+    firsts = [s for s in radar.get("stories", []) if s.get("official") and s not in top][:5]
+    if firsts:
+        L += ["", "## Official drops (first sources: the studio's or label's own upload; AGENT.md 10.2)"]
+        L += [f"- {str(s.get('official_at', ''))[5:16].replace('T', ' ')} {s.get('official_by')}: {s.get('kind')} of {s.get('film') or '?'} · "
+              f"{s.get('official_link') or ''}" + (" · woke the Breaking run" if s.get("fired_at") else "") for s in firsts]
+    ind = sorted((s for s in radar.get("stories", []) if s.get("industry")), key=lambda s: -s.get("rank", 0))[:5]
+    if ind and run in ("plan", "refresh", "weekly"):
+        L += ["", "## Off-screen industry news (deals, money, projects, people, rules; never gossip or politics; 2 sources before a reel, AGENT.md 10.2)"]
+        L += [f"- [{s.get('industry')}] {s['title'][:110]} · {len(s.get('publishers', {}))} publishers ({s.get('trusted', 0)} trusted)" for s in ind]
     L += ["", "## Changes in force (newest first)"] + ([f"- {c}" for c in changes(5)] or ["- none"])
     if feedback:
         L += ["", "## New feedback from Harish"] + [f"- {f.get('reel_id') or f.get('series') or 'page'}: " + " · ".join(x for x in (f"rated {f['rating']}/5" if f.get("rating") else "", ", ".join(f.get("reasons") or []),
