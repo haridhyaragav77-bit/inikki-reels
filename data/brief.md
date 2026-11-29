@@ -1,10 +1,14 @@
-# Brief · plan run · 2026-11-29 (written 2026-11-29 05:12 IST)
+# Brief · refresh run · 2026-11-29 (written 2026-11-29 16:12 IST)
 
 Switch: **run** · Phase: **live** · Respect mode: **off** · Approval: autopilot
 Control Room settings copied to data/control/: switch.json, overrides.yaml, feedback.jsonl, commands.jsonl
 
 ## To do
-1. Plan 6 reel(s) for 2026-11-29 at the slots below, plus 2 reserve(s) ("reserve": true). Save each to plans/2026-11-29/<reel_id>.json and check it with: python -m engine.plancheck <file>.
+1. Breaking check: the top stories are below.
+2. Fresh evening updates (Harish, 19 Nov): rewrite the movie-updates plans for 18:00 in plans/2026-11-29/ with news from today (since the morning run): new films, new numbers, new announcements, checked in 2 sources, variety rule. Keep a morning plan only if it is still the day's strongest story. Same file name per slot, so Make renders the new one.
+3. Breakdown bank: 2 of 4 ready. Add 1 breakdown plan to plans/bank/.
+4. Feedback: nothing new.
+5. Write the daily digest (6 lines, each one fact in 12 words at most, AGENT.md 16.4) to data/out/digest.md.
 
 ## Harish's standing rules (set in the Control Room; follow them in every plan, AGENT.md 8.4)
 - every series: When posting always use "#" captions as #fyp #trending #viral #explorepage #reels (2026-11-13)
@@ -40,17 +44,18 @@ Too late, skipped (do not plan them): Minnum Oar Iravu (Quick), Mouna Mozhigal (
 
 ## What the channels we study teach (AGENT.md 10.3)
 Breakdowns lead with one specific detail or a true story (AGENT.md 5.7). Patterns, in our words: lab/study/patterns.md. Their best recent shorts: data/study/channels.md. Never copy their wording or order; check any story in 2 trusted sources and credit the original interview.
+Digest 'Needs you' line: 1 short(s) to study, command in Drive requests/study_to_get.md (same laptop helper).
 
 ## Films the updates covered in the last 3 days (pick other films unless there is real new news; lead.film, lead.new_event)
-- dec-4-friday · delivery-boy · hello-kadhal · jailer-2 · makkal-kaavalan · minnum-oar-iravu · moonwalk · moonwalk-yogi-babu · mouna-mozhigal · om-100cr · om-second-weekend · om-week-one · raawadi · scene · suriya-three-200cr · train · vijay-sethupathi-emmys
+- avengers-doomsday · dec-4-friday · delivery-boy · hello-kadhal · jailer-2 · makkal-kaavalan · minnum-oar-iravu · moonwalk · moonwalk-yogi-babu · mouna-mozhigal · om · om-100cr · om-second-weekend · om-week-one · raawadi · scene · suriya-three-200cr · train · vijay-sethupathi-emmys
 Today: at least 3 different films, and one update from outside the top films (smaller film, OTT drop, another-language or Hollywood release in Tamil Nadu, industry story). Use the news watch's lower-ranked stories too.
 
 ## Breakdown designs used lately (the next breakdown names another kit in "design" and a different build; AGENT.md 5.8)
+- 2026-11-29-breakdown-matrix-will-smith-no: kit blueprint · scene → timeline → scene
+- 2026-11-29-breakdown-leo-comic-book-roots: kit forest · chain → scene → source
 - 2026-11-28-breakdown-vikram-vedha-vetal-tale: kit royal · scene → source → versus
 - 2026-11-28-breakdown-shawshank-flop-to-favourite: kit paper · scene → chain → timeline
-- 2026-11-28-breakdown-memento-road-trip: kit noir · scene → scene → chain → timeline
-- 2026-11-27-breakdown-top-gun-maverick-real-jets: kit neon · chain → scene → detail → scene
-- Cooling now (refused in the next breakdown): versus (used in 2026-11-28-breakdown-vikram-vedha-vetal-tale)
+- Cooling now (refused in the next breakdown): timeline (used in 2026-11-29-breakdown-matrix-will-smith-no)
 - Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.
 
 ## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)
@@ -131,16 +136,31 @@ For an older look, open a film's grid (Google Drive) and pick the shot whose pic
 - Jail Mates: 4 stills, grid: clip-library/sheets/Jail Mates - youtube.jpg
 - Manikanda: 34 stills, grid: clip-library/sheets/Manikanda - youtube.jpg
 - Train: 3 stills, grid: clip-library/sheets/Train - stills.jpg
+- Arasan: 2 stills, grid: clip-library/sheets/Arasan - stills.jpg
+- Dharman: 1 stills, grid: clip-library/sheets/Dharman - stills.jpg
 Older-look visual: {type: image, still: {film: <film>, n: <number on the grid>}, ai: false, label: <2-word tag>}. Pick the still that shows what the line says; skip stills that are mostly text.
 
 ## Trailers to get (Harish runs the laptop helper; the command is in Drive requests/trailers_to_get.md)
 Waiting: Moonwalk, Train, Arasan, Dharman. Plans for these wait until they arrive.
 Researcher: for each, find the official YouTube trailer (studio or music label channel) and add a line 'Film = link' to data/notes/trailer_links.md, so the command has the exact video.
+Digest 'Needs you' line: 4 trailer(s) to get, command in Drive requests/trailers_to_get.md.
 
 ## Trailers expected (announced dates)
 - Hello Kadhal: To Drop Today (Hello Kadhal Trailer Release Time: Arya, Nikhila Vimal & Vaishnavi Chaitanya's F)
 - Train: Date (Train Trailer: Vijay Sethupathi, Mysskin Cast and December 4 Release Date)
 Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-review (Quick Review) on release days, trusted-review 1-4 days after a release. Turned off by Harish: artwork-quote.
+
+## Today's reels
+| slot | reel | series | state | note |
+| --- | --- | --- | --- | --- |
+| 08:30 | 2026-11-29-update-avengers-doomsday-34cr-presales | movie-updates | posted |  |
+| 11:00 | 2026-11-29-update-jailer-2-prime-record | movie-updates | posted |  |
+| 12:30 | 2026-11-29-update-scene-last-weekend-netflix | movie-updates | posted |  |
+| 18:00 | 2026-11-29-update-om-day-10 | movie-updates | ready |  |
+| 20:00 | 2026-11-29-breakdown-leo-comic-book-roots | film-breakdown | failed | Could not be made: <HttpError 404 when requesting https://ww |
+| 21:30 | 2026-11-29-breakdown-matrix-will-smith-no | film-breakdown | failed | Could not be made: <HttpError 404 when requesting https://ww |
+| - | 2026-11-29-update-makkal-kaavalan-friday | movie-updates | ready |  |
+| - | 2026-11-29-update-train-five-days | movie-updates | ready |  |
 
 ## Yesterday's numbers (per reach; colour against the series median)
 | reel | series | views | skip | watch | share | follow |
@@ -152,12 +172,20 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 | 2026-11-28-breakdown-vikram-vedha-vetal-tale | film-breakdown | 146 | 80.0% red | 8.5% red | 0.0% red | - grey |
 | 2026-11-28-breakdown-shawshank-flop-to-favourite | film-breakdown | 19 | 53.3% green | 27.2% green | 0.0% red | - grey |
 
+## Early numbers (2 hours after posting)
+- 2026-11-28-update-scene-beats-gbu: 160 views, share 0.0%, skip 49.6%
+- 2026-11-28-breakdown-vikram-vedha-vetal-tale: 145 views, share 0.0%, skip 79.1%
+- 2026-11-28-breakdown-shawshank-flop-to-favourite: 21 views, share 0.0%, skip 52.9%
+- 2026-11-29-update-avengers-doomsday-34cr-presales: 5 views, share 0.0%, skip 80.0%
+- 2026-11-29-update-jailer-2-prime-record: 224 views, share 0.0%, skip 73.1%
+- 2026-11-29-update-scene-last-weekend-netflix: 31 views, share 0.0%, skip 51.9%
+
 ## Trends from the news watch (top 5, no AI; verify before use)
-- [14.0] OM box office collection Day 2: Dhanush-Mammootty film sees 14.9% drop, earns Rs 60 crore · 34 publishers (9 trusted)
-- [11.2] OM Box Office Collection Day 5: Dhanush, Mammootty And Sai Pallavi's Film Crosses Rs 100 Crore Worldwide · 7 publishers (4 trusted)
+- [14.0] OM box office collection Day 2: Dhanush-Mammootty film sees 14.9% drop, earns Rs 60 crore · 35 publishers (10 trusted)
+- [11.2] 'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer · 16 publishers (2 trusted)
 - [10.0] How Suriya turned his biggest box office failures into a Rs 600 crore comeback · 32 publishers (8 trusted)
-- [10.0] Dhanush, Mammootty film OM sees 61% drop, grosses over Rs 64 crore in India · 8 publishers (2 trusted)
 - [10.0] Train trailer: Vijay Sethupathi and Mysskin reunite for an action thriller, watch · 5 publishers (2 trusted)
+- [7.0] 'Moonwalk' trailer: Prabhudeva's Babootty finds himself in a comic mess; AR Rahman's acting debut as an a · 2 publishers (2 trusted)
 
 ## Changes in force (newest first)
 - #17 · 19 Nov 2026 · series (film-breakdown) · stock graphics reused across reels, scripts that let viewers drift → illustrated graphics drawn for the film's idea (at most
@@ -167,15 +195,15 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - #13 · 14 Nov 2026 · rule (all series) · hooks and titles were timeless → every brief opens with Today (day, hour, season, festivals, title angles); Watch This Next must u
 
 ## Open alerts
+- 2026-11-29 14:11 IST: 2 reel(s) held for 2026-11-29
+- 2026-11-29 05:54 IST: 2 reel(s) held for 2026-11-29
+- 2026-11-29 05:44 IST: A note from the thinking run
 - 2026-11-28 16:42 IST: A note from the thinking run
 - 2026-11-28 06:10 IST: YouTube sign-in for the cloud fetch has expired
-- 2026-11-28 06:10 IST: Cloud downloads failed 3 nights in a row
-- 2026-11-28 05:46 IST: A note from the thinking run
-- 2026-11-28 05:12 IST: Quick Review skipped: Mouna Mozhigal
 
 ## Money and limits
 - Images ₹26 of ₹500 this month
-- Runner minutes: 9452 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
+- Runner minutes: 10591 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
 - Storage: 7.84 GB of 15 GB
 
 Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>
