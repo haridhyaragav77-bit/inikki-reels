@@ -39,7 +39,7 @@ jobs:
       - name: Check which feeds and pages answer
         if: inputs.test
         run: python -m engine.watch --test
-      - name: News watch (the master switch is read inside: asleep, nothing is fired)
+      - name: News watch (the master switch is read inside; asleep means nothing is fired)
         if: ${{ !inputs.test }}
         run: python -m engine.watch
       - name: Status (always)

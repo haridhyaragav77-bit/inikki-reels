@@ -314,8 +314,14 @@ def sync_music(drive, keys=None):
             continue
         out = os.path.join(MUSIC_CACHE, key + ".mp3")
         if not os.path.exists(out):
-            drive.download(idx[key]["drive_id"], out)
-            got.append(key)
+            try:
+                drive.download(idx[key]["drive_id"], out)
+                got.append(key)
+            except Exception as e:                 # fail soft: one missing track is named, the other tracks still come
+                if os.path.exists(out):
+                    os.remove(out)
+                print(f"music: '{key}' could not be fetched from Drive ({str(e)[:80]}); fix its id in engine/music_index.json")
+                missing.append(key)
     return got, missing
 
 

@@ -16,6 +16,7 @@ post, so a name now needs 3+ recent posts); the watch tries likely names daily; 
 | ₹ only for money | `templates/bulletin/template.js`, `plancheck.check_money`, series card | Bars and ladder honour `unit`; plan check refuses ₹ on dates/counts and a money unit on a non-money fact; unit required from 30 Nov (caught the 22 Nov Pongal ladder: ₹1 CR, ₹2 CR, ₹3 CR for a count of films) |
 | Cover on every reel, fix-it loop | `engine/visual.py`, `engine/render.py`, `engine/make.py`, `config/engine.yaml` `visual` | Cover moment checked (blank, dark, blurred, face), best title moment if not; ₹ fixed before the plan check; a lost face re-centred and the reel made once more with the same voice; notes list "Fixed by itself" |
 | Tests | `tests/test_watch.py` (extended), `tests/test_visual.py` (new) | |
+| Found on the way: music | `engine/music_index.json`, `drive.sync_music` | All 16 library tracks still pointed at the old Google account's files (deleted): today's 20:00 and 21:30 breakdowns failed ("File not found"). New ids from the music folder; a missing track is now named, not a crash of the whole step |
 
 ## 26 Nov 2026, evening — Updates built as on 20-21 Nov (Harish)
 Skill `plan-reel` now spells out the 20-21 Nov update build (title, 2-3 moving fact screens, end; 6-9 hits), used by
