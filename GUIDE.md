@@ -69,6 +69,12 @@ Open the page's **Insights** tab any day: it says which series earn their slot, 
 
 ## 5. Everyday controls
 
+### News speed and picture checks (since 29 Nov)
+- **News within minutes.** The Engine now reads the studios' and music labels' own YouTube channels (34 of them) and their Instagram accounts every 20 minutes from 5 AM to midnight. A new trailer, teaser, first look or release date of a Tamil film with a big name, or one on the release calendar, wakes the Breaking run at once: the official upload is its own proof. Up to 3 a day. Before, the watch ran only with the posts, so the Train trailer (out at 5:03 PM on 27 Nov) was seen at 9:31 PM and missed.
+- **Off-screen industry news** (deals, OTT rights, salaries, a star's next film, milestones, council and ticket rules) is now its own list in the brief and on the page. Never gossip, never politics.
+- **Fast pages:** Chennaiist, Karanta and Update Machi. If Karanta or Update Machi shows "name not found" under Insights → Fast pages study, tell the Control Room chat their exact Instagram name.
+- **Picture checks on every reel:** the cover is checked (not blank, dark or blurred, the face in view); every crop keeps faces inside the frame; ₹ appears only on money, never on a date or a count. What the Engine fixed by itself is listed in the reel's notes under "Fixed by itself"; anything worth a look under "Worth a look". The full study: `lab/results/2026-11-29-news-speed.md`.
+
 ### Manual work: the laptop run, now only a rare fallback (since 25 Nov)
 **Cloud first (since 25 Nov).** Every night at 11:05 PM the cloud tries the whole list itself with yt-dlp (the same
 downloader the laptop uses): trailers, older film trailers, the shorts to study and the trending songs. Whatever it gets

@@ -107,14 +107,17 @@ def main():
 
     # 8. A fast page with candidate names: the one Instagram knows is kept.
     def fake_page(ig, acct, **k):
+        if acct == "updatemachi":
+            return {"data": [{"caption": "hello"}]}               # a real account, but not a page that posts every day
         if acct != "update_machi":
             raise Exception("Invalid user id")
-        return {"data": []}
+        return {"data": [{"caption": f"Post {n} trailer"} for n in range(6)]}
     real_page, trailers.page = trailers.page, fake_page
     found, rep = {}, {}
     watch.resolve_scouts({"scouts": [{"name": "Update Machi", "try": ["updatemachi", "update_machi", "updatemachi_"]}]}, None, found, rep, "2026-11-29")
     trailers.page = real_page
     check("the fast page's real name is found and kept", found["Update Machi"]["account"] == "update_machi" and "found as @update_machi" in str(rep))
+    check("an account with almost no posts is not taken for the page", found["Update Machi"]["thin"] == ["updatemachi"])
     check("a found page is read from then on", [x["account"] for x in watch.scout_list({"scouts": [{"name": "Update Machi", "try": ["x"]}]}, found)] == ["update_machi"])
 
     # 9. The first-source title reader.
