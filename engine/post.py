@@ -146,7 +146,7 @@ def create(ig, local, r):
 
 def prep_key(r):
     """What an early upload was made from. Any change to the reel (made again, new words, new cover) changes the key."""
-    parts = [r.get("drive_reel"), r.get("made_at"), r.get("caption") or "", thumb_ms(r), trial_of(r), "trial-v25"]   # 30 Nov: older uploads were not real trials
+    parts = [r.get("drive_reel"), r.get("made_at"), r.get("caption") or "", thumb_ms(r), trial_of(r), "trial-v25-nofeed"]   # 30 Nov: older uploads were not real trials
     return hashlib.sha1(json.dumps(parts, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
 
