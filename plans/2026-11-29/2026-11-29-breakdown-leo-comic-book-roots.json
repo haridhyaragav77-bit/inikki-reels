@@ -1,0 +1,444 @@
+{
+ "id": "2026-11-29-breakdown-leo-comic-book-roots",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "forest",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (Leo's story started as a 1997 American comic, then Cronenberg's 2005 film), told as the source map, the café scene and what Lokesh added: about 55 s.",
+ "lead": {
+  "topic": "Leo: the American comic book behind Vijay's café story",
+  "angle": "true_story",
+  "insight": "A History of Violence was a 1997 graphic novel by John Wagner and Vince Locke. David Cronenberg made it a film in 2005 with Viggo Mortensen. Lokesh Kanagaraj has said Leo is his tribute to Cronenberg. Both stories: a quiet small-town café or diner owner kills armed robbers to save people, becomes famous, and gangsters arrive saying he is someone from their past. Lokesh changed the town's reaction (Parthi is first questioned by police, Tom is cheered) and added his own pieces, such as the hyena fight.",
+  "why_now": "Sunday night family watch; Leo not covered in the last 21 days. A 'did you know' fact people send to the Leo fan friend (Harish's idea: study what gets breakdowns sent).",
+  "technique": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leo_(2023_Indian_film) (inspired by A History of Violence; plot; release 2023)",
+   "https://www.aol.com/entertainment/leo-bloody-sweet-director-lokesh-061014792.html (Variety: Lokesh, 'It is my tribute to David Cronenberg')",
+   "https://filmcompanion.in/features/tamil-features/how-similar-is-leo-to-a-history-of-violence-thalapathy-vijay-lokesh-kanagaraj-trisha-david-cronenberg (how similar; town cheers Tom, Parthi is questioned)",
+   "https://en.wikipedia.org/wiki/A_History_of_Violence (1997 graphic novel by John Wagner and Vince Locke; Cronenberg film 2005)"
+  ],
+  "inspired_by": "own idea (facts from Wikipedia, Variety, Film Companion; checked 29 Nov by web search)",
+  "point": "Leo's story began as a 1997 American comic book that Cronenberg filmed in 2005; Lokesh made Leo openly as his tribute.",
+  "spoilers": "Light: only the first act (the café attack and the gangsters' arrival), which the trailer shows. No ending, no twist."
+ },
+ "worth_it": {
+  "learn": "Where Leo's story came from: a comic book, then a Hollywood film.",
+  "stop": "Vijay's Leo started as an American comic book.",
+  "why_now": "Sunday night at home: a fact to send the Leo fan.",
+  "send_to": "The friend who has watched Leo three times.",
+  "best_angle": "Yes: a true origin with names and years, and Lokesh says it himself."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lone_wolf",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "moody"
+   },
+   {
+    "track": "the_story",
+    "from": 0.0,
+    "screen": 2,
+    "mood": "build"
+   },
+   {
+    "track": "climax_theme",
+    "from": 0.0,
+    "screen": 3,
+    "mood": "release"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/leo/Po3jStA673E_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "Po3jStA673E",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/leo/Po3jStA673E_maxres1.jpg",
+   "fetch": {
+    "youtube": "Po3jStA673E",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/leo/Po3jStA673E_maxres2.jpg",
+   "fetch": {
+    "youtube": "Po3jStA673E",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/leo/Po3jStA673E_maxres3.jpg",
+   "fetch": {
+    "youtube": "Po3jStA673E",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "film": "LEO",
+   "type": "IT STARTED AS A COMIC BOOK",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "விஜய் நடிச்ச லியோ படத்தோட கதை, முதல்ல ஒரு அமெரிக்க காமிக் புத்தகமா தான் வந்துச்சு. எப்படி தமிழுக்கு வந்துச்சுன்னு பார்ப்போம்.",
+   "voice_tg": "Vijay nadicha Leo padathoda kadhai, mudhalla oru American comic puthagamaa thaan vandhuchu. Eppadi Tamil-ukku vandhuchunnu paarppom.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "kind": "chain",
+   "in": "push",
+   "src": [
+    3,
+    1
+   ],
+   "voice": "1997-ல, ஜான் வாக்னர், வின்ஸ் லாக் ரெண்டு பேரும் ஒரு கிராஃபிக் நாவல் எழுதினாங்க. பேரு, எ ஹிஸ்டரி ஆஃப் வயலன்ஸ். 2005-ல, டைரக்டர் டேவிட் க்ரோனன்பர்க் அத படமா எடுத்தார். அந்த படம் தான், லோகேஷ் கனகராஜ லியோ எழுத வச்சுது.",
+   "voice_tg": "1997-la, John Wagner, Vince Locke rendu perum oru graphic novel ezhudhinaanga. Peru, A History of Violence. 2005-la, director David Cronenberg adha padamaa eduthaar. Andha padam thaan, Lokesh Kanagaraj-a Leo ezhudha vachuchu.",
+   "heading": "FROM PAGE TO PARTHI",
+   "steps": [
+    {
+     "label": "1997 · GRAPHIC NOVEL",
+     "cue": {
+      "word": "நாவல்"
+     }
+    },
+    {
+     "label": "2005 · CRONENBERG FILM",
+     "cue": {
+      "word": "க்ரோனன்பர்க்"
+     }
+    },
+    {
+     "label": "2023 · LEO",
+     "cue": {
+      "word": "லியோ"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "word": "லியோ"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    0,
+    2
+   ],
+   "voice": "ரெண்டு கதையிலயும் ஒரே ஆரம்பம். சின்ன ஊர்ல, ஒரு அமைதியான கடைக்காரர். ஆயுதத்தோட கொள்ளைக்காரங்க உள்ள வர்றாங்க. அவர் தனியா அவங்கள அடிச்சு, எல்லாரையும் காப்பாத்துறார். செய்தியில அவர் முகம் வருது. அப்புறம், கேங்ஸ்டர்கள் தேடி வர்றாங்க.",
+   "voice_tg": "Rendu kadhaiyilayum ore aarambam. Chinna oorla, oru amaidhiyaana kadaikkaarar. Aayudhathoda kollaikkaaranga ulla varraanga. Avar thaniyaa avangala adichu, ellaaraiyum kaappaathuraar. Seidhiyila avar mugam varudhu. Appuram, gangster-gal thedi varraanga.",
+   "heading": "SAME FIRST ACT",
+   "ground": "floor",
+   "props": [
+    {
+     "id": "cafe",
+     "icon": "house",
+     "x": 0.28,
+     "y": 0.62,
+     "size": 1.5,
+     "cue": {
+      "word": "கடைக்காரர்."
+     },
+     "label": "THE CAFÉ",
+     "label_at": "above"
+    },
+    {
+     "id": "owner",
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.74,
+     "size": 0.6,
+     "color": "accent",
+     "cue": {
+      "word": "அமைதியான"
+     },
+     "label": "PARTHI / TOM",
+     "label_at": "below"
+    },
+    {
+     "id": "robbers",
+     "icon": "gun",
+     "count": 2,
+     "gap": 0.1,
+     "x": 0.72,
+     "y": 0.72,
+     "size": 0.6,
+     "color": "red",
+     "cue": {
+      "word": "கொள்ளைக்காரங்க"
+     },
+     "enter": "slide",
+     "path": [
+      [
+       0.72,
+       0.72
+      ],
+      [
+       0.45,
+       0.72
+      ]
+     ],
+     "move": 0.8,
+     "move_cue": {
+      "word": "உள்ள"
+     },
+     "acts": [
+      {
+       "do": "fall",
+       "cue": {
+        "word": "அடிச்சு,"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tv",
+     "icon": "screen",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.8,
+     "color": "white",
+     "cue": {
+      "word": "செய்தியில"
+     },
+     "label": "ON THE NEWS",
+     "label_at": "below"
+    },
+    {
+     "id": "gang",
+     "icon": "car",
+     "x": 0.95,
+     "y": 0.75,
+     "size": 0.9,
+     "color": "second",
+     "cue": {
+      "word": "கேங்ஸ்டர்கள்"
+     },
+     "path": [
+      [
+       0.95,
+       0.75
+      ],
+      [
+       0.6,
+       0.75
+      ]
+     ],
+     "move": 1.0,
+     "move_cue": {
+      "word": "தேடி"
+     },
+     "label": "THEY ARRIVE",
+     "label_at": "above"
+    }
+   ],
+   "links": [
+    {
+     "from": "tv",
+     "to": "gang",
+     "cue": {
+      "word": "தேடி"
+     },
+     "style": "string"
+    }
+   ],
+   "slam_text": "A QUIET MAN. A LOUD PAST?",
+   "slam_cue": {
+    "word": "வர்றாங்க."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "அடிச்சு,"
+     },
+     "type": "impact"
+    },
+    {
+     "at": {
+      "word": "தேடி"
+     },
+     "type": "whoosh"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "source",
+   "in": "whip",
+   "src": [
+    2,
+    0
+   ],
+   "voice": "ஆனா லோகேஷ் கதைய அப்படியே எடுக்கல. அமெரிக்க படத்துல, ஊர் மக்கள் ஹீரோவ கொண்டாடுறாங்க. லியோல, பார்த்திபன போலீஸ் முதல்ல விசாரிக்குது. கழுதைப்புலி சண்டையும், லோகேஷோட சொந்த சேர்க்கை.",
+   "voice_tg": "Aanaa Lokesh kadhaiya appadiye edukkala. American padathula, oor makkal hero-va kondaaduraanga. Leo-la, Parthiban-a police mudhalla visaarikkudhu. Kazhudhaippuli sandaiyum, Lokesh-oda sondha serkkai.",
+   "heading": "WHAT LOKESH CHANGED",
+   "left": {
+    "title": "A HISTORY OF VIOLENCE",
+    "beats": [
+     {
+      "label": "TOWN CHEERS",
+      "cue": {
+       "word": "கொண்டாடுறாங்க."
+      }
+     },
+     {
+      "label": "NO HYENA",
+      "cue": {
+       "word": "அமெரிக்க"
+      }
+     }
+    ]
+   },
+   "right": {
+    "title": "LEO",
+    "beats": [
+     {
+      "label": "POLICE QUESTION HIM",
+      "cue": {
+       "word": "விசாரிக்குது."
+      }
+     },
+     {
+      "label": "THE HYENA FIGHT",
+      "cue": {
+       "word": "கழுதைப்புலி"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "from": 0,
+     "to": 0,
+     "cue": {
+      "word": "விசாரிக்குது."
+     }
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "cue": {
+      "word": "கழுதைப்புலி"
+     }
+    }
+   ],
+   "slam_text": "SAME ROOTS. NEW BRANCHES.",
+   "slam_cue": {
+    "word": "சேர்க்கை."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "கழுதைப்புலி"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s2",
+   "voice": "லோகேஷே சொல்லியிருக்கார், இது க்ரோனன்பர்க்குக்கு என் மரியாதைன்னு. இத தெரியாம லியோ பார்த்த நண்பனுக்கு அனுப்புங்க.",
+   "voice_tg": "Lokesh-e solliyirukkaar, idhu Cronenberg-ukku en mariyaadhainnu. Idha theriyaama Leo paartha nanbanukku anuppunga.",
+   "echo": "LEO · FROM A COMIC BOOK",
+   "question": [
+    {
+     "text": "DID YOU",
+     "size": 130
+    },
+    {
+     "text": "KNOW THIS?",
+     "size": 140,
+     "color": "#9FD86B"
+    }
+   ],
+   "sub": "லியோ ஃபேனுக்கு அனுப்புங்க",
+   "subFamily": "Noto Sans Tamil",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Leo's story began as A History of Violence, a 1997 American graphic novel by John Wagner and Vince Locke.",
+   "David Cronenberg filmed it in 2005, and Lokesh Kanagaraj calls Leo his tribute to Cronenberg.",
+   "Same café, same robbers, same gangsters at the door; Lokesh changed the rest.",
+   "Send this to the friend who has watched Leo three times."
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "LEO · IT STARTED AS A COMIC",
+  "slot": "20:00",
+  "first_comment": "Seen A History of Violence? Which one do you like more?"
+ },
+ "slot_reason": "Evening evergreen breakdown for Sunday family time at home; a Tamil star film for the 20:00 crowd.",
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 8,
+  "comment_trigger": 8,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 5,
+  "original": 7,
+  "total_100": 70
+ }
+}

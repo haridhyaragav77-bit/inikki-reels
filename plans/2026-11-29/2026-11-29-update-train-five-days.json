@@ -1,0 +1,222 @@
+{
+ "id": "2026-11-29-update-train-five-days",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 29 NOV 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train (Mysskin, Vijay Sethupathi) opens in 5 days, Friday 4 Dec, U/A; trailer out 27 Nov.",
+  "topic": "Train: 5 days to go",
+  "facts": [
+   "Train opens 4 Dec worldwide (Kalaippuli S Thanu; The Hollywood Reporter India)",
+   "Censor: U/A (NewKerala)",
+   "Trailer out 27 Nov on Saregama Tamil"
+  ],
+  "sources": [
+   "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release",
+   "https://www.newkerala.com/news/a/vijay-sethupathi-starrer-train-hit-screens-december-198.htm"
+  ],
+  "note": "Reserve: from the Releases calendar (rule 2). Train's date is confirmed by 2 sources."
+ },
+ "worth_it": {
+  "fan_opens_because": "Mysskin and Vijay Sethupathi: 5 days to go.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_oorum_blood",
+    "from": 94.2,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres2.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres1.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres3.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "TRAIN",
+     "size": 230,
+     "y": 1310
+    },
+    {
+     "text": "MYSSKIN × VJS",
+     "size": 90,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "IN THEATRES",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "THIS FRIDAY",
+    "THR INDIA · NEWKERALA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "DAYS TO GO",
+   "value": 5,
+   "unit": " DAYS",
+   "land": 1.6,
+   "tag": [
+    "CERTIFIED U/A",
+    "NEWKERALA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "TRAIN · 4 DEC",
+   "question": [
+    {
+     "text": "FIRST DAY",
+     "size": 150
+    },
+    {
+     "text": "FIRST SHOW?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "This Friday.",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Train, Mysskin with Vijay Sethupathi, opens this Friday, 4 Dec.",
+   "Certified U/A.",
+   "First day first show?"
+  ],
+  "cover": "TRAIN · 5 DAYS TO GO",
+  "slot": "reserve",
+  "first_comment": "Booking Train on day one?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Reserve update for any slot that fails.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 4,
+  "total_100": 59
+ },
+ "reserve": true
+}

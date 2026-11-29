@@ -1,0 +1,250 @@
+{
+ "id": "2026-11-29-update-jailer-2-prime-record",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 29 NOV 2026",
+ "lead": {
+  "film": "jailer-2",
+  "new_event": "Ormax: Jailer 2 is the most-watched non-Hindi film of 2026 on its opening streaming weekend, about 7.3 million viewers on Prime Video; Prime paid about ₹160 Cr, a Tamil record.",
+  "topic": "Jailer 2 on Prime: 7.3 million viewers, ₹160 Cr deal",
+  "facts": [
+   "Ormax StreamView: about 7.3 million viewers in India, 12-15 Nov, most for a non-Hindi film this year (Sacnilk)",
+   "Prime Video paid about ₹160 Cr for the rights, beating Thug Life's Tamil record (NewsBytes)",
+   "Worldwide box office about ₹835 Cr, the first Tamil film past ₹800 Cr (Sacnilk)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/news/jailer-2-makes-a-roaring-debut-on-prime-video-after-record-835-crore-at-the-worldwide-box-office",
+   "https://www.newsbytesapp.com/news/entertainment/prime-video-buys-jailer-2-rights-for-rs160cr-tamil-record/tldr",
+   "https://khaleejtimes.com/entertainment/jailer-2-ott-release-november-12-rajinikanth"
+  ],
+  "note": "Viewer count is Ormax's estimate; the rights price is reported, not official. Jailer 2's last update (26 Nov) was box office; this one is streaming."
+ },
+ "worth_it": {
+  "fan_opens_because": "Lazy Sunday at home: the biggest Tamil film is one tap away.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_raga_of_revenge",
+    "from": 87.8,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxres2.jpg",
+   "fetch": {
+    "youtube": "FW_PPcr1sPE",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxres1.jpg",
+   "fetch": {
+    "youtube": "FW_PPcr1sPE",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxres3.jpg",
+   "fetch": {
+    "youtube": "FW_PPcr1sPE",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "FW_PPcr1sPE",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "JAILER 2",
+     "size": 230,
+     "y": 1310
+    },
+    {
+     "text": "SUNDAY ON PRIME?",
+     "size": 90,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "VIEWERS, FIRST WEEKEND",
+   "value": 7.3,
+   "unit": " MILLION",
+   "land": 1.6,
+   "tag": [
+    "MOST FOR A NON-HINDI FILM",
+    "ORMAX · SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "PRIME PAID ABOUT",
+   "value": 160,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "A TAMIL RECORD",
+    "NEWSBYTES"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "number",
+   "in": "whip",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "WORLDWIDE GROSS",
+   "value": 835,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "FIRST TAMIL FILM PAST ₹800 CR",
+    "SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "JAILER 2 · 7.3 MILLION",
+   "question": [
+    {
+     "text": "THEATRE",
+     "size": 150
+    },
+    {
+     "text": "OR SOFA?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Lazy Sunday: family watch.",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Ormax: about 7.3 million people in India watched Jailer 2 on Prime Video in its opening weekend (12-15 Nov), the most for a non-Hindi film this year.",
+   "Prime reportedly paid about ₹160 Cr, a Tamil record.",
+   "Watched it again at home?"
+  ],
+  "cover": "JAILER 2 · 7.3 MILLION ON PRIME",
+  "slot": "11:00",
+  "first_comment": "Seen it twice? Theatre first or Prime first?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Late morning on a lazy family Sunday at home: a streaming record fits the hour. Lower-ranked story from the news watch (rule 1), as no new same-day story had 2 sources.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 5,
+  "total_100": 60
+ }
+}

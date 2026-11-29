@@ -1,0 +1,471 @@
+{
+ "id": "2026-11-29-breakdown-matrix-will-smith-no",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "blueprint",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (Will Smith said no to Neo for Wild Wild West), told as the pitch, the two paths and the two results: about 55 s.",
+ "lead": {
+  "topic": "The Matrix: Will Smith said no to Neo",
+  "angle": "true_story",
+  "insight": "The Wachowskis offered Neo to Will Smith. He did not understand the pitch and chose Wild Wild West (1999) instead. Keanu Reeves took Neo. The Matrix cost about $63M, made about $460M+ worldwide and won 4 Oscars. Wild Wild West cost about $170M, made about $222M and won the Razzie for Worst Picture. Smith later said he would probably have messed Neo up.",
+  "why_now": "Late Sunday night, before you sleep: a 'what if' story to send. The Matrix not covered in the last 21 days.",
+  "technique": "",
+  "sources": [
+   "https://www.thewrap.com/will-smith-turned-down-the-matrix-star-wild-wild-west/ (Smith's own video: did not see it in the pitch, chose Wild Wild West)",
+   "https://www.denofgeek.com/movies/will-smith-turned-down-neo-the-matrix-to-make-worst-movie-career (Matrix $63M budget, about $463M; Wild Wild West $170M, $222M)",
+   "https://en.wikipedia.org/wiki/The_Matrix (4 Academy Awards; box office)",
+   "https://en.wikipedia.org/wiki/Wild_Wild_West (Golden Raspberry for Worst Picture)",
+   "https://cinemablend.com/movies/will-smith-famously-passed-on-the-matrix-his-recent-explanation-makes-me-get-it-now (Smith: he would have ruined it; Keanu was right)"
+  ],
+  "inspired_by": "own idea (facts from TheWrap, Den of Geek, Wikipedia, CinemaBlend; checked 29 Nov by web search)",
+  "point": "Will Smith turned down Neo to make Wild Wild West; The Matrix won 4 Oscars, Wild Wild West won Worst Picture.",
+  "spoilers": "None: casting history only, nothing from the story."
+ },
+ "worth_it": {
+  "learn": "How one 'no' gave Keanu Reeves Neo.",
+  "stop": "Neo was offered to Will Smith first.",
+  "why_now": "Late-night 'what if' before sleep.",
+  "send_to": "The friend who says Will Smith never misses.",
+  "best_angle": "Yes: a real choice with clear numbers on both sides."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lone_wolf",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "moody"
+   },
+   {
+    "track": "the_story",
+    "from": 0.0,
+    "screen": 2,
+    "mood": "build"
+   },
+   {
+    "track": "climax_theme",
+    "from": 0.0,
+    "screen": 3,
+    "mood": "release"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/the-matrix/vKQi3bBA1y8_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "vKQi3bBA1y8",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/the-matrix/vKQi3bBA1y8_maxres1.jpg",
+   "fetch": {
+    "youtube": "vKQi3bBA1y8",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/the-matrix/vKQi3bBA1y8_maxres2.jpg",
+   "fetch": {
+    "youtube": "vKQi3bBA1y8",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/the-matrix/vKQi3bBA1y8_maxres3.jpg",
+   "fetch": {
+    "youtube": "vKQi3bBA1y8",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "film": "THE MATRIX",
+   "type": "NEO WAS NOT KEANU'S FIRST",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "மேட்ரிக்ஸ் படத்துல நியோவா முதல்ல கேட்டது, கியானு ரீவ்ஸ இல்ல. வில் ஸ்மித்த. அவர் வேண்டாம்னு சொல்லிட்டார்.",
+   "voice_tg": "Matrix padathula Neo-vaa mudhalla kettadhu, Keanu Reeves-a illa. Will Smith-a. Avar vendaamnu sollittaar.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    0
+   ],
+   "voice": "வச்சோவ்ஸ்கி சகோதரிகள், கதைய அவர்கிட்ட விளக்கினாங்க. நேரத்தையே நிறுத்தி, தோட்டாக்கள சுத்தி கேமரா சுழலும்னு சொன்னாங்க. வில் ஸ்மித்துக்கு ஒண்ணுமே புரியல. அதே நேரம், வைல்ட் வைல்ட் வெஸ்ட்னு இன்னொரு பெரிய படம் காத்திருந்துச்சு. அவர் அதையே தேர்ந்தெடுத்தார்.",
+   "voice_tg": "Wachowski sagodharigal, kadhaiya avarkitta vilakkinaanga. Nerathaiye niruthi, thottaakkala sutthi camera suzhalumnu sonnaanga. Will Smith-ukku onnume puriyala. Adhe neram, Wild Wild West-nu innoru periya padam kaathirundhuchu. Avar adhaiye thernthedutthaar.",
+   "heading": "THE PITCH HE DIDN'T GET",
+   "ground": "floor",
+   "props": [
+    {
+     "id": "will",
+     "icon": "person",
+     "x": 0.5,
+     "y": 0.74,
+     "size": 0.8,
+     "color": "white",
+     "cue": {
+      "word": "விளக்கினாங்க."
+     },
+     "label": "WILL SMITH",
+     "label_at": "below"
+    },
+    {
+     "id": "clock",
+     "icon": "clock",
+     "x": 0.25,
+     "y": 0.3,
+     "size": 0.8,
+     "color": "accent",
+     "cue": {
+      "word": "நேரத்தையே"
+     },
+     "acts": [
+      {
+       "do": "pulse",
+       "cue": {
+        "word": "நிறுத்தி,"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cam",
+     "icon": "camera",
+     "x": 0.25,
+     "y": 0.55,
+     "size": 0.7,
+     "color": "accent",
+     "cue": {
+      "word": "கேமரா"
+     },
+     "path": [
+      [
+       0.15,
+       0.55
+      ],
+      [
+       0.35,
+       0.45
+      ],
+      [
+       0.25,
+       0.65
+      ],
+      [
+       0.15,
+       0.55
+      ]
+     ],
+     "move": 1.2,
+     "move_cue": {
+      "word": "சுழலும்னு"
+     },
+     "loop": true
+    },
+    {
+     "id": "q",
+     "icon": "question",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.7,
+     "color": "red",
+     "cue": {
+      "word": "புரியல."
+     }
+    },
+    {
+     "id": "www",
+     "icon": "ticket",
+     "x": 0.78,
+     "y": 0.55,
+     "size": 1.0,
+     "color": "second",
+     "cue": {
+      "word": "வைல்ட்"
+     },
+     "label": "WILD WILD WEST",
+     "label_at": "below",
+     "acts": [
+      {
+       "do": "light",
+       "cue": {
+        "word": "தேர்ந்தெடுத்தார்."
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "will",
+     "to": "www",
+     "cue": {
+      "word": "தேர்ந்தெடுத்தார்."
+     },
+     "style": "arrow",
+     "label": "YES"
+    }
+   ],
+   "slam_text": "HE SAID NO TO NEO.",
+   "slam_cue": {
+    "word": "தேர்ந்தெடுத்தார்."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "புரியல."
+     },
+     "type": "impact"
+    },
+    {
+     "at": {
+      "word": "தேர்ந்தெடுத்தார்."
+     },
+     "type": "whoosh"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "timeline",
+   "in": "push",
+   "src": [
+    1,
+    2
+   ],
+   "voice": "நியோ ரோல், கியானு ரீவ்ஸுக்கு போச்சு. 1999-ல மேட்ரிக்ஸ் ரிலீஸ் ஆச்சு. செலவு, அறுபத்துமூணு மில்லியன் டாலர். வசூல், நானூத்தி அறுபது மில்லியனுக்கு மேல. நாலு ஆஸ்கார் விருதுகள் கிடைச்சுது.",
+   "voice_tg": "Neo role, Keanu Reeves-ukku pochu. 1999-la Matrix release aachu. Selavu, arubatthumoonu million dollar. Vasool, naanootthi arubadhu million-ukku mela. Naalu Oscar virudhugal kidaichudhu.",
+   "heading": "THE ROAD HE SKIPPED",
+   "sfx": [
+    {
+     "at": {
+      "word": "ஆஸ்கார்"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05,
+   "events": [
+    {
+     "label": "NEO",
+     "sub": "KEANU REEVES",
+     "cue": {
+      "word": "கியானு"
+     }
+    },
+    {
+     "label": "$63M",
+     "sub": "TO MAKE",
+     "cue": {
+      "word": "அறுபத்துமூணு"
+     }
+    },
+    {
+     "label": "$460M+",
+     "sub": "WORLDWIDE",
+     "cue": {
+      "word": "நானூத்தி"
+     }
+    },
+    {
+     "label": "4",
+     "sub": "OSCARS",
+     "cue": {
+      "word": "ஆஸ்கார்"
+     }
+    }
+   ],
+   "links": [
+    [
+     1,
+     2
+    ]
+   ],
+   "footer": "DEN OF GEEK · WIKIPEDIA"
+  },
+  {
+   "kind": "scene",
+   "in": "whip",
+   "src": [
+    1,
+    3
+   ],
+   "voice": "வைல்ட் வைல்ட் வெஸ்ட்டோட செலவு, நூத்தி எழுபது மில்லியன். வசூல், இருநூத்தி இருபத்திரெண்டு தான். அந்த வருஷத்தோட மோசமான படத்துக்கான ராஸி விருதும் அதுக்கே போச்சு.",
+   "voice_tg": "Wild Wild West-oda selavu, noothi ezhubadhu million. Vasool, irunoothi irubatthirendu thaan. Andha varushatthoda mosamaana padatthukkaana Razzie virudhum adhukke pochu.",
+   "heading": "THE ROAD HE TOOK",
+   "ground": "none",
+   "props": [
+    {
+     "id": "cost",
+     "icon": "bomb",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 1.0,
+     "color": "red",
+     "cue": {
+      "word": "செலவு,"
+     },
+     "label": "COST $170M",
+     "label_at": "below"
+    },
+    {
+     "id": "gross",
+     "icon": "ticket",
+     "x": 0.68,
+     "y": 0.6,
+     "size": 0.9,
+     "color": "white",
+     "cue": {
+      "word": "வசூல்,"
+     },
+     "label": "EARNED $222M",
+     "label_at": "below"
+    },
+    {
+     "id": "razzie",
+     "icon": "trophy",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 0.9,
+     "color": "second",
+     "cue": {
+      "word": "ராஸி"
+     },
+     "enter": "drop",
+     "label": "WORST PICTURE",
+     "label_at": "above",
+     "acts": [
+      {
+       "do": "shake",
+       "cue": {
+        "word": "போச்சு."
+       }
+      }
+     ]
+    }
+   ],
+   "counter": {
+    "from": 0,
+    "to": 170,
+    "unit": "M $",
+    "cue": {
+     "word": "எழுபது"
+    },
+    "d": 1.0,
+    "x": 0.5,
+    "y": 0.12
+   },
+   "slam_text": "RAZZIE: WORST PICTURE.",
+   "slam_cue": {
+    "word": "போச்சு."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "ராஸி"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s2",
+   "voice": "பின்னால வில் ஸ்மித்தே சொன்னார், நான் நடிச்சிருந்தா கெடுத்திருப்பேன், கியானு தான் சரியான தேர்வு. உங்களுக்கு எந்த நடிகர் வேண்டாம்னு சொன்ன படம் ஞாபகம் வருது?",
+   "voice_tg": "Pinnaala Will Smith-e sonnaar, naan nadichirundhaa keduthiruppen, Keanu thaan sariyaana thervu. Ungalukku endha nadigar vendaamnu sonna padam nyaabagam varudhu?",
+   "echo": "THE MATRIX · WILL SMITH SAID NO",
+   "question": [
+    {
+     "text": "WHICH STAR",
+     "size": 120
+    },
+    {
+     "text": "SAID NO?",
+     "size": 150,
+     "color": "#7FD6FF"
+    }
+   ],
+   "sub": "கமெண்ட்ல சொல்லுங்க",
+   "subFamily": "Noto Sans Tamil",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Neo was offered to Will Smith first. He did not get the pitch and chose Wild Wild West.",
+   "The Matrix: about $63M to make, $460M+ worldwide, 4 Oscars.",
+   "Wild Wild West: about $170M to make, $222M back, and the Razzie for Worst Picture.",
+   "Smith later said Keanu was the right choice. Which star's 'no' do you remember?"
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "MATRIX · WILL SMITH SAID NO",
+  "slot": "21:30",
+  "first_comment": "Name another film a star said no to. Best one gets pinned."
+ },
+ "slot_reason": "Late-night evergreen breakdown: a 'what if' story for before sleep on a rainy Sunday.",
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 8,
+  "comment_trigger": 9,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 5,
+  "original": 7,
+  "total_100": 71
+ }
+}
