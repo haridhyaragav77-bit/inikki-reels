@@ -12,6 +12,11 @@
       "prompt": "TICK post"
     },
     {
+      "name": "iNiKKi Clock · News watch (every 20 minutes, 05:00-23:40)",
+      "cron": "CRON_TZ=Asia/Kolkata 0,20,40 5-23 * * *",
+      "prompt": "TICK watch"
+    },
+    {
       "name": "iNiKKi Clock · Brief for the Plan run (05:12)",
       "cron": "CRON_TZ=Asia/Kolkata 12 5 * * *",
       "prompt": "TICK daily brief-plan"

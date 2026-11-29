@@ -128,7 +128,7 @@ def names_film(f, t):
     from difflib import SequenceMatcher
     toks, want = t.split(), f.replace(" ", "")
     for i in range(len(toks)):
-        for k in (1, 2, 3):
+        for k in range(1, len(f.split()) + 3):      # titles of any length (29 Nov: "Mad Max Fury Road" never matched with 3 words)
             if i + k > len(toks):
                 break
             got = "".join(toks[i:i + k])

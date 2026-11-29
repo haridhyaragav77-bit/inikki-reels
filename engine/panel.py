@@ -267,7 +267,9 @@ def usage(ctl, drive, money_card):
     except Exception:
         pass
     runs = ctl.settings.get("thinking_runs") or {}
+    br = _safe(lambda: drive.read_json("status", "brief.json"), {}) or {}
     claude = {"runs": [{"name": k, "at": str(t)} for k, t in runs.items()], "measured": (money_card.get("thinking") or {}).get("measured"),
+              "brief": {"run": br.get("run"), "tokens": br.get("tokens"), "budget": br.get("budget")} if br.get("tokens") else None,
               "line": (money_card.get("thinking") or {}).get("line"),
               "quiet": [f"{str(t)} ({k})" for k, t in runs.items() if k in ("plan", "refresh")],
               "note": "Claude has no way to set tokens aside for the agent. What protects the runs: each one starts in a clean chat, "
@@ -279,12 +281,21 @@ def scouts_card(drive):
     st = _safe(lambda: drive.read_json("status", "scouts.json"), {}) or {}
     out = []
     for name, pg in (st.get("pages") or {}).items():
-        leads = sorted(pg.get("lead_min") or [])
+        leads, aft = sorted(pg.get("lead_min") or []), sorted(pg.get("after_official_min") or [])
         out.append({"page": name, "posts": pg.get("posts"), "film_posts": pg.get("film_posts"), "first": pg.get("first"),
                     "lead_min": leads[len(leads) // 2] if leads else None, "kinds": pg.get("kinds"),
+                    "after_official_min": aft[len(aft) // 2] if aft else None, "drops": len(aft),
                     "names": sorted((pg.get("mentions") or {}).items(), key=lambda kv: -kv[1])[:6]})
     latest = sorted((x for pg in (st.get("pages") or {}).values() for x in pg.get("latest") or []), key=lambda x: x.get("at") or "", reverse=True)[:3]
-    return {"since": st.get("since"), "pages": out, "learned": st.get("learned") or [], "checked": st.get("updated"), "latest": latest} if out else None
+    missing = [n for n, f in (st.get("found") or {}).items() if not f.get("account")]
+    try:
+        from .watch import liked_by_kind
+        for o in out:
+            o["liked"] = [[k, round(h, 1), c] for k, h, c in liked_by_kind((st.get("pages") or {}).get(o["page"]) or {})[:5]]
+    except Exception:
+        pass
+    return {"since": st.get("since"), "pages": out, "learned": st.get("learned") or [], "checked": st.get("updated"), "latest": latest,
+            "missing": missing} if out or missing else None
 
 
 def numbers(ctl, drive):
@@ -412,15 +423,22 @@ def build(drive, ctl=None):
          "tomorrow": {"date": nxt, "slots": _safe(lambda: tomorrow(ctl, nxt), [])},
          "bank": {"ready": len(bank.reels("ready")),
                   "reels": [{"id": b["reel_id"], "series": b.get("series"), "hook": b.get("hook"),
+                             "repeat": _safe(lambda b=b: __import__("engine.post", fromlist=["repeat"]).repeat(b), False),
                              "video": f"https://drive.google.com/file/d/{b['drive_reel']}/view" if b.get("drive_reel") else None}
                             for b in bank.reels("ready")][:8]},
          "fills": _safe(lambda: __import__("engine.post", fromlist=["fill_preview"]).fill_preview(day, bank, ctl, now), []),
+         "done_films": _safe(lambda: len(__import__("engine.history", fromlist=["done"]).done(date)), None),
+         "trial_series": _safe(lambda: (((__import__("engine.settings", fromlist=["ENGINE"]).ENGINE.get("post") or {}).get("trial_reels") or {}).get("series")), None),
+         "fetch": _safe(lambda: {k: v for k, v in (drive.read_json("status", "autofetch.json") or {}).items()
+                                 if k in ("at", "tried", "got", "note", "last_error", "fails_in_a_row", "signed_in")}, None),
          "schedule": _safe(lambda: schedule(ctl, now), [])[:24],
          "numbers": nums, "series": _safe(lambda: series_cards(ctl, base, drive), []), "money": money_card,
          "usage": _safe(lambda: usage(ctl, drive, money_card), {}), "framework": _safe(lambda: framework_card(ctl), {}),
          "insights": _safe(lambda: __import__("engine.insights", fromlist=["build"]).build(drive.read_json("status", "metrics.json") or {}, now), {}),
          "calendar": _safe(lambda: __import__("engine.almanac", fromlist=["today"]).today(date, ctl.settings.get("slots") or []), {}) if ctl.on("calendar") else None,
-         "scouts": _safe(lambda: scouts_card(drive), None), "radar": [{"title": x.get("title"), "rank": x.get("rank"), "sources": len(x.get("publishers") or {}), "fired": bool(x.get("fired_at"))}
+         "scouts": _safe(lambda: scouts_card(drive), None), "radar": [{"title": x.get("title"), "rank": x.get("rank"), "sources": len(x.get("publishers") or {}), "fired": bool(x.get("fired_at")),
+                                                                       "first": f"{x.get('official_by')} {str(x.get('official_at') or '')[11:16]}" if x.get("official") else None,
+                                                                       "industry": x.get("industry"), "heat": x.get("heat"), "likes": x.get("likes")}
                                                                       for x in (radar or {}).get("stories", [])[:5]], "radar_checked": (radar or {}).get("updated"),
          "page_rules": [{"id": n.get("id"), "text": n["text"], "at": n.get("at")} for n in ctl.notes()],
          "alerts": [{k: a.get(k) for k in ("id", "at", "level", "title", "what_happened", "what_was_done", "what_you_do")}

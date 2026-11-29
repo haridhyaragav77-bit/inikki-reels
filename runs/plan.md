@@ -32,8 +32,9 @@ Branding Expert → Virality Advisor. Plan the lineup the brief asks for, with s
   rest of the lineup around them, and do not use their films or sources again today.
 - Every reel follows the standard (AGENT.md 5.10) and copies its series' reference plan (`plans/reference/`).
 - Breakdowns: one point in lead.point, facts line by line (src), one hero visual drawn for the film, best a scene (5.7, 5.8).
-  **About 50 seconds or more (Harish, 25 Nov):** about 660 to 1,150 Tamil letters of voice; the plan check works the
-  length out and refuses one under 48 s, so add a real detail, the why or the payoff until it passes. Recommendations: 5.12.
+  About 50 seconds is the aim (about 660 to 1,150 Tamil letters of voice); length is never a reason to refuse or hold a
+  breakdown (Harish, 29 Nov): write what the point needs. Never a film already broken down: the brief lists them and the plan
+  check refuses one (29 Nov). Recommendations: 5.12.
   Trailer breakdowns: 5.13.
 - **Fresh first (Harish, 25 Nov):** write a new reel for every slot today. A breakdown slot gets a breakdown written today,
   never a bank plan re-used and never a film posted in the last 21 days. The bank and reserves are back-ups only.
@@ -45,6 +46,9 @@ Branding Expert → Virality Advisor. Plan the lineup the brief asks for, with s
   date as a count-up (`number`), a comparison as `bars`; plain title cards only for the opening. Not less, not more (the build is in skill `plan-reel`).
 - For each film under "Trailers to get" in the brief, find its official YouTube trailer and add "Film = link" to
   `data/notes/trailer_links.md`.
+- **Updates are what people already like (Harish, 29 Nov).** Pick movie updates (and off-screen industry news, which goes
+  in the same slots) from the top of the brief's "News now": hot and important first. A story with no heat and no FIRST
+  SOURCE only when nothing hotter fits. Lean on the kinds in "What people like". Facts still need 2 sources (or the official upload).
 - **Fill the day (Harish, 24 Nov).** Plan every slot in the brief's table. Never stop at "no fresh news": for an update
   slot with no new story in 2 sources, use in this order (1) a lower-ranked story from the news watch, (2) an update built
   from the brief's "Releases and reviews" calendar (this week's releases, a moved date; the calendar is already checked),
