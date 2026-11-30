@@ -17,7 +17,10 @@ import subprocess
 import sys
 import time
 
-import numpy as np
+try:
+    import numpy as np          # the tagging needs it; the trending and library lists do not (the Guard's test job has no numpy)
+except ImportError:
+    np = None
 
 from .drive import Drive
 from .settings import ENGINE, OUT
