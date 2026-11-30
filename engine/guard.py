@@ -269,6 +269,27 @@ def w_jobs(prev):
     return True, "every job was started by you or by GitHub's clock", None
 
 
+def w_jobfiles(prev):
+    """Job files (.github/workflows) changed on main since the last look (30 Nov audit). The keys are released only to jobs
+    on main (GitHub environment 'engine'), so a change there is the one way left to reach them: you are told every time."""
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    j = _gh("/commits", sha="main", path=".github/workflows", since=since, per_page=30)
+    if j is None:
+        return True, "not checked (runs only on GitHub)", None
+    seen, new = set(prev.get("jobfiles_seen") or []), []
+    for c in j if isinstance(j, list) else []:
+        if c.get("sha") in seen:
+            continue
+        msg = ((c.get("commit") or {}).get("message") or "").splitlines()[0][:90]
+        new.append({"sha": c.get("sha"), "what": f"{c.get('sha', '')[:7]} {msg}"})
+    prev["jobfiles_seen"] = (list(seen) + [n["sha"] for n in new])[-100:]
+    if new:
+        return False, "; ".join(n["what"] for n in new[:4]), {
+            "level": "info", "title": "A job file changed on main",
+            "you_do": "If a Workshop session told you it changed a job, nothing. If not, ask a Workshop session to look at it (GUIDE.md 12)."}
+    return True, "no job file changed on main", None
+
+
 def w_posts(drive, prev):
     """Posts on the page that the Engine did not make (a sign the Instagram key is being used elsewhere)."""
     from .instagram import Instagram
@@ -332,7 +353,8 @@ def watch(drive):
             prev = drive.read_json("status", "security.json") or {}
         except Exception:
             pass
-    jobs = [("Security: keys in the repository", w_repo), ("Security: who started jobs", lambda: w_jobs(prev))]
+    jobs = [("Security: keys in the repository", w_repo), ("Security: who started jobs", lambda: w_jobs(prev)),
+            ("Security: job files changed on main", lambda: w_jobfiles(prev))]
     if drive:
         jobs += [("Security: Drive sharing", lambda: w_drive(drive)), ("Security: posts on the page", lambda: w_posts(drive, prev)),
                  ("Security: voice credits", lambda: w_voice(drive, prev))]
