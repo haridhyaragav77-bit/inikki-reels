@@ -1,0 +1,255 @@
+{
+ "id": "2026-11-30-breaking-friday-dec-4-three-films",
+ "series": "breaking-news",
+ "template": "flash",
+ "fps": 30,
+ "length_s": [
+  15,
+  25
+ ],
+ "badge": "THIS FRIDAY",
+ "when": "30 NOV",
+ "ticker": "FRIDAY 4 DEC · TRAIN · MAKKAL KAAVALAN · HELLO KADHAL · IN THEATRES",
+ "lead": {
+  "topic": "This Friday, 4 Dec, in theatres: Train, Makkal Kaavalan, Hello Kadhal",
+  "facts": [
+   "Train (Mysskin, Vijay Sethupathi), 4 Dec worldwide, U/A (The Hollywood Reporter India; NewKerala)",
+   "Makkal Kaavalan (Manikandan as a cop), 4 Dec (The Hollywood Reporter India; NewKerala)",
+   "Hello Kadhal (Arya, Nikhila Vimal), 4 Dec (AP7AM; NewKerala)"
+  ],
+  "sources": [
+   "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release",
+   "https://www.newkerala.com/news/a/vijay-sethupathi-starrer-train-hit-screens-december-198.htm",
+   "https://www.hollywoodreporterindia.com/features/insight/makkal-kaavalan-manikandans-cop-drama-set-to-release-this-december",
+   "https://www.newkerala.com/news/a/makkal-kaavalan-starring-manikandan-release-december-753.htm",
+   "https://www.ap7am.com/en/137639/aryas-romantic-entertainer-hello-kaadhal-to-hit-screens-on-december-4",
+   "https://www.newkerala.com/news/a/aryas-romantic-entertainer-hello-kaadhal-hit-screens-december-332.htm",
+   "https://www.newsbytesapp.com/news/entertainment/train-teaser-out-as-mysskin-returns-1st-collaboration-with-sethupathi/tldr"
+  ],
+  "note": "Takes the place of the 'releases tomorrow' reel: all four films the calendar lists for 1 Dec are tentative on one calendar each (web search 30 Nov found no makers' date; Mental Manadhil was 'early 2027' in September), so no reel names them. This week's confirmed Friday is built from the calendar instead (run card, fill-the-day option 2)."
+ },
+ "worth_it": {
+  "confirmed": "Yes: each date in 2 sources, all three 'confirmed' in releases.yaml (checked 26-29 Nov).",
+  "today": "Monday evening: people plan the week's film.",
+  "stills": "Official trailer frames for each film."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "under_attack",
+    "from": 2.0,
+    "screen": 0,
+    "mood": "urgent stinger"
+   },
+   {
+    "track": "song_adiye_sonali",
+    "from": 36.4,
+    "screen": 1,
+    "mood": "confident"
+   }
+  ],
+  "level_db": -12.5,
+  "xfade": 0.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres2.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres2"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxresdefault"
+   }
+  },
+  "mk": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres2.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres2"
+   }
+  },
+  "hk": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres2.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxres2"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.45,
+   "fy": 0.35,
+   "dur": 3.2,
+   "film": "FRIDAY 4 DEC",
+   "what": "3 FILMS IN THEATRES",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.8,
+     "type": "glitch"
+    }
+   ],
+   "poster": "poster",
+   "poster_tag": "OFFICIAL STILL"
+  },
+  {
+   "kind": "date",
+   "in": "glitch",
+   "image": "mk",
+   "fx": 0.5,
+   "dur": 3.8,
+   "month": "DECEMBER",
+   "day": 4,
+   "year": "2026",
+   "land": 1.0,
+   "line": "FRIDAY · IN THEATRES",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "riser"
+    },
+    {
+     "at": 1.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "team",
+   "in": "glitch",
+   "image": "hk",
+   "fx": 0.5,
+   "dur": 4.2,
+   "heading": "THIS FRIDAY'S FILMS",
+   "gap": 0.6,
+   "people": [
+    {
+     "name": "TRAIN",
+     "role": "MYSSKIN · VIJAY SETHUPATHI"
+    },
+    {
+     "name": "MAKKAL KAAVALAN",
+     "role": "MANIKANDAN · COP DRAMA"
+    },
+    {
+     "name": "HELLO KADHAL",
+     "role": "ARYA · NIKHILA VIMAL"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "fact",
+   "in": "glitch",
+   "image": "key",
+   "fx": 0.6,
+   "fy": 0.4,
+   "zoom": 1.3,
+   "dur": 3.4,
+   "lines": [
+    "MYSSKIN + SETHUPATHI.",
+    "FIRST TIME TOGETHER."
+   ],
+   "source": "Train · NewsBytes, The Hollywood Reporter India",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.55,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.6,
+   "echo": "FRIDAY 4 DEC · 3 FILMS",
+   "question": [
+    {
+     "text": "WHICH ONE",
+     "size": 130
+    },
+    {
+     "text": "FIRST?",
+     "size": 150,
+     "color": "#E5484D"
+    }
+   ],
+   "cta": "SEND TO THAT FRIEND",
+   "sub": "Plan your week",
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "In theatres this Friday, 4 Dec.",
+   "Train (Mysskin, Vijay Sethupathi), Makkal Kaavalan (Manikandan) and Hello Kadhal (Arya, Nikhila Vimal).",
+   "Which one first?",
+   "Send this to your Friday movie friend."
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "FRIDAY 4 DEC · 3 FILMS",
+  "slot": "18:00",
+  "first_comment": "Train, Makkal Kaavalan or Hello Kadhal: which are you booking?"
+ },
+ "slot_reason": "The releases reel for the evening: tomorrow's 1 Dec films are all unconfirmed, so the 18:00 update slot shows this week's confirmed Friday, when people plan the week.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 5,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 5,
+  "total_100": 62
+ }
+}

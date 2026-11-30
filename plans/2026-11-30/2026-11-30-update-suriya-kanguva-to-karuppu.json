@@ -1,0 +1,232 @@
+{
+ "id": "2026-11-30-update-suriya-kanguva-to-karuppu",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 30 NOV 2026",
+ "lead": {
+  "film": "suriya-comeback",
+  "new_event": "News watch today: how Suriya went from Kanguva (about ₹106 Cr on a reported ₹300 Cr budget) to about ₹644 Cr worldwide in 2026 (Koimoi).",
+  "topic": "Suriya: from Kanguva to a ₹644 Cr year",
+  "facts": [
+   "Kanguva (2024): about ₹106 Cr worldwide, reported budget ₹300 Cr (ThePrint)",
+   "Karuppu (2026): about ₹310 Cr worldwide (ThePrint)",
+   "Suriya's 2026 total about ₹643.79 Cr worldwide, his best year (Koimoi)"
+  ],
+  "sources": [
+   "https://theprint.in/entertainment/suriya-tamil-box-office-hattrick-scene-karuppu-rs-200-crore-2026/3097753/",
+   "https://www.koimoi.com/box-office/box-office-suriya-crosses-600-crore-worldwide-in-2026-is-700-crore-the-next-target/",
+   "https://www.sacnilk.com/news/from-karuppu-to-scene-suriya-scripts-a-stunning-box-office-turnaround-with-three-successful-films-in-a-single-year"
+  ],
+  "note": "Reserve. Different angle from 28 Nov's 'three ₹200 Cr films': the fall and the climb. Totals are trade estimates."
+ },
+ "worth_it": {
+  "fan_opens_because": "From a flop to his best year ever.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_god_mode",
+    "from": 44.9,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres1.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres3.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "SURIYA",
+     "size": 200,
+     "y": 1310
+    },
+    {
+     "text": "FROM FLOP TO BEST YEAR",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "bars",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 4.4,
+   "kicker": "WORLDWIDE (ABOUT)",
+   "unit": " CR",
+   "money": true,
+   "items": [
+    {
+     "label": "KANGUVA 2024",
+     "value": 106,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "KARUPPU 2026",
+     "value": 310,
+     "color": "#F8C028"
+    }
+   ],
+   "note": "Worldwide gross · ThePrint",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "SURIYA'S 2026, WORLDWIDE",
+   "value": 644,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "TRADE ESTIMATE",
+    "KOIMOI"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "SURIYA · ₹644 CR YEAR",
+   "question": [
+    {
+     "text": "NEXT STOP",
+     "size": 150
+    },
+    {
+     "text": "₹700 CR?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Send to the Suriya fan",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Kanguva made about ₹106 Cr worldwide (ThePrint).",
+   "Two years later, Karuppu made about ₹310 Cr and Suriya's 2026 is about ₹644 Cr (Koimoi).",
+   "Best comeback of the year?"
+  ],
+  "cover": "SURIYA · FROM FLOP TO ₹644 CR",
+  "slot": "reserve",
+  "first_comment": "Which Suriya 2026 film is your favourite?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Reserve: posts only if a planned update fails.",
+ "reserve": true,
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 5,
+  "total_100": 61
+ }
+}
