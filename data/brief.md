@@ -1,10 +1,14 @@
-# Brief · plan run · 2026-11-30 (written 2026-11-30 05:12 IST)
+# Brief · refresh run · 2026-11-30 (written 2026-11-30 16:12 IST)
 
 Switch: **run** · Phase: **live** · Respect mode: **off** · Approval: autopilot
 Control Room settings copied to data/control/: switch.json, overrides.yaml, feedback.jsonl, commands.jsonl
 
 ## To do
-1. Plan 6 reel(s) for 2026-11-30 at the slots below, plus 2 reserve(s) ("reserve": true). Save each to plans/2026-11-30/<reel_id>.json and check it with: python -m engine.plancheck <file>.
+1. Breaking check: the top stories are below.
+2. Fresh evening updates (Harish, 19 Nov): rewrite the movie-updates plans for 18:00 in plans/2026-11-30/ with news from today (since the morning run): new films, new numbers, new announcements, checked in 2 sources, variety rule. Keep a morning plan only if it is still the day's strongest story. Same file name per slot, so Make renders the new one.
+3. Breakdown bank: 0 of 4 ready. Add 1 breakdown plan to plans/bank/.
+4. Feedback: nothing new.
+5. Write the daily digest (6 lines, each one fact in 12 words at most, AGENT.md 16.4) to data/out/digest.md.
 
 ## Harish's standing rules (set in the Control Room; follow them in every plan, AGENT.md 8.4)
 - every series: When posting always use "#" captions as #fyp #trending #viral #explorepage #reels (2026-11-13)
@@ -30,7 +34,7 @@ Title angles for today (fill {N} and {FILM}; a film in today's news makes the st
 - trailer-breakdown: status = "live"
 
 ## Releases and reviews (knowledge/releases.yaml: every Tamil release in the next 8 weeks; AGENT.md 10.5)
-Calendar: 13 film(s) in the next 21 days: Benz 12-01 (tentative), Mental Manadhil 12-01 (tentative), Un Varugaikkaga Anandhi 12-01 (tentative), Valli Mayil 12-01 (tentative), The Proof 12-03 (tentative), Hello Kadhal 12-04, Hide And Silk 12-04 (tentative), Makkal Kaavalan 12-04, Scene 12-04 (tentative), Train 12-04, Mr. Bhaarath 12-11 (tentative), Dhruva Natchathiram: Chapter One - Yuddha Kaandam 12-15 (tentative).
+Calendar: 13 film(s) in the next 21 days: Benz 12-01 (tentative), Mental Manadhil 12-01 (tentative), Un Varugaikkaga Anandhi 12-01 (tentative), Valli Mayil 12-01 (tentative), The Proof 12-03 (tentative), Hello Kadhal 12-04, Hide And Silk 12-04 (tentative), Makkal Kaavalan 12-04, Scene 12-04, Train 12-04, Mr. Bhaarath 12-11 (tentative), Dhruva Natchathiram: Chapter One - Yuddha Kaandam 12-15 (tentative).
 News that may move a date (check in 2 sources; if it moved, change the date in releases.yaml, the history is kept by code):
 - Scene (calendar: 2026-12-04): "'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer"
 - Scene (calendar: 2026-12-04): "Scene OTT Release Date: சூர்யாவின் 'சீன்' ஓடிடி ரிலீஸ் தேதி அறிவிப்பு.. எப்போ, எந்த தளத்தில் பார்க்கலாம்?"
@@ -44,28 +48,30 @@ Too late, skipped (do not plan them): Minnum Oar Iravu (Quick), Mouna Mozhigal (
 
 ## What the channels we study teach (AGENT.md 10.3)
 Breakdowns lead with one specific detail or a true story (AGENT.md 5.7). Patterns, in our words: lab/study/patterns.md. Their best recent shorts: data/study/channels.md. Never copy their wording or order; check any story in 2 trusted sources and credit the original interview.
+Digest 'Needs you' line: 2 short(s) to study, command in Drive requests/study_to_get.md (same laptop helper).
 
 ## Films the updates covered in the last 3 days (pick other films unless there is real new news; lead.film, lead.new_event)
-- avengers-doomsday · delivery-boy · hello-kadhal · jailer-2 · makkal-kaavalan · moonwalk · moonwalk-yogi-babu · mouna-mozhigal · om · om-second-weekend · om-week-one · scene · suriya-three-200cr · train · vijay-sethupathi-emmys
+- avengers-doomsday · delivery-boy · hello-kadhal · jailer-2 · makkal-kaavalan · moonwalk · moonwalk-yogi-babu · mouna-mozhigal · om · om-second-weekend · om-week-one · raawadi · scene · suriya-comeback · suriya-three-200cr · train · vijay-sethupathi-emmys
 Today: at least 3 different films, and one update from outside the top films (smaller film, OTT drop, another-language or Hollywood release in Tamil Nadu, industry story). Use the news watch's lower-ranked stories too.
 
 ## Breakdown designs used lately (the next breakdown names another kit in "design" and a different build; AGENT.md 5.8)
+- 2026-11-30-breakdown-soorarai-pottru-real-gopinath: kit spotlight · versus → scene → chain → quote
+- 2026-11-30-breakdown-pariyerum-perumal-real-karuppi: kit paper · quote → scene → chain → detail
 - 2026-11-29-breakdown-taxi-driver-unwritten-line: kit neon · scene → source → scene → chain
 - 2026-11-29-breakdown-matrix-will-smith-no: kit blueprint · scene → timeline → scene
-- 2026-11-29-breakdown-leo-comic-book-roots: kit forest · chain → scene → source
-- 2026-11-28-breakdown-vikram-vedha-vetal-tale: kit royal · scene → source → versus
+- Cooling now (refused in the next breakdown): versus (used in 2026-11-30-breakdown-soorarai-pottru-real-gopinath)
 - Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.
 
 ## Breakdown films already done (engine/history.py; the plan check refuses a repeat)
-- Breakdown films already done (30; the plan check refuses them again, except a declared part 2/3 within a week): 96, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Parasite, Peranbu, Pizza, Ratsasan, Se7en, Soodhu Kavvum, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
+- Breakdown films already done (32; the plan check refuses them again, except a declared part 2/3 within a week): 96, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Se7en, Soodhu Kavvum, Soorarai Pottru, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
 
 ## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)
-- song_tum_tum · Tum Tum (Enemy) (Enemy) · mood upbeat_percussive, confident_mid · hook_at 142.5 s · used 0x
-- song_pesamale · Pesamale (independent single (Siri Xander, Arra Aria Khayal)) · mood emotional_build, confident_mid · hook_at 69.4 s · used 0x
-- song_pavazha_malli · Pavazha Malli (Sai Abhyankkar single) (Sai Abhyankkar single) · mood upbeat_percussive, confident_mid · hook_at 120.0 s · used 0x
-- song_don_u_don_u_don_u · Don'u Don'u Don'u (Maari) (Maari) · mood confident_mid, upbeat_percussive · hook_at 105.7 s · used 0x
-- song_bullet_song · Bullet Song (The Warrior) (The Warrior) · mood upbeat_percussive, stinger · hook_at 40.9 s · used 0x
 - song_adiye_sonali · Adiye Sonali (A.R. Ameen single) (A.R. Ameen single) · mood confident_mid, tension_pulse · hook_at 36.4 s · used 0x
+- song_bullet_song · Bullet Song (The Warrior) (The Warrior) · mood upbeat_percussive, stinger · hook_at 40.9 s · used 0x
+- song_don_u_don_u_don_u · Don'u Don'u Don'u (Maari) (Maari) · mood confident_mid, upbeat_percussive · hook_at 105.7 s · used 0x
+- song_pavazha_malli · Pavazha Malli (Sai Abhyankkar single) (Sai Abhyankkar single) · mood upbeat_percussive, confident_mid · hook_at 120.0 s · used 0x
+- song_pesamale · Pesamale (independent single (Siri Xander, Arra Aria Khayal)) · mood emotional_build, confident_mid · hook_at 69.4 s · used 0x
+- song_tum_tum · Tum Tum (Enemy) (Enemy) · mood upbeat_percussive, confident_mid · hook_at 142.5 s · used 0x
 - song_god_mode · God Mode (Karuppu) (Karuppu) · mood confident_mid, stinger · hook_at 44.9 s · used 2x
 - song_monica · Monica (Coolie) (Coolie) · mood upbeat_percussive, confident_mid · hook_at 74.9 s · used 4x
 - song_mutta_kalakki · Mutta Kalakki (Youth) (Youth) · mood confident_mid, tension_pulse · hook_at 95.7 s · used 3x
@@ -157,16 +163,37 @@ Older-look visual: {type: image, still: {film: <film>, n: <number on the grid>},
 Flex slot: plan one trailer-breakdown (AGENT.md 5.13) for the newest of these that is a new release.
 Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-review (Quick Review) on release days, trusted-review 1-4 days after a release. Turned off by Harish: artwork-quote.
 
+## Today's reels
+| slot | reel | series | state | note |
+| --- | --- | --- | --- | --- |
+| 08:30 | 2026-11-29-breakdown-taxi-driver-unwritten-line | film-breakdown | posted |  |
+| 11:00 | 2026-11-30-update-om-second-sunday | movie-updates | posted |  |
+| 12:30 | 2026-11-30-update-scene-kombendhi-netflix-dec-4 | movie-updates | posted |  |
+| 15:30 | 2026-11-30-update-raawadi-gujili-masthu | movie-updates | posted |  |
+| 18:00 | 2026-11-30-breaking-friday-dec-4-three-films | breaking-news | posted |  |
+| 20:00 | 2026-11-30-breakdown-soorarai-pottru-real-gopinath | film-breakdown | failed | Could not be made: Command '['node', '/home/runner/work/inik |
+| 21:30 | 2026-11-30-breakdown-pariyerum-perumal-real-karuppi | film-breakdown | failed | Could not be made: Command '['node', '/home/runner/work/inik |
+| - | 2026-11-30-update-suriya-kanguva-to-karuppu | movie-updates | ready |  |
+| - | 2026-11-30-update-train-mysskin-six-years | movie-updates | ready |  |
+
 ## Yesterday's numbers (per reach; colour against the series median)
 | reel | series | views | skip | watch | share | follow |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-29-update-avengers-doomsday-34cr-presales | movie-updates | 29 | 85.2% red | 18.7% red | 0.0% grey | - grey |
-| 2026-11-29-update-jailer-2-prime-record | movie-updates | 251 | 72.6% red | 23.2% red | 0.0% grey | - grey |
-| 2026-11-29-update-scene-last-weekend-netflix | movie-updates | 45 | 55.0% green | 31.3% amber | 0.0% grey | - grey |
-| 2026-11-29-update-om-day-10 | movie-updates | 59 | 57.1% green | 34.0% green | 0.0% grey | - grey |
-| 2026-11-27-breakdown-parasite-house-set | film-breakdown | 14 | 57.1% amber | 15.5% red | 0.0% red | - grey |
-| 2026-11-28-breakdown-memento-road-trip | film-breakdown | 12 | 54.5% green | 6.1% red | 0.0% red | - grey |
-| 2026-11-29-update-train-five-days | movie-updates | 1 | 0.0% green | - grey | - grey | - grey |
+| 2026-11-29-update-avengers-doomsday-34cr-presales | movie-updates | 31 | 86.2% red | 18.1% red | 0.0% grey | - grey |
+| 2026-11-29-update-jailer-2-prime-record | movie-updates | 262 | 72.1% red | 23.8% red | 0.0% grey | - grey |
+| 2026-11-29-update-scene-last-weekend-netflix | movie-updates | 48 | 55.8% green | 30.1% amber | 0.0% grey | - grey |
+| 2026-11-29-update-om-day-10 | movie-updates | 62 | 59.6% green | 32.8% amber | 0.0% grey | - grey |
+| 2026-11-27-breakdown-parasite-house-set | film-breakdown | 26 | 56.0% green | 16.8% amber | 0.0% red | - grey |
+| 2026-11-28-breakdown-memento-road-trip | film-breakdown | 32 | 65.5% amber | 11.0% red | 0.0% red | - grey |
+| 2026-11-29-update-train-five-days | movie-updates | 13 | 33.3% green | 48.2% green | 0.0% grey | - grey |
+
+## Early numbers (2 hours after posting)
+- 2026-11-27-breakdown-parasite-house-set: 14 views, share 0.0%, skip 57.1%
+- 2026-11-28-breakdown-memento-road-trip: 12 views, share 0.0%, skip 36.4%
+- 2026-11-29-update-train-five-days: 12 views, share 0.0%, skip 37.5%
+- 2026-11-29-breakdown-taxi-driver-unwritten-line: 157 views, share 0.0%, skip 61.8%
+- 2026-11-30-breaking-friday-dec-4-three-films: 115 views, share 0.9%, skip 75.5%
+- 2026-11-30-update-scene-kombendhi-netflix-dec-4: 93 views, share 0.0%, skip 76.2%
 
 ## News now: hot and important first (no AI; rank = importance + heat; heat = how fast people like it against the page's usual; FIRST SOURCE = the official upload, its own proof). Movie updates pick from the top (AGENT.md 10.2)
 - [14.0] OM box office collection Day 2: Dhanush-Mammootty film sees 14.9% drop, earns Rs 60 crore · 35 src (10 trusted)
@@ -174,9 +201,10 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - [11.2] 'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer · 17 src (2 trusted)
 - [10.0] How Suriya turned his biggest box office failures into a Rs 600 crore comeback · 32 src (8 trusted) · off-screen: people
 - [10.0] Train trailer: Vijay Sethupathi and Mysskin reunite for an action thriller, watch · 6 src (2 trusted)
+- [10.0] Vijay Sethupathi Reveals Massive 16 Crore Rupee Loss For Kadaisi Vivasayi! · 1 src (1 trusted) · heat 6.88x (3342 likes) · breaking asked
 - [9.8] National Award winner Na Muthukumar's son Aadhavan Muthukumar turns lyricist with Yuvan Shankar Raja · 4 src (1 trusted)
 - [9.2] Ken Karunas And Sai Abhyankar To Join Hands With Vetrimaaran In New Promo! · 1 src (1 trusted) · heat 10.39x (4950 likes) · off-screen: projects · breaking asked
-- [9.0] Raawadi - Gujili Masthu Promo | Basil Joseph | LK Akshay Kumar | Jen Martin | Vignesh Vadivel · 1 src (1 trusted) · FIRST SOURCE Seven Screen Studio 19:53 https://www.youtube.com/watch?v=fCeteXIs2fY · heat 18.71x (63885 views)
+- What people like on @update.machi (14 days, middle heat): box office 6.9x (2)
 
 ## Changes in force (newest first)
 - #31 · 29 Nov 2026 · series (film-breakdown) · "Hollywood welcome" (#16), 5 of the last 11 breakdowns were Hollywood → at least 4 of 5 breakdowns on Tamil films; Hollywood
@@ -186,11 +214,15 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - #27 · 29 Nov 2026 · series (film-breakdown) · real people named with no introduction → each is introduced simply by who they are ("Bommi is based on Bhargavi, Gopinath's 
 
 ## Open alerts
+- 2026-11-30 15:22 IST: 2 reel(s) held for 2026-11-30
+- 2026-11-30 10:04 IST: 2 reel(s) held for 2026-11-30
+- 2026-11-30 09:47 IST: A note from the thinking run
+- 2026-11-30 09:11 IST: Security: A post appeared that the Engine did not make
 - 2026-11-29 23:43 IST: The nightly job did not finish
 
 ## Money and limits
 - Images ₹26 of ₹500 this month
-- Runner minutes: 10591 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
-- Storage: 8.09 GB of 15 GB
+- Runner minutes: 12199 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
+- Storage: 8.12 GB of 15 GB
 
 Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>
