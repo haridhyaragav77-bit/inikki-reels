@@ -1644,6 +1644,7 @@ Updating a secret: section 19.2. Posting on hold is lifted only by you: **Resume
 - **A merge made on GitHub shows the merging account's email unless GitHub keeps it private.** Keep "Keep my email addresses private" on (21.6). A Workshop session never merges with GitHub's merge button; it brings its own commits to `main` (they carry only Claude's and the Engine's addresses).
 - **History is forever.** Anything that was ever committed can be read, even after it is deleted. Your Gmail address is in 7 early commits; removing it means rewriting the history of `main`, done only if you ask.
 - **The agent notices, it does not prevent, misuse of a key outside the Engine.** A spending limit at OpenAI is the real stop for a bill.
+- **No Drive numbers in the repository (30 Nov).** The music lists name each track by its Drive file name (the Make job looks the number up in your music folder), and the Control Room page finds the status file by name and reads the inbox from it. Older numbers stay in the history: they open nothing, because the Drive is shared with no one (checked daily).
 - **The Drive folder's id is in this file's history.** It opens nothing: the folder is shared only with you and the Engine, and that is checked every day.
 
 ### 21.6 Settings on GitHub (one time, by you)

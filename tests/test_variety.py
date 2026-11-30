@@ -85,8 +85,38 @@ def main():
         S.ROOT = keep_root
     keys = [x["key"] for x in out]
     check(len(out) == 21 and all(k.startswith("lib_track_") for k in keys) and len(set(keys)) == len(keys), "the library list: 3 per mood, unique keys")
-    check(not any(x["drive_id"] in ("song", "old") for x in out) and out[0]["hook_at"] == 12.5 and "masstamilan" not in out[0]["title"].lower(),
+    check(not any(x["file"].startswith(("song", "Old")) for x in out) and out[0]["hook_at"] == 12.5 and "masstamilan" not in out[0]["title"].lower(),
           "songs and retired tracks are left out; the hook second and a clean title are kept")
+    check(all("drive_id" not in x for x in out), "the public list names files, never their Drive numbers")
+
+    # the Make job finds a track by its file name in the music folder (no Drive numbers in the repository)
+    from engine import drive as D
+
+    class FakeDrive:
+        got = []
+
+        def music_folder(self):
+            return "M"
+
+        def find_child(self, parent, name, mime=None):
+            return None
+
+        def children(self, fid):
+            return [{"name": "The Story.mp3", "id": "abc"}]
+
+        def download(self, fid, out):
+            self.got.append(fid)
+            open(out, "wb").write(b"x")
+    keep_cache, keep_idx = D.MUSIC_CACHE, D.music_index
+    D.MUSIC_CACHE = str(tmp / "cache")
+    D.music_index = lambda: {"the_story": {"file": "The Story.mp3"}, "gone": {"file": "Nope.mp3"}}
+    try:
+        got, missing = D.sync_music(FakeDrive(), ["the_story", "gone"])
+    finally:
+        D.MUSIC_CACHE, D.music_index = keep_cache, keep_idx
+    check(got == ["the_story"] and missing == ["gone"] and FakeDrive.got == ["abc"], "a track is fetched by its file name; a missing one is named, not fatal")
+    pub = json.loads(Path("engine/music_index.json").read_text(encoding="utf-8"))
+    check("folder_id" not in pub and all("drive_id" not in v and v.get("file") for v in pub["tracks"].values()), "engine/music_index.json holds names only")
     check((tmp / "data" / "music" / "library.json").exists(), "the list is saved as data/music/library.json")
     del real_root
 

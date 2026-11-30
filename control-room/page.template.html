@@ -180,7 +180,7 @@ ul.plain{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
 <div id="toast" hidden role="status"></div>
 
 <script>
-const CFG = { server: "Google Drive", panel: "DRIVE-ID-REMOVED", inbox: "DRIVE-ID-REMOVED" };
+const CFG = { server: "Google Drive", panel: "", inbox: "" };   // no Drive numbers in this public page (30 Nov audit): the status file is found by name, the inbox read from it
 const GUIDE = __GUIDE_JSON__;
 const IST = { timeZone: "Asia/Kolkata" };
 const BAD = ["Hook slow", "Unclear title", "Too wordy", "Too static", "Too long", "Visuals weak", "Music doesn't fit", "Silent start", "Not worth it", "Voice off", "Spoiler", "Fact wrong"];
@@ -268,11 +268,12 @@ function findPanel() {
   return mcp.callTool(CFG.server, "search_files", { query: "title = 'panel.txt' and trashed = false", orderBy: "modifiedTime desc", pageSize: 3, excludeContentSnippets: true })
     .then(r => { const fs = (payload(r).files || []).slice().sort((a, b) => String(b.modifiedTime || "").localeCompare(String(a.modifiedTime || "")));
       const f = fs[0]; if (f && f.id) { SRC = f.id; save("panel", SRC); } },
-      () => { if (SRC !== CFG.panel) { SRC = CFG.panel; save("panel", SRC); } });   // search failed: the Engine's current file, never a stale one
+      () => {});                                           // search failed: the file found last time, if any
 }
 const inbox = () => (live && P.inbox) || CFG.inbox;
 function refresh() {
   if (!mcp) return toast("Showing example data. Open this page in Claude with Google Drive connected.");
+  if (!SRC) { problem = "The status file was not found in your Google Drive yet. Press Refresh in a minute."; return render(); }
   $("#updated").textContent = "Reading…";
   mcp.callTool(CFG.server, "read_file_content", { fileId: SRC }, { cache: { refresh: true } }).then(onData, onError);
 }
@@ -285,6 +286,7 @@ function connect() {
     if (!m) { problem = "Showing example data. Live data needs this page opened in Claude with Google Drive connected."; return render(); }
     mcp = m;
     findPanel().then(() => {
+    if (!SRC) return refresh();                         // not found yet: say so plainly
     try { mcp.watchTool(CFG.server, "read_file_content", { fileId: SRC }, ev => {
         if (ev.type === "data") { watching = true; return onData(ev.result); }
         if (!watching && !live) return poll();           // this viewer cannot keep a watch: read it ourselves instead
@@ -298,6 +300,7 @@ function connect() {
 function pickup() { const s = (P.schedule || []).find(x => x.kind !== "think" && Date.parse(x.at) > Date.now()); return s ? `${hm(s.at)} (in ${span(Date.parse(s.at) - Date.now())})` : "its next job"; }
 function send(action, label, key) {
   if (!mcp) { toast("Example mode: nothing was sent. Open this page in Claude with Google Drive connected."); return Promise.resolve(false); }
+  if (!inbox()) { toast("Not sent yet: the page is still reading your status. Press Refresh, then try again."); return Promise.resolve(false); }
   const d = new Date(), ts = d.toISOString().replace(/[-:T]/g, "").slice(0, 14);
   return mcp.callTool(CFG.server, "create_file", { title: `${ts}-${action.do}.json`, parentId: inbox(), contentMimeType: "text/plain",
     disableConversionToGoogleType: true, textContent: JSON.stringify(action) }).then(() => {

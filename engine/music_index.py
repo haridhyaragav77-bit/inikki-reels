@@ -133,7 +133,7 @@ def trending(tracks, keep_days=45):
         if age > keep_days + 60:
             continue
         film = re.search(r"\(([^)]+)\)\s*$", title)
-        out.append({"key": key, "title": title, "film": film.group(1) if film else prev.get("film", ""), "drive_id": t["id"], "seconds": t.get("seconds"),
+        out.append({"key": key, "title": title, "film": film.group(1) if film else prev.get("film", ""), "file": t["name"], "seconds": t.get("seconds"),
                     "best": t.get("best") or [], "hook_at": (t.get("f") or {}).get("hook_s", 0.0), "added": added,
                     "fresh": age <= keep_days, "uses": uses.get(key, 0)})
     out.sort(key=lambda x: x["added"], reverse=True)          # newest first, then the fresh ones ahead of the older ones
@@ -168,7 +168,7 @@ def library(tracks, per_mood=12):
         while key in seen:
             key += "_2"
         seen.add(key)
-        out.append({"key": key, "title": re.sub(r"[-_]+", " ", stem).strip(), "drive_id": t["id"], "best": t.get("best") or [],
+        out.append({"key": key, "title": re.sub(r"[-_]+", " ", stem).strip(), "file": t["name"], "best": t.get("best") or [],
                     "seconds": t.get("seconds"), "hook_at": (t.get("f") or {}).get("hook_s", 0.0)})
     p = ROOT / "data" / "music" / "library.json"
     p.parent.mkdir(parents=True, exist_ok=True)

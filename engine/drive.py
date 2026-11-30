@@ -293,8 +293,8 @@ def music_index():
         try:
             with open(os.path.join(HERE, "..", "data", "music", name), encoding="utf-8") as f:
                 for t in json.load(f).get("tracks", []):
-                    idx.setdefault(t["key"], {"drive_id": t["drive_id"], "title": t.get("title"), "mood": ", ".join(t.get("best") or []),
-                                              "trending": name == "trending.json"})
+                    idx.setdefault(t["key"], {"file": t.get("file"), "drive_id": t.get("drive_id"), "title": t.get("title"),
+                                              "mood": ", ".join(t.get("best") or []), "trending": name == "trending.json"})
         except (OSError, ValueError, KeyError):
             pass
     return idx
@@ -310,6 +310,7 @@ def sync_music(drive, keys=None):
     idx = music_index()
     os.makedirs(MUSIC_CACHE, exist_ok=True)
     got, missing = [], []
+    by_name = None                                  # the music folder's files by name, read once (no Drive numbers in the repository)
     for key in keys or list(idx):
         if key not in idx:
             missing.append(key)
@@ -317,7 +318,18 @@ def sync_music(drive, keys=None):
         out = os.path.join(MUSIC_CACHE, key + ".mp3")
         if not os.path.exists(out):
             try:
-                drive.download(idx[key]["drive_id"], out)
+                fid = idx[key].get("drive_id")
+                if not fid:
+                    if by_name is None:
+                        mid = drive.music_folder()
+                        by_name = {f["name"]: f["id"] for f in drive.children(mid)} if mid else {}
+                        inbox = drive.find_child(mid, "inbox", FOLDER) if mid else None
+                        if inbox:
+                            by_name.update({f["name"]: f["id"] for f in drive.children(inbox["id"])})
+                    fid = by_name.get(idx[key].get("file") or "")
+                    if not fid:
+                        raise FileNotFoundError(f"no file named '{idx[key].get('file')}' in the music folder")
+                drive.download(fid, out)
                 got.append(key)
             except Exception as e:                 # fail soft: one missing track is named, the other tracks still come
                 if os.path.exists(out):
