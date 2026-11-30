@@ -1,0 +1,100 @@
+{
+ "updated": "2026-11-30 17:13 UTC",
+ "ok": true,
+ "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
+ "trending": [],
+ "songs": [
+  {
+   "song": "Veezha Veera",
+   "film": "O.M: Operation Mole",
+   "why": "the month's biggest release, still in theatres; on Instagram-trending Tamil playlists",
+   "search": "Veezha Veera O.M: Operation Mole",
+   "found": false
+  },
+  {
+   "song": "God Mode",
+   "film": "Karuppu",
+   "why": "still on Instagram-trending Tamil playlists",
+   "search": "God Mode Karuppu",
+   "found": false
+  },
+  {
+   "song": "Raga of Revenge",
+   "film": "DC",
+   "why": "still on Instagram-trending Tamil playlists; strong for tense updates",
+   "search": "Raga of Revenge DC",
+   "found": false
+  },
+  {
+   "song": "Pesamale",
+   "film": "independent single (Siri Xander, Arra Aria Khayal)",
+   "why": "on two Instagram-trending Tamil playlists",
+   "search": "Pesamale independent single (Siri Xander, Arra Aria Khayal)",
+   "found": false
+  },
+  {
+   "song": "Pavazha Malli",
+   "film": "Sai Abhyankkar single",
+   "why": "over 357K reels this year; still a go-to soft track",
+   "search": "Pavazha Malli Sai Abhyankkar single",
+   "found": false
+  },
+  {
+   "song": "Adiye Sonali",
+   "film": "A.R. Ameen single",
+   "why": "reported as a trending reels song, 2M plays in 4 days",
+   "search": "Adiye Sonali A.R. Ameen single",
+   "found": false
+  },
+  {
+   "song": "Don'u Don'u Don'u",
+   "film": "Maari",
+   "why": "Anirudh classic still on Instagram-trending Tamil playlists; playful updates",
+   "search": "Don'u Don'u Don'u Maari",
+   "found": false
+  },
+  {
+   "song": "Tum Tum",
+   "film": "Enemy",
+   "why": "long-running reels dance trend",
+   "search": "Tum Tum Enemy",
+   "found": false
+  },
+  {
+   "song": "Bullet Song",
+   "film": "The Warrior",
+   "why": "still listed as a go-to for intense reels",
+   "search": "Bullet Song The Warrior",
+   "found": false
+  }
+ ],
+ "route": "facebook_login",
+ "diagnose": {
+  "route": "facebook_login",
+  "account_type": null,
+  "music trending": {
+   "keys": [
+    "audio",
+    "paging"
+   ],
+   "rows": 0,
+   "first": "null"
+  },
+  "music 'Monica'": {
+   "keys": [
+    "audio"
+   ],
+   "rows": 0,
+   "first": "null"
+  },
+  "original sound": {
+   "keys": [
+    "audio",
+    "paging"
+   ],
+   "rows": 0,
+   "first": "null"
+  },
+  "no type": "error: Missing required parameter \"audio_type\". To fix: send audio_type=music for Sound Collection royalty-free music, or audio_type=original_sound for original audio. Optional when product=ADS (audio_type i"
+ }
+}
