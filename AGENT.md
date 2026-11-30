@@ -1641,7 +1641,7 @@ Updating a secret: section 19.2. Posting on hold is lifted only by you: **Resume
 
 ### 21.5 Known limits (said plainly)
 - **Whoever can push to the repository can reach the keys**, because a job file on a branch can ask for them. That is you and the Claude sessions you start (Workshop and Brain). This was true while private too. What limits it: two-step sign-in, rule 10, and the daily check of who started jobs. A stronger lock exists (keys released only to jobs on `main`) but it ends testing on a build branch with the real Drive; add it in the Workshop if you ever give anyone else access.
-- **Merges show the merging account's email unless GitHub keeps it private (30 Nov).** Three Workshop merges on 30 Nov (the move to the new home) carried the new account's email in the commit details, because GitHub's "Keep my email addresses private" was off on that account. Turn it on (21.6); until it is on, a Workshop session leaves the merge to you.
+- **A merge made on GitHub shows the merging account's email unless GitHub keeps it private.** Keep "Keep my email addresses private" on (21.6). A Workshop session never merges with GitHub's merge button; it brings its own commits to `main` (they carry only Claude's and the Engine's addresses).
 - **History is forever.** Anything that was ever committed can be read, even after it is deleted. Your Gmail address is in 7 early commits; removing it means rewriting the history of `main`, done only if you ask.
 - **The agent notices, it does not prevent, misuse of a key outside the Engine.** A spending limit at OpenAI is the real stop for a bill.
 - **The Drive folder's id is in this file's history.** It opens nothing: the folder is shared only with you and the Engine, and that is checked every day.
