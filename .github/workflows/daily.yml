@@ -7,7 +7,7 @@ on:
       job:
         description: "Which job"
         type: choice
-        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, ig-music]
+        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, ig-music, ig-music-probe]
         default: brief-plan
   schedule:
     # GitHub's timer runs about 7 hours late here (found 14 Nov 2026), so the briefs and the nightly job are started on
@@ -70,6 +70,9 @@ jobs:
         if: env.JOB == 'brief-plan' || env.JOB == 'brief-refresh' || env.JOB == 'ig-music'
         continue-on-error: true
         run: python -m engine.ig_audio --refresh
+      - name: Instagram music probe (publishes nothing; each trending Tamil song searched and test-attached; engine/ig_audio.py)
+        if: env.JOB == 'ig-music-probe'
+        run: python -m engine.ig_audio --probe
       - name: Brief
         if: startsWith(env.JOB, 'brief-')
         run: python -m engine.brief --run "${JOB#brief-}"
@@ -107,7 +110,7 @@ jobs:
         if: env.JOB == 'watch-test'
         run: python -m engine.watch --test
       - name: Save the text results (brief, Control Room copy, metrics, packed plans)
-        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'done'
+        if: env.JOB != 'health' && env.JOB != 'clean-dry' && env.JOB != 'watch-test' && env.JOB != 'control' && env.JOB != 'panel' && env.JOB != 'drive-copy' && env.JOB != 'youtube-check' && env.JOB != 'trial-check' && env.JOB != 'ig-music-probe' && env.JOB != 'done'
         run: |
           git add -A data plans niches/*/series
           git diff --cached --quiet && exit 0

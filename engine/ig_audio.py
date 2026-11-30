@@ -48,7 +48,8 @@ def norm(x):
         art = _first(art, "name", "username")
     dur = _first(x, "duration_in_ms", "duration_ms", "duration")
     return {"id": str(_first(x, "id", "audio_id", "audio_asset_id") or ""), "title": _first(x, "title", "song_name", "name", "display_title"),
-            "artist": art, "ms": dur, "trending": _first(x, "is_trending", "trending")}
+            "artist": art, "ms": dur, "trending": _first(x, "is_trending", "trending"), "type": x.get("audio_type"),
+            "user": x.get("ig_username"), "page": x.get("on_platform_audio_preview_link")}
 
 
 def search(ig, query=None, audio_type="music", limit=20):
@@ -191,6 +192,112 @@ def _song_words(r):
     return None
 
 
+def _key(t):
+    import re
+    return re.sub(r"[^a-z0-9]", "", str(t or "").lower())
+
+
+def _song_list():
+    """The trending Tamil songs to look for: the Weekly run's list, then the songs downloaded for the library."""
+    out, seen = [], set()
+    try:
+        for x in (load_yaml(niche_dir() / "knowledge" / "trending_songs.yaml") or {}).get("songs") or []:
+            out.append((str(x.get("song") or ""), str(x.get("film") or "")))
+    except Exception:
+        pass
+    try:
+        for t in json.loads((ROOT / "data" / "music" / "trending.json").read_text(encoding="utf-8")).get("tracks", []):
+            name, _, rest = str(t.get("title") or "").partition(" (")
+            out.append((name, str(t.get("film") or rest.rstrip(")"))))
+    except Exception:
+        pass
+    return [(a, b) for a, b in out if a and not (_key(a) in seen or seen.add(_key(a)))]
+
+
+def find_tamil(ig, song, film, limit=8):
+    """Instagram audio for one Tamil song: original sounds first (how trending Tamil audio spreads: a page's reel with the
+    song, reused with "Use audio"), then Instagram's music. A hit names the song in its title."""
+    found = []
+    for kind in ("original_sound", "music"):
+        for q in (f"{song} {film}".strip(), song):
+            try:
+                rows = search(ig, q, audio_type=kind, limit=limit)
+            except Exception as e:
+                rows = []
+                print(f"  {kind} '{q}': error {str(e)[:120]}")
+            for t in rows:
+                if t["id"] not in {f["id"] for f in found}:
+                    found.append(dict(t, query=q, match=_key(song) in _key(t.get("title")) or _key(song) in _key(t.get("user"))))
+    return found
+
+
+def _quiet_copy(drive, r):
+    """The reel with its audio replaced by silence, in Drive rehearsal/ig-music-try. Returns (Drive id, local files)."""
+    import shutil
+    import subprocess
+    rid = r["reel_id"]
+    src = drive.download(r["drive_reel"], str(ROOT / "engine" / ".cache" / f"{rid}.mp4"))
+    quiet = str(ROOT / "engine" / ".cache" / f"{rid}.quiet.mp4")
+    ff = shutil.which("ffmpeg") or __import__("imageio_ffmpeg").get_ffmpeg_exe()
+    subprocess.run([ff, "-y", "-v", "error", "-i", src, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-shortest", "-movflags", "+faststart", quiet], check=True)
+    return drive.upload(quiet, "rehearsal/ig-music-try", name=f"{rid}.quiet.mp4")["id"], (src, quiet)
+
+
+def probe(extra_ids=""):
+    """Publishes NOTHING. For each trending Tamil song: what Instagram's audio search offers (original sounds and music),
+    then for the best matches an unpublished Trial Reel container with that audio attached, read back with Instagram's own
+    copyright check. The containers expire by themselves. extra_ids: audio ids from instagram.com/reels/audio/<id> pages."""
+    import contextlib
+    import os
+    from . import post
+    from .day import Day
+    from .drive import Drive
+    from .instagram import Instagram
+    ig, drive = Instagram(), Drive()
+    print(f"route {ig.route}")
+    best = []
+    for song, film in _song_list()[:14]:
+        rows = find_tamil(ig, song, film)
+        hits = [t for t in rows if t["match"]]
+        print(f"\n{song} ({film}): {len(rows)} results, {len(hits)} name the song")
+        for t in (hits or rows)[:6]:
+            print(f"  {'*' if t['match'] else ' '} {t['type']:14} {str(t['title'])[:40]:40} @{t.get('user') or t.get('artist')}  "
+                  f"{(t.get('ms') or 0) // 1000}s  id {t['id']}")
+        best += [dict(t, song=song) for t in hits[:2]]
+    best += [{"id": x.strip(), "song": "given id", "title": "given id", "type": "?"} for x in extra_ids.split(",") if x.strip()]
+    pool = [x for x in Day(drive).reels() if x.get("drive_reel") and x.get("series") == "movie-updates"]
+    if not (best and pool):
+        print("\nNothing to attach (no song found, or no made update today to test with).")
+        return
+    r = pool[-1]
+    fid, local = _quiet_copy(drive, r)
+    print(f"\nAttach test on {r['reel_id']} (silent copy), NOT published:")
+    try:
+        for t in best[:8]:
+            au = {"audio_id": t["id"], "audio_volume": 100, "video_volume": 1}
+            try:
+                with contextlib.ExitStack() as st:
+                    cid = post.create_from_link(ig, drive, dict(r, drive_reel=fid, caption="test (never published)"), "SS_PERFORMANCE", st, audio=au)
+                    cr = ig.copyright_status(cid) or {}
+                    for _ in range(8):
+                        if str(cr.get("status", "")).lower() != "in_progress":
+                            break
+                        __import__("time").sleep(8)
+                        cr = ig.copyright_status(cid) or {}
+                print(f"  ACCEPTED {t['song']}: '{t['title']}' ({t['type']}, id {t['id']}) copyright check: {json.dumps(cr)[:200]}")
+            except Exception as e:
+                print(f"  refused  {t['song']}: '{t['title']}' ({t['type']}, id {t['id']}): {str(e)[:200]}")
+    finally:
+        try:
+            drive.trash(fid)
+        except Exception:
+            pass
+        for f in local:
+            if os.path.exists(f):
+                os.remove(f)
+
+
 def try_post(want="", words=""):
     """Harish, 30 Nov: "see if an existing update can post to trial with the trending Tamil Instagram song". One made update
     goes up as a Trial Reel with its baked song replaced by silence and the song attached from Instagram's library instead.
@@ -271,7 +378,11 @@ def main():
     ap.add_argument("--search")
     ap.add_argument("--try", dest="try_", nargs="?", const="", default=None, help="post one made update as a Trial Reel with Instagram's song")
     ap.add_argument("--song", default="", help="with --try: the song's words (default: the film song the reel was made with)")
+    ap.add_argument("--probe", nargs="?", const="", default=None, help="publishes nothing: find each trending Tamil song and test attaching it")
     a = ap.parse_args()
+    if a.probe is not None:
+        probe(a.probe)
+        return
     if a.try_ is not None:
         sys.exit(0 if try_post(a.try_.strip(), a.song.strip()) else 1)
     if a.search:
