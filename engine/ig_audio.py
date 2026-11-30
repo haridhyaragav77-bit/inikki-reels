@@ -63,6 +63,27 @@ def search(ig, query=None, audio_type="music", limit=20):
     return [t for t in out if t["id"]][:limit]
 
 
+def diagnose(ig):
+    """What Instagram answers, raw and short (no token), for the log: why a list can come back empty."""
+    from .instagram import TRIAL_VERSION
+    out = {"route": ig.route}
+    try:
+        me = ig.get("me", fields="id,username,account_type" if ig.route == "instagram_login" else "id,name")
+        out["account_type"] = me.get("account_type")
+    except Exception as e:
+        out["account_type"] = f"? {str(e)[:80]}"
+    for label, params in (("music trending", {"audio_type": "music"}), ("music 'Monica'", {"audio_type": "music", "search_query": "Monica"}),
+                          ("original sound", {"audio_type": "original_sound"}), ("no type", {})):
+        try:
+            j = ig.get_v(cfg().get("api_version") or TRIAL_VERSION, "ig_audio", user_id=ig.user_id, **params)
+            rows = j.get("data") if isinstance(j, dict) else j
+            out[label] = {"keys": sorted(j)[:8] if isinstance(j, dict) else type(j).__name__, "rows": len(rows or []),
+                          "first": json.dumps((rows or [None])[0], ensure_ascii=False)[:300]}
+        except Exception as e:
+            out[label] = f"error: {str(e)[:200]}"
+    return out
+
+
 def refresh():
     from .instagram import Instagram
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -71,6 +92,8 @@ def refresh():
     try:
         ig = Instagram()
         res["route"] = ig.route
+        res["diagnose"] = diagnose(ig)
+        print("Instagram music check:", json.dumps(res["diagnose"], ensure_ascii=False))
         res["trending"] = search(ig, limit=int(cfg().get("trending_max", 25)))
         try:
             listed = (load_yaml(niche_dir() / "knowledge" / "trending_songs.yaml") or {}).get("songs") or []
