@@ -6,7 +6,8 @@ export const SAFE = { top: 250, bottom: 1540, left: 60, right: 960 }; // keep wo
 // ---------------------------------------------------------------- maths and easing
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, p) => a + (b - a) * p;
-export const prog = (t, a, b) => (b === a ? (t >= b ? 1 : 0) : clamp((t - a) / (b - a)));
+// a time that is not a number counts as "not started" (30 Nov: one NaN time stopped two breakdown reels)
+export const prog = (t, a, b) => (!(Number.isFinite(t) && Number.isFinite(a) && Number.isFinite(b)) ? 0 : b === a ? (t >= b ? 1 : 0) : clamp((t - a) / (b - a)));
 export const E = {
   linear: p => p,
   inQuad: p => p * p,
@@ -118,10 +119,13 @@ export async function createEnv(canvas, plan, timeline) {
 // time of a word inside a screen (graphics land on the word the voice says)
 export function cue(env, si, spec, fallback = 0) {
   const s = env.tl.screens[si];
+  // A plan may give a cue as a plain word ("cues": {"name": "மாரி"}). A text has its own .at(), so the old test below took it
+  // for a time, the time became NaN and the reel stopped (30 Nov 2026: Pariyerum Perumal and Soorarai Pottru). Read it as a word.
+  if (typeof spec === 'string') spec = spec.trim() ? { word: spec.trim() } : null;
   if (spec == null) return s.start + fallback;
-  if (typeof spec === 'number') return s.start + spec;
-  if (spec.at != null) return s.start + spec.at;
-  if (spec.frac != null) return s.start + (s.end - s.start) * spec.frac;
+  if (typeof spec === 'number') return s.start + (Number.isFinite(spec) ? spec : fallback);
+  if (typeof spec.at === 'number' && Number.isFinite(spec.at)) return s.start + spec.at;
+  if (typeof spec.frac === 'number' && Number.isFinite(spec.frac)) return s.start + (s.end - s.start) * spec.frac;
   if (spec.word) {
     const k = spec.word.toLowerCase();
     const w = (s.words || []).find(w => w.w.toLowerCase().includes(k) || (k.includes(w.w.toLowerCase()) && w.w.length > 2));

@@ -164,6 +164,45 @@ def music_profile(track):
     return json.load(open(j))
 
 
+def track_ok(key):
+    """True when the track is here and ffmpeg can read it. A broken copy is removed, so the next run fetches it again."""
+    p = os.path.join(MUSIC_DIR, key + ".mp3")
+    if not os.path.exists(p):
+        return False
+    try:
+        if len(decode(p, 2, 0.0, 0.5)):
+            return True
+    except subprocess.CalledProcessError:
+        pass
+    print(f"music: '{key}' is broken in the cache; removed, Drive's copy is fetched next time", file=sys.stderr)
+    for ext in (".mp3", ".json"):
+        try:
+            os.remove(os.path.join(MUSIC_DIR, key + ext))
+        except OSError:
+            pass
+    return False
+
+
+def stand_in_track(key, rid):
+    """Another library track for a section whose track is missing or broken (30 Nov audit: one missing track held whole
+    breakdowns). Same mood first (engine/music_index.json), then any track here; chosen by the reel id, so the same
+    reel always gets the same one (CLAUDE.md rule 2). None when no track is here at all."""
+    try:
+        idx = json.load(open(os.path.join(ROOT, "engine", "music_index.json"), encoding="utf-8"))["tracks"]
+    except (OSError, ValueError, KeyError):
+        idx = {}
+    mood = set(str((idx.get(key) or {}).get("mood", "")).replace(",", " ").lower().split())
+    here = sorted(f[:-4] for f in os.listdir(MUSIC_DIR) if f.endswith(".mp3") and f[:-4] != key) if os.path.isdir(MUSIC_DIR) else []
+    here = [k for k in here if "_x" not in k]
+    same = [k for k in here if mood & set(str((idx.get(k) or {}).get("mood", "")).replace(",", " ").lower().split())]
+    for pool in (same, here):
+        pool = sorted(pool, key=lambda k: hashlib.sha1(f"{rid}|{key}|{k}".encode()).hexdigest())
+        for k in pool:
+            if track_ok(k):
+                return k
+    return None
+
+
 def match_word(words, key):
     k = key.strip().lower()
     for w in words:
@@ -184,8 +223,28 @@ def main(plan_path, work):
     spoken = [(i, s["voice"]) for i, s in enumerate(screens) if s.get("voice")] if voice_on else []
     if spoken:
         V = drive = why = None
+        sys.path.insert(0, ROOT)
+        try:                                                       # names said the way the pronunciation list says (niche knowledge)
+            import yaml
+            from engine.settings import niche_dir
+            says = yaml.safe_load((niche_dir() / "knowledge" / "pronunciations.yaml").read_text(encoding="utf-8")) or {}
+        except Exception:
+            says = {}
+
+        def said(t):
+            for k in sorted(says, key=len, reverse=True):
+                t = t.replace(str(k), str(says[k]))
+            return t
+        # Years, dates and amounts said as Tamil words, for both voices (30 Nov 2026; engine/tamil_numbers.py). The plan keeps
+        # its digits; the word timings are joined back to one per written word, so subtitles and word cues still match.
         try:
-            sys.path.insert(0, ROOT)
+            from engine import tamil_numbers as TN
+            prepared = [TN.prepare(said(text), text) for _, text in spoken]
+        except Exception as e:                                     # fail soft: the line is said as written
+            TN, prepared = None, [(said(text), None) for _, text in spoken]
+            print("voice: numbers left as written:", str(e)[:120], file=sys.stderr)
+        joined = (lambda words, p: TN.join_words(words, p)) if TN else (lambda words, p: words)
+        try:
             from engine import voice as V
             drive = V.job_drive()
             cfg = {k: vcfg[k] for k in ("provider", "voice", "elevenlabs_voice", "speed", "settings") if vcfg.get(k)}
@@ -193,30 +252,21 @@ def main(plan_path, work):
             for k in ("provider", "elevenlabs_voice", "speed"):
                 if series_cfg.get(k):
                     cfg.setdefault(k, series_cfg[k])
-            try:                                                   # names said the way the pronunciation list says (niche knowledge)
-                import yaml
-                from engine.settings import niche_dir
-                says = yaml.safe_load((niche_dir() / "knowledge" / "pronunciations.yaml").read_text(encoding="utf-8")) or {}
-            except Exception:
-                says = {}
-            def said(t):
-                for k in sorted(says, key=len, reverse=True):
-                    t = t.replace(str(k), str(says[k]))
-                return t
-            cfg["lines"] = [{"text": said(text)} for _, text in spoken]
+            cfg["lines"] = [{"text": text} for text, _ in prepared]
             r, why = V.main_voice(cfg, os.path.join(VOICE_CACHE, "elevenlabs"), drive, plan.get("reel_id") or plan.get("id"))
             if r:
                 provider = "elevenlabs"
-                for (i, _), c in zip(spoken, r["clips"]):
-                    voice_clips[i] = (c["file"], c["words"])
+                for (i, _), c, (_, jp) in zip(spoken, r["clips"], prepared):
+                    voice_clips[i] = (c["file"], joined(c["words"], jp))
         except Exception as e:                       # fail soft: the backup voice speaks
             why = str(e)[:160]
             print("voice: main voice skipped:", why, file=sys.stderr)
         if not voice_clips:
             async def all_lines():
-                for i, text in spoken:
-                    voice_clips[i] = await speak(text, vcfg.get("voice", "ta-IN-ValluvarNeural") if str(vcfg.get("voice", "ta-")).startswith(("ta-", "en-", "hi-")) else "ta-IN-ValluvarNeural",
-                                                 screens[i].get("rate", vcfg.get("rate", "+25%")), vcfg.get("pitch", "-2Hz"))
+                for (i, _), (text, jp) in zip(spoken, prepared):
+                    mp3, words = await speak(text, vcfg.get("voice", "ta-IN-ValluvarNeural") if str(vcfg.get("voice", "ta-")).startswith(("ta-", "en-", "hi-")) else "ta-IN-ValluvarNeural",
+                                             screens[i].get("rate", vcfg.get("rate", "+25%")), vcfg.get("pitch", "-2Hz"))
+                    voice_clips[i] = (mp3, joined(words, jp))
             asyncio.run(all_lines())
             provider = "microsoft"
             if V is not None:
@@ -278,8 +328,16 @@ def main(plan_path, work):
         st = tl[sec["screen"]]["start"] if "screen" in sec else float(sec.get("at", 0))
         starts.append(st)
     target = 10 ** ((m.get("level_db", -18 if voice_on else -15)) / 20)
+    rid = plan.get("reel_id") or plan.get("id") or ""
+    for k, sec in enumerate(secs):                 # a missing or broken track gets a stand-in, never holds the reel
+        if not track_ok(sec["track"]):
+            alt = stand_in_track(sec["track"], rid)
+            print(f"music: '{sec['track']}' is not here; " + (f"'{alt}' plays instead" if alt else "this section has no music"), file=sys.stderr)
+            secs[k] = {**sec, "track": alt, "from": 0} if alt else {**sec, "track": None}
     for k, sec in enumerate(secs):
         st = starts[k]
+        if not sec["track"]:
+            continue
         en = starts[k + 1] if k + 1 < len(secs) else total
         pre = xf / 2 if k > 0 else 0.0
         post = xf / 2 if k + 1 < len(secs) else 0.0
@@ -288,7 +346,14 @@ def main(plan_path, work):
         frm = float(sec.get("from", 0))
         seg = decode(path, 2, frm - pre, need + 0.05)
         while len(seg) < int(need * SR):  # loop if the track is short
-            seg = np.concatenate([seg, decode(path, 2, frm, need)])
+            more = decode(path, 2, frm, need)
+            if not len(more):                  # nothing after `from` (it is past the end): loop from the start
+                more = decode(path, 2, 0.0, need)
+                if not len(more):
+                    break
+            seg = np.concatenate([seg, more])
+        if len(seg) < int(need * SR):
+            seg = np.concatenate([seg, np.zeros((int(need * SR) - len(seg), 2), dtype=np.float32)])
         seg = seg[: int(need * SR)]
         seg *= target / rms(seg) * float(sec.get("gain", 1.0))
         n = len(seg)

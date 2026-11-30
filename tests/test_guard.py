@@ -134,6 +134,13 @@ def main():
     check(not guard.w_voice(d, prev)[0], "voice credits used somewhere else are noticed")
 
     # 6. the Brain's files: nothing key-shaped comes in, and plan folders are dates only
+    from engine import mask
+    link = "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view"
+    sheet = "see https://docs.google.com/spreadsheets/d/1gLgAbCdEfGhIjKlMnOpQrStUvWxYz0123/edit#gid=0 for the dashboard"
+    check(link not in mask.redact_log("made " + link) and "Drive link hidden" in mask.redact_log("made " + link)
+          and "1gLg" not in mask.redact_log(sheet) and mask.redact_log(sheet).endswith("for the dashboard"),
+          "a private Drive or Sheet link never reaches a public job log")
+    check(mask.clean({"preview": link})["preview"] == link, "Drive's own status files keep their links (they are private)")
     check(sync.verdict("rules/playbook.md", "use this: " + "AIza" + "B" * 35, None) is not None, "a Brain note with a key-shaped string is refused")
     check(sync.verdict("rules/playbook.md", "Open with a promise and a number.", None) is None, "an ordinary Brain note is taken")
     check(sync.verdict(".github/workflows/post.yml", "on: push", None) is not None and sync.verdict("engine/post.py", "x", None) is not None,
@@ -146,6 +153,8 @@ def main():
         check(not loose, f"{name}: every action is an exact version" + (f" (not {loose})" if loose else ""))
         check(re.search(r"^permissions:", text, re.M) is not None, f"{name}: says what it may touch")
         check("pull_request_target" not in text and "issue_comment" not in text, f"{name}: never runs with keys for a stranger")
+        if "--rebase" in text:
+            check("git config user.email" in text, f"{name}: a save that retries with a rebase has a git name (30 Nov: the retry failed without one)")
         typed = [l.strip()[:70] for l in _commands(text) if re.search(r"\$\{\{\s*(inputs|github\.event\.(?!schedule|repository|name)|steps\.[^}]*outputs|github\.head_ref)", l)]
         check(not typed, f"{name}: no typed input inside a command" + (f" ({typed})" if typed else ""))
         if "pull_request" in text:

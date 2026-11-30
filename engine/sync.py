@@ -18,7 +18,7 @@ ALLOW = ["plans/20??-??-??/*.json", "plans/20??-??-??/*.md", "plans/bank/*.json"
          "lab/*/*.json", "lab/*/*.yaml", "niches/*/series/*/series.yaml", "niches/*/lineups/*.yaml", "niches/*/knowledge/film_bank.json", "niches/*/knowledge/releases.yaml",
          "niches/*/knowledge/pronunciations.yaml", "niches/*/knowledge/trending_songs.yaml", "niches/*/knowledge/*.md", "niches/*/knowledge/recommended_log.csv", "niches/*/memes/meme_index.csv", "data/out/*.md", "data/notes/*.md"]
 # Settings the Brain may only propose (AGENT.md 9.2): a change to these keys is refused and reported.
-PROTECTED = {"series.yaml": ["per_day", "per_day_max", "template", "paused", "retired", "rules", "voice", "expires_h"],
+PROTECTED = {"series.yaml": ["per_day", "per_day_max", "template", "paused", "retired", "rules", "voice", "expires_h", "breakdown_variety"],
              "lineups": ["per_day", "max", "bank_target", "trial_reels", "max_per_2_days"]}
 MAX_BYTES = 200_000
 
@@ -112,7 +112,8 @@ def run(branch, dry=False):
         for _ in range(4):
             if subprocess.run(["git", "push", "-q", "origin", "main"]).returncode == 0:
                 break
-            git("pull", "-q", "--rebase", "origin", "main")
+            if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"]).returncode:
+                subprocess.run(["git", "rebase", "--abort"])
         else:
             raise RuntimeError("could not push to main")
     drive = None

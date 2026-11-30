@@ -1,8 +1,10 @@
 # Light jobs (post, watch, stats, brief, sync, health, dashboard): no browser, no video tools
-google-api-python-client>=2.150
-google-auth>=2.35
-google-auth-oauthlib>=1.2
-requests>=2.32
-pyyaml>=6
-edge-tts>=7,<8
-certifi
+# Exact versions (30 Nov audit): these jobs hold the keys, so a new release of a package is taken only when a Workshop
+# session changes the number here and the tests pass. The numbers are the ones the jobs installed on 30 Nov 2026.
+google-api-python-client==2.202.0
+google-auth==2.63.1
+google-auth-oauthlib==1.5.0
+requests==2.34.2
+pyyaml==6.0.4
+edge-tts==7.4.1
+certifi==2026.11.20

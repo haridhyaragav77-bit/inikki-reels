@@ -147,6 +147,40 @@ def trending(tracks, keep_days=45):
     return out
 
 
+def library(tracks, per_mood=12):
+    """data/music/library.json (30 Nov audit): the strongest tracks of each mood in the Drive music folder, with the key a plan
+    names, so breakdowns are not stuck on the same few tracks (AGENT.md 5.4: a track is not reused in a series within 7 days).
+    Songs from the laptop run stay on the trending list; retired tracks and very short or very long files are left out."""
+    from .settings import ROOT
+    pool = [t for t in tracks if t.get("moods") and not t.get("retired") and not SONG.match(t.get("name", ""))
+            and 40 <= float(t.get("seconds") or 0) <= 600]
+    keep = {}
+    for m in MOODS:
+        for t in sorted(pool, key=lambda t: t["moods"].get(m, 0), reverse=True)[:per_mood]:
+            keep[t["id"]] = t
+    out, seen = [], set()
+    for t in sorted(keep.values(), key=lambda t: t["name"].lower()):
+        stem = re.sub(r"[-_ ]*masstamilan[.\w]*", "", os.path.splitext(t["name"])[0], flags=re.I)
+        key = "lib_" + (re.sub(r"[^a-z0-9]+", "_", stem.lower()).strip("_")[:40] or t["id"][:8].lower())
+        while key in seen:
+            key += "_2"
+        seen.add(key)
+        out.append({"key": key, "title": re.sub(r"[-_]+", " ", stem).strip(), "drive_id": t["id"], "best": t.get("best") or [],
+                    "seconds": t.get("seconds"), "hook_at": (t.get("f") or {}).get("hook_s", 0.0)})
+    p = ROOT / "data" / "music" / "library.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    body = {"note": "The strongest tracks of each mood in the Drive music folder (AGENT.md 5.4). A plan names a track by its key; "
+                    "'from' = its hook_at starts on its strongest part. Written by the music job.", "tracks": out}
+    try:
+        same = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k != "updated"} == body
+    except Exception:
+        same = False
+    if not same:
+        p.write_text(json.dumps({"updated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), **body}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    return out
+
+
 def load(drive, folder_id):
     try:
         f = drive.find_child(folder_id, INDEX)
@@ -214,6 +248,8 @@ def main():
     try:
         songs = trending(tracks, int(((ENGINE.get("music") or {}).get("trending") or {}).get("days", 45)))
         print(f"Trending songs: {sum(1 for x in songs if x['fresh'])} on the list (data/music/trending.json)")
+        lib = library(tracks, int(((ENGINE.get("music") or {}).get("library") or {}).get("per_mood", 12)))
+        print(f"Library list: {len(lib)} tracks (data/music/library.json)")
     except Exception as e:
         print("trending list not written:", str(e)[:160], file=sys.stderr)
     print(f"Music index: {len(tracks)} tracks, {done} tagged now, {len(failed)} could not be read. Tracks per mood (top two moods each): {counts}")

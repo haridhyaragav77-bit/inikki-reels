@@ -156,6 +156,12 @@ month's trending songs.
 - **Where to see it:** Next tab → Reviews (each recent film: Quick and Trusted) and Release calendar.
 
 ### Breakdowns since 22 Nov: one clear point, a visual made for each film
+- **No two breakdowns that feel the same (since 1 Dec).** The plan check now refuses a music track the breakdowns played in the
+  last 7 days, the same kind of main picture three reels in a row, a picture that looks like a recent one, a closing line
+  used in the last four reels, and two breakdowns on one day with the same angle. The music now comes from your whole Drive
+  music folder (its strongest tracks per mood), not 16 tracks. The brief lists what was used lately, so it costs no extra tries.
+- **Years and dates are said in Tamil (since 1 Dec).** "1993-ல" is said ஆயிரத்து தொள்ளாயிரத்து தொண்ணூத்தி மூணுல and "ஜனவரி 29"
+  ஜனவரி இருபத்தி ஒம்பது; the subtitles still show the digits.
 - **About 50 seconds or more (since 25 Nov).** The plan check works out each breakdown's length from its voice and
   refuses one under 48 seconds; a made breakdown under 45 seconds is held and never posted.
 - **Fresh first (since 25 Nov).** The reels made for today post first. A reserve or a bank reel posts only when today's
@@ -337,6 +343,9 @@ Anyone can read the files and the job logs. Nobody else can change anything, sta
 | "Security: a key may be visible in the repository" | A file holds something shaped like a key. | "If a key leaks", below. |
 | "Security: a post appeared that the Engine did not make" | A reel or post is on the page that the Engine did not publish. | If it was you: nothing. If not: "If a key leaks" for Instagram. |
 | "Security: voice credits were used outside the Engine" | ElevenLabs credits went down more than the Engine used. | If it was you or a test: nothing. If not: make a new ElevenLabs key. |
+
+**Two GitHub settings to keep on (30 Nov).** Settings → Emails: "Keep my email addresses private" and "Block command line pushes
+that expose my email". And the repository's Settings → Rules → Rulesets: a rule for `main` that blocks force pushes and deletion.
 
 **If a key leaks (5 minutes).** 1. Make a new key on that service's own site and delete the old one there (the list of sites is in AGENT.md 21.4; for Instagram, change your password first). 2. GitHub → Settings → Secrets and variables → Actions → click the secret → **Update**. 3. Press **Resume** if posting was on hold. The old key is dead the moment you delete it, so nothing more is needed.
 

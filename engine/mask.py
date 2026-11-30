@@ -29,6 +29,10 @@ PATTERNS = [
 _PAT = [(n, re.compile(p)) for n, p in PATTERNS]
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 _EMAIL_OK = ("noreply.github.com", "noreply@github.com", "noreply@anthropic.com", "example.com")
+# Private Google links (a Drive file or folder, a Sheet, a Doc). Fine in Drive's own status files, never in a public job log
+# or job summary (CLAUDE.md rule 10; 30 Nov audit: the smoke test printed a Drive file link and the dashboard Sheet's link).
+_LINK = re.compile(r"https?://(?:drive|docs)\.google\.com/[^\s)\]\"'<>|]+")
+LINK_HIDDEN = "[Drive link hidden]"
 _needles = None
 
 
@@ -72,6 +76,14 @@ def redact(text, emails=True):
     return text
 
 
+def redact_log(text):
+    """redact() plus private Google links: for what goes into a public job log or job summary."""
+    text = redact(text)
+    if isinstance(text, str) and "google.com/" in text:
+        text = _LINK.sub(LINK_HIDDEN, text)
+    return text
+
+
 def clean(obj, emails=False):
     """redact() for anything that is about to be saved as JSON. Drive status files are private, so emails stay by default."""
     if isinstance(obj, str):
@@ -84,13 +96,13 @@ def clean(obj, emails=False):
 
 
 class _Masked:
-    """Stands in for stdout/stderr: everything the Engine prints goes through redact() first (job logs are public)."""
+    """Stands in for stdout/stderr: everything the Engine prints goes through redact_log() first (job logs are public)."""
     def __init__(self, stream):
         self._s = stream
 
     def write(self, text):
         try:
-            text = redact(text)
+            text = redact_log(text)
         except Exception:
             pass
         return self._s.write(text)
