@@ -1,6 +1,6 @@
-**Sun 29 Nov** · 3 posted, 2 breakdowns failed to render
-**Best:** Scene beats Good Bad Ugly: 39% watched, best yesterday
-**Weak:** Vikram Vedha breakdown: 80% skipped, only 8.5% watched
-**Tomorrow:** Makkal Kaavalan trailer reported Monday. Trusted Reviews wait for critics.
-**Changed:** 18:00 now O.M second Saturday jump. Taxi Driver breakdown banked.
-**Needs you:** 4 trailers, 1 short to study: commands in Drive requests/
+**Mon 30 Nov** · 5 posted, both breakdowns failed to render again
+**Best:** Train five-days update: 48% watched, best yesterday
+**Weak:** Avengers presales update: 86% skipped, only 18% watched
+**Tomorrow:** 1 Dec releases unconfirmed. Trusted Reviews skipped: critics never reviewed.
+**Changed:** No evening rewrite needed. Aaranya Kaandam breakdown banked.
+**Needs you:** 2 shorts to study: command in Drive requests/study_to_get.md
