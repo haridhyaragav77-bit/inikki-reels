@@ -1,5 +1,10 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, 09:40 — No reels this morning: the chat chain ran out (fixed)
+Each day's chat manager made the next one, so the chain grew one step a day; Claude allows 8. The dispatcher was step 8 and
+was refused when it tried to start the Plan run (05:37 and every hourly catch-up). Plan run started by hand at 09:39.
+Now the scheduled task starts a fresh chat manager each night (`runs/renew.md` step 7, `renewer.md`, `tasks.json`, AGENT.md 4.2).
+
 ## 30 Nov 2026, 00:10 — Trial Reels: the real cause (Harish's tests)
 A reel sent straight up (resumable upload) posts as a normal reel even with `trial_params` and `share_to_feed: false`.
 Sent as a link (`video_url`), the same reel landed in Trial reels (test DgVea23hnBD, confirmed by Harish). Now every Trial Reel
