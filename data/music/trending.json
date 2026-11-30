@@ -1,63 +1,18 @@
 {
- "updated": "2026-11-29 17:52 UTC",
+ "updated": "2026-11-30 02:43 UTC",
  "note": "Trending songs from the laptop run (AGENT.md 5.4). Music-only reels; organic posts only, never boosted.",
  "tracks": [
   {
-   "key": "song_tum_tum",
-   "title": "Tum Tum (Enemy)",
-   "film": "Enemy",
+   "key": "song_adiye_sonali",
+   "title": "Adiye Sonali (A.R. Ameen single)",
+   "film": "A.R. Ameen single",
    "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 225.3,
-   "best": [
-    "upbeat_percussive",
-    "confident_mid"
-   ],
-   "hook_at": 142.5,
-   "added": "2026-11-29",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_pesamale",
-   "title": "Pesamale (independent single (Siri Xander, Arra Aria Khayal))",
-   "film": "",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 178.2,
-   "best": [
-    "emotional_build",
-    "confident_mid"
-   ],
-   "hook_at": 69.4,
-   "added": "2026-11-29",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_pavazha_malli",
-   "title": "Pavazha Malli (Sai Abhyankkar single)",
-   "film": "Sai Abhyankkar single",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 252.7,
-   "best": [
-    "upbeat_percussive",
-    "confident_mid"
-   ],
-   "hook_at": 120.0,
-   "added": "2026-11-29",
-   "fresh": true,
-   "uses": 0
-  },
-  {
-   "key": "song_don_u_don_u_don_u",
-   "title": "Don'u Don'u Don'u (Maari)",
-   "film": "Maari",
-   "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 198.2,
+   "seconds": 60.1,
    "best": [
     "confident_mid",
-    "upbeat_percussive"
+    "tension_pulse"
    ],
-   "hook_at": 105.7,
+   "hook_at": 36.4,
    "added": "2026-11-29",
    "fresh": true,
    "uses": 0
@@ -78,16 +33,61 @@
    "uses": 0
   },
   {
-   "key": "song_adiye_sonali",
-   "title": "Adiye Sonali (A.R. Ameen single)",
-   "film": "A.R. Ameen single",
+   "key": "song_don_u_don_u_don_u",
+   "title": "Don'u Don'u Don'u (Maari)",
+   "film": "Maari",
    "drive_id": "DRIVE-ID-REMOVED",
-   "seconds": 60.1,
+   "seconds": 198.2,
    "best": [
     "confident_mid",
-    "tension_pulse"
+    "upbeat_percussive"
    ],
-   "hook_at": 36.4,
+   "hook_at": 105.7,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_pavazha_malli",
+   "title": "Pavazha Malli (Sai Abhyankkar single)",
+   "film": "Sai Abhyankkar single",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 252.7,
+   "best": [
+    "upbeat_percussive",
+    "confident_mid"
+   ],
+   "hook_at": 120.0,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_pesamale",
+   "title": "Pesamale (independent single (Siri Xander, Arra Aria Khayal))",
+   "film": "",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 178.2,
+   "best": [
+    "emotional_build",
+    "confident_mid"
+   ],
+   "hook_at": 69.4,
+   "added": "2026-11-29",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_tum_tum",
+   "title": "Tum Tum (Enemy)",
+   "film": "Enemy",
+   "drive_id": "DRIVE-ID-REMOVED",
+   "seconds": 225.3,
+   "best": [
+    "upbeat_percussive",
+    "confident_mid"
+   ],
+   "hook_at": 142.5,
    "added": "2026-11-29",
    "fresh": true,
    "uses": 0
