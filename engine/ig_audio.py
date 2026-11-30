@@ -72,6 +72,11 @@ def diagnose(ig):
         out["account_type"] = me.get("account_type")
     except Exception as e:
         out["account_type"] = f"? {str(e)[:80]}"
+    for w in cfg().get("probe_words", ["Tamil", "Anirudh", "Kuthu", "Tamil mass BGM", "Kollywood"]):
+        try:
+            out[f"search '{w}'"] = [f"{t.get('title')} · {t.get('artist')}"[:60] for t in search(ig, w, limit=8)]
+        except Exception as e:
+            out[f"search '{w}'"] = f"error: {str(e)[:120]}"
     for label, params in (("music trending", {"audio_type": "music"}), ("music 'Monica'", {"audio_type": "music", "search_query": "Monica"}),
                           ("original sound", {"audio_type": "original_sound"}), ("no type", {})):
         try:
@@ -103,7 +108,8 @@ def refresh():
         for s in listed[: int(cfg().get("songs_max", 12))]:
             words = " ".join(str(s.get(k) or "") for k in ("song", "film")).strip()
             try:
-                hit = search(ig, words, limit=1)
+                name = str(s.get("song") or "").lower()
+                hit = [t for t in search(ig, words, limit=10) if name and name in str(t.get("title") or "").lower()][:1]
             except Exception as e:
                 hit, s = [], dict(s, error=str(e)[:120])
             res["songs"].append({"song": s.get("song"), "film": s.get("film"), "why": s.get("why"), "search": words,
