@@ -119,6 +119,20 @@ class Instagram:
             raise InstagramError(plain_error(j))
         raise InstagramError(plain_error(last))
 
+    def get_v(self, version, path, **params):
+        """A GET on one API version (newer features, such as Instagram's music library, are not on the older ones)."""
+        Instagram.calls += 1
+        params["access_token"] = self.token
+        r = requests.get(f"{self.base}/{version}/{path.lstrip('/')}", params=params, timeout=60)
+        Instagram._note_usage(r)
+        try:
+            j = r.json()
+        except ValueError:
+            j = {"error": {"message": r.text[:200]}}
+        if not r.ok or "error" in j:
+            raise InstagramError(plain_error(j))
+        return j
+
     def me(self):
         if self.route == "facebook_login":
             try:
@@ -273,9 +287,12 @@ class Instagram:
             raise InstagramError(f"The video upload to Instagram failed: {r.text[:200]}")
         return cid
 
-    def create_reel_from_url(self, video_url, caption, thumb_offset_ms=None, trial=None):
-        """A reel container Instagram fills by fetching video_url. The only way a Trial Reel is filed as one (30 Nov)."""
+    def create_reel_from_url(self, video_url, caption, thumb_offset_ms=None, trial=None, audio=None):
+        """A reel container Instagram fills by fetching video_url. The only way a Trial Reel is filed as one (30 Nov).
+        audio: Instagram's own licensed song for the reel ({"audio_id", "audio_volume", "video_volume"}; engine/ig_audio.py)."""
         params = {"media_type": "REELS", "video_url": video_url, "caption": caption}
+        if audio:
+            params["audio_configuration"] = json.dumps(audio)
         if thumb_offset_ms is not None:
             params["thumb_offset"] = str(int(thumb_offset_ms))
         if trial:

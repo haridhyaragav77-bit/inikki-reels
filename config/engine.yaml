@@ -187,7 +187,13 @@ depth:
   threads: 2
 
 music:
-  own_only: true              # Harish, 30 Nov: film songs got copyright matches and the "unoriginal" label; reels use our own background-music library only. A plan that names a trending song gets a library track of the same mood from its strongest part (engine/own_music.py). false = trending songs allowed again
+  ig_audio:                   # Harish, 30 Nov: "post with trendy music, like I would post manually". The Plan run picks a song from Instagram's own licensed library per reel (data/music/ig_trending.json, refreshed before each Plan and Refresh run); the Post run attaches it to the Trial Reel at upload, on a copy of the reel without our music. Refused: the reel keeps our own music (engine/ig_audio.py, AGENT.md 5.4)
+    enabled: true
+    voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
+    music_only: { audio_volume: 100, video_volume: 40 }  # a music-only reel: the song leads, our sound effects underneath
+    trending_max: 25
+    songs_max: 12
+  own_only: true              # Harish, 30 Nov: film songs got copyright matches and the "unoriginal" label; no song is baked into the video file any more; a reel's own music is our background-music library (the fallback when Instagram's song is not taken). A plan that names a trending song gets a library track of the same mood from its strongest part (engine/own_music.py). false = trending songs allowed again
   trending:                   # Harish, 22 Nov (AGENT.md 5.4): this month's trending songs from the laptop run
     days: 45                  # a song stays on the trending list this long after it arrives
     voiced: false             # music-only reels only: if Instagram mutes a matched song, a voiced reel would lose its voice too

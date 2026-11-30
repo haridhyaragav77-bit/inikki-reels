@@ -1,12 +1,19 @@
 # Build log (plain words, newest first)
 
-## 30 Nov 2026, close of day — Trial Reels retried, not dropped; our own music only (Harish)
+## 30 Nov 2026, close of day — Instagram's own trending music on every Trial Reel, like posting by hand (Harish)
+Meta's Instagram Audio API attaches a song from Instagram's licensed library at upload. Before each Plan and Refresh run the
+Engine lists Instagram's trending music and finds the Weekly run's trending songs in it (`engine/ig_audio.py`,
+`data/music/ig_trending.json`, daily job `ig-music`); the Plan run picks one per reel by mood (`"ig_audio"`); Make saves a copy
+without our music; the Post run uploads it as a Trial Reel with the song (voiced: song 25%, voice 100%). Refused: our own music,
+as before. Not yet proven on this account (it may need the Facebook-Login token); the first Plan run's list says.
+
+## 30 Nov 2026, close of day — Trial Reels retried, not dropped; no film songs baked into the file (Harish)
 From 15:30 IST every Trial Reel was refused at publish ("An unexpected error has occurred. Please retry your request later.")
 and posted as a normal reel on the first refusal (21:30: Pariyerum Perumal, Soorarai Pottru). Now the same upload is published
 again after 30/60/120 s, then from a fresh upload with its Drive link open until published; only then a normal reel, with an
 alert. Trial Reels are uploaded at their slot, not hours ahead (`post.trial_retry`, `post.early_upload_trial`, `engine/post.py`).
-Film songs (Monica, Veezha Veera...) got copyright matches and the unoriginal label: `music.own_only` puts every reel back on
-our own background-music library from its strongest part; a plan naming a film song is swapped at Make (`engine/own_music.py`),
+Film songs baked into the file (Monica, Veezha Veera...) got copyright matches and the unoriginal label: `music.own_only` puts the
+file's music back on our own library from its strongest part (the fallback); a plan naming a film song is swapped at Make (`engine/own_music.py`),
 refused while planning. AGENT.md 5.4, 5.5 (Trial Reels); test `tests/test_trial_music.py`.
 
 ## 30 Nov 2026, late — Second security audit: outside text never becomes a command (Harish)

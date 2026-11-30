@@ -561,9 +561,19 @@ def build(drive, run, date):
         except Exception as e:
             print("done films left out:", str(e)[:100])
         songs = [] if (ENGINE.get("music") or {}).get("own_only") else trending_songs()
+        try:
+            from . import ig_audio
+            ig_lines = ig_audio.brief_lines()
+        except Exception as e:
+            ig_lines = []
+            print("Instagram music left out:", str(e)[:100])
+        if ig_lines:
+            L += ["", "## Instagram's own music (licensed; attached when posted, like a reel posted by hand; first choice for every reel). "
+                  "Pick one whose mood fits the reel: \"ig_audio\": {\"id\": \"<id>\", \"title\": \"<song>\", \"why\": \"<mood fit>\"}, "
+                  "or {\"search\": \"<song> <film>\"}. Not the same song twice in a day. The plan still names our own music (the fallback)."] + ig_lines
         if (ENGINE.get("music") or {}).get("own_only"):
-            L += ["", "## Music: our own library only (Harish, 30 Nov: film songs got copyright matches). Pick from Fresh music or "
-                  "engine/music_index.json, from = hook_at (the strongest part); the plan check refuses a trending song."]
+            L += ["", "## Our own music (every plan, the fallback when Instagram's song is not taken): never a film song in the file "
+                  "(copyright matches). Pick from Fresh music or engine/music_index.json, from = hook_at (the strongest part)."]
         if songs:
             L += ["", "## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)"] + songs
     if run in ("weekly", "monthly"):

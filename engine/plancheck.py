@@ -883,6 +883,9 @@ def check_look(plan, series):
         if (ENGINE.get("music") or {}).get("own_only") and any(sec.get("track") in trend for sec in secs):
             (W if AT_MAKE else E).append("Film songs are off (Harish, 30 Nov: copyright matches and the unoriginal label): use our own "
                                          "library music (brief: Fresh music; data/music/library.json, from = hook_at). At Make it is swapped for one.")
+        ia = plan.get("ig_audio")
+        if ia is not None and not (isinstance(ia, str) and ia.strip() or isinstance(ia, dict) and (ia.get("id") or ia.get("search"))):
+            E.append("\"ig_audio\" needs an Instagram song id from the brief, or {\"search\": \"<song> <film>\"} (engine/ig_audio.py).")
         for sec in secs:
             if sec.get("track") not in keys:
                 E.append(f"Music track '{sec.get('track')}' is not in engine/music_index.json, data/music/library.json or the trending list, so the Engine cannot fetch it.")

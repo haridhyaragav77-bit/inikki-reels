@@ -85,4 +85,44 @@ if songs:
           "at Make a film song is only noted (it is swapped), never holds the reel")
     PC.AT_MAKE = False
 
+# --- Instagram's own song on a Trial Reel (Harish, 30 Nov: "trendy music, like I would post manually")
+from engine import ig_audio
+
+
+class MusicIG(IG):
+    def __init__(s, refuse=False):
+        super().__init__(0); s.refuse = refuse; s.urls = []
+    def create_reel_from_url(s, url, cap, thumb_offset_ms=None, trial=None, audio=None):
+        s.urls.append((url.split("id=")[1].split("&")[0], audio))
+        if audio and s.refuse:
+            raise InstagramError("Audio not available for this account (code 100)")
+        return "c%d" % len(s.urls)
+
+
+keep_cfg = ig_audio.cfg
+ig_audio.cfg = lambda: {"enabled": True, "voiced": {"audio_volume": 25, "video_volume": 100}, "music_only": {"audio_volume": 100, "video_volume": 40}}
+song = {"reel_id": "s1", "drive_reel": "OWN", "drive_reel_voice": "VOICE", "caption": "c", "voiced": True,
+        "ig_audio": {"id": "777", "title": "Veezha Veera", "why": "bold"}}
+d, ig = Drive(), MusicIG()
+with contextlib.ExitStack() as st:
+    cid, tr = post.create(ig, "x.mp4", song, d, st)
+check(ig.urls == [("VOICE", {"audio_id": "777", "audio_volume": 25, "video_volume": 100})] and post.IG_MUSIC.get("s1"),
+      "a picked song goes on the voice-only copy as a Trial Reel, the voice leading")
+d, ig = Drive(), MusicIG(refuse=True)
+with contextlib.ExitStack() as st:
+    post.create(ig, "x.mp4", song, d, st)
+check([u for u, _ in ig.urls] == ["VOICE", "OWN"] and ig.urls[1][1] is None and not post.IG_MUSIC.get("s1"),
+      "Instagram refuses the song: the same Trial Reel goes up with our own music")
+d, ig = Drive(), MusicIG()
+with contextlib.ExitStack() as st:
+    post.create(ig, "x.mp4", {k: v for k, v in song.items() if k != "drive_reel_voice"}, d, st)
+check(ig.urls == [("OWN", None)], "no voice-only copy: our own music, no song")
+c = ig_audio.configuration(None, dict(song, voiced=False))
+check(c == {"audio_id": "777", "audio_volume": 100, "video_volume": 40}, "a music-only reel: the song leads")
+n = ig_audio.norm({"id": 5, "title": "Monica", "display_artist": "Anirudh", "duration_in_ms": 30000})
+check(n["id"] == "5" and n["artist"] == "Anirudh" and n["ms"] == 30000, "Meta's track fields are read loosely")
+ig_audio.cfg = lambda: {"enabled": False}
+check(ig_audio.choice(song) is None, "switched off: no song is attached")
+ig_audio.cfg = keep_cfg
+
 sys.exit(1 if failed else 0)

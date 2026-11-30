@@ -20,8 +20,8 @@ You are the Brain of iNiKKi Reels for this one run. Rules: CLAUDE.md and AGENT.m
 - Marketing Expert: trending songs (AGENT.md 5.4). Rewrite `niches/tamil-cinema/knowledge/trending_songs.yaml`: up to 12
   songs trending on Tamil Instagram reels this week (one web search step: "trending Instagram reels songs Tamil <month year>",
   songs from this month's big releases, what the studied pages use). Format: `songs:` then `- {song, film, why, search}`
-  (search = the words that find its official audio on YouTube). Keep songs still trending, drop the rest. The laptop run
-  downloads them; plans use them on music-only reels.
+  (search = the words that find its official audio on YouTube). Keep songs still trending, drop the rest. The Engine finds
+  each in Instagram's own music library (engine/ig_audio.py); plans attach them at posting, never in the file.
 - Researcher: the release calendar (AGENT.md 10.5). One search step for every Tamil film releasing in theatres or on
   OTT in the next 8 weeks; add or fix each in `niches/tamil-cinema/knowledge/releases.yaml` as
   `{film, date, where, status: confirmed|tentative, note}` (2 sources for confirmed). Never delete a film whose date

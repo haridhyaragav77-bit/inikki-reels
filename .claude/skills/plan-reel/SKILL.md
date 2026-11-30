@@ -42,8 +42,11 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   "https://www.youtube.com/results?search_query=<film>+official+trailer" | grep -o '"videoId":"[^"]*"' | head -3;
   open https://i.ytimg.com/vi/<id>/maxresdefault.jpg to check it is the film's official trailer.
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
-- Music: 1-3 parts that follow the story; the first starts on screen 0. Bold, never subtle. Our own music only (Harish, 30 Nov:
-  film songs got copyright matches; config music.own_only): never a trending song. Pick a library track (brief: "Fresh music for breakdowns",
+- Instagram's song (Harish, 30 Nov: "trendy music, like I would post manually"): every reel gets one from the brief's
+  "Instagram's own music" whose mood fits it: "ig_audio": {"id", "title", "why"} (or {"search": "<song> <film>"}); not the
+  same song twice a day. Instagram attaches it at posting, licensed, like a reel posted by hand.
+- Music in the file (the fallback, and what the cuts follow): 1-3 parts that follow the story; the first starts on screen 0.
+  Bold, never subtle. Never a film song in the file (copyright matches; config music.own_only). Pick a library track (brief: "Fresh music for breakdowns",
   data/music/library.json: "track" = its key, "from" = its hook_at) or engine/music_index.json. A breakdown never reuses a
   track the brief lists as played in the last 7 days, a hero kind 3 times in a row, a look-alike scene or a closing line
   from the last breakdowns (series card breakdown_variety).

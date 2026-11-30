@@ -132,7 +132,7 @@ def thumb_ms(r):
         return int(float(_post_cfg().get("cover_fallback_s", 2.6)) * 1000)
 
 
-def create_from_link(ig, drive, r, tr, stack=None):
+def create_from_link(ig, drive, r, tr, stack=None, audio=None):
     """A Trial Reel, made the only way Instagram files it as one (30 Nov, proven by a test post): Instagram fetches the video
     from a link. A file sent straight up (resumable upload) posts as a normal reel even with the trial setting. The Drive
     file is readable by link only while Instagram needs it: with a `stack` (the Post run) the link stays open until the reel
@@ -151,7 +151,8 @@ def create_from_link(ig, drive, r, tr, stack=None):
         stack.callback(close)
     try:
         cid = ig.create_reel_from_url(f"https://drive.usercontent.google.com/download?id={rid}&export=download&confirm=t",
-                                      r.get("caption") or "", thumb_offset_ms=thumb_ms(r), trial=tr)
+                                      r.get("caption") or "", thumb_offset_ms=thumb_ms(r), trial=tr,
+                                      **({"audio": audio} if audio else {}))
         ig.wait_ready(cid)
         return cid
     finally:
@@ -159,11 +160,37 @@ def create_from_link(ig, drive, r, tr, stack=None):
             close()
 
 
+IG_MUSIC = {}   # reel id -> the Instagram song attached in this run (engine/ig_audio.py)
+
+
+def with_ig_music(ig, drive, r, tr, stack=None):
+    """The reel's voice-only copy as a Trial Reel with the song the plan picked from Instagram's own library, the way a
+    reel posted by hand gets its music (Harish, 30 Nov). None when there is no pick or Instagram refused it: the caller
+    then uploads the reel with our own music, as before (fail soft)."""
+    from . import ig_audio
+    IG_MUSIC.pop(r.get("reel_id"), None)
+    if not (ig_audio.choice(r) and r.get("drive_reel_voice")):
+        return None
+    try:
+        au = ig_audio.configuration(ig, r)
+        cid = create_from_link(ig, drive, dict(r, drive_reel=r["drive_reel_voice"]), tr, stack, audio=au)
+        IG_MUSIC[r.get("reel_id")] = au
+        print(f"[{r.get('reel_id')}] Instagram's song attached ({(ig_audio.choice(r) or {}).get('title') or au['audio_id']})")
+        return cid
+    except Exception as e:
+        print(f"[{r.get('reel_id')}] Instagram's song was not taken ({str(e)[:160]}); the reel keeps our own music", file=sys.stderr)
+        return None
+
+
 def create(ig, local, r, drive=None, stack=None):
     """Upload one reel container. A Trial Reel goes up from a link (create_from_link); if that fails it is uploaded as a
     normal reel (fail soft: the slot still posts) and the reel record says so. Returns (container id, trial used)."""
+    IG_MUSIC.pop(r.get("reel_id"), None)                  # set again only when Instagram's song goes on this upload
     tr = trial_of(r)
     if tr and drive is not None and r.get("drive_reel"):
+        got = with_ig_music(ig, drive, r, tr, stack)
+        if got:
+            return got, tr
         try:
             return create_from_link(ig, drive, r, tr, stack), tr
         except Exception as e:
@@ -252,7 +279,7 @@ def publish_trial(ig, drive, r, cid, tr, err, stack):
     if cfg.get("fresh_upload", True) and drive is not None and r.get("drive_reel"):
         print(f"{rid}: still refused ({str(err)[:160]}); a fresh Trial Reel upload with its link open", file=sys.stderr)
         try:
-            cid2 = create_from_link(ig, drive, r, tr, stack)
+            cid2 = (with_ig_music(ig, drive, r, tr, stack) if IG_MUSIC.get(rid) else None) or create_from_link(ig, drive, r, tr, stack)
             for wait in (0, 45):
                 time.sleep(wait)
                 try:
@@ -313,7 +340,10 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
                 break
             time.sleep(8)
         tcfg = ((ENGINE.get("music") or {}).get("trending") or {})
-        if cr.get("matches_found") in (True, "true") and tcfg.get("on_match", "post") == "post" and trending_song(r.get("music")):
+        if cr.get("matches_found") in (True, "true") and IG_MUSIC.get(rid):
+            day.upsert(rid, copyright_match="Instagram's own licensed song, attached at upload (engine/ig_audio.py)")
+            print(f"{rid}: Instagram's check names the licensed song it attached itself; posting")
+        elif cr.get("matches_found") in (True, "true") and tcfg.get("on_match", "post") == "post" and trending_song(r.get("music")):
             day.upsert(rid, copyright_match="trending song, posted organic (Harish, 22 Nov; AGENT.md 5.4)")
             print(f"{rid}: Instagram matched the trending song; posting anyway (organic only, never boosted)")
         elif cr.get("matches_found") in (True, "true"):
@@ -364,10 +394,13 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
             except InstagramError as e:
                 note = f"Posted, but the first comment was not added: {str(e)[:120]}"
         when = status.now().isoformat(timespec="seconds")
-        day.upsert(rid, state="posted", media_id=mid, permalink=info.get("permalink"), posted_at=when, reason=note, trial_used=bool(used_trial))
+        song = (r.get("ig_audio") or {}) if IG_MUSIC.get(rid) else {}
+        day.upsert(rid, state="posted", media_id=mid, permalink=info.get("permalink"), posted_at=when, reason=note, trial_used=bool(used_trial),
+                   ig_song=(song.get("title") or song.get("search") or IG_MUSIC[rid]["audio_id"]) if IG_MUSIC.get(rid) else None)
         _append_line(drive, "status", "posted.jsonl", {"reel_id": rid, "media_id": mid, "series": r.get("series"), "posted_at": when,
                                                         "permalink": info.get("permalink"), "seconds": r.get("seconds"), "hook": r.get("hook"),
-                                                        "virality": r.get("virality"), "music": r.get("music"), "trial": bool(used_trial)})
+                                                        "virality": r.get("virality"), "music": r.get("music"), "trial": bool(used_trial),
+                                                        "ig_song": (IG_MUSIC.get(rid) or {}).get("audio_id")})
         print(f"Posted {rid}: {info.get('permalink')}")
         return True
     except Exception as e:

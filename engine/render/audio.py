@@ -423,15 +423,23 @@ def main(plan_path, work):
     mix = music + fx + np.stack([voice, voice], axis=1)
     target = float(m.get("target_lufs", -13.0 if voice_on else -11.0))
     measured = lufs(mix)
-    if measured > -70:
-        mix *= 10 ** ((target - measured) / 20)
+    gain = 10 ** ((target - measured) / 20) if measured > -70 else 1.0
+    mix *= gain
     knee, ceil = 0.7, 0.89  # soft-knee limiter: below the knee nothing changes; peaks bend smoothly under the ceiling
-    ax = np.abs(mix)
-    mix = np.where(ax <= knee, mix, np.sign(mix) * (knee + (ceil - knee) * np.tanh((ax - knee) / (ceil - knee))))
-    raw = mix.astype(np.float32).tobytes()
-    wav = os.path.join(work, "audio.wav")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", wav],
-                   input=raw, check=True)
+
+    def limit(x):
+        ax = np.abs(x)
+        return np.where(ax <= knee, x, np.sign(x) * (knee + (ceil - knee) * np.tanh((ax - knee) / (ceil - knee))))
+
+    def write(x, name):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le",
+                        os.path.join(work, name)], input=x.astype(np.float32).tobytes(), check=True)
+
+    mix = limit(mix)
+    write(mix, "audio.wav")
+    # the same reel without our music (voice and sound effects at the same level): Instagram's own song goes on top of it
+    # when the reel is posted (engine/ig_audio.py, Harish 30 Nov). Music-only reels keep their sound effects.
+    write(limit((fx + np.stack([voice, voice], axis=1)) * gain), "audio_voice.wav")
 
     timeline = {"id": plan["id"], "duration": total, "fps": plan.get("fps", 30), "screens": tl,
                 "beats": sorted(set(beats)), "music": sec_out, "sfx": fx_events}

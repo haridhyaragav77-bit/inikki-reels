@@ -7,7 +7,7 @@ on:
       job:
         description: "Which job"
         type: choice
-        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check]
+        options: [brief-plan, brief-refresh, brief-weekly, brief-monthly, health, nightly, clean-dry, watch-test, control, panel, drive-copy, youtube-check, trial-check, ig-music]
         default: brief-plan
   schedule:
     # GitHub's timer runs about 7 hours late here (found 14 Nov 2026), so the briefs and the nightly job are started on
@@ -66,6 +66,10 @@ jobs:
       - name: Health
         if: env.JOB == 'health'
         run: python -m engine.health
+      - name: Instagram's trending music for the plans (data/music/ig_trending.json; posts nothing; AGENT.md 5.4)
+        if: env.JOB == 'brief-plan' || env.JOB == 'brief-refresh' || env.JOB == 'ig-music'
+        continue-on-error: true
+        run: python -m engine.ig_audio --refresh
       - name: Brief
         if: startsWith(env.JOB, 'brief-')
         run: python -m engine.brief --run "${JOB#brief-}"

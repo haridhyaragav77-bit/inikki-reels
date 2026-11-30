@@ -156,11 +156,21 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     link, ids = None, {}
+    voice_copy = None
+    if (plan.get("ig_audio") or ((ENGINE.get("music") or {}).get("ig_audio") or {}).get("voice_copy_always")) \
+            and ((ENGINE.get("music") or {}).get("ig_audio") or {}).get("enabled") and os.path.exists(work / "audio_voice.wav"):
+        try:                                                # the reel without our music, for Instagram's own song (engine/ig_audio.py)
+            voice_copy = outdir / f"{rid}.voice.mp4"
+            subprocess.run([_ffmpeg(), "-y", "-v", "error", "-i", str(final), "-i", str(work / "audio_voice.wav"), "-map", "0:v", "-map", "1:a",
+                            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(voice_copy)], check=True)
+        except Exception as e:
+            voice_copy = None
+            print("voice-only copy not made (the reel posts with our own music):", str(e)[:120])
     if to_drive and drive:
         folder = to_drive.rstrip("/") + "/" + rid
-        for path, name, key in [(final, rid + ".mp4", "reel"), (outdir / "cover.jpg", "cover.jpg", "cover"),
+        for path, name, key in [(final, rid + ".mp4", "reel"), (voice_copy, rid + ".voice.mp4", "reel_voice"), (outdir / "cover.jpg", "cover.jpg", "cover"),
                                 (outdir / "notes.md", "notes.txt", "notes"), (work / "inspect.json", "checks.json", "checks")]:
-            if os.path.exists(path):
+            if path and os.path.exists(path):
                 ids[key] = drive.upload(str(path), folder, name=name)["id"]
         ids["folder"] = drive.folder(folder)
         link = drive.folder_link(ids["folder"])
