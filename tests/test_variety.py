@@ -115,6 +115,8 @@ def main():
     finally:
         D.MUSIC_CACHE, D.music_index = keep_cache, keep_idx
     check(got == ["the_story"] and missing == ["gone"] and FakeDrive.got == ["abc"], "a track is fetched by its file name; a missing one is named, not fatal")
+    lib_key = json.loads(Path("data/music/library.json").read_text(encoding="utf-8"))["tracks"][0]["key"]
+    check(lib_key in PC._music_keys(), "the plan check accepts a library track (30 Nov: it refused every one)")
     pub = json.loads(Path("engine/music_index.json").read_text(encoding="utf-8"))
     check("folder_id" not in pub and all("drive_id" not in v and v.get("file") for v in pub["tracks"].values()), "engine/music_index.json holds names only")
     check((tmp / "data" / "music" / "library.json").exists(), "the list is saved as data/music/library.json")

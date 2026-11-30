@@ -3,7 +3,7 @@
  "series": "film-breakdown",
  "template": "stage",
  "fps": 30,
- "design": "spotlight",
+ "design": "neon",
  "length_s": [
   50,
   90
@@ -24,7 +24,8 @@
   ],
   "inspired_by": "own idea; Harish's standing-rule example (Maara Air Force, Gopinath Army); facts checked 30 Nov by web search",
   "point": "Soorarai Pottru changed Captain Gopinath's details, Army to Air Force and Bun World to Bommi's bakery, but the ₹1 ticket was real.",
-  "spoilers": "None beyond the premise: he starts a cheap airline. No ending."
+  "spoilers": "None beyond the premise: he starts a cheap airline. No ending.",
+  "film": "Audit Test Film"
  },
  "worth_it": {
   "learn": "Which parts of Soorarai Pottru really happened.",
@@ -100,7 +101,7 @@
   {
    "kind": "title",
    "image": "key",
-   "film": "SOORARAI POTTRU",
+   "film": "AUDIT TEST FILM",
    "type": "WHAT REALLY HAPPENED",
    "fy": 0.4,
    "slam_at": 0.1,
@@ -382,5 +383,6 @@
   "timely": 5,
   "original": 7,
   "total_100": 70
- }
+ },
+ "reference": true
 }

@@ -85,8 +85,13 @@ def _label_words(t):
 
 
 def _music_keys():
+    """Every track key the Engine can fetch: the approved list, the Drive library list (30 Nov) and the trending songs."""
     with open(ROOT / "engine" / "music_index.json", encoding="utf-8") as f:
         keys = set(json.load(f)["tracks"])
+    try:
+        keys |= {t["key"] for t in json.loads((ROOT / "data" / "music" / "library.json").read_text(encoding="utf-8")).get("tracks", [])}
+    except (OSError, ValueError, KeyError):
+        pass
     return keys | _trending_keys()
 
 
@@ -877,7 +882,7 @@ def check_look(plan, series):
                      "too. Use the library music for this one.")
         for sec in secs:
             if sec.get("track") not in keys:
-                E.append(f"Music track '{sec.get('track')}' is not in engine/music_index.json, so the Engine cannot fetch it.")
+                E.append(f"Music track '{sec.get('track')}' is not in engine/music_index.json, data/music/library.json or the trending list, so the Engine cannot fetch it.")
             if "screen" in sec and not 0 <= int(sec["screen"]) < len(screens):
                 E.append(f"Music track '{sec.get('track')}' starts on screen {sec['screen']}, which does not exist.")
 
