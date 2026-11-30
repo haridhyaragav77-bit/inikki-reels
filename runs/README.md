@@ -16,5 +16,5 @@ To change what a run does, edit its card here. The Brain may not edit these (the
 The timed jobs are started by the GitHub metronome (`tools/metronome.py`), from the "clock" list in `runs/renew/tasks.json`.
 No Claude chat is involved. The dispatcher's rules and its scheduled tasks live in `runs/renew/` (`dispatcher.md`,
 `tasks.json`). Every day at 03:17 IST the task "iNiKKi · Chat manager" sends `RENEW` to the small chat manager
-(`runs/renew/renewer.md`), which follows `runs/renew.md`: a new dispatcher, its tasks moved, the old ones removed, and a new
-chat manager. Change those files, not the scheduled tasks by hand. To see what the chats cost: skill `token-audit`.
+(`runs/renew/renewer.md`), which follows `runs/renew.md`: a new dispatcher, its tasks moved, the old ones removed. The chat manager itself is one
+standing chat made by a Workshop session (`tasks.json` "renewer"); it never makes a successor. Change those files, not the scheduled tasks by hand. To see what the chats cost: skill `token-audit`.

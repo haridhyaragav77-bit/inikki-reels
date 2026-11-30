@@ -1,4 +1,5 @@
 # Run card: RENEW, the chat manager (daily, 03:17 IST; AGENT.md 4.2, "Fresh chats every day")
+Read by the standing chat manager each time its task sends "RENEW" (made by a Workshop session; `runs/renew/renewer.md`).
 The dispatcher re-reads its whole chat at every message, and its messages are hours apart, so Claude's cache has
 expired each time and the whole chat is paid for again. A fresh chat every day keeps each message small.
 The clock is no longer a chat: the GitHub metronome starts the timed jobs (tools/metronome.py, AGENT.md 4.3).
@@ -25,9 +26,9 @@ Never touch a task that is not named in `runs/renew/tasks.json` (one-time remind
    archive_session each OLD and CLOCK chat.
 6. Tidy the chats (chats.json): list_sessions (mine, limit 40). Archive each chat its rules say to archive, oldest
    first, and nothing else. Read only titles, status, updated time; never open a chat's transcript. Archive, never delete.
-7. Do NOT make a new chat manager and do not touch the "renewer" task: the scheduled task itself starts a fresh
-   chat manager every day (no chain). Never create a chat from a chat that a chat made, beyond the dispatcher.
-   Lineage check: get_session (no id) shows `lineage.depth`; if it is more than 1, say so in the reply (the dispatcher
+7. Do NOT make a new chat manager and do not touch the "renewer" task: you are the one standing chat manager, made by a
+   Workshop session (no chain). Never create a chat from a chat that a chat made, beyond the dispatcher.
+   Lineage check: get_session (no id) shows `lineage.depth`; if it is more than 2, say so in the reply (the dispatcher
    you made cannot start runs past depth 7).
 8. Reply in at most 5 plain lines: the new chat ids, tasks moved, chats archived (count, and any left because they wait
    on Harish), anything that failed. If anything failed before
