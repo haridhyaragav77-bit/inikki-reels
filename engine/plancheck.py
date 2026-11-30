@@ -880,7 +880,9 @@ def check_look(plan, series):
         if voiced and not tcfg.get("voiced", False) and any(sec.get("track") in trend for sec in secs):
             E.append("Trending songs go on music-only reels (AGENT.md 5.4): if Instagram mutes a matched song, a voiced reel loses its voice "
                      "too. Use the library music for this one.")
-        if (ENGINE.get("music") or {}).get("own_only") and any(sec.get("track") in trend for sec in secs):
+        ig_on = ((ENGINE.get("music") or {}).get("ig_audio") or {})
+        ig_here = ig_on.get("enabled") and (ig_on.get("series", ["movie-updates"]) == "all" or plan.get("series") in (ig_on.get("series") or []))
+        if (ENGINE.get("music") or {}).get("own_only") and not ig_here and any(sec.get("track") in trend for sec in secs):
             (W if AT_MAKE else E).append("Film songs are off (Harish, 30 Nov: copyright matches and the unoriginal label): use our own "
                                          "library music (brief: Fresh music; data/music/library.json, from = hook_at). At Make it is swapped for one.")
         ia = plan.get("ig_audio")

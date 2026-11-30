@@ -76,9 +76,10 @@ if songs:
     from engine import plancheck as PC
     real = json.loads(Path("plans/2026-11-30/2026-11-30-update-om-second-sunday.json").read_text(encoding="utf-8"))
     real["music"]["sections"][0]["track"] = songs[0]
+    real["series"] = "film-breakdown"          # updates may name one (it becomes their Instagram song); others may not
     PC.AT_MAKE = False
     errs, _ = PC.check(real)
-    check(any("Film songs are off" in e for e in errs), "the plan check refuses a film song while planning")
+    check(any("Film songs are off" in e for e in errs), "the plan check refuses a film song while planning (outside movie updates)")
     PC.AT_MAKE = True
     errs, warns = PC.check(real)
     check(not any("Film songs are off" in e for e in errs) and any("Film songs are off" in w for w in warns),
@@ -126,6 +127,37 @@ check(ig_audio._song_words({"music": "song_god_mode", "series": "movie-updates"}
       "the test post finds the update's own film song in Instagram's library by its name and film")
 ig_audio.cfg = lambda: {"enabled": False}
 check(ig_audio.choice(song) is None, "switched off: no song is attached")
+ig_audio.cfg = keep_cfg
+
+# --- the film's own song among Instagram's original sounds (tested live 30 Nov)
+ig_audio.cfg = lambda: {"enabled": True, "series": ["movie-updates"], "min_score": 4}
+rows = [{"id": "1", "title": "Veezha Veera by Chandrasekhar", "ms": 55000, "type": "original_sound"},
+        {"id": "2", "title": "Veezha Veera (From \"O.M: Operation Mole\")", "ms": 26000, "type": "original_sound"},
+        {"id": "3", "title": "Veezha Veera Remix", "ms": 40000, "type": "original_sound"}]
+keep_search = ig_audio.search
+ig_audio.search = lambda ig, q=None, audio_type="music", limit=20: [dict(x, user="u", artist=None, trending=None, page=None) for x in rows] if audio_type == "original_sound" else []
+check(ig_audio.pick(None, "Veezha Veera", "O.M: Operation Mole")["id"] == "2", "the film's own song is picked, not a cover or a remix")
+c = ig_audio.configuration(None, {"series": "movie-updates", "voiced": False, "ig_audio": {"song": "Veezha Veera", "film": "O.M: Operation Mole"}})
+check(c and c["audio_id"] == "2" and c["audio_volume"] == 100, "a plan's song and film become Instagram's audio at posting")
+rows[:] = rows[:1]
+try:
+    ig_audio.configuration(None, {"series": "movie-updates", "ig_audio": {"song": "Veezha Veera", "film": "O.M: Operation Mole"}})
+    check(False, "only a cover on Instagram: not used")
+except LookupError:
+    check(True, "only a cover on Instagram: not used (the reel keeps our own music)")
+ig_audio.search = keep_search
+songs = sorted(own_music.trending_keys())
+if songs:
+    keep_on = own_music.own_only
+    own_music.own_only = lambda: True
+    up = {"reel_id": "u1", "series": "movie-updates", "music": {"sections": [{"track": songs[0], "screen": 0}]}}
+    own_music.swap(up)
+    check((up.get("ig_audio") or {}).get("song") and up["music"]["sections"][0]["track"] not in songs,
+          "an update's planned film song becomes its Instagram song; the file gets our own music")
+    bd = {"reel_id": "b1", "series": "film-breakdown", "music": {"sections": [{"track": songs[0], "screen": 0}]}}
+    own_music.swap(bd)
+    check(not bd.get("ig_audio"), "a breakdown gets no Instagram song")
+    own_music.own_only = keep_on
 ig_audio.cfg = keep_cfg
 
 sys.exit(1 if failed else 0)

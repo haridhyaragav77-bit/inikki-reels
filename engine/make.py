@@ -313,7 +313,7 @@ def main():
         ledger.upsert(rid, state=("rehearsed" if draft else "ready") if ok else "held",
                       reason=(DRAFT_NOTE if draft else None) if ok else held_reason(r["qc"].get("problems") or ["not uploaded"]),
                       seconds=round(r["total_s"], 1), cover_t=r["cover_t"], music=r["music"], drive_reel=r["ids"].get("reel"),
-                      drive_reel_voice=r["ids"].get("reel_voice"), ig_audio=plan.get("ig_audio"),
+                      drive_reel_voice=r["ids"].get("reel_voice"), ig_audio=r.get("ig_audio") or plan.get("ig_audio"),
                       voiced=bool((plan.get("voice") or {}).get("on")),
                       drive_cover=r["ids"].get("cover"), link=r["link"], caption=cap, first_comment=comment,
                       images_made=r["images_made"], made_at=status.now().isoformat(timespec="seconds"),

@@ -109,12 +109,12 @@ def refresh():
         for s in listed[: int(cfg().get("songs_max", 12))]:
             words = " ".join(str(s.get(k) or "") for k in ("song", "film")).strip()
             try:
-                name = str(s.get("song") or "").lower()
-                hit = [t for t in search(ig, words, limit=10) if name and name in str(t.get("title") or "").lower()][:1]
+                got = pick(ig, str(s.get("song") or ""), str(s.get("film") or ""))
+                hit = [got] if got else []
             except Exception as e:
                 hit, s = [], dict(s, error=str(e)[:120])
             res["songs"].append({"song": s.get("song"), "film": s.get("film"), "why": s.get("why"), "search": words,
-                                 **({"id": hit[0]["id"], "title": hit[0]["title"], "artist": hit[0]["artist"]} if hit else {"found": False})})
+                                 **({"id": hit[0]["id"], "title": hit[0]["title"], "artist": hit[0]["artist"] or hit[0].get("user")} if hit else {"found": False})})
         res["ok"] = True
     except Exception as e:
         res["error"] = str(e)[:300]
@@ -137,8 +137,7 @@ def brief_lines(limit=15):
     if not d.get("ok"):
         return [f"- Instagram's music could not be read on {d.get('updated')} ({str(d.get('error'))[:120]}). "
                 "Still name one (\"search\"): if it is refused at posting, the reel keeps its own music."]
-    L = [f"- {s['song']} ({s.get('film') or ''}) · id {s['id']} · {s.get('why') or ''}" for s in d.get("songs", []) if s.get("id")]
-    L += [f"- {t.get('title')} · {t.get('artist') or ''} · id {t['id']} · trending on Instagram" for t in d.get("trending", [])]
+    L = [f"- {s['song']} ({s.get('film') or ''}) · on Instagram as '{s.get('title')}' · {s.get('why') or ''}" for s in d.get("songs", []) if s.get("id")]
     return L[:limit] or ["- The list is empty: name one with \"search\"."]
 
 
@@ -156,7 +155,7 @@ def choice(r):
     a = r.get("ig_audio")
     if isinstance(a, str):
         a = {"search": a}
-    return a if isinstance(a, dict) and (a.get("id") or a.get("search")) else None
+    return a if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")) else None
 
 
 def configuration(ig, r):
@@ -165,6 +164,12 @@ def configuration(ig, r):
     if not a:
         return None
     aid = a.get("id")
+    if not aid and a.get("song"):                 # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
+        hit = pick(ig, a["song"], a.get("film") or "")
+        if not hit:
+            raise LookupError(f"'{a['song']}' ({a.get('film')}) is not on Instagram as the film's own song")
+        aid = hit["id"]
+        a["picked"] = f"{hit.get('title')} (@{hit.get('user') or hit.get('artist')})"
     if not aid:
         hit = search(ig, a["search"], limit=1)
         if not hit:
@@ -175,6 +180,21 @@ def configuration(ig, r):
     vol = c.get("voiced" if voiced else "music_only") or {}
     return {"audio_id": str(aid), "audio_volume": int(vol.get("audio_volume", 25 if voiced else 100)),
             "video_volume": int(vol.get("video_volume", 100 if voiced else 40))}
+
+
+def _song_film(r):
+    """(song, film) of the film song this update was planned with (data/music/trending.json), or None."""
+    keys = [k.strip() for k in str(r.get("music") or "").split("→")]
+    try:
+        tracks = json.loads((ROOT / "data" / "music" / "trending.json").read_text(encoding="utf-8")).get("tracks", [])
+    except (OSError, ValueError):
+        tracks = []
+    for t in tracks:
+        if t.get("key") in keys:
+            name, _, rest = str(t.get("title") or "").partition(" (")
+            return name, str(t.get("film") or rest.rstrip(")"))
+    a = r.get("ig_audio") or {}
+    return (a["song"], a.get("film") or "") if isinstance(a, dict) and a.get("song") else None
 
 
 def _song_words(r):
@@ -355,15 +375,12 @@ def try_post(want="", words=""):
         print("No made update today to try with.")
         return False
     rid, ig = r["reel_id"], Instagram()
-    words = words or _song_words(r)
-    hits = search(ig, words, limit=3) if words else []
-    if not hits:
-        print(f"'{words}' is not in Instagram's library here; taking Instagram's top trending song instead")
-        hits = search(ig, limit=1)
-    if not hits:
-        print("Instagram returned no music at all for this account.")
+    sf = (words, "") if words else _song_film(r)
+    song = pick(ig, *sf) if sf and sf[0] else None
+    if not song:
+        print(f"{sf} is not on Instagram as the film's own song; nothing posted.")
         return False
-    song = hits[0]
+    words = " ".join(sf)
     print(f"{rid}: trying it as a Trial Reel with Instagram's song '{song['title']}' by {song.get('artist')} (id {song['id']}, from '{words}')")
     src = drive.download(r["drive_reel"], str(ROOT / "engine" / ".cache" / f"{rid}.mp4"))
     quiet = str(ROOT / "engine" / ".cache" / f"{rid}.quiet.mp4")

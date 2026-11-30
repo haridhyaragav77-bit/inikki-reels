@@ -6,9 +6,10 @@ Engine lists Instagram's trending music and finds the Weekly run's trending song
 `data/music/ig_trending.json`, daily job `ig-music`); the Plan run picks one per movie update by mood (`"ig_audio"`; updates only, breakdowns keep our own music); Make saves a copy
 without our music; the Post run uploads it as a Trial Reel with the song (voiced: song 25%, voice 100%). Refused: our own music,
 as before. Test by hand: post → Run workflow → `ig_try` = auto (one made update as a Trial Reel, its
-baked song swapped for Instagram's own). Tested live the same night (job `ig-music`): the API works on this account, but offers only Meta's royalty-free Sound
-Collection and indie tracks (trending: Hindi/Punjabi; "Monica" finds stock music). No Tamil film song. Switched off
-(`music.ig_audio.enabled: false`); nothing was posted by the test.
+baked song swapped for Instagram's own). Tested live the same night: Instagram's "music" search holds no Tamil film song, but its **original sounds** do (the
+audio "Use audio" reuses). The Engine picks the film's own song among them (not covers or mixes; `ig_audio.score`); Instagram
+took 8 of 8 on unpublished test Trial Reels (Veezha Veera, God Mode, Raga of Revenge, Monica...), copyright check clean.
+An update's planned song now becomes its Instagram song at Make; the file gets our own music (job `ig-music-probe`).
 
 ## 30 Nov 2026, close of day — Trial Reels retried, not dropped; no film songs baked into the file (Harish)
 From 15:30 IST every Trial Reel was refused at publish ("An unexpected error has occurred. Please retry your request later.")

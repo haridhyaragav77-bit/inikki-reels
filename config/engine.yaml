@@ -188,7 +188,8 @@ depth:
 
 music:
   ig_audio:                   # Harish, 30 Nov: "post with trendy music, like I would post manually". The Plan run picks a song from Instagram's own licensed library per reel (data/music/ig_trending.json, refreshed before each Plan and Refresh run); the Post run attaches it to the Trial Reel at upload, on a copy of the reel without our music. Refused: the reel keeps our own music (engine/ig_audio.py, AGENT.md 5.4)
-    enabled: false            # off (30 Nov, tested live): through the API Instagram offers only its royalty-free Sound Collection and indie tracks (trending now: Hindi/Punjabi), never Tamil film songs; those exist only in the app. Kept ready; true turns it back on
+    enabled: true             # 30 Nov, tested live: Instagram's "music" search has no Tamil film songs, but its original sounds do (the audio of the pages' reels that "Use audio" reuses): the film's own song is picked among them (ig_audio.pick: names the song and film, not a cover or mix) and Instagram took it on test Trial Reels with a clean copyright check
+    min_score: 4              # how surely an Instagram audio is the film's own song (ig_audio.score); lower takes covers and mixes
     series: [movie-updates]   # Harish, 30 Nov: updates only; breakdowns keep our own music, their cuts follow its beats
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
     music_only: { audio_volume: 100, video_volume: 40 }  # a music-only reel: the song leads, our sound effects underneath

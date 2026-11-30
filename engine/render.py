@@ -177,7 +177,7 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
         print("uploaded to Drive", folder, "→", link)
     first = (plan.get("screens") or [{}])[0]
     return {"ok": report["pass"], "reel": str(final), "qc": report, "total_s": total, "reel_id": rid, "link": link, "ids": ids,
-            "cover_t": cover_t, "music": music, "images_made": 0, "notes": notes, "fixed": fixed,
+            "cover_t": cover_t, "music": music, "images_made": 0, "notes": notes, "fixed": fixed, "ig_audio": plan.get("ig_audio"),
             "hook": (plan.get("package") or {}).get("cover") or first.get("film")}
 
 

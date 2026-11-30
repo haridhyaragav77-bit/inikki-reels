@@ -568,9 +568,9 @@ def build(drive, run, date):
             ig_lines = []
             print("Instagram music left out:", str(e)[:100])
         if ig_lines:
-            L += ["", "## Instagram's own music (licensed; attached when posted, like a reel posted by hand; movie updates only; breakdowns keep our own music). "
-                  "Pick one whose mood fits the reel: \"ig_audio\": {\"id\": \"<id>\", \"title\": \"<song>\", \"why\": \"<mood fit>\"}, "
-                  "or {\"search\": \"<song> <film>\"}. Not the same song twice in a day. The plan still names our own music (the fallback)."] + ig_lines
+            L += ["", "## Trending Tamil songs on Instagram (movie updates only): attached from Instagram when posted, like \"Use audio\" by hand. "
+                  "Name one whose mood fits: \"ig_audio\": {\"song\": \"<song>\", \"film\": \"<film>\"} (or its key in the music, as before). "
+                  "Not the same song twice in a day. The file keeps our own music (the fallback)."] + ig_lines
         if (ENGINE.get("music") or {}).get("own_only"):
             L += ["", "## Our own music (every plan, the fallback when Instagram's song is not taken): never a film song in the file "
                   "(copyright matches). Pick from Fresh music or engine/music_index.json, from = hook_at (the strongest part)."]

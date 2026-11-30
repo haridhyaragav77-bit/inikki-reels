@@ -57,6 +57,16 @@ def swap(plan):
     rid = plan.get("reel_id") or plan.get("id") or ""
     used = {s.get("track") for s in secs}
     out = []
+    first = next((s.get("track") for s in secs if s.get("track") in songs), None)
+    if first and not plan.get("ig_audio"):
+        try:                                    # the planned song goes on the post from Instagram itself (engine/ig_audio.py)
+            from . import ig_audio
+            if ig_audio.enabled() and ig_audio.for_series(plan.get("series")):
+                t = next(x for x in _tracks("trending.json") if x.get("key") == first)
+                name, _, rest = str(t.get("title") or "").partition(" (")
+                plan["ig_audio"] = {"song": name, "film": str(t.get("film") or rest.rstrip(")")), "from_plan": first}
+        except Exception:
+            pass
     for sec in secs:
         old = sec.get("track")
         if old in songs:
