@@ -72,7 +72,9 @@ jobs:
         run: python -m engine.ig_audio --refresh
       - name: Instagram music probe (publishes nothing; each trending Tamil song searched and test-attached; engine/ig_audio.py)
         if: env.JOB == 'ig-music-probe'
-        run: python -m engine.ig_audio --probe
+        run: |
+          pip install -q imageio-ffmpeg==0.8.1
+          python -m engine.ig_audio --probe
       - name: Brief
         if: startsWith(env.JOB, 'brief-')
         run: python -m engine.brief --run "${JOB#brief-}"

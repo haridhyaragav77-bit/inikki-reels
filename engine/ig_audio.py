@@ -228,7 +228,39 @@ def find_tamil(ig, song, film, limit=8):
             for t in rows:
                 if t["id"] not in {f["id"] for f in found}:
                     found.append(dict(t, query=q, match=_key(song) in _key(t.get("title")) or _key(song) in _key(t.get("user"))))
-    return found
+    return sorted(found, key=lambda t: -score(t, song, film))
+
+
+NOT_THE_SONG = ("cover", "remix", "mix", "version", "reimagined", "re-imagined", "harmonium", "piano", "flute", "violin", "guitar",
+                "template", "karaoke", "instrumental", "slowed", "reverb", "lofi", "phonk", "mashup", "sings", "singing", "by ", " x ",
+                "ft.", "feat", "telugu", "hindi", "malayalam", "kannada", "dj ")
+
+
+def score(t, song, film):
+    """How surely an Instagram audio is the film's own song, not a cover or a mash-up: names the song, names the film,
+    says "from", is long enough to hold the hook. Higher is better; below music.ig_audio.min_score (4) is not used."""
+    title = " " + str(t.get("title") or "").lower() + " "
+    s = 0
+    if _key(song) and _key(song) in _key(title):
+        s += 3
+    f = _key(str(film or "").split("(")[0])
+    if f and f in _key(title):
+        s += 2
+    if "from" in title:
+        s += 1
+    if any(w in title for w in NOT_THE_SONG):
+        s -= 4
+    if (t.get("ms") or 0) >= 20000:
+        s += 1
+    if t.get("type") == "music":
+        s += 1
+    return s
+
+
+def pick(ig, song, film):
+    """The best Instagram audio for this trending Tamil song, or None."""
+    rows = find_tamil(ig, song, film)
+    return next((t for t in rows if score(t, song, film) >= int(cfg().get("min_score", 4))), None)
 
 
 def _quiet_copy(drive, r):
@@ -259,12 +291,13 @@ def probe(extra_ids=""):
     best = []
     for song, film in _song_list()[:14]:
         rows = find_tamil(ig, song, film)
-        hits = [t for t in rows if t["match"]]
-        print(f"\n{song} ({film}): {len(rows)} results, {len(hits)} name the song")
-        for t in (hits or rows)[:6]:
-            print(f"  {'*' if t['match'] else ' '} {t['type']:14} {str(t['title'])[:40]:40} @{t.get('user') or t.get('artist')}  "
+        print(f"\n{song} ({film}): {len(rows)} results")
+        for t in rows[:6]:
+            print(f"  {score(t, song, film):3} {t['type']:14} {str(t['title'])[:40]:40} @{t.get('user') or t.get('artist')}  "
                   f"{(t.get('ms') or 0) // 1000}s  id {t['id']}")
-        best += [dict(t, song=song) for t in hits[:2]]
+        good = [t for t in rows if score(t, song, film) >= int(cfg().get("min_score", 4))]
+        print("  picked: " + (str(good[0]["title"]) if good else "none good enough"))
+        best += [dict(t, song=song) for t in good[:1]]
     best += [{"id": x.strip(), "song": "given id", "title": "given id", "type": "?"} for x in extra_ids.split(",") if x.strip()]
     pool = [x for x in Day(drive).reels() if x.get("drive_reel") and x.get("series") == "movie-updates"]
     if not (best and pool):

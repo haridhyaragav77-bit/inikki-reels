@@ -72,6 +72,7 @@ jobs:
           IG_TRY: ${{ inputs.ig_try }}
           IG_SONG: ${{ inputs.ig_song }}
         run: |
+          pip install -q imageio-ffmpeg==0.8.1
           python -m engine.ig_audio --refresh || true
           R="$IG_TRY"; [ "$R" = "auto" ] && R=""
           python -m engine.ig_audio --try "$R" --song "$IG_SONG"
