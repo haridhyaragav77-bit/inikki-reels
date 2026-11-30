@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-from .mask import HIDDEN, _Masked, _PAT, clean, install, needles, redact   # noqa: F401  (masking lives in engine/mask.py)
+from .mask import HIDDEN, _Masked, _PAT, clean, install, needles, redact, redact_public   # noqa: F401  (masking lives in engine/mask.py)
 from .settings import ENGINE, ROOT
 
 CFG = ENGINE.get("guard") or {}
@@ -81,7 +81,7 @@ def mask_staged():
                 text = f.read()
         except (UnicodeDecodeError, OSError):
             continue
-        safe = redact(text)
+        safe = redact_public(text)
         if safe != text:
             with open(p, "w", encoding="utf-8") as f:
                 f.write(safe)
@@ -107,9 +107,9 @@ def mask_dir(folder):
                     text = fh.read()
             except (UnicodeDecodeError, OSError):
                 continue
-            if redact(text) != text:
+            if redact_public(text) != text:
                 with open(p, "w", encoding="utf-8") as fh:
-                    fh.write(redact(text))
+                    fh.write(redact_public(text))
 
 
 def plain(findings):

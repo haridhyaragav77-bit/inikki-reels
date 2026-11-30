@@ -10,7 +10,7 @@ A project hook refuses a whole-file Read of any file over 40 KB: read by section
 Where things are:
 - What Harish sets: Drive control/ (inbox → engine/relay.py). What he sees: engine/panel.py → Drive status/panel.*.
 - A run's instructions: runs/<run>.md. Series: niches/<niche>/series/. Schedule: .github/workflows/*.yml (UTC).
-- The Control Room page: control-room/page.html, published as an artifact (its link is in GUIDE.md).
+- The Control Room page: control-room/page.html, published as an artifact (its link is in the Control Room Project, never in the repository; find it with list_artifacts by its title "iNiKKi Control Room" and republish with publish_files).
 
 Change order (CLAUDE.md): AGENT.md first, then the build. Settings before code.
 

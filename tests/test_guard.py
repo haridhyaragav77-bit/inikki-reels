@@ -141,6 +141,32 @@ def main():
           and "1ZZZexample" not in mask.redact_log(sheet) and mask.redact_log(sheet).endswith("for the dashboard"),
           "a private Drive or Sheet link never reaches a public job log")
     check(mask.clean({"preview": link})["preview"] == link, "Drive's own status files keep their links (they are private)")
+    # outside text never becomes a command (30 Nov audit): yt-dlp gets only YouTube or Instagram pages, after "--";
+    # a plan's pictures come over https only and are saved only under engine/.cache
+    import importlib.util as _iu
+    spec = _iu.spec_from_file_location("clip_helper_t", "tools/clip_helper.py"); ch = _iu.module_from_spec(spec); spec.loader.exec_module(ch)
+    check(ch.safe_url("https://www.youtube.com/watch?v=abcdefghijk") and not ch.safe_url("--exec=echo hi") and not ch.safe_url("file:///etc/passwd")
+          and not ch.safe_url("https://evil.example/x"), "the laptop helper hands yt-dlp only YouTube and Instagram pages")
+    for f in ("tools/clip_helper.py", "engine/clips.py", "engine/study.py"):
+        src = open(f, encoding="utf-8").read()
+        loose = [l.strip()[:60] for l in src.splitlines() if "yt_dlp" not in l and l.strip().endswith(("url], capture_output=True, text=True)", "query_or_url]"))
+                 and '"--", ' not in l]
+        check(not loose, f"{f}: every outside link reaches yt-dlp after '--'" + (f" ({loose})" if loose else ""))
+    spec = _iu.spec_from_file_location("assets_t", "engine/render/assets.py"); A = _iu.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(A)
+        blocked = 0
+        for bad in ("file:///etc/passwd", "--config=x", "http://plain.example/a.jpg"):
+            try:
+                A.get(bad, "/tmp/never.jpg")
+            except SystemExit:
+                blocked += 1
+        check(blocked == 3 and "dst.startswith(CACHE)" in open("engine/render/assets.py", encoding="utf-8").read(),
+              "a plan's picture link is https only, and it is saved only under engine/.cache")
+    except ImportError:
+        print("skip the picture check: no Pillow here")
+    pub = mask.redact_public('{"drive_id": "1AbCdEfGhIjKlMnOpQrStUvWxYz012345", "link": "' + link + '", "title": "Kaithi"}')
+    check("1AbCdEf" not in pub and "Kaithi" in pub, "files bound for the public repository lose Drive numbers and links, nothing else")
     check(sync.verdict("rules/playbook.md", "use this: " + "AIza" + "B" * 35, None) is not None, "a Brain note with a key-shaped string is refused")
     check(sync.verdict("rules/playbook.md", "Open with a promise and a number.", None) is None, "an ordinary Brain note is taken")
     check(sync.verdict(".github/workflows/post.yml", "on: push", None) is not None and sync.verdict("engine/post.py", "x", None) is not None,

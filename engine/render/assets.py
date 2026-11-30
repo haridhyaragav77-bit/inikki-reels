@@ -15,15 +15,25 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 UA = "iNiKKiReels/1.0 (reel engine)"
 
 
+CACHE = os.path.join(ROOT, "engine", ".cache") + os.sep
+FRAMES = ("maxresdefault", "maxres1", "maxres2", "maxres3", "sddefault", "hqdefault")
+
+
 def get(url, out):
-    subprocess.run(["curl", "-s", "-f", "-L", "-m", "60", "-A", UA, "-o", out, url], check=True)
+    """One picture over https only (30 Nov audit: a plan's link could otherwise read a local file or pass curl an option)."""
+    if not re.match(r"^https://[A-Za-z0-9.-]+/[^\s]*$", str(url)):
+        raise SystemExit(f"not an https picture link: {str(url)[:80]}")
+    subprocess.run(["curl", "-s", "-f", "-L", "-m", "60", "--max-filesize", "26214400", "--proto", "=https", "--proto-redir", "=https",
+                    "-A", UA, "-o", out, url], check=True)
 
 
 def main(plan_path):
     plan = json.load(open(plan_path, encoding="utf-8"))
     made = []
     for key, a in plan.get("assets", {}).items():
-        dst = os.path.join(ROOT, a["src"])
+        dst = os.path.realpath(os.path.join(ROOT, str(a["src"])))
+        if not dst.startswith(CACHE):                     # a plan saves pictures only under engine/.cache (30 Nov audit)
+            raise SystemExit(f"asset '{key}' must live under engine/.cache/: {a['src']}")
         if os.path.exists(dst):
             continue
         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -33,6 +43,8 @@ def main(plan_path):
             if not m:
                 raise SystemExit(f"asset '{key}' is missing and has no 'fetch' rule: {a['src']}")
             f = {"youtube": m.group(1), "frame": m.group(2)}
+        if "youtube" in f and not (re.fullmatch(r"[A-Za-z0-9_-]{11}", str(f["youtube"])) and f.get("frame", "maxresdefault") in FRAMES):
+            raise SystemExit(f"asset '{key}': not a YouTube id and frame: {f}")
         tmp = tempfile.mktemp(suffix=".jpg")
         get(f"https://i.ytimg.com/vi/{f['youtube']}/{f.get('frame', 'maxresdefault')}.jpg" if "youtube" in f else f["url"], tmp)
         im = Image.open(tmp).convert("RGB")

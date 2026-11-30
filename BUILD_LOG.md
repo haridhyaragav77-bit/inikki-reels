@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, late — Second security audit: outside text never becomes a command (Harish)
+History rewritten (no personal email, no Drive numbers), logs before the fix deleted, music lists by file name. Then: yt-dlp gets only
+YouTube and Instagram pages after "--" (a planted "--exec=" link could have run a command on the laptop or a job); plan pictures over
+https only, under engine/.cache only; public-bound files lose Drive numbers; the Control Room link kept out of the repository
+(`tools/clip_helper.py`, `engine/clips.py`, `engine/study.py`, `engine/render/assets.py`, `engine/mask.py`, `engine/guard.py`; AGENT.md 21).
+
 ## 30 Nov 2026, night — Audit: breakdowns failing, said wrong and too alike; save retries; security (Harish)
 | Piece | Where | In one line |
 | --- | --- | --- |
@@ -25,7 +31,7 @@ Workshop); self-test passed (plan check OK, synced to main); metronome restarted
 The repository was transferred to `inikkiplan-web/inikki-reels` (secrets and safety settings came with it); the old account's
 scheduled tasks are off. Every address now points to the new home: AGENT.md (4.2 and 19 say so), GUIDE.md, smoke check,
 laptop helper and its .bat, the chat manager and dispatcher cards, the page, privacy and terms. Control Room page published
-from the new account: https://claude.ai/artifact/TZF2iUUas5JRjAFfdnTS9D (GUIDE.md, README.md, control-room/instructions.md).
+from the new account (its link is kept out of the repository since the 30 Nov audit; GUIDE.md, README.md, control-room/instructions.md).
 New cloud environment `inikki-reels` (limited network, package managers, 7 hosts; AGENT.md 4.2). Guard and all tests passed.
 
 ## 30 Nov 2026, 09:40 — No reels this morning: the chat chain ran out (fixed)
@@ -357,7 +363,7 @@ Harish asked for: buttons before chat, far fewer tokens, easy refinement loops, 
 | Word changes | `engine/edits.py` | Change a hook or caption before posting; new version of a posted reel that waits for "post now". |
 | Standing rules, ideas | `engine/brief.py` | Printed at the top of every brief. |
 | Hold posts = approve first | `engine/post.py` | "Post now" releases one reel while posts are on Hold (never on Sleep). |
-| Control Room page | `control-room/page.html`, https://claude.ai/artifact/LiQvqiXriy9fZeWteZLWD6 | Cards and buttons; reads the panel and writes the inbox through the Google Drive connector. No Claude tokens. |
+| Control Room page | `control-room/page.html` | Cards and buttons; reads the panel and writes the inbox through the Google Drive connector. No Claude tokens. |
 | Clean chat per run | `runs/*.md`, dispatcher chat | Scheduled tasks send `RUN <name>`; a dispatcher on the cheapest model starts a new session that reads its run card. |
 | Guidebook, skills | `GUIDE.md`, `.claude/skills/{apply-feedback,series-change,workshop}` | Every control, loop and ready prompt. |
 

@@ -26,7 +26,7 @@ def _supports(flag):
 
 def lookup(query_or_url, timeout=90):
     """Metadata only: id, title, channel, duration, url."""
-    cmd = _ytdlp() + ["--dump-single-json", "--no-playlist", "--skip-download", "--no-warnings", query_or_url]
+    cmd = _ytdlp() + ["--dump-single-json", "--no-playlist", "--skip-download", "--no-warnings", "--", query_or_url]   # "--": never read as an option
     if _supports("--js-runtimes"):
         cmd[1:1] = ["--js-runtimes", "node"]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -48,7 +48,7 @@ def fetch(query_or_url, start_s, length_s, out_path, timeout=300):
         "-f", f"bv*[height<={h}][ext=mp4]+ba[ext=m4a]/b[height<={h}][ext=mp4]/b[height<={h}]",
         "--download-sections", f"*{start_s}-{start_s + length_s}", "--force-keyframes-at-cuts",
         "--merge-output-format", "mp4", "--ffmpeg-location", os.path.dirname(_ffmpeg()),
-        "-o", out_path, query_or_url]
+        "-o", out_path, "--", query_or_url]
     if _supports("--js-runtimes"):
         cmd[1:1] = ["--js-runtimes", "node"]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)

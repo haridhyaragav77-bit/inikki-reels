@@ -93,9 +93,11 @@ def save_cards(new):
 
 def try_download(url, dest_dir):
     """One plain audio download. YouTube usually refuses cloud computers; the nightly cloud fetch (engine/autofetch.py) tries again signed in."""
+    if not re.match(r"^https://(?:[a-z0-9-]+\.)*(?:youtube\.com|youtu\.be|instagram\.com)/\S*$", str(url or ""), re.I):
+        return None, "not a YouTube or Instagram link"        # never hand yt-dlp anything else (30 Nov audit)
     try:
         r = subprocess.run([sys.executable, "-m", "yt_dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bestaudio[ext=m4a]/bestaudio",
-                            "-o", os.path.join(dest_dir, "%(id)s.%(ext)s"), url], capture_output=True, text=True, timeout=120)
+                            "-o", os.path.join(dest_dir, "%(id)s.%(ext)s"), "--", url], capture_output=True, text=True, timeout=120)
     except Exception as e:
         return None, str(e)[:120]
     files = [f for f in os.listdir(dest_dir) if f.endswith(AUDIO_EXT)]

@@ -160,13 +160,24 @@ def pick(film, entries):
     return (best if best_score >= 6 else None), best_score
 
 
+# Only real YouTube and Instagram pages are ever handed to yt-dlp, and always after "--" (30 Nov audit): a link that came from
+# a list could otherwise start with "--exec=..." and make yt-dlp run a command on this computer.
+SAFE_URL = re.compile(r"^https://(?:[a-z0-9-]+\.)*(?:youtube\.com|youtu\.be|instagram\.com)/[^\s]*$", re.I)
+
+
+def safe_url(url):
+    return url if isinstance(url, str) and SAFE_URL.match(url.strip()) else None
+
+
 def download(cmd, url, film, vid, out=None):
     out = out or OUT
+    if not safe_url(url):
+        raise RuntimeError("skipped: not a YouTube or Instagram link")
     name = re.sub(r'[\\/:*?"<>|]+', " ", f"{film} - trailer [{vid}]").strip()
     if any(n.startswith(name) for n in os.listdir(out)):
         return "already there"
     r = subprocess.run(cmd + ["--no-playlist", "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b[height<=720]/b",
-                              "--merge-output-format", "mp4", "-o", os.path.join(out, name + ".%(ext)s"), url], capture_output=True, text=True)
+                              "--merge-output-format", "mp4", "-o", os.path.join(out, name + ".%(ext)s"), "--", url], capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or "").strip().splitlines()[-1][:200] if (r.stderr or "").strip() else "download failed")
     return "saved"
@@ -177,14 +188,14 @@ def study(urls, out=None, quiet=False):
     STUDY = out or STUDY_OUT
     os.makedirs(STUDY, exist_ok=True)
     cmd, ok = tools(), 0
-    for i, url in enumerate(urls, 1):
+    for i, url in enumerate([u for u in urls if safe_url(u)], 1):
         vid = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", url)
         if vid and any(f"[{vid.group(1)}]" in n for n in os.listdir(STUDY)):
             print(f"[{i}/{len(urls)}] already there")
             ok += 1
             continue
         r = subprocess.run(cmd + ["--no-playlist", "-f", "bestaudio[ext=m4a]/bestaudio", "-o",
-                                  os.path.join(STUDY, "%(channel).40s - %(title).60s [%(id)s].%(ext)s"), url], capture_output=True, text=True)
+                                  os.path.join(STUDY, "%(channel).40s - %(title).60s [%(id)s].%(ext)s"), "--", url], capture_output=True, text=True)
         if r.returncode == 0:
             ok += 1
             print(f"[{i}/{len(urls)}] saved")
@@ -292,7 +303,7 @@ def get_song(cmd, s, out):
     base = re.sub(r'[\\/:*?"<>|]+', " ", f"song - {key} - {title}").strip()
     if any(n.startswith(base) for n in os.listdir(out)):
         return "already there"
-    url = s.get("link")
+    url = safe_url(s.get("link"))
     if not url:
         r = subprocess.run(cmd + ["--flat-playlist", "--dump-single-json", "--skip-download", f"ytsearch8:{s.get('search') or title} official audio"],
                            capture_output=True, text=True)
@@ -310,7 +321,7 @@ def get_song(cmd, s, out):
     tries = [[]] + ([["--cookies-from-browser", b] for b in ("chrome", "edge", "firefox")] if "instagram.com" in url else [])
     for extra in tries:
         r = subprocess.run(cmd + extra + ["--no-playlist", "-f", "bestaudio[ext=m4a]/bestaudio", "-x", "--audio-format", "m4a",
-                                          "-o", os.path.join(out, base + " [%(id)s].%(ext)s"), url], capture_output=True, text=True)
+                                          "-o", os.path.join(out, base + " [%(id)s].%(ext)s"), "--", url], capture_output=True, text=True)
         if r.returncode == 0:
             return "saved"
     err = (r.stderr or "").strip().splitlines()

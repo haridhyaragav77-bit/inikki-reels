@@ -16,7 +16,7 @@ Last updated 14 Nov 2026. The full design is `AGENT.md`; this guide is the short
 
 | Place | Use it for | Token cost |
 | --- | --- | --- |
-| **Control Room page** (https://claude.ai/artifact/TZF2iUUas5JRjAFfdnTS9D) | Looking, previewing, pressing buttons: status, countdown, hold, skip, change words, rate, pause a series, settings | **None** |
+| **Control Room page** (in your Claude account's artifacts; the link is in your Control Room Project) | Looking, previewing, pressing buttons: status, countdown, hold, skip, change words, rate, pause a series, settings | **None** |
 | **Control Room chat** (your Claude Project) | Anything that needs words: writing a new hook together, a question, a decision | Small |
 | **Workshop** (a Claude Code session on `inikki-reels`) | Changing the machine itself: a new series, a new look, the schedule, a new feature | Larger, and rare |
 

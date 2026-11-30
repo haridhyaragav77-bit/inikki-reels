@@ -84,6 +84,18 @@ def redact_log(text):
     return text
 
 
+_DRIVE_FIELD = re.compile(r'("(?:drive_id|folder_id|file_id|fileId|parentId|panel_id|inbox_id)"\s*:\s*")[^"]+(")')
+
+
+def redact_public(text):
+    """What may go into the public repository or a public preview branch: no keys, no emails, no private Google links and no
+    Drive numbers in fields that hold them (30 Nov audit). Drive's own status files are private and keep theirs."""
+    text = redact_log(text)
+    if isinstance(text, str) and '"' in text:
+        text = _DRIVE_FIELD.sub(lambda m: m.group(1) + HIDDEN + m.group(2), text)
+    return text
+
+
 def clean(obj, emails=False):
     """redact() for anything that is about to be saved as JSON. Drive status files are private, so emails stay by default."""
     if isinstance(obj, str):
