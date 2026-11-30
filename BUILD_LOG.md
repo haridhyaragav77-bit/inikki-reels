@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, 18:00 — Brain on the new account: one standing chat manager; self-test line made plain
+On this account a chat that a scheduled task starts fresh gets no chat tools (it cannot start a chat or move a task), so the
+fresh chat manager stopped at step 1 and changed nothing. Now one standing chat manager, made by a Workshop session, is woken
+by its 03:17 task with `RENEW`; it never makes its own successor (AGENT.md 4.2, `runs/renew.md`, `renewer.md`, `tasks.json`,
+`chats.json` keeps it). The Haiku dispatcher read "RUN selftest" as check-only; `dispatcher.md` now says to always start it.
+
 ## 30 Nov 2026, 17:40 — New home: inikkiplan-web/inikki-reels, Brain on the new Claude account
 The repository was transferred to `inikkiplan-web/inikki-reels` (secrets and safety settings came with it); the old account's
 scheduled tasks are off. Every address now points to the new home: AGENT.md (4.2 and 19 say so), GUIDE.md, smoke check,
