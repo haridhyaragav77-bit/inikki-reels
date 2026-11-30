@@ -529,6 +529,7 @@ def main():
             print("Drive is not reachable, so stand-in pictures are used:", str(e)[:200], file=sys.stderr)
             a.local = True
     from . import plancheck
+    plancheck.AT_MAKE = True                 # a planned reel is never held for variety (decided while planning, 30 Nov)
     results = []
     for p in a.plans:
         try:
