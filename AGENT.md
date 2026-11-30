@@ -182,6 +182,8 @@ Every run starts with the **switch check**. If the master switch says Sleep, the
 
 **Fresh chats every day (23 Nov 2026).** The dispatcher is a long chat: every message re-reads it, and its messages are hours apart, so the whole chat is paid for again each time (it reached about 550,000 tokens a message after a week). Every day at 03:17 IST a scheduled task sends `RENEW` to a small renewer chat (cheapest model) that follows `runs/renew.md`: a new dispatcher from `runs/renew/dispatcher.md`, the tasks in `runs/renew/tasks.json` moved to it, the old ones removed, the chat list tidied by the rules in `runs/renew/chats.json` (finished runs, old helper chats and Harish's finished chats are archived, never deleted; THE CONTROL ROOM and named chats are kept), and nothing else. **The chat manager is a fresh chat started by its scheduled task every day (30 Nov):** until then it made its own successor, so each day's chat was one step further down a chain (manager → manager → … → dispatcher → run); Claude allows a chain of 8, and on 30 Nov the dispatcher was step 8, could not start the Plan run, and no reels were made. Now the schedule itself starts the chat manager (step 0), its dispatcher is step 1 and the runs step 2, every day. No chat may make its own successor. Model and effort per run: `thinking_models` in `config/agent.yaml` (or the Control Room chat). Catch-up checks run every hour, 07:37-22:37. **The dispatcher replies in one line and never opens earlier runs' reports (30 Nov):** on 29 Nov it did, and each of its messages carried about 285,000 tokens by evening (about a fifth of the day's Claude use, for a chat that only starts sessions). Plan and Refresh use Opus at medium effort; Weekly and Monthly Opus at high effort (Harish, 26 Nov: on Sonnet, from 23 Nov, the plans lost most of their motion graphics).
 
+**New home (30 Nov 2026).** The repository moved to `inikkiplan-web/inikki-reels` (a GitHub transfer from the old account: history, secrets and safety settings came with it) and the Brain moved to a new Claude account; the old account's scheduled tasks are switched off. Every chat and run now starts from `inikkiplan-web/inikki-reels`. On the new account the Brain's chats run in the cloud environment `inikki-reels`: limited network, package managers on, plus the hosts the runs read (speech.platform.bing.com, www.youtube.com, i.ytimg.com, en.wikipedia.org, upload.wikimedia.org, letterboxd.com, www.justwatch.com). The chat manager task (`runs/renew/tasks.json` "renewer") is made there by a Workshop session; it makes the dispatcher and the 6 Brain tasks every night as before. The Control Room page is published from the new account (its link is in GUIDE.md).
+
 ### 4.3 Engine jobs
 | Job | When | Does |
 | --- | --- | --- |
@@ -1498,11 +1500,12 @@ something. One question, with 2–4 options. Nothing about files, code or tools.
 | Go live | When you say so, after a rehearsal day you like: the switch moves from rehearsal to live |
 | Instagram display name and bio | To do, 2 minutes |
 | Trusted sources list and competitor watchlist | To do, in the Control Room when asked |
+| New home: repository `inikkiplan-web/inikki-reels`, Brain and Control Room page on the new Claude account (4.2) | **Moved 30 Nov 2026.** You: paste the Control Room Project instructions into the new account's Project, and connect Drive on the page |
 
 ### 19.2 How the keys get into the agent
 Keys are never written in this file, in a chat, or in code. They go into **GitHub Secrets**, a locked box only the Engine can open. The Brain needs no keys at all.
 
-1. Open `github.com/haridhyaragav77-bit/inikki-reels/settings/secrets/actions`
+1. Open `github.com/inikkiplan-web/inikki-reels/settings/secrets/actions`
 2. Click **New repository secret**. Type the name exactly. Paste the value. **Add secret**.
 3. Repeat for each:
 

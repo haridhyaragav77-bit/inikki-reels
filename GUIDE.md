@@ -16,7 +16,7 @@ Last updated 14 Nov 2026. The full design is `AGENT.md`; this guide is the short
 
 | Place | Use it for | Token cost |
 | --- | --- | --- |
-| **Control Room page** (https://claude.ai/artifact/LiQvqiXriy9fZeWteZLWD6) | Looking, previewing, pressing buttons: status, countdown, hold, skip, change words, rate, pause a series, settings | **None** |
+| **Control Room page** (https://claude.ai/artifact/TZF2iUUas5JRjAFfdnTS9D) | Looking, previewing, pressing buttons: status, countdown, hold, skip, change words, rate, pause a series, settings | **None** |
 | **Control Room chat** (your Claude Project) | Anything that needs words: writing a new hook together, a question, a decision | Small |
 | **Workshop** (a Claude Code session on `inikki-reels`) | Changing the machine itself: a new series, a new look, the schedule, a new feature | Larger, and rare |
 
@@ -345,7 +345,7 @@ Anyone can read the files and the job logs. Nobody else can change anything, sta
 ### A free clock, if you want one (10 minutes, once)
 The Claude clock works, but it spends a few tokens every day. A free outside pinger does the same job with none:
 1. On GitHub: Settings → Developer settings → Fine-grained tokens → new token for `inikki-reels` only, permission **Actions: Read and write**.
-2. On cron-job.org (free): one job per line of the clock table in `runs/README.md`. Each job sends a POST to `https://api.github.com/repos/haridhyaragav77-bit/inikki-reels/actions/workflows/<workflow>.yml/dispatches` with the header `Authorization: Bearer <your token>` and the body `{"ref":"main"}` (for a daily job: `{"ref":"main","inputs":{"job":"brief-plan"}}`).
+2. On cron-job.org (free): one job per line of the clock table in `runs/README.md`. Each job sends a POST to `https://api.github.com/repos/inikkiplan-web/inikki-reels/actions/workflows/<workflow>.yml/dispatches` with the header `Authorization: Bearer <your token>` and the body `{"ref":"main"}` (for a daily job: `{"ref":"main","inputs":{"job":"brief-plan"}}`).
 3. Tell a Workshop session "the outside clock is set up": it switches the Claude clock tasks off.
 Or ask the Workshop: "walk me through the free clock, one step at a time."
 

@@ -11,7 +11,7 @@ Never touch a task that is not named in `runs/renew/tasks.json` (one-time remind
    delete_trigger, archive_session, list_events.
 2. `list_triggers` (limit 100). OLD = the persistent_session_id of each enabled task whose name is in the "dispatcher" list.
    CLOCK = the persistent_session_id of each task whose name is in the "clock" list (those are the metronome's now).
-3. create_session: source_url "https://github.com/haridhyaragav77-bit/inikki-reels", source_revision "main",
+3. create_session: source_url "https://github.com/inikkiplan-web/inikki-reels", source_revision "main",
    model "claude-haiku-5-5", tags ["inikki-brain"], title "iNiKKi Brain · dispatcher · <today>",
    append_system_prompt = dispatcher.md's text, prompt "Set-up check, no run yet. Reply READY in one word.".
    Wait about a minute, check it replied (list_events, kinds ["result"]). If not: archive it, stop, report.

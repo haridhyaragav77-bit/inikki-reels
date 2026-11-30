@@ -43,7 +43,7 @@ OUT = os.path.join(HERE, "trailers_for_drive")
 STUDY_OUT = os.path.join(HERE, "study_for_drive")
 DROP = os.path.join(HERE, "for_drive")                  # the laptop run puts everything here (one folder, one drag)
 SETTINGS = os.path.join(HERE, "clip_helper_settings.json")
-REPO = "https://raw.githubusercontent.com/haridhyaragav77-bit/inikki-reels/main/"   # public: the helper and its to-do list
+REPO = "https://raw.githubusercontent.com/inikkiplan-web/inikki-reels/main/"   # public: the helper and its to-do list
 
 # The film bank (niches/tamil-cinema/knowledge/film_bank.json), copied here so this file works on its own.
 FILMS = [("Kaithi", 2019), ("Jigarthanda", 2014), ("Ratsasan", 2018), ("Vikram", 2022), ("Vada Chennai", 2018), ("Super Deluxe", 2019),

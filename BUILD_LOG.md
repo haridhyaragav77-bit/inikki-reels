@@ -1,5 +1,12 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, 17:40 — New home: inikkiplan-web/inikki-reels, Brain on the new Claude account
+The repository was transferred to `inikkiplan-web/inikki-reels` (secrets and safety settings came with it); the old account's
+scheduled tasks are off. Every address now points to the new home: AGENT.md (4.2 and 19 say so), GUIDE.md, smoke check,
+laptop helper and its .bat, the chat manager and dispatcher cards, the page, privacy and terms. Control Room page published
+from the new account: https://claude.ai/artifact/TZF2iUUas5JRjAFfdnTS9D (GUIDE.md, README.md, control-room/instructions.md).
+New cloud environment `inikki-reels` (limited network, package managers, 7 hosts; AGENT.md 4.2). Guard and all tests passed.
+
 ## 30 Nov 2026, 09:40 — No reels this morning: the chat chain ran out (fixed)
 Each day's chat manager made the next one, so the chain grew one step a day; Claude allows 8. The dispatcher was step 8 and
 was refused when it tried to start the Plan run (05:37 and every hourly catch-up). Plan run started by hand at 09:39.
