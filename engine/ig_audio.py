@@ -58,7 +58,7 @@ def search(ig, query=None, audio_type="music", limit=20):
     if query:
         params["search_query"] = query
     j = ig.get_v(cfg().get("api_version") or TRIAL_VERSION, "ig_audio", **params)
-    rows = j.get("data") if isinstance(j, dict) else j
+    rows = (j.get("data") or j.get("audio")) if isinstance(j, dict) else j   # Meta answers under "audio" (30 Nov)
     out = [norm(x) for x in (rows or []) if isinstance(x, dict)]
     return [t for t in out if t["id"]][:limit]
 
@@ -76,9 +76,10 @@ def diagnose(ig):
                           ("original sound", {"audio_type": "original_sound"}), ("no type", {})):
         try:
             j = ig.get_v(cfg().get("api_version") or TRIAL_VERSION, "ig_audio", user_id=ig.user_id, **params)
-            rows = j.get("data") if isinstance(j, dict) else j
+            rows = (j.get("data") or j.get("audio")) if isinstance(j, dict) else j   # Meta answers under "audio" (30 Nov)
             out[label] = {"keys": sorted(j)[:8] if isinstance(j, dict) else type(j).__name__, "rows": len(rows or []),
-                          "first": json.dumps((rows or [None])[0], ensure_ascii=False)[:300]}
+                          "first": json.dumps((rows or [None])[0], ensure_ascii=False)[:500],
+                          "titles": [str(_first(x, "title", "song_name", "name", "display_title"))[:40] for x in (rows or [])[:10] if isinstance(x, dict)]}
         except Exception as e:
             out[label] = f"error: {str(e)[:200]}"
     return out
