@@ -136,9 +136,9 @@ def main():
     # 6. the Brain's files: nothing key-shaped comes in, and plan folders are dates only
     from engine import mask
     link = "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view"
-    sheet = "see https://docs.google.com/spreadsheets/d/1gLgAbCdEfGhIjKlMnOpQrStUvWxYz0123/edit#gid=0 for the dashboard"
+    sheet = "see https://docs.google.com/spreadsheets/d/1ZZZexampleSheetNotRealAbCdEfGh0123/edit#gid=0 for the dashboard"
     check(link not in mask.redact_log("made " + link) and "Drive link hidden" in mask.redact_log("made " + link)
-          and "1gLg" not in mask.redact_log(sheet) and mask.redact_log(sheet).endswith("for the dashboard"),
+          and "1ZZZexample" not in mask.redact_log(sheet) and mask.redact_log(sheet).endswith("for the dashboard"),
           "a private Drive or Sheet link never reaches a public job log")
     check(mask.clean({"preview": link})["preview"] == link, "Drive's own status files keep their links (they are private)")
     check(sync.verdict("rules/playbook.md", "use this: " + "AIza" + "B" * 35, None) is not None, "a Brain note with a key-shaped string is refused")
