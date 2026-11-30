@@ -18,16 +18,17 @@ Never touch a task that is not named in `runs/renew/tasks.json` (one-time remind
 4. For every entry in the "dispatcher" list: create_trigger with its name, prompt, cron_expression (left out when empty),
    persistent_session_id = the new chat, initiation "human_schedule". If the service says to wait (a creation limit),
    wait a minute and go on.
-5. Only after step 4 fully worked: delete_trigger every task bound to an OLD id (whatever its name: old catch-up times
+5. Only after step 4 fully worked: delete_trigger every task bound to an OLD id (never the "renewer" task) (whatever its name: old catch-up times
    included), and every task named in the "clock" list (any chat). If a delete is refused, switch that task off instead:
    update_trigger enabled false, name prefixed "OLD (off) · ". An old task must never stay on. Also delete every task whose
    name starts with "OLD (off) · iNiKKi" that is switched off (yesterday's chat manager could not delete its own). Then
    archive_session each OLD and CLOCK chat.
 6. Tidy the chats (chats.json): list_sessions (mine, limit 40). Archive each chat its rules say to archive, oldest
    first, and nothing else. Read only titles, status, updated time; never open a chat's transcript. Archive, never delete.
-7. Renew yourself last: create_session like step 3 with title "iNiKKi · chat manager · <today>" and append_system_prompt =
-   renewer.md's text; create_trigger for the "renewer" entry bound to it; delete_trigger (or switch off) the task bound
-   to this chat. Do not archive this chat now: tomorrow's chat manager archives it in step 6.
+7. Do NOT make a new chat manager and do not touch the "renewer" task: the scheduled task itself starts a fresh
+   chat manager every day (no chain). Never create a chat from a chat that a chat made, beyond the dispatcher.
+   Lineage check: get_session (no id) shows `lineage.depth`; if it is more than 1, say so in the reply (the dispatcher
+   you made cannot start runs past depth 7).
 8. Reply in at most 5 plain lines: the new chat ids, tasks moved, chats archived (count, and any left because they wait
    on Harish), anything that failed. If anything failed before
    step 5, delete nothing: the old chat keeps working.

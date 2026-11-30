@@ -54,9 +54,11 @@
   ],
   "renewer": [
     {
-      "name": "iNiKKi · Chat manager (daily 03:17 IST)",
+      "name": "iNiKKi · Chat manager (daily 03:17 IST, fresh chat)",
       "cron": "CRON_TZ=Asia/Kolkata 17 3 * * *",
-      "prompt": "RENEW"
+      "fresh_session": true,
+      "prompt_file": "runs/renew/renewer.md",
+      "_note": "create_new_session_on_fire: the schedule starts a new chat each day at lineage depth 0. Made by a Workshop session, not by the chat manager."
     }
   ],
   "dispatcher": [
