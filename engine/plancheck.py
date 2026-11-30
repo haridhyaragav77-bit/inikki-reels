@@ -1229,7 +1229,9 @@ def selftest():
 
 
 def main():
+    global AT_MAKE
     paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    AT_MAKE = "--made" in sys.argv          # plans already made or being made: variety is only noted (the Brain checks without it)
     bad = 0
     if "--selftest" in sys.argv:
         problems = selftest()
