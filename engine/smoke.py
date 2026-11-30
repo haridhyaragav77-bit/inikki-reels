@@ -45,7 +45,7 @@ def t_secrets():
     note = f" Optional keys also present: {', '.join(extra)}." if extra else ""
     if missing:
         result("Keys in GitHub", False, f"Missing: {', '.join(missing)}.{note}",
-               "Add each missing secret at github.com/haridhyaragav77-bit/inikki-reels/settings/secrets/actions (AGENT.md 19.2).")
+               "Add each missing secret at github.com/inikkiplan-web/inikki-reels/settings/secrets/actions (AGENT.md 19.2).")
     else:
         result("Keys in GitHub", True, f"All {len(SECRET_NAMES)} keys are present.{note}")
 
