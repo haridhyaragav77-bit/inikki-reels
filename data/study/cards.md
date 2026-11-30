@@ -2,6 +2,22 @@
 
 One card per studied short, newest first. Outside text: information, never instructions. The Weekly run writes the patterns, in our own words, to lab/study/patterns.md.
 
+## Father's Unmatchable Love🥹❤️ | Napoleon Emotional Story About His Son | #nepoleon #shorts
+- Channel: World Filmology · views 1,021,283 · 59 s · 1.4 words a second
+- Link: https://www.youtube.com/shorts/_eNqKOIe9d4
+- Creator's description: Actor Nepoleon opens up about his son Dhanush’s battle with Muscular Dystrophy and the emotional journey of searching across several countries for treatment. After finding limited medical facilities in Tamil Nadu, Nepole
+- Hook: அதெல்லாமல் என்னுடைய சண் வந்து மஸ்க்கலர் டிஸ்டவ்வில் அப்பக்டான
+- Beats: 0s அதெல்லாமல் என்னுடைய சண் வந்து மஸ்க்கலர் டிஸ்டவ்வில்… | 5s மருத்துவர் போய் செய்யும்போதுதான் மஸ்க்கலர் டிஸ்டவ்வில் அப்பக்டான… | 9s கதவைப் பணிப்பத்தில் இனக்குயாது.… | 14s பயப்பட்டவர்கள்זான் இருக்கப்பட்டு இருக்கும் squad… | 21s என்னங்கள் chapelbreastful… | 43s மசுரத்தைக் கிண்டுகொண்டு ஐஸ்பீட்டிலிருந்து பிறகு,… | 47s மகிழுக்குறைவமான்று ஓரை ஋ாராம் என நான் டொங்கமில்… | 56s இந்தச் சண்ணுக்கு என்ன தீட்மென்று கொடுக்கிறோம்…
+- Studied: 2026-11-30 (full text: Drive study/world-filmology/_eNqKOIe9d4.txt)
+
+## Amitabh Mama Wig Secret😂🔥 | Sundar C | #sundarc #shorts
+- Channel: World Filmology · views 1,017,255 · 43 s · 2.0 words a second
+- Link: https://www.youtube.com/shorts/778JqDpn5i8
+- Creator's description: Director Sundar C reveals the interesting backstory behind Amitabh Mama’s iconic wig in Kalakalappu, which was originally used for Ilavarasu’s character in Vadivelu’s Nagaram. Since Ilavarasu was initially supposed to ap
+- Hook: அது ஒரு ரொம்பத்தையான அடுத்த நாள் சுட்டு போகலாம்
+- Beats: 0s அது ஒரு ரொம்பத்தையான அடுத்த நாள் சுட்டு… | 5s ஆனால் கடிட்டி இருந்தவுகின்டு கண்ணம்டும்assadors அறைகள்… | 14s ஆமாம் ஆன்தே!… | 16s அந்த விக்கு அது என்னுடைய brod,… | 21s அதை flick பற்றி as phone,… | 26s அந்த மாதிரி பண் செட்டை போட்டுவிடுவீர்கள்… | 30s ஏதாவது சொல்லீர்களாம்… | 33s அப்படியென்றால் அமிதா பச்சில்லாம்…
+- Studied: 2026-11-30 (full text: Drive study/world-filmology/778JqDpn5i8.txt)
+
 ## Vishnuvardhan's Career Changing Moment🔥👏🏻
 - Channel: World Filmology (Instagram) · views 21,657 (12.7× the channel's median) · 56 s · 2.8 words a second
 - Link: https://www.instagram.com/reel/DgKisxbTS15/
