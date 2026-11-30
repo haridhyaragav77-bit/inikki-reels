@@ -44,7 +44,10 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
 - Music: 1-3 parts that follow the story; the first starts on screen 0. Bold, never subtle. A trending song (brief:
   "Trending songs", data/music/trending.json) is the first choice when its mood fits: "track" = its key, "from" = its
-  hook_at. Otherwise the library, engine/music_index.json.
+  hook_at (music-only reels: songs have singing). Otherwise a library track (brief: "Fresh music for breakdowns",
+  data/music/library.json: "track" = its key, "from" = its hook_at) or engine/music_index.json. A breakdown never reuses a
+  track the brief lists as played in the last 7 days, a hero kind 3 times in a row, a look-alike scene or a closing line
+  from the last breakdowns (series card breakdown_variety).
 - Package: caption lines, 3-5 hashtags, cover title (it names the reel in Drive), slot, first comment.
 - The id is "<date>-<short name>" (e.g. 2026-11-14-breakdown-kaithi); save it as plans/<date>/<id>.json.
 Breakdowns: start from the study cards (data/study/), bend the source (series card `bend`), check every fact by web

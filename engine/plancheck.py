@@ -168,6 +168,130 @@ def check_unique(plan, series, tpl, rid, E, W):
         W.append(f"Every graphic in this reel was also in the last one ({last[0].get('id')}). One fresh graphic keeps the page from looking the same.")
 
 
+AT_MAKE = False   # set by the Make job: what is already planned is never held for variety, only noted (check_breakdown_variety)
+
+
+def series_plans(series_id, rid, days=None, n=None):
+    """This series' dated plans before or beside this one (same day included), newest first: by days back, or the last n."""
+    import datetime as _dt
+    out = []
+    try:
+        day = _dt.date.fromisoformat(rid[:10])
+    except ValueError:
+        return out
+    for p in (ROOT / "plans").glob("*/*.json"):                # the bank counts too: those reels post later
+        if p.parent.name in ("reference", "samples"):
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        i = str(d.get("id") or d.get("reel_id") or "")
+        if d.get("series") != series_id or i == rid or not DATED_ID.match(i) or i[:10] > rid[:10]:
+            continue
+        if days is not None and (day - _dt.date.fromisoformat(i[:10])).days > int(days):
+            continue
+        out.append(d)
+    out.sort(key=lambda d: str(d.get("id") or d.get("reel_id")), reverse=True)
+    return out[:n] if n else out
+
+
+def hero_of(plan, heroes):
+    return next((s.get("kind") for s in plan.get("screens") or [] if s.get("kind") in heroes), None)
+
+
+def scene_marks(screen):
+    """What a scene looks like at a glance: its ground and the pictures on it."""
+    return {"ground:" + str(screen.get("ground") or "none")} | {str(pr.get("icon")) for pr in screen.get("props") or [] if pr.get("icon")}
+
+
+def music_pool(songs=True):
+    """Every track a plan may name: engine/music_index.json, the Drive library list and (songs=True) the trending songs,
+    {key: mood words}. Songs have singing: not under a voice."""
+    pool = {}
+    lists = [(ROOT / "engine" / "music_index.json", None), (ROOT / "data" / "music" / "library.json", "best")]
+    for path, field in lists + ([(ROOT / "data" / "music" / "trending.json", "best")] if songs else []):
+        try:
+            body = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        items = body.get("tracks") or {}
+        for k, v in (items.items() if isinstance(items, dict) else ((x.get("key"), x) for x in items)):
+            if k and not v.get("retired"):
+                pool[k] = " ".join(v.get(field) or []) if field else str(v.get("mood") or "")
+    return pool
+
+
+def check_breakdown_variety(plan, series, rid, E, W):
+    """No two breakdowns that feel the same (30 Nov audit; Harish: "breakdowns and motion graphics feel repetitive";
+    AGENT.md 5.4 and 5.8): the music of the last days, the hero visual, a scene's pictures, the closing formula and the
+    angle of the day. Settings: the series card's `breakdown_variety`. Refused while planning; at Make only noted, so a
+    planned reel is never held for variety."""
+    v = series.get("breakdown_variety") or {}
+    if not v or not DATED_ID.match(rid) or rid[:10] < str(v.get("since", "9999")):
+        return
+    if not ((mirror().get("settings") or {}).get("unique_designs") or {}).get("enabled", True):
+        return                                          # switched off in the Control Room (Setup), with the design kits
+    out = W if AT_MAKE else E
+    sid, screens = plan.get("series"), plan.get("screens") or []
+    last = series_plans(sid, rid, n=int(v.get("window", 4)))
+    # music: a track is not reused in this series within music_days (AGENT.md 5.4)
+    days = v.get("music_days")
+    if days:
+        used = {}
+        for d in series_plans(sid, rid, days=int(days)):
+            for sec in (d.get("music") or {}).get("sections") or []:
+                used.setdefault(sec.get("track"), d.get("id"))
+        pool = music_pool(songs=not (plan.get("voice") or {}).get("on"))
+        mine = [sec.get("track") for sec in (plan.get("music") or {}).get("sections") or [] if sec.get("track")]
+        free = [k for k in pool if k not in used and k not in mine]
+        for tr in dict.fromkeys(mine):
+            if tr in used:
+                moods = set(pool.get(tr, "").replace(",", " ").split())
+                alike = [k for k in free if moods & set(pool[k].replace(",", " ").split())][:6] or free[:6]
+                (out if len(free) >= 6 else W).append(
+                    f"The track '{tr}' played in {used[tr]}; a track comes back in this series after {days} days (AGENT.md 5.4). "
+                    f"Fresh tracks of a similar mood: {', '.join(alike)} (the brief lists more; data/music/library.json).")
+    # the hero visual: the same kind at most hero_repeat_max breakdowns in a row
+    heroes, cap = series.get("hero_kinds") or [], int(v.get("hero_repeat_max", 0) or 0)
+    me = hero_of(plan, heroes)
+    if me and cap and len(last) >= cap and all(hero_of(d, heroes) == me for d in last[:cap]):
+        others = ", ".join(h for h in heroes if h != me)
+        out.append(f"The hero visual was a '{me}' in the last {cap} breakdowns ({', '.join(str(d.get('id')) for d in last[:cap])}). "
+                   f"Draw this film's idea as one of: {others} (AGENT.md 5.8).")
+    # a scene that looks like a recent one: the same ground and mostly the same pictures
+    lim = float(v.get("scene_overlap_max", 0) or 0)
+    if lim:
+        theirs = [(d.get("id"), scene_marks(s)) for d in last for s in d.get("screens") or [] if s.get("kind") == "scene"]
+        for k, s in enumerate(screens):
+            if s.get("kind") != "scene":
+                continue
+            m = scene_marks(s)
+            for oid, o in theirs:
+                if len(m | o) and len(m & o) / len(m | o) >= lim:
+                    out.append(f"Screen {k}'s scene looks like the one in {oid} (the same {', '.join(sorted(x.replace('ground:', 'ground ') for x in m & o))}). "
+                               "Draw this film's own picture: other props, another ground, or another hero kind (AGENT.md 5.8).")
+                    break
+    # the closing formula: each one at most end_formula_max times in the last `window` breakdowns
+    forms, most = [str(f).lower() for f in v.get("end_formulas") or []], int(v.get("end_formula_max", 1) or 1)
+    def end_text(d):
+        e = [s for s in d.get("screens") or [] if s.get("kind") == "end"]
+        return " ".join(str(e[0].get(x) or "") for x in ("voice_tg", "voice", "sub", "cta")).lower() if e else ""
+    mine_end = end_text(plan)
+    for f in forms:
+        if f and f in mine_end:
+            n = sum(1 for d in last if f in end_text(d))
+            if n >= most:
+                out.append(f"The ending '{f}' was in {n} of the last {len(last)} breakdowns. End on this film's own question in fresh words "
+                           "(the loop still runs into the hook).")
+    # the angle of the day: two breakdowns of one day take different angles
+    if v.get("angle_per_day") and (plan.get("lead") or {}).get("angle"):
+        ang = plan["lead"]["angle"]
+        twin = [d.get("id") for d in series_plans(sid, rid, days=0) if (d.get("lead") or {}).get("angle") == ang]
+        if twin:
+            out.append(f"{twin[0]} already takes the '{ang}' angle today. Give this breakdown another angle ({', '.join(series.get('angles') or [])}).")
+
+
 def films_lately(date, days, series_id="movie-updates", skip_id=""):
     """Films the series covered in the last `days` days (and today), from the plans on disk: {film key: [reel ids]}."""
     import datetime as _dt
@@ -548,7 +672,9 @@ def check_cooldown(plan, series, screens):
     used, E = cooling(series, rid, plan.get("template") or series.get("template") or "stage"), []
     cd = series.get("graphics_cooldown") or {}
     for kind in dict.fromkeys(sc.get("kind") for sc in screens):
-        if kind in used:
+        if kind in used and AT_MAKE:                    # decided while planning; a planned reel is never held for it (30 Nov)
+            print(f"note: the '{kind}' graphic was still cooling down ({used[kind]})", file=sys.stderr)
+        elif kind in used:
             E.append(f"The '{kind}' graphic is cooling down: {used[kind]} used it, and it may come back after {cd[kind]} other breakdown"
                      f"{'s' if int(cd[kind]) != 1 else ''} (AGENT.md 5.8). Show this idea with a scene drawn for this film instead.")
     return E
@@ -809,6 +935,7 @@ def check_look(plan, series):
     if tpl == "stage":
         if not plan.get("reference"):
             check_unique(plan, series, tpl, rid, E, W)
+            check_breakdown_variety(plan, series, rid, E, W)
         need = {"timeline": ("heading", "events"), "meter": ("heading", "levels"), "versus": ("left", "right"), "web": ("center", "nodes")}
         for n, s in enumerate(screens, 1):
             for f in need.get(s.get("kind"), ()):

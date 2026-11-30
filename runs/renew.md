@@ -24,7 +24,7 @@ Never touch a task that is not named in `runs/renew/tasks.json` (one-time remind
    update_trigger enabled false, name prefixed "OLD (off) · ". An old task must never stay on. Also delete every task whose
    name starts with "OLD (off) · iNiKKi" that is switched off (yesterday's chat manager could not delete its own). Then
    archive_session each OLD and CLOCK chat.
-6. Tidy the chats (chats.json): list_sessions (mine, limit 40). Archive each chat its rules say to archive, oldest
+6. Tidy the chats (chats.json): list_sessions (mine, limit 20; you are a standing chat, so every listing stays in your history). Archive each chat its rules say to archive, oldest
    first, and nothing else. Read only titles, status, updated time; never open a chat's transcript. Archive, never delete.
 7. Do NOT make a new chat manager and do not touch the "renewer" task: you are the one standing chat manager, made by a
    Workshop session (no chain). Never create a chat from a chat that a chat made, beyond the dispatcher.

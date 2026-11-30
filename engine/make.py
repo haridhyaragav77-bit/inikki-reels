@@ -283,6 +283,7 @@ def main():
                 print(f"[{rid}] fixed by itself: " + " ".join(fixed))
         except Exception as e:
             print(f"[{rid}] plan fixes skipped: {str(e)[:120]}", file=sys.stderr)
+        plancheck.AT_MAKE = True                            # variety is decided while planning: a planned reel is never held for it
         errors, _ = plancheck.check(plan)
         card = ctl.series(series, niche_dir())
         visuals, draft = card.get("visuals"), card.get("status") == "draft"

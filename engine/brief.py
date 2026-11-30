@@ -166,8 +166,63 @@ def looks_lately(n=4):
         if cool:
             out.append("- Cooling now (refused in the next breakdown): " + ", ".join(f"{k} (used in {v})" for k, v in cool.items()))
         out.append("- Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.")
+        out += variety_lately(card)
     except Exception as e:
         print("cooling list left out:", str(e)[:100])
+    return out
+
+
+def variety_lately(card, today=None):
+    """What the next breakdown must not repeat (series card breakdown_variety, 30 Nov audit), in a few short lines: the music
+    of the last days with fresh library tracks to use instead, the hero visuals in a row, the closing lines, today's angles."""
+    import datetime as _dt
+    import hashlib
+    from .plancheck import series_plans, hero_of, music_pool
+    v = card.get("breakdown_variety") or {}
+    if not v:
+        return []
+    today = today or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date().isoformat()
+    probe, sid, out = f"{today}-zzzz", card.get("id", "film-breakdown"), []
+    days = int(v.get("music_days", 7))
+    used = list(dict.fromkeys(sec.get("track") for d in series_plans(sid, probe, days=days)
+                              for sec in (d.get("music") or {}).get("sections") or [] if sec.get("track")))
+    if used:
+        out.append(f"- Music played by breakdowns in the last {days} days (refused): " + ", ".join(used))
+    try:
+        lib = json.loads((ROOT / "data" / "music" / "library.json").read_text(encoding="utf-8")).get("tracks") or []
+    except (OSError, ValueError):
+        lib = []
+    pool = music_pool(songs=False)
+    by_mood = {}
+    for x in lib:
+        if x.get("key") in used:
+            continue
+        for m in (x.get("best") or [])[:1]:
+            by_mood.setdefault(m, []).append(x)
+    picks = []
+    for m in ("suspense_ticks", "tension_pulse", "emotional_build", "confident_mid", "stinger"):
+        xs = sorted(by_mood.get(m, []), key=lambda x: hashlib.sha1(f"{today}|{x['key']}".encode()).hexdigest())[:3]
+        if xs:
+            picks.append(m.split("_")[0] + ": " + ", ".join(f"{x['key']} (from {x.get('hook_at') or 0})" for x in xs))
+    if not picks:                                           # no library list yet: the approved tracks not played lately
+        picks = [", ".join(k for k in pool if k not in used)[:300]]
+    out.append("- Fresh music for breakdowns (track · from): " + " | ".join(picks))
+    last = series_plans(sid, probe, n=int(v.get("window", 4)))
+    cap, heroes = int(v.get("hero_repeat_max", 0) or 0), card.get("hero_kinds") or []
+    hs = [hero_of(d, heroes) for d in last[:cap]]
+    if cap and len(hs) == cap and len(set(hs)) == 1 and hs[0]:
+        out.append(f"- Hero visual: the last {cap} breakdowns were '{hs[0]}': the next one is drawn as " + ", ".join(h for h in heroes if h != hs[0]))
+    forms = [str(f).lower() for f in v.get("end_formulas") or []]
+    ends = []
+    for d in last:
+        e = [s for s in d.get("screens") or [] if s.get("kind") == "end"]
+        txt = (" ".join(str(e[0].get(x) or "") for x in ("voice_tg", "voice"))).lower() if e else ""
+        ends += [f for f in forms if f in txt and f.isascii()]
+    if ends:
+        out.append("- Closing lines used lately (refused next): " + ", ".join(dict.fromkeys(ends)) + ". End on this film's own question.")
+    angles = [str((d.get("lead") or {}).get("angle")) for d in series_plans(sid, probe, days=0) if (d.get("lead") or {}).get("angle")]
+    if angles and v.get("angle_per_day"):
+        out.append("- Angles taken today: " + ", ".join(angles) + " (a second breakdown today takes another angle)")
     return out
 
 
@@ -549,17 +604,27 @@ def build(drive, run, date):
               "fetches itself: an asset {\"src\": \"engine/.cache/stills/<film>/<YouTube id>_maxres2.jpg\"} (maxresdefault, maxres1, "
               "maxres2 or maxres3), or a poster with \"fetch\": {\"url\": ...}. Any film works; no film waits for the library. "
               "The YouTube ids of the trailers below are in their grid names, e.g. Kaithi [g79CvhHaj5I]."]
-        L += ["", "## Trailers in the clip library (older looks: Guess the Movie, Artwork; and trailer ids for the frames above)"]
-        L += [f"- {v}" for v in vids[:40]] or ["- None yet."]
-        L += ["For an older look, open a film's grid (Google Drive) and pick the shot whose picture shows each line; shot times are "
-              "in data/trailers.json. Check its timeline sheet (same folder, '... - timeline.jpg', a frame every 1.5 s): the tiles "
-              "from your start second for as long as the line lasts (2-4 s) must all show what the line says. "
-              "Older-look visual: {type: clip, film: <film>, start: <second>, len: 2.5, label: <2-word tag>}."]
-        try:
-            from .trailers import index as clip_index
-            sts = clip_index(drive).get("stills", [])
-        except Exception:
+        # The clip and still lists serve only the older looks (card, cinematic, diorama). When no live series uses one, the
+        # approved looks need just each trailer's YouTube id: one short line instead of about 1,700 tokens (30 Nov audit).
+        nd_ = niche_dir()
+        older = [sid for sid in ctl.series_ids(nd_) if (ctl.series(sid, nd_).get("template") in ("card", "cinematic", "diorama"))
+                 and not ctl.series_paused(sid) and ctl.series(sid, nd_).get("status") in ("live", "trial", "draft")]
+        if not older:
+            ids = [re.sub(r"^(.*?) \(.*\[([A-Za-z0-9_-]{11})\].*$", r"\1 [\2]", v) for v in vids[:40]]
+            L += ["", "## Trailer ids for the official frames (YouTube id in brackets)", ", ".join(ids) or "None yet."]
             sts = []
+        else:
+            L += ["", "## Trailers in the clip library (older looks: " + ", ".join(older) + "; and trailer ids for the frames above)"]
+            L += [f"- {v}" for v in vids[:40]] or ["- None yet."]
+            L += ["For an older look, open a film's grid (Google Drive) and pick the shot whose picture shows each line; shot times are "
+                  "in data/trailers.json. Check its timeline sheet (same folder, '... - timeline.jpg', a frame every 1.5 s): the tiles "
+                  "from your start second for as long as the line lasts (2-4 s) must all show what the line says. "
+                  "Older-look visual: {type: clip, film: <film>, start: <second>, len: 2.5, label: <2-word tag>}."]
+            try:
+                from .trailers import index as clip_index
+                sts = clip_index(drive).get("stills", [])
+            except Exception:
+                sts = []
         if sts:
             L += ["", "## Official stills in the library (older looks; approved looks use the official frames above)"]
             L += [f"- {x['film']}: {len(x['stills'])} stills, grid: clip-library/sheets/{x['sheet']}" for x in sts[-20:]]

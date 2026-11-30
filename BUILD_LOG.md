@@ -1,5 +1,18 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, night — Audit: breakdowns failing, said wrong and too alike; save retries; security (Harish)
+| Piece | Where | In one line |
+| --- | --- | --- |
+| Breakdowns failed to render | `templates/_shared/runtime.js` (`cue`, `prog`) | A cue given as a plain word ("cues": {"phrase": "உயிர்"}) became a time that is not a number (a text has its own `.at()`), and the drawing stopped: both breakdowns of 30 Nov. A word is now read as a word, and a NaN time draws nothing |
+| A missing music track held a reel | `engine/render/audio.py` (`track_ok`, `stand_in_track`) | 29 Nov: two breakdowns held for tracks gone from Drive. Now a stand-in of the same mood plays; a broken cached copy is fetched again |
+| Years and dates said wrong | `engine/tamil_numbers.py`, `audio.py`; AGENT.md 4.4 | "1993-ல", "ஜனவரி 29", "₹644 கோடி" said as Tamil words for both voices; subtitles keep the digits (timings joined back) |
+| Breakdowns too alike | series card `breakdown_variety`, `graphics_cooldown`; `engine/plancheck.py` (`check_breakdown_variety`), `engine/brief.py`, `engine/music_index.py` (`data/music/library.json`), `engine/drive.py`; AGENT.md 5.4, 5.8 | Measured: 2 tracks in 9 of 14, every hero a scene, the same closing line. From 1 Dec: 7-day music rule, the Drive library's strongest tracks, hero kind at most twice in a row, no look-alike scene or closing line, one angle per day. Decided while planning; Make never holds for it |
+| Saves lost when two jobs pushed at once | `daily.yml`, `music.yml`, `study.yml`, `engine/edits.py`, `watch.py`, `sync.py` | The retry's rebase had no git name and failed: the 29 Nov nightly (brief, metrics), two study runs, two music runs |
+| The clock had no quick watchdog | `tools/run_due.py`, `runs/renew/dispatcher.md`; AGENT.md 4.3 | GitHub fires the hourly watchdog only every 7-9 hours; the hourly check now restarts a stopped metronome |
+| Security | `engine/mask.py`, `engine/settings.py`, `requirements*.txt`; AGENT.md 21 | Private Drive and Sheet links hidden in job logs and summaries; Python packages at exact versions (yt-dlp open). History and all 27 branches scanned: no key, no email in files. Found: the 3 merges of 30 Nov carry the account email (GitHub's email privacy was off) |
+| Tokens | `engine/brief.py`, `runs/renew.md`; AGENT.md 15.1 | Older-look clip lists left out while those series are paused (about 1,500 tokens a Plan or Refresh run); the chat manager lists 20 chats |
+| Tests | `tests/test_tamil_numbers.py`, `tests/test_variety.py` (new), `test_guard.py`, `test_run_due.py` | |
+
 ## 30 Nov 2026, 18:00 — Brain on the new account: one standing chat manager; self-test line made plain
 On this account a chat that a scheduled task starts fresh gets no chat tools (it cannot start a chat or move a task), so the
 fresh chat manager stopped at step 1 and changed nothing. Now one standing chat manager, made by a Workshop session, is woken

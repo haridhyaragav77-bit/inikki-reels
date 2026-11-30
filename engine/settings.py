@@ -54,5 +54,6 @@ def github_step_summary(text):
     """Append to the GitHub Actions job summary when running there."""
     p = os.environ.get("GITHUB_STEP_SUMMARY")
     if p:
+        from .mask import redact_log          # the summary is as public as the log: no keys, emails or private links
         with open(p, "a", encoding="utf-8") as f:
-            f.write(text + "\n")
+            f.write(redact_log(text) + "\n")

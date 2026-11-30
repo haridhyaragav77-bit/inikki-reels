@@ -286,15 +286,17 @@ MUSIC_CACHE = os.path.join(HERE, ".cache", "music")
 
 def music_index():
     """The tracks the approved looks use: key -> Drive file id (engine/music_index.json), plus the trending songs from the
-    laptop run (data/music/trending.json, AGENT.md 5.4)."""
+    laptop run (data/music/trending.json) and the Drive library's strongest tracks (data/music/library.json, AGENT.md 5.4)."""
     with open(os.path.join(HERE, "music_index.json"), encoding="utf-8") as f:
         idx = json.load(f)["tracks"]
-    try:
-        with open(os.path.join(HERE, "..", "data", "music", "trending.json"), encoding="utf-8") as f:
-            for t in json.load(f).get("tracks", []):
-                idx.setdefault(t["key"], {"drive_id": t["drive_id"], "title": t.get("title"), "mood": ", ".join(t.get("best") or []), "trending": True})
-    except (OSError, ValueError, KeyError):
-        pass
+    for name in ("trending.json", "library.json"):          # the trending songs, and the Drive library's strongest tracks (30 Nov)
+        try:
+            with open(os.path.join(HERE, "..", "data", "music", name), encoding="utf-8") as f:
+                for t in json.load(f).get("tracks", []):
+                    idx.setdefault(t["key"], {"drive_id": t["drive_id"], "title": t.get("title"), "mood": ", ".join(t.get("best") or []),
+                                              "trending": name == "trending.json"})
+        except (OSError, ValueError, KeyError):
+            pass
     return idx
 
 

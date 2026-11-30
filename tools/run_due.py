@@ -11,6 +11,10 @@ master switch is not Sleep, and it is not too late to be useful.
 The Breaking run (30 Nov) is owed when the news watch saved a lead today in data/control/breaking.json that is under
 3 hours old, arrived after main last took a Breaking run's work, and was not already woken by the optional key.
 
+The Engine's clock (30 Nov audit): GitHub's own hourly watchdog for the metronome fires only every 7-9 hours, so this
+hourly check also looks whether a metronome run is going and starts one when none is ("metronome: running / restarted").
+It uses `gh` with the session's own GitHub access (no Engine keys) and is skipped with --now (tests).
+
 Proof that a run happened comes from main only: the Sync job commits "brain: <run> <date>" there, and a
 Plan run's files land in plans/<date>/. A pushed claude/brain-<run>-<date> branch still waiting for Sync
 also counts. Settings: config/agent.yaml (thinking_runs, slots, catch_up)."""
@@ -18,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +35,29 @@ RUNS = ("plan", "refresh", "weekly", "monthly", "breaking")
 def git(*a):
     r = subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else ""
+
+
+def repo_name():
+    """owner/repo of this checkout (any remote form: https, ssh or a session's local git proxy)."""
+    url = git("remote", "get-url", "origin").strip()
+    m = re.search(r"([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$", url)
+    return f"{m[1]}/{m[2]}" if m else ""
+
+
+def metronome(repo=None, run=subprocess.run):
+    """'running', 'restarted' or why not: the clock that starts every timed Engine job must never stay stopped."""
+    repo = repo or repo_name()
+    if not repo or not shutil.which("gh"):
+        return "unknown (no GitHub tool here)"
+    api = f"repos/{repo}/actions/workflows/metronome.yml"
+    r = run(["gh", "api", f"{api}/runs?per_page=5", "--jq", '[.workflow_runs[] | select(.status != "completed")] | length'],
+            capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 or not r.stdout.strip().isdigit():
+        return "unknown (GitHub did not answer)"
+    if int(r.stdout.strip()) > 0:
+        return "running"
+    r = run(["gh", "api", "-X", "POST", f"{api}/dispatches", "-f", "ref=main"], capture_output=True, text=True, timeout=60)
+    return "restarted (it had stopped)" if r.returncode == 0 else "stopped, and could not be restarted: " + (r.stderr or r.stdout).strip()[:100]
 
 
 def settings():
@@ -207,6 +235,8 @@ def main():
     now = dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else dt.datetime.now(IST)
     if not a.no_fetch:
         git("fetch", "-q", "origin", "main")
+    if not a.now:                                          # the Engine's clock, also while the switch says Sleep (rule 6)
+        print("metronome: " + metronome())
     if switch_mode() == "sleep":
         print("all: skip (the master switch says Sleep)")
         return

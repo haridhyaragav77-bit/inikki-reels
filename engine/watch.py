@@ -361,7 +361,8 @@ def save_leads():
     for _ in range(4):
         if run("git", "push", "-q", "origin", f"HEAD:{ref}").returncode == 0:
             return "saved"
-        run("git", *me, "pull", "-q", "--rebase", "origin", ref)
+        if run("git", *me, "pull", "-q", "--rebase", "origin", ref).returncode:
+            run("git", "rebase", "--abort")
     return "the push to GitHub failed"
 
 

@@ -42,6 +42,22 @@ def main():
     W.LEADS, W.save_leads, W.secret = keep
     check(m1.startswith("saved for the hourly check") and [x["text"] for x in book["leads"]] == ["lead one", "lead two"]
           and not any(x["fired"] for x in book["leads"]), "the watch saves each lead for the hourly check, oldest first")
+    # the Engine's clock (30 Nov audit): GitHub's own watchdog fires only every few hours, so the hourly check restarts it
+    class Done:
+        def __init__(self, rc, out=""):
+            self.returncode, self.stdout, self.stderr = rc, out, ""
+    sent = []
+
+    def gh(going):
+        def run(cmd, **kw):
+            sent.append(cmd)
+            return Done(0, going) if "runs?per_page=5" in cmd[2] else Done(0)
+        return run
+    real_which, R.shutil.which = R.shutil.which, (lambda name: "/usr/bin/gh")
+    check(R.metronome("o/r", gh("1")) == "running" and not any("POST" in c for c in sent), "a running clock is left alone")
+    check(R.metronome("o/r", gh("0")).startswith("restarted") and sum("POST" in c for c in sent) == 1, "a stopped clock is started again")
+    check(R.metronome("o/r", lambda cmd, **kw: Done(1)).startswith("unknown"), "no answer from GitHub: nothing is started")
+    R.shutil.which = real_which
     print("\nALL PASSED" if not check.failed else "\nFAILED")
     return 1 if check.failed else 0
 
