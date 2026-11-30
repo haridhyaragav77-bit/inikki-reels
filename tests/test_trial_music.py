@@ -160,4 +160,42 @@ if songs:
     own_music.own_only = keep_on
 ig_audio.cfg = keep_cfg
 
+# --- Instagram's daily Trial Reel cap and the block memory (30 Nov: 8 in 16 hours, then refused)
+import datetime as dt
+now = post.status.now()
+
+
+class Led:
+    def __init__(s, rows): s.rows = rows
+    def reels(s, *st): return [x for x in s.rows if not st or x.get("state") in st]
+
+
+class BlockDrive:
+    def __init__(s, blk=None): s.blk, s.saved = blk, None
+    def read_json(s, folder, name, default=None): return s.blk
+    def write_json(s, folder, name, obj): s.saved = obj
+
+
+keep_pc = post._post_cfg
+post._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all", "max_per_day": 5, "block_hours": 3}}
+four = [{"state": "posted", "trial_used": True, "posted_at": (now - dt.timedelta(hours=h)).isoformat()} for h in (1, 3, 5, 7)]
+check(post.trial_room(None, Led(four), now)[0], "4 Trial Reels in 24 hours: the next is a Trial Reel")
+five = four + [{"state": "posted", "trial_used": True, "posted_at": (now - dt.timedelta(hours=9)).isoformat()}]
+check(not post.trial_room(None, Led(five), now)[0], "5 in 24 hours: the next posts normally (Instagram's daily cap)")
+old = four + [{"state": "posted", "trial_used": True, "posted_at": (now - dt.timedelta(hours=30)).isoformat()}]
+check(post.trial_room(None, Led(old), now)[0], "a Trial Reel older than 24 hours does not count")
+bd = BlockDrive()
+post.trial_blocked(bd, "unexpected error")
+check(bd.saved and not post.trial_room(BlockDrive(bd.saved), Led([]), now)[0], "after a refusal: normal posts at once, no 4-minute retries")
+check(post.trial_room(BlockDrive(bd.saved), Led([]), now + dt.timedelta(hours=3, minutes=1))[0], "3 hours later Trial Reels are tried again")
+post._post_cfg = keep_pc
+
+ig_audio.cfg = lambda: {"enabled": True, "series": ["movie-updates"]}
+d, ig = Drive(), MusicIG()
+with contextlib.ExitStack() as st:
+    cid, tr = post.create(ig, "x.mp4", dict(song, trial=False), d, st)
+check(tr is None and ig.urls and ig.urls[0][0] == "VOICE" and ig.urls[0][1]["audio_id"] == "777",
+      "a normal reel (over the cap) still gets the update's song from Instagram")
+ig_audio.cfg = keep_cfg
+
 sys.exit(1 if failed else 0)

@@ -187,10 +187,11 @@ def create(ig, local, r, drive=None, stack=None):
     normal reel (fail soft: the slot still posts) and the reel record says so. Returns (container id, trial used)."""
     IG_MUSIC.pop(r.get("reel_id"), None)                  # set again only when Instagram's song goes on this upload
     tr = trial_of(r)
-    if tr and drive is not None and r.get("drive_reel"):
-        got = with_ig_music(ig, drive, r, tr, stack)
+    if drive is not None and r.get("drive_reel"):
+        got = with_ig_music(ig, drive, r, tr, stack)      # trial or not: the update's trending song from Instagram
         if got:
             return got, tr
+    if tr and drive is not None and r.get("drive_reel"):
         try:
             return create_from_link(ig, drive, r, tr, stack), tr
         except Exception as e:
@@ -250,6 +251,48 @@ def prepare(drive, ledger, rid, local=None, now=None):
         return None
 
 
+def trial_room(drive, day, now):
+    """(True, "") when this reel may go up as a Trial Reel, else (False, why). Instagram caps Trial Reels per day without
+    saying how many (about 5 for many accounts) and, over the cap, refuses them for a day or more with "An unexpected error
+    has occurred" (30 Nov: 8 Trial Reels in 16 hours, then every one refused from 15:30 IST). So: at most
+    post.trial_reels.max_per_day in any 24 hours, and after a refusal the next hours (block_hours) post normally at once."""
+    tc = _post_cfg().get("trial_reels") or {}
+    try:
+        blk = (drive.read_json("status", "trial_block.json") or {}) if drive is not None else {}
+        if blk.get("until") and now < dt.datetime.fromisoformat(blk["until"]):
+            return False, f"Instagram refused Trial Reels at {str(blk.get('at'))[11:16]}; normal posts until {str(blk['until'])[11:16]}, then Trial Reels are tried again"
+    except Exception:
+        pass
+    cap = int(tc.get("max_per_day", 0) or 0)
+    if cap and day is not None:
+        since, n = now - dt.timedelta(hours=24), 0
+        try:
+            leds = [day] + ([Day(drive, (now - dt.timedelta(days=1)).strftime("%Y-%m-%d"))] if drive is not None else [])
+        except Exception:
+            leds = [day]
+        for led in leds:
+            for x in (led.reels("posted") if hasattr(led, "reels") else []):
+                try:
+                    if x.get("trial_used") and dt.datetime.fromisoformat(x["posted_at"]) >= since:
+                        n += 1
+                except Exception:
+                    pass
+        if n >= cap:
+            return False, f"{n} Trial Reels in the last 24 hours (Instagram's daily limit; post.trial_reels.max_per_day: {cap})"
+    return True, ""
+
+
+def trial_blocked(drive, why):
+    """Instagram refused a Trial Reel even after the retries: remember it, so the next posts do not each wait 4 minutes."""
+    now = status.now()
+    hours = float((_post_cfg().get("trial_reels") or {}).get("block_hours", 3))
+    try:
+        drive.write_json("status", "trial_block.json", {"at": now.isoformat(timespec="seconds"), "why": str(why)[:200],
+                                                        "until": (now + dt.timedelta(hours=hours)).isoformat(timespec="seconds")})
+    except Exception as e:
+        print("trial block not saved:", str(e)[:120], file=sys.stderr)
+
+
 def _published(ig, cid):
     try:
         return (ig.get(cid, fields="status_code") or {}).get("status_code") == "PUBLISHED"
@@ -306,6 +349,12 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
     try:
         ig = Instagram()
         ig.me()
+        if not dry and trial_of(r):
+            ok, why = trial_room(drive, day, status.now())
+            if not ok:
+                print(f"{rid}: posted as a normal reel: {why}")
+                day.upsert(rid, trial_skipped=why)
+                r = dict(r, trial=False)
         cid = None if dry else prep_usable(r, status.now())
         used_trial = (r.get("ig_prepared") or {}).get("trial", trial_of(r)) if cid else None
         if cid:                                 # uploaded when it was made: check it is still good, else upload afresh
@@ -370,6 +419,7 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
                 got = publish_trial(ig, drive, r, cid, used_trial, e, stack)
             except InstagramError as e2:
                 got = False
+                trial_blocked(drive, e2)
                 print(f"{rid}: {str(e2)[:200]}; posting it as a normal reel so the slot is not lost", file=sys.stderr)
                 status.alert(drive, "A Trial Reel went out as a normal reel",
                              f"{rid}: Instagram refused it as a Trial Reel three times and from a fresh upload ({str(e2)[:160]}).",
@@ -384,7 +434,7 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
                 mid, info = got
             else:
                 local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
-                cid, used_trial = create(ig, local, dict(r, trial=False))
+                cid, used_trial = create(ig, local, dict(r, trial=False), drive, stack)
                 ig.wait_ready(cid)
                 mid, info = ig.publish(cid)
         note = None

@@ -1,5 +1,12 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, near midnight — Why Trial Reels stopped: Instagram's daily cap (Harish)
+A live test (an update as a Trial Reel with "Veezha Veera" attached) was refused with the same "unexpected error" as every
+Trial Reel since 15:30 IST; normal posts still work. Instagram caps Trial Reels per day (unpublished, about 5) and blocks them
+for a day or more over it; we had posted 8 in 16 hours. Now: at most 5 in any 24 hours, the rest normal; after a refusal,
+normal posts for 3 hours, then try again (`post.trial_room`, `post.trial_reels.max_per_day`, `block_hours`). An update gets its
+Instagram song as a normal reel too. Nothing was posted by the tests.
+
 ## 30 Nov 2026, close of day — Instagram's own trending music on every Trial Reel, like posting by hand (Harish)
 Meta's Instagram Audio API attaches a song from Instagram's licensed library at upload. Before each Plan and Refresh run the
 Engine lists Instagram's trending music and finds the Weekly run's trending songs in it (`engine/ig_audio.py`,
