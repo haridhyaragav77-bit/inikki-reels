@@ -76,13 +76,15 @@ def main():
         mode = "run"
         def __init__(self, *a): pass
 
-    keep = (I.Instagram, P.Control, P._append_line)
-    I.Instagram, P.Control, P._append_line = FakeIG, Ctl, (lambda *a, **k: None)
-    P._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all"}}
+    keep = (I.Instagram, P.Control, P._append_line, P.time.sleep, P.status.alert)
+    I.Instagram, P.Control, P._append_line, P.time.sleep, P.status.alert = FakeIG, Ctl, (lambda *a, **k: None), (lambda s: None), (lambda *a, **k: None)
+    P._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all"}, "trial_retry": {"waits_s": [30, 60]}}
     ok = P.publish(Drive(), Day(), {"reel_id": "r2", "series": "movie-updates", "drive_reel": "f1", "caption": "c #iNiKKi"}, Ctl())
-    I.Instagram, P.Control, P._append_line = keep
-    check(ok and Day.rec.get("state") == "posted" and Day.rec.get("trial_used") is False and FakeIG.made == [("link", "SS_PERFORMANCE"), None] and Drive.links == ["open", "closed"],
-          "a Trial Reel goes up from a link that is closed again; if Instagram will not publish it, it posts as a normal reel in the same slot")
+    I.Instagram, P.Control, P._append_line, P.time.sleep, P.status.alert = keep
+    check(ok and Day.rec.get("state") == "posted" and Day.rec.get("trial_used") is False
+          and FakeIG.made == [("link", "SS_PERFORMANCE"), ("link", "SS_PERFORMANCE"), None] and Drive.links == ["open", "open", "closed", "closed"],
+          "a Trial Reel goes up from a link kept open until publish; refused after retries and a fresh upload, it posts as a normal reel "
+          "in the same slot (30 Nov evening) and both links are closed")
     P._post_cfg = real
     return 1 if check.failed else 0
 

@@ -1,0 +1,68 @@
+"""Our own music only (Harish, 30 Nov; AGENT.md 5.4). Film songs from the trending list got Instagram's copyright matches
+and the "unoriginal content" label, so with config `music.own_only` a reel plays our own background-music library: the
+approved tracks (engine/music_index.json) and the Drive library's strongest tracks (data/music/library.json).
+
+A plan that still names a trending song (a bank plan made before the switch, or a slip) is not refused at Make: the song
+is swapped for a library track of the same mood, started on its strongest part (`hook_at`), so the music still opens on
+its loudest, catchiest moment and the cuts still land on its beats (engine/render/audio.py reads the beats of whatever
+plays). The pick is seeded by the reel id: the same plan always gets the same track (CLAUDE.md rule 2)."""
+import hashlib
+import json
+
+from .settings import ENGINE, ROOT
+
+
+def own_only():
+    return bool((ENGINE.get("music") or {}).get("own_only", False))
+
+
+def _tracks(name):
+    try:
+        return json.loads((ROOT / "data" / "music" / name).read_text(encoding="utf-8")).get("tracks", [])
+    except (OSError, ValueError):
+        return []
+
+
+def trending_keys():
+    return {t["key"] for t in _tracks("trending.json") if t.get("key")}
+
+
+def _approved():
+    try:
+        return json.loads((ROOT / "engine" / "music_index.json").read_text(encoding="utf-8"))["tracks"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def stand_in(key, rid, avoid=()):
+    """A library track for trending song `key`: same mood first, then any library track; (track key, from second)."""
+    song = next((t for t in _tracks("trending.json") if t.get("key") == key), {})
+    moods = set(song.get("best") or [])
+    lib = [t for t in _tracks("library.json") if t.get("key") and t["key"] not in avoid]
+    same = [t for t in lib if moods & set(t.get("best") or [])]
+    for pool in (same, lib):
+        if pool:
+            t = sorted(pool, key=lambda t: hashlib.sha1(f"{rid}|{key}|{t['key']}".encode()).hexdigest())[0]
+            return t["key"], float(t.get("hook_at") or 0)
+    keys = sorted((k for k in _approved() if k not in avoid), key=lambda k: hashlib.sha1(f"{rid}|{key}|{k}".encode()).hexdigest())
+    return (keys[0], 0.0) if keys else (None, 0.0)
+
+
+def swap(plan):
+    """Replace every trending song in the plan's music with our own track (in place). Returns [(old, new)]."""
+    if not own_only():
+        return []
+    songs = trending_keys()
+    secs = (plan.get("music") or {}).get("sections") or []
+    rid = plan.get("reel_id") or plan.get("id") or ""
+    used = {s.get("track") for s in secs}
+    out = []
+    for sec in secs:
+        old = sec.get("track")
+        if old in songs:
+            new, frm = stand_in(old, rid, used)
+            if new:
+                sec["track"], sec["from"] = new, frm
+                used.add(new)
+                out.append((old, new))
+    return out

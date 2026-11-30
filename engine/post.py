@@ -11,6 +11,7 @@ Runner minutes (AGENT.md 15.3): a run with nothing to post ends inside one bille
 when it is made (unpublished; Instagram keeps it 24 hours), so the run at its slot only has to publish it. If that early
 upload is missing, old or no longer matches the reel, the run uploads it the usual way: nothing is lost either way."""
 import argparse
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -131,31 +132,40 @@ def thumb_ms(r):
         return int(float(_post_cfg().get("cover_fallback_s", 2.6)) * 1000)
 
 
-def create_from_link(ig, drive, r, tr):
+def create_from_link(ig, drive, r, tr, stack=None):
     """A Trial Reel, made the only way Instagram files it as one (30 Nov, proven by a test post): Instagram fetches the video
     from a link. A file sent straight up (resumable upload) posts as a normal reel even with the trial setting. The Drive
-    file is readable by link only until Instagram has fetched it; the link is removed straight after."""
+    file is readable by link only while Instagram needs it: with a `stack` (the Post run) the link stays open until the reel
+    is published and is removed when the run is done with it (30 Nov evening: Trial Reels made hours earlier, link already
+    closed, were refused at publish with "unexpected error"); without one it is removed straight after Instagram fetched it."""
     rid = r["drive_reel"]
     perm = drive.svc.permissions().create(fileId=rid, body={"type": "anyone", "role": "reader"}, supportsAllDrives=True).execute()
+
+    def close():
+        try:
+            drive.svc.permissions().delete(fileId=rid, permissionId=perm["id"], supportsAllDrives=True).execute()
+        except Exception as e:
+            print(f"[{r.get('reel_id')}] the Drive link could not be removed: {str(e)[:120]}", file=sys.stderr)
+
+    if stack is not None:
+        stack.callback(close)
     try:
         cid = ig.create_reel_from_url(f"https://drive.usercontent.google.com/download?id={rid}&export=download&confirm=t",
                                       r.get("caption") or "", thumb_offset_ms=thumb_ms(r), trial=tr)
         ig.wait_ready(cid)
         return cid
     finally:
-        try:
-            drive.svc.permissions().delete(fileId=rid, permissionId=perm["id"], supportsAllDrives=True).execute()
-        except Exception as e:
-            print(f"[{r.get('reel_id')}] the Drive link could not be removed: {str(e)[:120]}", file=sys.stderr)
+        if stack is None:
+            close()
 
 
-def create(ig, local, r, drive=None):
+def create(ig, local, r, drive=None, stack=None):
     """Upload one reel container. A Trial Reel goes up from a link (create_from_link); if that fails it is uploaded as a
     normal reel (fail soft: the slot still posts) and the reel record says so. Returns (container id, trial used)."""
     tr = trial_of(r)
     if tr and drive is not None and r.get("drive_reel"):
         try:
-            return create_from_link(ig, drive, r, tr), tr
+            return create_from_link(ig, drive, r, tr, stack), tr
         except Exception as e:
             print(f"[{r.get('reel_id')}] the Trial Reel from a link failed ({str(e)[:160]}); uploading as a normal reel", file=sys.stderr)
             tr = None
@@ -181,6 +191,8 @@ def prep_usable(r, now):
         age = now - dt.datetime.fromisoformat(pre["at"])
     except Exception:
         return None
+    if trial_of(r) and not _post_cfg().get("early_upload_trial", False):
+        return None                                       # a Trial Reel is uploaded at its slot, link open until published (30 Nov)
     ok = pre.get("id") and pre.get("key") == prep_key(r) and dt.timedelta(0) <= age <= dt.timedelta(hours=float(_post_cfg().get("early_upload_max_hours", 20)))
     return pre["id"] if ok else None
 
@@ -192,6 +204,8 @@ def prepare(drive, ledger, rid, local=None, now=None):
     r = ledger.get(rid) or {}
     if not _post_cfg().get("early_upload", True) or not r.get("drive_reel") or not r.get("post_at"):
         return None
+    if trial_of(r) and not _post_cfg().get("early_upload_trial", False):
+        return None                                       # Trial Reels go up at their slot (post.early_upload_trial, 30 Nov)
     now = now or status.now()
     try:
         ahead = dt.datetime.fromisoformat(r["post_at"]) - now
@@ -209,8 +223,57 @@ def prepare(drive, ledger, rid, local=None, now=None):
         return None
 
 
+def _published(ig, cid):
+    try:
+        return (ig.get(cid, fields="status_code") or {}).get("status_code") == "PUBLISHED"
+    except Exception:
+        return False
+
+
+def publish_trial(ig, drive, r, cid, tr, err, stack):
+    """Instagram refused to publish a Trial Reel (30 Nov evening: "An unexpected error has occurred. Please retry your
+    request later." on every Trial Reel, and each one went out as a normal reel on the first refusal). Now: publish the same
+    upload again after short waits, then once more from a fresh upload with its link open, and only then give up.
+    Returns (media id, info), or None when Instagram turns out to have published it already. Raises when all failed."""
+    from .instagram import InstagramError
+    cfg = _post_cfg().get("trial_retry") or {}
+    rid = r.get("reel_id")
+    for wait in cfg.get("waits_s", [30, 60, 120]):
+        if _published(ig, cid):
+            return None
+        print(f"{rid}: Instagram would not publish it as a Trial Reel ({str(err)[:160]}); trying again in {wait} s", file=sys.stderr)
+        time.sleep(float(wait))
+        try:
+            return ig.publish(cid, trial=True)
+        except InstagramError as e:
+            err = e
+    if _published(ig, cid):
+        return None
+    if cfg.get("fresh_upload", True) and drive is not None and r.get("drive_reel"):
+        print(f"{rid}: still refused ({str(err)[:160]}); a fresh Trial Reel upload with its link open", file=sys.stderr)
+        try:
+            cid2 = create_from_link(ig, drive, r, tr, stack)
+            for wait in (0, 45):
+                time.sleep(wait)
+                try:
+                    return ig.publish(cid2, trial=True)
+                except InstagramError as e:
+                    err = e
+                    if _published(ig, cid2):
+                        return None
+        except Exception as e:
+            err = e
+    raise InstagramError(f"Trial Reel refused after retries and a fresh upload: {str(err)[:200]}")
+
+
 def publish(drive, day, r, ctl, dry=False, forced=False):
-    """Upload and publish one made reel. With dry=True: upload, let Instagram process and check it, never publish."""
+    """Upload and publish one made reel. With dry=True: upload, let Instagram process and check it, never publish.
+    A Trial Reel's Drive link stays open until it is published; it is removed when this returns."""
+    with contextlib.ExitStack() as stack:
+        return _publish(drive, day, r, ctl, dry, forced, stack)
+
+
+def _publish(drive, day, r, ctl, dry, forced, stack):
     from .instagram import Instagram, InstagramError
     rid = r["reel_id"]
     try:
@@ -235,7 +298,7 @@ def publish(drive, day, r, ctl, dry=False, forced=False):
             local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
             for attempt in (1, 2):                      # Instagram's "ProcessingFailedError" often clears on a fresh upload
                 try:                                    # (the second try as a normal reel, in case the Trial Reel was the cause)
-                    cid, used_trial = create(ig, local, r if attempt == 1 else dict(r, trial=False), drive)
+                    cid, used_trial = create(ig, local, r if attempt == 1 else dict(r, trial=False), drive, stack)
                     ig.wait_ready(cid)
                     break
                 except Exception as e:
@@ -273,15 +336,27 @@ def publish(drive, day, r, ctl, dry=False, forced=False):
         except InstagramError as e:
             if not used_trial:
                 raise
-            if (ig.get(cid, fields="status_code") or {}).get("status_code") == "PUBLISHED":
+            try:
+                got = publish_trial(ig, drive, r, cid, used_trial, e, stack)
+            except InstagramError as e2:
+                got = False
+                print(f"{rid}: {str(e2)[:200]}; posting it as a normal reel so the slot is not lost", file=sys.stderr)
+                status.alert(drive, "A Trial Reel went out as a normal reel",
+                             f"{rid}: Instagram refused it as a Trial Reel three times and from a fresh upload ({str(e2)[:160]}).",
+                             "It was posted as a normal reel so its slot was not lost; the next reels try Trial Reels again.",
+                             "Nothing, unless it repeats for every reel (then Trial Reels may be limited on the account: check the app).",
+                             level="warn")
+            if got is None:
                 day.upsert(rid, state="posted", posted_at=status.now().isoformat(timespec="seconds"), trial_used=True,
                            reason="Instagram published it as a Trial Reel after an error; marked as posted.")
                 return True
-            print(f"{rid}: Instagram would not publish it as a Trial Reel ({str(e)[:120]}); posting it as a normal reel", file=sys.stderr)
-            local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
-            cid, used_trial = create(ig, local, dict(r, trial=False))
-            ig.wait_ready(cid)
-            mid, info = ig.publish(cid)
+            if got:
+                mid, info = got
+            else:
+                local = drive.download(r["drive_reel"], str(OUT / "post" / f"{rid}.mp4"))
+                cid, used_trial = create(ig, local, dict(r, trial=False))
+                ig.wait_ready(cid)
+                mid, info = ig.publish(cid)
         note = None
         if r.get("first_comment"):
             try:

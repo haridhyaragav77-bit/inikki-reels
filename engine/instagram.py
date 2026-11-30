@@ -25,7 +25,8 @@ def plain_error(j):
                 f" (Meta says: {msg[:140]})")
     if code == 10 or "permission" in msg.lower():
         return f"The Instagram token is missing a permission: {msg}"
-    return msg
+    sub = e.get("error_subcode")
+    return f"{msg} (code {code}{', subcode ' + str(sub) if sub else ''})" if code is not None else msg   # the code says which limit or fault
 
 
 TRIAL_VERSION = (ENGINE.get("instagram") or {}).get("trial_api_version", "v25.0")   # Trial Reels need a newer API (30 Nov)

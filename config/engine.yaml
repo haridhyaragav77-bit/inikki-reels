@@ -40,6 +40,8 @@ guard:
 post:
   early_upload: true          # a made reel is uploaded to Instagram at once, unpublished; its slot's run only publishes it
   early_upload_max_hours: 20  # Instagram keeps an unpublished upload for 24 hours; older ones are uploaded again at the slot
+  early_upload_trial: false   # 30 Nov evening: Trial Reels uploaded hours ahead (their Drive link already closed) were refused at publish; a Trial Reel now goes up at its slot, link open until it is published
+  trial_retry: { waits_s: [30, 60, 120], fresh_upload: true }   # Instagram refuses a Trial Reel at publish ("retry later"): publish again after these waits, then from a fresh upload; only then a normal reel (AGENT.md 5.5)
   watch_gap_minutes: 50
   trial_reels: { enabled: true, series: all, graduation: SS_PERFORMANCE }   # every reel is a Trial Reel: shown to non-followers first, shared with followers only if non-followers liked it (Harish, 30 Nov: "everything goes to trial, with the hashtags"; the hashtags are in every caption). If Instagram refuses a Trial Reel at upload or at publish, it posts as a normal reel (post.create, post.publish). A list of series instead of all limits it; enabled: false turns it off
   cover_fallback_s: 2.6       # cover frame when a reel has no cover time (late in the title screen, never mid-entrance)       # a Post run this soon after the last news watch does not read the same feeds again
@@ -185,6 +187,7 @@ depth:
   threads: 2
 
 music:
+  own_only: true              # Harish, 30 Nov: film songs got copyright matches and the "unoriginal" label; reels use our own background-music library only. A plan that names a trending song gets a library track of the same mood from its strongest part (engine/own_music.py). false = trending songs allowed again
   trending:                   # Harish, 22 Nov (AGENT.md 5.4): this month's trending songs from the laptop run
     days: 45                  # a song stays on the trending list this long after it arrives
     voiced: false             # music-only reels only: if Instagram mutes a matched song, a voiced reel would lose its voice too

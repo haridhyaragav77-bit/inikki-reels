@@ -1,5 +1,14 @@
 # Build log (plain words, newest first)
 
+## 30 Nov 2026, close of day — Trial Reels retried, not dropped; our own music only (Harish)
+From 15:30 IST every Trial Reel was refused at publish ("An unexpected error has occurred. Please retry your request later.")
+and posted as a normal reel on the first refusal (21:30: Pariyerum Perumal, Soorarai Pottru). Now the same upload is published
+again after 30/60/120 s, then from a fresh upload with its Drive link open until published; only then a normal reel, with an
+alert. Trial Reels are uploaded at their slot, not hours ahead (`post.trial_retry`, `post.early_upload_trial`, `engine/post.py`).
+Film songs (Monica, Veezha Veera...) got copyright matches and the unoriginal label: `music.own_only` puts every reel back on
+our own background-music library from its strongest part; a plan naming a film song is swapped at Make (`engine/own_music.py`),
+refused while planning. AGENT.md 5.4, 5.5 (Trial Reels); test `tests/test_trial_music.py`.
+
 ## 30 Nov 2026, late — Second security audit: outside text never becomes a command (Harish)
 History rewritten (no personal email, no Drive numbers), logs before the fix deleted, music lists by file name. Then: yt-dlp gets only
 YouTube and Instagram pages after "--" (a planted "--exec=" link could have run a command on the laptop or a job); plan pictures over

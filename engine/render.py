@@ -51,6 +51,13 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
     rid = plan.get("reel_id") or plan["id"]
     outdir, notes = OUT / "reels" / rid, []
     os.makedirs(outdir, exist_ok=True)
+    from .own_music import swap                             # our own music only (Harish, 30 Nov; AGENT.md 5.4)
+    swapped = swap(plan)
+    if swapped:
+        with open(plan_path, "w", encoding="utf-8") as f:
+            json.dump(plan, f, ensure_ascii=False, indent=1)
+        notes.append("Our own music instead of film songs: " + ", ".join(f"{a} → {b}" for a, b in swapped))
+        print("music:", notes[-1])
     if drive is not None:                                   # the plan's tracks from the music library in Drive
         from .drive import plan_tracks, sync_music
         _, missing = sync_music(drive, plan_tracks(plan))

@@ -42,9 +42,8 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   "https://www.youtube.com/results?search_query=<film>+official+trailer" | grep -o '"videoId":"[^"]*"' | head -3;
   open https://i.ytimg.com/vi/<id>/maxresdefault.jpg to check it is the film's official trailer.
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
-- Music: 1-3 parts that follow the story; the first starts on screen 0. Bold, never subtle. A trending song (brief:
-  "Trending songs", data/music/trending.json) is the first choice when its mood fits: "track" = its key, "from" = its
-  hook_at (music-only reels: songs have singing). Otherwise a library track (brief: "Fresh music for breakdowns",
+- Music: 1-3 parts that follow the story; the first starts on screen 0. Bold, never subtle. Our own music only (Harish, 30 Nov:
+  film songs got copyright matches; config music.own_only): never a trending song. Pick a library track (brief: "Fresh music for breakdowns",
   data/music/library.json: "track" = its key, "from" = its hook_at) or engine/music_index.json. A breakdown never reuses a
   track the brief lists as played in the last 7 days, a hero kind 3 times in a row, a look-alike scene or a closing line
   from the last breakdowns (series card breakdown_variety).

@@ -560,7 +560,10 @@ def build(drive, run, date):
             L += ["", "## Breakdown films already done (engine/history.py; the plan check refuses a repeat)", history.brief_line(date)]
         except Exception as e:
             print("done films left out:", str(e)[:100])
-        songs = trending_songs()
+        songs = [] if (ENGINE.get("music") or {}).get("own_only") else trending_songs()
+        if (ENGINE.get("music") or {}).get("own_only"):
+            L += ["", "## Music: our own library only (Harish, 30 Nov: film songs got copyright matches). Pick from Fresh music or "
+                  "engine/music_index.json, from = hook_at (the strongest part); the plan check refuses a trending song."]
         if songs:
             L += ["", "## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)"] + songs
     if run in ("weekly", "monthly"):

@@ -87,8 +87,11 @@ def main():
     check(f"the gap ({gap:.0f} min) is shorter than the shortest gap between slots ({min(gaps):.0f} min): every slot still watches", gap < min(gaps))
 
     # --- the early upload is used only for the very same reel, and only while Instagram keeps it
-    r = {"reel_id": "a", "drive_reel": "F1", "made_at": "2026-11-15T06:00:00+05:30", "caption": "one", "cover_t": 1.2, "trial": None}
+    r = {"reel_id": "a", "drive_reel": "F1", "made_at": "2026-11-15T06:00:00+05:30", "caption": "one", "cover_t": 1.2, "trial": False}
     r["ig_prepared"] = {"id": "C1", "at": (n - dt.timedelta(hours=5)).isoformat(), "key": post.prep_key(r)}
+    tr = dict(r, trial="SS_PERFORMANCE")
+    tr["ig_prepared"] = dict(r["ig_prepared"], key=post.prep_key(tr))
+    check("a Trial Reel is uploaded at its slot, never from hours ahead (30 Nov evening)", post.prep_usable(tr, n) is None)
     check("same reel, 5 hours old: the early upload is used", post.prep_usable(r, n) == "C1")
     check("words changed: uploaded afresh", post.prep_usable(dict(r, caption="two"), n) is None)
     check("made again (same Drive file): uploaded afresh", post.prep_usable(dict(r, made_at="2026-11-15T09:00:00+05:30"), n) is None)
