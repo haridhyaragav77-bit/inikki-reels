@@ -100,8 +100,8 @@ class MusicIG(IG):
 
 
 keep_cfg = ig_audio.cfg
-ig_audio.cfg = lambda: {"enabled": True, "voiced": {"audio_volume": 25, "video_volume": 100}, "music_only": {"audio_volume": 100, "video_volume": 40}}
-song = {"reel_id": "s1", "drive_reel": "OWN", "drive_reel_voice": "VOICE", "caption": "c", "voiced": True,
+ig_audio.cfg = lambda: {"enabled": True, "series": ["movie-updates"], "voiced": {"audio_volume": 25, "video_volume": 100}, "music_only": {"audio_volume": 100, "video_volume": 40}}
+song = {"reel_id": "s1", "series": "movie-updates", "drive_reel": "OWN", "drive_reel_voice": "VOICE", "caption": "c", "voiced": True,
         "ig_audio": {"id": "777", "title": "Veezha Veera", "why": "bold"}}
 d, ig = Drive(), MusicIG()
 with contextlib.ExitStack() as st:
@@ -121,6 +121,9 @@ c = ig_audio.configuration(None, dict(song, voiced=False))
 check(c == {"audio_id": "777", "audio_volume": 100, "video_volume": 40}, "a music-only reel: the song leads")
 n = ig_audio.norm({"id": 5, "title": "Monica", "display_artist": "Anirudh", "duration_in_ms": 30000})
 check(n["id"] == "5" and n["artist"] == "Anirudh" and n["ms"] == 30000, "Meta's track fields are read loosely")
+check(ig_audio.choice(dict(song, series="film-breakdown")) is None, "a breakdown keeps our own music (updates only, Harish 30 Nov)")
+check(ig_audio._song_words({"music": "song_god_mode", "series": "movie-updates"}) in (None, "God Mode Karuppu"),
+      "the test post finds the update's own film song in Instagram's library by its name and film")
 ig_audio.cfg = lambda: {"enabled": False}
 check(ig_audio.choice(song) is None, "switched off: no song is attached")
 ig_audio.cfg = keep_cfg

@@ -3,9 +3,10 @@
 ## 30 Nov 2026, close of day — Instagram's own trending music on every Trial Reel, like posting by hand (Harish)
 Meta's Instagram Audio API attaches a song from Instagram's licensed library at upload. Before each Plan and Refresh run the
 Engine lists Instagram's trending music and finds the Weekly run's trending songs in it (`engine/ig_audio.py`,
-`data/music/ig_trending.json`, daily job `ig-music`); the Plan run picks one per reel by mood (`"ig_audio"`); Make saves a copy
+`data/music/ig_trending.json`, daily job `ig-music`); the Plan run picks one per movie update by mood (`"ig_audio"`; updates only, breakdowns keep our own music); Make saves a copy
 without our music; the Post run uploads it as a Trial Reel with the song (voiced: song 25%, voice 100%). Refused: our own music,
-as before. Not yet proven on this account (it may need the Facebook-Login token); the first Plan run's list says.
+as before. Test by hand: post → Run workflow → `ig_try` = auto (one made update as a Trial Reel, its
+baked song swapped for Instagram's own). Not yet proven on this account (it may need the Facebook-Login token); the first Plan run's list says.
 
 ## 30 Nov 2026, close of day — Trial Reels retried, not dropped; no film songs baked into the file (Harish)
 From 15:30 IST every Trial Reel was refused at publish ("An unexpected error has occurred. Please retry your request later.")

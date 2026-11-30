@@ -111,9 +111,16 @@ def brief_lines(limit=15):
     return L[:limit] or ["- The list is empty: name one with \"search\"."]
 
 
+def for_series(sid):
+    """Instagram's songs go on the series listed in music.ig_audio.series (Harish, 30 Nov: updates only; a breakdown's cuts
+    follow our own track's beats, which an attached song cannot)."""
+    ser = cfg().get("series", ["movie-updates"])
+    return ser == "all" or sid in (ser or [])
+
+
 def choice(r):
     """The plan's pick for this reel, or None."""
-    if not enabled():
+    if not enabled() or not for_series(r.get("series")):
         return None
     a = r.get("ig_audio")
     if isinstance(a, str):
@@ -139,11 +146,104 @@ def configuration(ig, r):
             "video_volume": int(vol.get("video_volume", 100 if voiced else 40))}
 
 
+def _song_words(r):
+    """The words that find this reel's song in Instagram's library: the plan's pick, else the film song it was made with."""
+    a = choice(dict(r, series=r.get("series") or "movie-updates")) or {}
+    if a.get("search") or a.get("title"):
+        return a.get("search") or a.get("title")
+    keys = [k.strip() for k in str(r.get("music") or "").split("→")]
+    songs = {t["key"]: t for t in json.loads((ROOT / "data" / "music" / "trending.json").read_text(encoding="utf-8")).get("tracks", [])} \
+        if (ROOT / "data" / "music" / "trending.json").exists() else {}
+    for k in keys:
+        if k in songs:
+            t = songs[k]
+            return " ".join(str(x) for x in (str(t.get("title") or "").split(" (")[0], t.get("film")) if x and "single" not in str(x))
+    return None
+
+
+def try_post(want="", words=""):
+    """Harish, 30 Nov: "see if an existing update can post to trial with the trending Tamil Instagram song". One made update
+    goes up as a Trial Reel with its baked song replaced by silence and the song attached from Instagram's library instead.
+    The day's record is updated, so the reel never posts twice. Respects the master switch (asleep: nothing)."""
+    import os
+    import subprocess
+    import shutil
+    from . import post, status
+    from .control import Control
+    from .day import Bank, Day
+    from .drive import Drive
+    from .instagram import Instagram, InstagramError
+    drive = Drive()
+    if Control(drive).mode == "sleep":
+        print("Asleep: nothing posted.")
+        return False
+    day = Day(drive)
+    pool = [x for x in day.reels() if x.get("drive_reel") and str(x.get("series")) == "movie-updates"]
+    r = next((x for x in pool if x["reel_id"] == want), None) if want else None
+    r = r or next((x for x in reversed(pool) if x.get("state") in ("ready", "held", "rehearsed", "failed")), None) or (pool[-1] if pool else None)
+    if not r:
+        print("No made update today to try with.")
+        return False
+    rid, ig = r["reel_id"], Instagram()
+    words = words or _song_words(r)
+    hits = search(ig, words, limit=3) if words else []
+    if not hits:
+        print(f"'{words}' is not in Instagram's library here; taking Instagram's top trending song instead")
+        hits = search(ig, limit=1)
+    if not hits:
+        print("Instagram returned no music at all for this account.")
+        return False
+    song = hits[0]
+    print(f"{rid}: trying it as a Trial Reel with Instagram's song '{song['title']}' by {song.get('artist')} (id {song['id']}, from '{words}')")
+    src = drive.download(r["drive_reel"], str(ROOT / "engine" / ".cache" / f"{rid}.mp4"))
+    quiet = str(ROOT / "engine" / ".cache" / f"{rid}.quiet.mp4")
+    ff = shutil.which("ffmpeg") or __import__("imageio_ffmpeg").get_ffmpeg_exe()
+    subprocess.run([ff, "-y", "-v", "error", "-i", src, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-shortest", "-movflags", "+faststart", quiet], check=True)
+    fid = drive.upload(quiet, "rehearsal/ig-music-try", name=f"{rid}.quiet.mp4")["id"]
+    au = {"audio_id": song["id"], "audio_volume": 100, "video_volume": 1}
+    tr = post.trial_of(dict(r, trial=None)) or "SS_PERFORMANCE"
+    import contextlib
+    try:
+        with contextlib.ExitStack() as st:
+            cid = post.create_from_link(ig, drive, dict(r, drive_reel=fid), tr, st, audio=au)
+            print("copyright check:", ig.copyright_status(cid))
+            try:
+                got = ig.publish(cid, trial=True)
+            except InstagramError as e:
+                got = post.publish_trial(ig, None, r, cid, tr, e, st)
+            mid, info = got if got else (None, {})
+    except Exception as e:
+        print(f"{rid}: Instagram did not take it with the song: {str(e)[:300]}")
+        return False
+    finally:
+        try:
+            drive.trash(fid)
+        except Exception:
+            pass
+        for f in (src, quiet):
+            if os.path.exists(f):
+                os.remove(f)
+    when = status.now().isoformat(timespec="seconds")
+    day.upsert(rid, state="posted", media_id=mid, permalink=info.get("permalink"), posted_at=when, trial_used=True,
+               ig_song=f"{song['title']} ({song['id']})", reason=None if r.get("state") != "posted" else "Posted again as a test with Instagram's song.")
+    day.save()
+    post._append_line(drive, "status", "posted.jsonl", {"reel_id": rid, "media_id": mid, "series": r.get("series"), "posted_at": when,
+                                                         "permalink": info.get("permalink"), "music": r.get("music"), "trial": True,
+                                                         "ig_song": song["id"], "test": "ig-music-try"})
+    print(f"Posted {rid} as a Trial Reel with '{song['title']}': {info.get('permalink')}")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--search")
+    ap.add_argument("--try", dest="try_", nargs="?", const="", default=None, help="post one made update as a Trial Reel with Instagram's song")
+    ap.add_argument("--song", default="", help="with --try: the song's words (default: the film song the reel was made with)")
     a = ap.parse_args()
+    if a.try_ is not None:
+        sys.exit(0 if try_post(a.try_.strip(), a.song.strip()) else 1)
     if a.search:
         from .instagram import Instagram
         for t in search(Instagram(), a.search):

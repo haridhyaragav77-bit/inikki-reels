@@ -568,7 +568,7 @@ def build(drive, run, date):
             ig_lines = []
             print("Instagram music left out:", str(e)[:100])
         if ig_lines:
-            L += ["", "## Instagram's own music (licensed; attached when posted, like a reel posted by hand; first choice for every reel). "
+            L += ["", "## Instagram's own music (licensed; attached when posted, like a reel posted by hand; movie updates only; breakdowns keep our own music). "
                   "Pick one whose mood fits the reel: \"ig_audio\": {\"id\": \"<id>\", \"title\": \"<song>\", \"why\": \"<mood fit>\"}, "
                   "or {\"search\": \"<song> <film>\"}. Not the same song twice in a day. The plan still names our own music (the fallback)."] + ig_lines
         if (ENGINE.get("music") or {}).get("own_only"):

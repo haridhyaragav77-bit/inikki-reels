@@ -42,7 +42,8 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   "https://www.youtube.com/results?search_query=<film>+official+trailer" | grep -o '"videoId":"[^"]*"' | head -3;
   open https://i.ytimg.com/vi/<id>/maxresdefault.jpg to check it is the film's official trailer.
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
-- Instagram's song (Harish, 30 Nov: "trendy music, like I would post manually"): every reel gets one from the brief's
+- Instagram's song (Harish, 30 Nov: "trendy music, like I would post manually"): every movie update (only updates;
+  breakdowns keep our own music) gets one from the brief's
   "Instagram's own music" whose mood fits it: "ig_audio": {"id", "title", "why"} (or {"search": "<song> <film>"}); not the
   same song twice a day. Instagram attaches it at posting, licensed, like a reel posted by hand.
 - Music in the file (the fallback, and what the cuts follow): 1-3 parts that follow the story; the first starts on screen 0.

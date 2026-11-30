@@ -189,6 +189,7 @@ depth:
 music:
   ig_audio:                   # Harish, 30 Nov: "post with trendy music, like I would post manually". The Plan run picks a song from Instagram's own licensed library per reel (data/music/ig_trending.json, refreshed before each Plan and Refresh run); the Post run attaches it to the Trial Reel at upload, on a copy of the reel without our music. Refused: the reel keeps our own music (engine/ig_audio.py, AGENT.md 5.4)
     enabled: true
+    series: [movie-updates]   # Harish, 30 Nov: updates only; breakdowns keep our own music, their cuts follow its beats
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
     music_only: { audio_volume: 100, video_volume: 40 }  # a music-only reel: the song leads, our sound effects underneath
     trending_max: 25

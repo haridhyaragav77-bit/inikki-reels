@@ -13,6 +13,12 @@ on:
       now:
         description: "Post this made reel id right now (live phase only), e.g. 2026-11-13-watch-loved-jailer-2"
         default: ""
+      ig_try:
+        description: "Instagram-song test: post one made update as a Trial Reel with Instagram's song ('auto' = today's newest update)"
+        default: ""
+      ig_song:
+        description: "With the Instagram-song test: the song's words (empty = the film song the reel was made with)"
+        default: ""
   schedule:
     - cron: "48 2 * * *"      # 08:18 IST → 08:30 slot
     - cron: "18 5 * * *"      # 10:48 IST → 11:00 flex slot
@@ -58,7 +64,17 @@ jobs:
         continue-on-error: true
         run: python -m engine.edits
       - name: Post (or rehearse) the reel that is due
+        if: inputs.ig_try == '' || inputs.ig_try == null
         run: python -m engine.post $DRY $NO_WAIT ${NOW:+--now $NOW --no-wait}
+      - name: Instagram-song test (one made update as a Trial Reel with Instagram's own song; engine/ig_audio.py)
+        if: inputs.ig_try != '' && inputs.ig_try != null
+        env:
+          IG_TRY: ${{ inputs.ig_try }}
+          IG_SONG: ${{ inputs.ig_song }}
+        run: |
+          python -m engine.ig_audio --refresh || true
+          R="$IG_TRY"; [ "$R" = "auto" ] && R=""
+          python -m engine.ig_audio --try "$R" --song "$IG_SONG"
       - name: Status (always)
         if: always()
         run: python -m engine.status post "${{ job.status }}"
