@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 17:16 UTC",
+ "updated": "2026-11-30 23:42 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -8,175 +8,250 @@
    "title": "Jhuthe Jhuthe",
    "artist": "Ashish Yadav",
    "ms": 188235,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "singer_aashish_yadav6262",
+   "page": "https://www.instagram.com/reels/audio/1429408869100855/"
   },
   {
    "id": "1174663491804134",
    "title": "Baba Marley",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 125569,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/1174663491804134/"
   },
   {
    "id": "2070893203582508",
    "title": "Luxury",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 194000,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2070893203582508/"
   },
   {
    "id": "2101357253846242",
    "title": "Louie V (feat. Gurlez Akhtar)",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 149500,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2101357253846242/"
   },
   {
    "id": "2049021335646556",
    "title": "Perfume (feat. Sargi Maan)",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 137000,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2049021335646556/"
   },
   {
    "id": "1539621364885194",
    "title": "Full Set",
    "artist": "Dhanda Nyoliwala, Xvir Grewal",
    "ms": 225794,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "dhanda_nyoliwala",
+   "page": "https://www.instagram.com/reels/audio/1539621364885194/"
   },
   {
    "id": "1620899383119900",
    "title": "Brownie",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 119618,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/1620899383119900/"
   },
   {
    "id": "2111302112871955",
    "title": "LOA",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 154000,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2111302112871955/"
   },
   {
    "id": "30719210004335261",
    "title": "Amma Amma Kahi Ke",
    "artist": "Ankush Raja, Shilpi Raj",
    "ms": 205360,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "ankush_raja_official",
+   "page": "https://www.instagram.com/reels/audio/30719210004335261/"
   },
   {
    "id": "4516137632048083",
    "title": "Kana Ki Bali",
    "artist": "Bali Sharma",
    "ms": 165818,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "balisharmaofficial__",
+   "page": "https://www.instagram.com/reels/audio/4516137632048083/"
   },
   {
    "id": "1943952960312674",
    "title": "Customs",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 111500,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/1943952960312674/"
   },
   {
    "id": "1166864485916670",
    "title": "Ghost",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 147581,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/1166864485916670/"
   },
   {
    "id": "1430576766806713",
    "title": "Daddy Cool - KING Version (From “KING”)",
    "artist": "Sachin-Jigar, Boney M., Arijit Singh, Shilpa Rao, Kumaar",
    "ms": 200024,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "sachinjigar",
+   "page": "https://www.instagram.com/reels/audio/1430576766806713/"
   },
   {
    "id": "1476700641097528",
    "title": "Sampati Se Aapati Hokhta",
    "artist": "Tuntun Yadav",
    "ms": 219306,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": "https://www.instagram.com/reels/audio/1476700641097528/"
   },
   {
    "id": "2342318639867438",
    "title": "Pull Up",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 116000,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2342318639867438/"
   },
   {
    "id": "1395421769157364",
    "title": "Mirchan (feat. Mahi Sharma)",
    "artist": "Gurman Maan, Dilmaan, Teji Nabheala",
    "ms": 136296,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "gurmanmaanofficial",
+   "page": "https://www.instagram.com/reels/audio/1395421769157364/"
   },
   {
    "id": "2241807660547088",
    "title": "G-Star",
    "artist": "Cheema Y, Gur Sidhu",
    "ms": 117000,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "cheema.y1",
+   "page": "https://www.instagram.com/reels/audio/2241807660547088/"
   },
   {
    "id": "3860937737378028",
    "title": "Ashke Kuddiye",
    "artist": "Harnoor Kaur",
    "ms": 258925,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": "https://www.instagram.com/reels/audio/3860937737378028/"
   },
   {
    "id": "29691523300445779",
    "title": "Mhane Sardi Maai Bhave Ghani Chai (feat. Hava Panwar)",
    "artist": "ABHAY MUSIC",
    "ms": 245360,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": "https://www.instagram.com/reels/audio/29691523300445779/"
   },
   {
    "id": "1675285680659753",
    "title": "Milale Akela Me",
    "artist": "Aashish Yadav",
    "ms": 188010,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "singer_aashish_yadav6262",
+   "page": "https://www.instagram.com/reels/audio/1675285680659753/"
   },
   {
    "id": "1435746228774016",
    "title": "Hook",
    "artist": "RD Dedha Official, A-bazz",
    "ms": 197049,
-   "trending": null
+   "trending": null,
+   "type": "music",
+   "user": "rd_dedha_official",
+   "page": "https://www.instagram.com/reels/audio/1435746228774016/"
   },
   {
-   "id": "1378214906638992",
-   "title": "Seoul Vibes",
-   "artist": "Sugartapes",
-   "ms": 137429,
-   "trending": null
+   "id": "751416240876817",
+   "title": "Next Level",
+   "artist": "stereogully",
+   "ms": 114520,
+   "trending": null,
+   "type": "music",
+   "user": "stereogully",
+   "page": null
   },
   {
-   "id": "821683866761055",
-   "title": "High (Instrumental)",
-   "artist": "Savior Undercover",
-   "ms": 125134,
-   "trending": null
+   "id": "4209504865938640",
+   "title": "Enjoy Yourself",
+   "artist": "LAVLO",
+   "ms": 55890,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
   },
   {
-   "id": "512175457625678",
-   "title": "Avalanche (feat. Bryan Reilly, Jacob Shives, Jacquire King)",
-   "artist": "The K Club",
-   "ms": 172390,
-   "trending": null
+   "id": "1022084182156152",
+   "title": "Firefly Dance (Instrumental)",
+   "artist": "Ella Joy Meir",
+   "ms": 146578,
+   "trending": null,
+   "type": "music",
+   "user": "ellajoymeir",
+   "page": null
   },
   {
-   "id": "1264786558969960",
-   "title": "Rack Em Up",
-   "artist": "anonymous audio",
-   "ms": 62549,
-   "trending": null
+   "id": "331438972857899",
+   "title": "Speed Dial (Reels Sound - Photo Dump)",
+   "artist": "Ella Joy Meir",
+   "ms": 15360,
+   "trending": null,
+   "type": "music",
+   "user": "ellajoymeir",
+   "page": null
   }
  ],
  "songs": [
@@ -185,35 +260,45 @@
    "film": "O.M: Operation Mole",
    "why": "the month's biggest release, still in theatres; on Instagram-trending Tamil playlists",
    "search": "Veezha Veera O.M: Operation Mole",
-   "found": false
+   "id": "30245449658409016",
+   "title": "Veezha Veera (From \"O.M: Operation Mole\")",
+   "artist": "shreemant_morya_"
   },
   {
    "song": "God Mode",
    "film": "Karuppu",
    "why": "still on Instagram-trending Tamil playlists",
    "search": "God Mode Karuppu",
-   "found": false
+   "id": "27399615783071878",
+   "title": "God Mode-Karuppu(Sai Abbyankar)",
+   "artist": "hk.offl"
   },
   {
    "song": "Raga of Revenge",
    "film": "DC",
    "why": "still on Instagram-trending Tamil playlists; strong for tense updates",
    "search": "Raga of Revenge DC",
-   "found": false
+   "id": "26739005155780582",
+   "title": "Raga of Revenge from DC",
+   "artist": "saketh.mp3"
   },
   {
    "song": "Pesamale",
    "film": "independent single (Siri Xander, Arra Aria Khayal)",
    "why": "on two Instagram-trending Tamil playlists",
    "search": "Pesamale independent single (Siri Xander, Arra Aria Khayal)",
-   "found": false
+   "id": "27243064078706294",
+   "title": "Pesamale",
+   "artist": "_shas_03"
   },
   {
    "song": "Pavazha Malli",
    "film": "Sai Abhyankkar single",
    "why": "over 357K reels this year; still a go-to soft track",
    "search": "Pavazha Malli Sai Abhyankkar single",
-   "found": false
+   "id": "24561201036911060",
+   "title": "Pavazha Malli",
+   "artist": "_kabiii____"
   },
   {
    "song": "Adiye Sonali",
@@ -227,7 +312,9 @@
    "film": "Maari",
    "why": "Anirudh classic still on Instagram-trending Tamil playlists; playful updates",
    "search": "Don'u Don'u Don'u Maari",
-   "found": false
+   "id": "25293677783624070",
+   "title": "Don’u Don’u Don’u from maari",
+   "artist": "jan.karan_offcl"
   },
   {
    "song": "Tum Tum",
@@ -309,7 +396,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwEgBRAd&_nc_oc=Adq3v6QTQm218RsXFgtNjQ_MDugHahAiBO0rt16HR3s7sxn-Cwi7n5KE1txuvolinkE&_nc_zt=24&_nc_ht=scontent-iad3-2.xx&edm=AOP_XFkEAAAA&_nc_gid=gHLpIdObCROVA3h_mQQSHg&oh=00_AQXqv7GIKRI2UipQn3FSaMqGJQk",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sea5-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwEcI2fJ&_nc_oc=AdqEJphvD9xc_Mqy7suqQLQrliVJj-ZDS9CYHNnVF10hH5RZCXh1bW-xhhZBBvS-gIU&_nc_zt=24&_nc_ht=scontent-sea5-1.xx&edm=AOP_XFkEAAAA&_nc_gid=l-rYPU99UD27Kec3kH5MmA&oh=00_AQWXcc1-eTDtdYzsRbz0e5yFbHq",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
