@@ -1,4 +1,4 @@
-# Brief · refresh run · 2026-11-30 (written 2026-11-30 16:12 IST)
+# Brief · refresh run · 2026-11-30 (written 2026-11-30 19:49 IST)
 
 Switch: **run** · Phase: **live** · Respect mode: **off** · Approval: autopilot
 Control Room settings copied to data/control/: switch.json, overrides.yaml, feedback.jsonl, commands.jsonl
@@ -57,22 +57,27 @@ Today: at least 3 different films, and one update from outside the top films (sm
 ## Breakdown designs used lately (the next breakdown names another kit in "design" and a different build; AGENT.md 5.8)
 - 2026-11-30-breakdown-soorarai-pottru-real-gopinath: kit spotlight · versus → scene → chain → quote
 - 2026-11-30-breakdown-pariyerum-perumal-real-karuppi: kit paper · quote → scene → chain → detail
+- 2026-11-30-breakdown-aaranya-kaandam-censor-to-award: kit forest · scene → scene → chain → timeline
 - 2026-11-29-breakdown-taxi-driver-unwritten-line: kit neon · scene → source → scene → chain
-- 2026-11-29-breakdown-matrix-will-smith-no: kit blueprint · scene → timeline → scene
-- Cooling now (refused in the next breakdown): versus (used in 2026-11-30-breakdown-soorarai-pottru-real-gopinath)
+- Cooling now (refused in the next breakdown): versus (used in 2026-11-30-breakdown-soorarai-pottru-real-gopinath), chain (used in 2026-11-30-breakdown-soorarai-pottru-real-gopinath)
 - Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.
+- Music played by breakdowns in the last 7 days (refused): the_story, giant_emerges, climax_theme, lone_wolf, true_love, suspects, hunt_begins, under_attack, plan_is_on, threat_north, villains_strategy
+- Fresh music for breakdowns (track · from): suspense: lib_pookie_gaja (from 13.8), lib_maya_nadhi_piano (from 7.2), lib_the_tragedy (from 74.4) | tension: lib_stand_by_me (from 22.8), lib_the_hunt_begins (from 51.4), lib_jersey_the_book (from 31.3) | emotional: lib_a_passage (from 1.6), lib_we_re_here_for_a_reason_background_score (from 25.4), lib_mother_s_explanation (from 37.8) | confident: lib_holy_sage_theme (from 26.7), lib_bhavani_theme (from 42.8), lib_thiruchitrambalam_title_theme (from 30.8) | stinger: lib_arasiyal_balam (from 47.7), lib_gaja_entry (from 21.8), lib_hyderabad_v_mumbai_2 (from 38.0)
+- Hero visual: the last 2 breakdowns were 'scene': the next one is drawn as board, climb, track, layers, detail
+- Closing lines used lately (refused next): adhanaala thaan solrom, comment-la sollunga. End on this film's own question.
+- Angles taken today: true_story, true_story, making (a second breakdown today takes another angle)
 
 ## Breakdown films already done (engine/history.py; the plan check refuses a repeat)
-- Breakdown films already done (32; the plan check refuses them again, except a declared part 2/3 within a week): 96, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Se7en, Soodhu Kavvum, Soorarai Pottru, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
+- Breakdown films already done (33; the plan check refuses them again, except a declared part 2/3 within a week): 96, Aaranya Kaandam, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Se7en, Soodhu Kavvum, Soorarai Pottru, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
 
 ## Trending songs (data/music/trending.json; first choice for music when the mood fits: track = key, from = hook_at; AGENT.md 5.4)
-- song_adiye_sonali · Adiye Sonali (A.R. Ameen single) (A.R. Ameen single) · mood confident_mid, tension_pulse · hook_at 36.4 s · used 0x
+- song_adiye_sonali · Adiye Sonali (A.R. Ameen single) (A.R. Ameen single) · mood confident_mid, tension_pulse · hook_at 36.4 s · used 1x
 - song_bullet_song · Bullet Song (The Warrior) (The Warrior) · mood upbeat_percussive, stinger · hook_at 40.9 s · used 0x
 - song_don_u_don_u_don_u · Don'u Don'u Don'u (Maari) (Maari) · mood confident_mid, upbeat_percussive · hook_at 105.7 s · used 0x
-- song_pavazha_malli · Pavazha Malli (Sai Abhyankkar single) (Sai Abhyankkar single) · mood upbeat_percussive, confident_mid · hook_at 120.0 s · used 0x
+- song_pavazha_malli · Pavazha Malli (Sai Abhyankkar single) (Sai Abhyankkar single) · mood upbeat_percussive, confident_mid · hook_at 120.0 s · used 1x
 - song_pesamale · Pesamale (independent single (Siri Xander, Arra Aria Khayal)) · mood emotional_build, confident_mid · hook_at 69.4 s · used 0x
-- song_tum_tum · Tum Tum (Enemy) (Enemy) · mood upbeat_percussive, confident_mid · hook_at 142.5 s · used 0x
-- song_god_mode · God Mode (Karuppu) (Karuppu) · mood confident_mid, stinger · hook_at 44.9 s · used 2x
+- song_tum_tum · Tum Tum (Enemy) (Enemy) · mood upbeat_percussive, confident_mid · hook_at 142.5 s · used 1x
+- song_god_mode · God Mode (Karuppu) (Karuppu) · mood confident_mid, stinger · hook_at 44.9 s · used 3x
 - song_monica · Monica (Coolie) (Coolie) · mood upbeat_percussive, confident_mid · hook_at 74.9 s · used 4x
 - song_mutta_kalakki · Mutta Kalakki (Youth) (Youth) · mood confident_mid, tension_pulse · hook_at 95.7 s · used 3x
 - song_oorum_blood · Oorum Blood (Dude) (Dude) · mood confident_mid, tension_pulse · hook_at 94.2 s · used 3x
@@ -93,61 +98,8 @@ Today: at least 3 different films, and one update from outside the top films (sm
 ## Pictures for the approved looks (AGENT.md 5.11, skill plan-reel)
 Breakdowns, updates, Watch This Next, reviews and breaking use official YouTube frames and posters, which the Engine fetches itself: an asset {"src": "engine/.cache/stills/<film>/<YouTube id>_maxres2.jpg"} (maxresdefault, maxres1, maxres2 or maxres3), or a poster with "fetch": {"url": ...}. Any film works; no film waits for the library. The YouTube ids of the trailers below are in their grid names, e.g. Kaithi [g79CvhHaj5I].
 
-## Trailers in the clip library (older looks: Guess the Movie, Artwork; and trailer ids for the frames above)
-- Lubber Pandhu (trailer, 50 shots, grid: clip-library/sheets/Lubber Pandhu - trailer [oP88LHBukW8].jpg)
-- Master (trailer, 50 shots, grid: clip-library/sheets/Master - trailer [1_iUFT3nWHk].jpg)
-- Maaveeran (trailer, 50 shots, grid: clip-library/sheets/Maaveeran - trailer [EcNACt-LOi0].jpg)
-- Amaran (trailer, 40 shots, grid: clip-library/sheets/Amaran - trailer [hylIXfZeB4c].jpg)
-- Jailer (trailer, 37 shots, grid: clip-library/sheets/Jailer - trailer [Y5BeWdODPqo].jpg)
-- Leo (trailer, 36 shots, grid: clip-library/sheets/Leo - trailer [Po3jStA673E].jpg)
-- Virumaandi (trailer, 42 shots, grid: clip-library/sheets/Virumaandi - trailer [RVN_g9XYUsY].jpg)
-- Pizza (trailer, 40 shots, grid: clip-library/sheets/Pizza - trailer [1ORbkrHs5JU].jpg)
-- Soodhu Kavvum (trailer, 33 shots, grid: clip-library/sheets/Soodhu Kavvum - trailer [JwDc_9J9QqI].jpg)
-- Vikram Vedha (trailer, 50 shots, grid: clip-library/sheets/Vikram Vedha - trailer [eLucCWmf6V4].jpg)
-- 96 (trailer, 39 shots, grid: clip-library/sheets/96 - trailer [r0synl-lI4I].jpg)
-- Karnan (trailer, 37 shots, grid: clip-library/sheets/Karnan - trailer [pgfUzQ8nzBY].jpg)
-- Viduthalai Part 1 (trailer, 41 shots, grid: clip-library/sheets/Viduthalai Part 1 - trailer [GYeSfq_bj_M].jpg)
-- Maharaja (trailer, 26 shots, grid: clip-library/sheets/Maharaja - trailer [Otcr-vRuaQs].jpg)
-- Jai Bhim (trailer, 50 shots, grid: clip-library/sheets/Jai Bhim - trailer [Gc6dEDnL8JA].jpg)
-- Soorarai Pottru (trailer, 35 shots, grid: clip-library/sheets/Soorarai Pottru - trailer [fa_DIwRsa9o].jpg)
-- Pariyerum Perumal (trailer, 30 shots, grid: clip-library/sheets/Pariyerum Perumal - trailer [GMNsUxJe4R4].jpg)
-- Aaranya Kaandam (trailer, 33 shots, grid: clip-library/sheets/Aaranya Kaandam - trailer [haI-Rq8PX3g].jpg)
-- Super Deluxe (trailer, 36 shots, grid: clip-library/sheets/Super Deluxe - trailer [3-Xq_Zz3nPA].jpg)
-- Vikram (trailer, 25 shots, grid: clip-library/sheets/Vikram - trailer [OKBMCL-frPU].jpg)
-- Ratsasan (trailer, 50 shots, grid: clip-library/sheets/Ratsasan - trailer [GsrN7rNch9Y].jpg)
-- Jigarthanda (trailer, 39 shots, grid: clip-library/sheets/Jigarthanda - trailer [_T8n-EHr4ZE].jpg)
-- Kaithi (trailer, 24 shots, grid: clip-library/sheets/Kaithi - trailer [g79CvhHaj5I].jpg)
-- Mission: Impossible – Fallout (trailer, 50 shots, grid: clip-library/sheets/Mission  Impossible – Fallout - trailer [wb49-oV0F78].jpg)
-- The Matrix (trailer, 34 shots, grid: clip-library/sheets/The Matrix - trailer [vKQi3bBA1y8].jpg)
-- Avengers: Endgame (trailer, 22 shots, grid: clip-library/sheets/Avengers  Endgame - trailer [ee1172yeqyE].jpg)
-- Top Gun: Maverick (trailer, 50 shots, grid: clip-library/sheets/Top Gun  Maverick - trailer [giXco2jaZ_4].jpg)
-- F1 (trailer, 50 shots, grid: clip-library/sheets/F1 - trailer [69ffwl-8pCU].jpg)
-- Dune: Part Two (trailer, 50 shots, grid: clip-library/sheets/Dune  Part Two - trailer [Way9Dexny3w].jpg)
-- Taxi Driver (trailer, 49 shots, grid: clip-library/sheets/Taxi Driver - trailer [T5IligQP7Fo].jpg)
-- Goodfellas (trailer, 26 shots, grid: clip-library/sheets/Goodfellas - trailer [2ilzidi_J8Q].jpg)
-- The Shawshank Redemption (trailer, 39 shots, grid: clip-library/sheets/The Shawshank Redemption - trailer [NmzuHjWmXOc].jpg)
-- Prisoners (trailer, 39 shots, grid: clip-library/sheets/Prisoners - trailer [bpXfcTF6iVk].jpg)
-- Gone Girl (trailer, 35 shots, grid: clip-library/sheets/Gone Girl - trailer [2-_-1nJf8Vg].jpg)
-- Se7en (trailer, 26 shots, grid: clip-library/sheets/Se7en - trailer [u5pP9dWGCu8].jpg)
-- Fight Club (trailer, 41 shots, grid: clip-library/sheets/Fight Club - trailer [qtRKdVHc-cE].jpg)
-- Whiplash (trailer, 20 shots, grid: clip-library/sheets/Whiplash - trailer [zIP_gtjDtfE].jpg)
-- Joker (trailer, 50 shots, grid: clip-library/sheets/Joker - trailer [4xr59w5r6Hw].jpg)
-- Parasite (trailer, 35 shots, grid: clip-library/sheets/Parasite - trailer [isOGD_7hNIY].jpg)
-- Memento (trailer, 28 shots, grid: clip-library/sheets/Memento - trailer [xpmSH3nx6Sw].jpg)
-For an older look, open a film's grid (Google Drive) and pick the shot whose picture shows each line; shot times are in data/trailers.json. Check its timeline sheet (same folder, '... - timeline.jpg', a frame every 1.5 s): the tiles from your start second for as long as the line lasts (2-4 s) must all show what the line says. Older-look visual: {type: clip, film: <film>, start: <second>, len: 2.5, label: <2-word tag>}.
-
-## Official stills in the library (older looks; approved looks use the official frames above)
-- Jailer 2: 30 stills, grid: clip-library/sheets/Jailer 2 - stills.jpg
-- Scene: 30 stills, grid: clip-library/sheets/Scene - stills.jpg
-- Inji Vellam: 1 stills, grid: clip-library/sheets/Inji Vellam - stills.jpg
-- OM: 8 stills, grid: clip-library/sheets/OM - stills.jpg
-- O.M: 11 stills, grid: clip-library/sheets/O.M - stills.jpg
-- Jail Mates: 4 stills, grid: clip-library/sheets/Jail Mates - youtube.jpg
-- Manikanda: 34 stills, grid: clip-library/sheets/Manikanda - youtube.jpg
-- Train: 3 stills, grid: clip-library/sheets/Train - stills.jpg
-- Arasan: 2 stills, grid: clip-library/sheets/Arasan - stills.jpg
-- Dharman: 1 stills, grid: clip-library/sheets/Dharman - stills.jpg
-Older-look visual: {type: image, still: {film: <film>, n: <number on the grid>}, ai: false, label: <2-word tag>}. Pick the still that shows what the line says; skip stills that are mostly text.
+## Trailer ids for the official frames (YouTube id in brackets)
+Lubber Pandhu [oP88LHBukW8], Master [1_iUFT3nWHk], Maaveeran [EcNACt-LOi0], Amaran [hylIXfZeB4c], Jailer [Y5BeWdODPqo], Leo [Po3jStA673E], Virumaandi [RVN_g9XYUsY], Pizza [1ORbkrHs5JU], Soodhu Kavvum [JwDc_9J9QqI], Vikram Vedha [eLucCWmf6V4], 96 [r0synl-lI4I], Karnan [pgfUzQ8nzBY], Viduthalai Part 1 [GYeSfq_bj_M], Maharaja [Otcr-vRuaQs], Jai Bhim [Gc6dEDnL8JA], Soorarai Pottru [fa_DIwRsa9o], Pariyerum Perumal [GMNsUxJe4R4], Aaranya Kaandam [haI-Rq8PX3g], Super Deluxe [3-Xq_Zz3nPA], Vikram [OKBMCL-frPU], Ratsasan [GsrN7rNch9Y], Jigarthanda [_T8n-EHr4ZE], Kaithi [g79CvhHaj5I], Mission: Impossible – Fallout [wb49-oV0F78], The Matrix [vKQi3bBA1y8], Avengers: Endgame [ee1172yeqyE], Top Gun: Maverick [giXco2jaZ_4], F1 [69ffwl-8pCU], Dune: Part Two [Way9Dexny3w], Taxi Driver [T5IligQP7Fo], Goodfellas [2ilzidi_J8Q], The Shawshank Redemption [NmzuHjWmXOc], Prisoners [bpXfcTF6iVk], Gone Girl [2-_-1nJf8Vg], Se7en [u5pP9dWGCu8], Fight Club [qtRKdVHc-cE], Whiplash [zIP_gtjDtfE], Joker [4xr59w5r6Hw], Parasite [isOGD_7hNIY], Memento [xpmSH3nx6Sw]
 
 ## Trailers expected (announced dates)
 - Hello Kadhal: To Drop Today (Hello Kadhal Trailer Release Time: Arya, Nikhila Vimal & Vaishnavi Chaitanya's F)
@@ -171,7 +123,7 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 | 12:30 | 2026-11-30-update-scene-kombendhi-netflix-dec-4 | movie-updates | posted |  |
 | 15:30 | 2026-11-30-update-raawadi-gujili-masthu | movie-updates | posted |  |
 | 18:00 | 2026-11-30-breaking-friday-dec-4-three-films | breaking-news | posted |  |
-| 20:00 | 2026-11-30-breakdown-soorarai-pottru-real-gopinath | film-breakdown | failed | Could not be made: Command '['node', '/home/runner/work/inik |
+| 20:00 | 2026-11-30-breakdown-soorarai-pottru-real-gopinath | film-breakdown | rendering |  |
 | 21:30 | 2026-11-30-breakdown-pariyerum-perumal-real-karuppi | film-breakdown | failed | Could not be made: Command '['node', '/home/runner/work/inik |
 | - | 2026-11-30-update-suriya-kanguva-to-karuppu | movie-updates | ready |  |
 | - | 2026-11-30-update-train-mysskin-six-years | movie-updates | ready |  |
@@ -188,23 +140,23 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 | 2026-11-29-update-train-five-days | movie-updates | 13 | 33.3% green | 48.2% green | 0.0% grey | - grey |
 
 ## Early numbers (2 hours after posting)
-- 2026-11-27-breakdown-parasite-house-set: 14 views, share 0.0%, skip 57.1%
 - 2026-11-28-breakdown-memento-road-trip: 12 views, share 0.0%, skip 36.4%
 - 2026-11-29-update-train-five-days: 12 views, share 0.0%, skip 37.5%
 - 2026-11-29-breakdown-taxi-driver-unwritten-line: 157 views, share 0.0%, skip 61.8%
 - 2026-11-30-breaking-friday-dec-4-three-films: 115 views, share 0.9%, skip 75.5%
 - 2026-11-30-update-scene-kombendhi-netflix-dec-4: 93 views, share 0.0%, skip 76.2%
+- 2026-11-30-update-raawadi-gujili-masthu: 68 views, share 0.0%, skip 49.3%
 
 ## News now: hot and important first (no AI; rank = importance + heat; heat = how fast people like it against the page's usual; FIRST SOURCE = the official upload, its own proof). Movie updates pick from the top (AGENT.md 10.2)
 - [14.0] OM box office collection Day 2: Dhanush-Mammootty film sees 14.9% drop, earns Rs 60 crore · 35 src (10 trusted)
 - [13.0] Kombendhi - Video Song | Scene | Suriya | Nazriya Nazim | Naslen | Sushin Shyam | Jithu Madhavan · 1 src (1 trusted) · FIRST SOURCE Sony Music South 17:00 https://www.youtube.com/watch?v=rMNcCeKys6I · heat 10.16x (805786 views)
 - [11.2] 'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer · 17 src (2 trusted)
+- [10.7] Respectaa - Video Song | Scene | Suriya | Nazriya Nazim | Naslen | Sushin Shyam | Jithu Madhavan · 1 src (1 trusted) · FIRST SOURCE Sony Music South 17:00 https://www.youtube.com/watch?v=DdyGfq0-2uo · heat 2.24x (66760 views) · breaking asked
 - [10.0] How Suriya turned his biggest box office failures into a Rs 600 crore comeback · 32 src (8 trusted) · off-screen: people
 - [10.0] Train trailer: Vijay Sethupathi and Mysskin reunite for an action thriller, watch · 6 src (2 trusted)
 - [10.0] Vijay Sethupathi Reveals Massive 16 Crore Rupee Loss For Kadaisi Vivasayi! · 1 src (1 trusted) · heat 6.88x (3342 likes) · breaking asked
 - [9.8] National Award winner Na Muthukumar's son Aadhavan Muthukumar turns lyricist with Yuvan Shankar Raja · 4 src (1 trusted)
-- [9.2] Ken Karunas And Sai Abhyankar To Join Hands With Vetrimaaran In New Promo! · 1 src (1 trusted) · heat 10.39x (4950 likes) · off-screen: projects · breaking asked
-- What people like on @update.machi (14 days, middle heat): box office 6.9x (2)
+- What people like on @update.machi (14 days, middle heat): box office 3.3x (2), projects 0.7x (2)
 
 ## Changes in force (newest first)
 - #31 · 29 Nov 2026 · series (film-breakdown) · "Hollywood welcome" (#16), 5 of the last 11 breakdowns were Hollywood → at least 4 of 5 breakdowns on Tamil films; Hollywood
@@ -214,15 +166,15 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - #27 · 29 Nov 2026 · series (film-breakdown) · real people named with no introduction → each is introduced simply by who they are ("Bommi is based on Bhargavi, Gopinath's 
 
 ## Open alerts
+- 2026-11-30 16:40 IST: A note from the thinking run
 - 2026-11-30 15:22 IST: 2 reel(s) held for 2026-11-30
 - 2026-11-30 10:04 IST: 2 reel(s) held for 2026-11-30
 - 2026-11-30 09:47 IST: A note from the thinking run
 - 2026-11-30 09:11 IST: Security: A post appeared that the Engine did not make
-- 2026-11-29 23:43 IST: The nightly job did not finish
 
 ## Money and limits
 - Images ₹26 of ₹500 this month
 - Runner minutes: 12199 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
-- Storage: 8.12 GB of 15 GB
+- Storage: 8.23 GB of 15 GB
 
 Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>
