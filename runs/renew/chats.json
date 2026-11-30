@@ -1,7 +1,7 @@
 {
   "_note": "The chat manager's rules (runs/renew.md step 6). It only ARCHIVES (Undo: unarchive in the app); it never deletes a chat. Edit this file to change what it keeps.",
-  "keep_titles": ["THE CONTROL ROOM", "Movie review reels improvements"],
-  "keep_rule": "Never archive: a title in keep_titles; the dispatcher and chat manager made today; a chat that is running or working right now; a chat updated in the last 6 hours.",
+  "keep_titles": ["THE CONTROL ROOM", "Movie review reels improvements", "iNiKKi · Chat manager"],
+  "keep_rule": "Never archive: a title in keep_titles (the standing chat manager is one); the dispatcher made today; a chat that is running or working right now; a chat updated in the last 6 hours.",
   "archive": [
     {"what": "Thinking runs (title starts 'iNiKKi Brain · plan|refresh|weekly|monthly|selftest|breaking ·')", "after_hours": 12},
     {"what": "Old dispatchers, renewers, chat managers and clocks (title starts 'iNiKKi Brain · dispatcher', 'iNiKKi · renewer', 'iNiKKi · chat manager', 'iNiKKi · Chat manager', 'iNiKKi Engine · clock') that are not today's", "after_hours": 0},
