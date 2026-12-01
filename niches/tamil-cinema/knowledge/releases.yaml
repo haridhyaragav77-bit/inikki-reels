@@ -10,10 +10,10 @@ releases:
   - { film: "Mouna Mozhigal", date: "2026-11-27", where: theatres, status: confirmed, note: "Shakir Mano; IANS via Newkerala + Prokerala" }
   - { film: "Cosmic Samson", date: "2026-11-27", where: theatres, status: tentative, note: "Tamil version; District + 91mobiles listings only; search on 25 Nov found conflicting dates for this Malayalam film, so no reel uses it" }
   - { film: "Delivery Boy", date: "2026-11-27", where: theatres, status: confirmed, note: "Radikaa Sarathkumar; Times of India + Wikipedia list (checked 23 Nov)" }
-  - { film: "Un Varugaikkaga Anandhi", date: "2026-12-01", where: theatres, status: tentative, note: "Filmibeat calendar only" }
-  - { film: "Benz", date: "2026-12-01", where: theatres, status: tentative, note: "Raghava Lawrence, Nivin Pauly; Filmibeat calendar only; search on 27 Nov found no December date (Filmibeat page shows 1 Aug), so no reel uses it" }
-  - { film: "Valli Mayil", date: "2026-12-01", where: theatres, status: tentative, note: "91mobiles expected date only" }
-  - { film: "Mental Manadhil", date: "2026-12-01", where: theatres, status: tentative, note: "91mobiles expected date only; G.V. Prakash said in Sep 2026 the team was looking at early 2027 (NewKerala); search on 30 Nov found no December date, so no reel uses it" }
+  - { film: "Un Varugaikkaga Anandhi", date: "2026-12-01", where: theatres, status: tentative, note: "Filmibeat calendar only; search on 1 Dec found no 1 Dec release (Filmibeat page lists 1 Jul), so no reel uses it" }
+  - { film: "Benz", date: "2026-12-01", where: theatres, status: tentative, note: "Raghava Lawrence, Nivin Pauly; Filmibeat calendar only; search on 27 Nov found no December date (Filmibeat page shows 1 Aug), so no reel uses it; search on 1 Dec: Filmibeat lists both 1 Dec and 24 Dec, Business Upturn and a filmography say 2027, so still not confirmed" }
+  - { film: "Valli Mayil", date: "2026-12-01", where: theatres, status: tentative, note: "91mobiles expected date only; Filmibeat says it already came out on 31 Mar 2026 (search 1 Dec), so no reel uses it" }
+  - { film: "Mental Manadhil", date: "2026-12-01", where: theatres, status: tentative, note: "91mobiles expected date only; G.V. Prakash said in Sep 2026 the team was looking at early 2027 (NewKerala); search on 30 Nov found no December date, so no reel uses it; 1 Dec: Plex and Digit list 13 Feb 2026, TMDB says in production" }
   - { film: "The Proof", date: "2026-12-03", where: theatres, status: tentative, note: "Filmibeat calendar only" }
   - { film: "Hide And Silk", date: "2026-12-04", where: theatres, status: tentative, note: "Filmibeat calendar only" }
   - { film: "Makkal Kaavalan", date: "2026-12-04", where: theatres, status: confirmed, note: "Manikandan; makers' announcement 29 Sep via The Hollywood Reporter India + NewKerala, song video says In Cinemas Dec 4th (checked 27 Nov; again 29 Nov, The Hollywood Reporter India + Newstodaynet)" }

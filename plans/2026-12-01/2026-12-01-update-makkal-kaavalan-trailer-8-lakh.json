@@ -1,0 +1,233 @@
+{
+ "id": "2026-12-01-update-makkal-kaavalan-trailer-8-lakh",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 1 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan's trailer (Think Music India, 29 Nov 21:09) had about 8.3 lakh views by this morning; the Manikandan film, produced by Pa. Ranjith's Neelam, opens this Friday, 4 Dec.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
+  },
+  "topic": "Makkal Kaavalan: trailer at 8 lakh, out Friday",
+  "facts": [
+   "Official trailer, Think Music India: 832,620 views at 05:13 on 1 Dec (the official upload)",
+   "In cinemas from 4 Dec (the upload's title; releases.yaml confirmed)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=_kmYit57O_4",
+   "https://www.newsminimalist.com/articles/tamil-film-makkal-kaavalan-trailer-releases-ahead-of-december-4-premiere-afaa5de9"
+  ],
+  "note": "DRAFT for the 18:00 slot: the Refresh run rewrites it with the day's fresh news. A smaller film (Manikandan), the day's update from outside the top films."
+ },
+ "worth_it": {
+  "fan_opens_because": "Manikandan's cop film trailer is climbing, three days before release.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_god_mode",
+    "from": 44.9,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres2.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres1.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxres3.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_74gonZ2-UI_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "_74gonZ2-UI",
+    "frame": "maxresdefault"
+   }
+  },
+  "trailer": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "_kmYit57O_4",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "trailer",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "MAKKAL KAAVALAN",
+     "size": 150,
+     "y": 1310
+    },
+    {
+     "text": "TRAILER CLIMBING",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "TRAILER VIEWS",
+   "value": 8,
+   "unit": " LAKH",
+   "land": 1.6,
+   "tag": [
+    "ABOUT · 2 DAYS",
+    "THINK MUSIC INDIA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "IN CINEMAS FROM",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "THIS FRIDAY",
+    "THINK MUSIC INDIA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "MAKKAL KAAVALAN · 4 DEC",
+   "question": [
+    {
+     "text": "TRAIN",
+     "size": 150
+    },
+    {
+     "text": "OR KAAVALAN?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Two Friday releases, one ticket",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan's trailer is at about 8 lakh views (Think Music India).",
+   "Manikandan plays a cop; Pa. Ranjith's Neelam produces. In cinemas this Friday, 4 Dec.",
+   "Train or Makkal Kaavalan: which one first?"
+  ],
+  "cover": "MAKKAL KAAVALAN · TRAILER 8 LAKH",
+  "slot": "18:00",
+  "first_comment": "Friday: Train or Makkal Kaavalan first?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Evening update: a smaller film's FIRST SOURCE (7.7x heat). Draft: the Refresh run rewrites it with the day's news.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 5,
+  "total_100": 60
+ }
+}

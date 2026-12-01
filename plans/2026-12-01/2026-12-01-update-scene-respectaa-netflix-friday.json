@@ -1,0 +1,261 @@
+{
+ "id": "2026-12-01-update-scene-respectaa-netflix-friday",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 1 DEC 2026",
+ "lead": {
+  "film": "scene",
+  "new_event": "Scene's second video song Respectaa came out on 30 Nov (Sony Music South, 17:00) and had about 4.4 lakh views by 05:13 today; Scene streams on Netflix this Friday, 4 Dec.",
+  "first_source": {
+   "by": "Sony Music South",
+   "link": "https://www.youtube.com/watch?v=DdyGfq0-2uo"
+  },
+  "topic": "Scene: Respectaa is out, Netflix on Friday",
+  "facts": [
+   "Respectaa video song (Sushin Shyam, lyrics Vaasi), Sony Music South, 30 Nov 17:00: 440,011 views at 05:13 on 1 Dec (the official upload)",
+   "Netflix premiere on Fri 4 Dec, reported as confirmed (Times of India via Kiosk; NewsBytes)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=DdyGfq0-2uo",
+   "https://kiosknews.app/article/0f7832f650b2065e (Times of India: OTT release date confirmed)",
+   "https://www.newsbytesapp.com/news/entertainment/scene-ott-release-details-revealed/story"
+  ],
+  "note": "Scene was covered yesterday (Kombendhi); today's news is new: a second song. Views: ABOUT 4 LAKH (morning count)."
+ },
+ "worth_it": {
+  "fan_opens_because": "A second Scene song is out, three days before Netflix.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "song_tum_tum",
+    "from": 142.5,
+    "screen": 0,
+    "mood": "bold"
+   }
+  ],
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres1.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres3.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  },
+  "song": {
+   "src": "engine/.cache/stills/scene/DdyGfq0-2uo_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "DdyGfq0-2uo",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "song",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 2.8,
+   "lines": [
+    {
+     "text": "SCENE",
+     "size": 200,
+     "y": 1310
+    },
+    {
+     "text": "RESPECTAA IS OUT",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "RESPECTAA VIEWS, OVERNIGHT",
+   "value": 4,
+   "unit": " LAKH",
+   "land": 1.6,
+   "tag": [
+    "ABOUT",
+    "SONY MUSIC SOUTH"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "ON NETFLIX FROM",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "THIS FRIDAY",
+    "TOI · NEWSBYTES"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "number",
+   "in": "whip",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "NETFLIX IN",
+   "value": 3,
+   "unit": " DAYS",
+   "land": 1.6,
+   "tag": [
+    "THIS WEEK",
+    "COUNTDOWN"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.4,
+   "echo": "SCENE · RESPECTAA",
+   "question": [
+    {
+     "text": "KOMBENDHI",
+     "size": 150
+    },
+    {
+     "text": "OR RESPECTAA?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Netflix this Friday",
+   "cta": "SEND TO THAT FRIEND",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Respectaa, the second Scene video song (Sushin Shyam), passed about 4 lakh views overnight.",
+   "Scene streams on Netflix this Friday, 4 Dec (reported confirmed).",
+   "Kombendhi or Respectaa: which one is on loop?"
+  ],
+  "cover": "SCENE · RESPECTAA + NETFLIX FRIDAY",
+  "slot": "11:00",
+  "first_comment": "Kombendhi or Respectaa: which Scene song wins?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Second-hottest story (a FIRST SOURCE at 7.6x heat) in the late-morning slot: THIS WEEK fits a Friday Netflix date.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 63
+ }
+}
