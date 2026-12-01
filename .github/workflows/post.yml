@@ -23,7 +23,7 @@ on:
         description: "Post a reviewed sample now: its plan file (plans/samples/...), with drive_reel"
         default: ""
       drive_reel:
-        description: "With sample: the Drive file id of the sample reel"
+        description: "With sample: the Drive file id of the sample reel, then a comma and its no-music copy (.voice.mp4) for the Instagram song"
         default: ""
   schedule:
     - cron: "48 2 * * *"      # 08:18 IST → 08:30 slot
