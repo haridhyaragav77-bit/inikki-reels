@@ -1,0 +1,245 @@
+{
+ "id": "2026-12-01-update-scene-vs-om-same-start",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "BOX OFFICE · 1 DEC 2026",
+ "lead": {
+  "film": "scene",
+  "new_event": "Sacnilk's latest daily figures (1 Dec): Scene Day 25 and O.M Day 11. Our own side-by-side of the two films' first 11 days.",
+  "topic": "Analysis: Scene and O.M opened almost level, then split by ₹59 Cr in 11 days",
+  "angle_type": "same_start_different_road",
+  "facts": [
+   "Scene Day 1 India net ₹19.15 Cr; O.M Day 1 ₹18.10 Cr (Sacnilk)",
+   "Scene first 11 days ₹139.5 Cr (sum of Sacnilk daily India net); O.M ₹80.47 Cr after 11 days (Sacnilk)",
+   "First Monday (Day 4) vs Sunday (Day 3): Scene 21.40 of 23.65 (90%); O.M 6.30 of 15.90 (40%)",
+   "Scene released 6 Nov 2026 (Diwali week); O.M released 20 Nov 2026"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/quicknews/Scene_2026_Box_Office_Collection_Day_25",
+   "https://www.sacnilk.com/quicknews/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_12"
+  ],
+  "analysis": "Our own: same opening (19.15 vs 18.10 Cr), but by Day 11 Scene had ₹139.5 Cr and O.M ₹80.5 Cr; the split came on the first Monday, where Scene kept 90% of Sunday and O.M 40%."
+ },
+ "worth_it": {
+  "fan_opens_because": "Two big films, same start, and a number nobody else worked out: where the ₹59 Cr gap came from.",
+  "spoilers": "None.",
+  "voice": "Off: music-only; the comparison is on screen.",
+  "original": "Our charts and our sums on every screen; stills only as small tiles on 2 screens."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "scene": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres2"
+   }
+  },
+  "om": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres2.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres2"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "scene",
+   "fx": 0.5,
+   "fy": 0.4,
+   "lines": [
+    {
+     "text": "SAME OPENING 🔥",
+     "size": 92,
+     "y": 950
+    },
+    {
+     "text": "₹59 CR APART BY DAY 11",
+     "size": 104,
+     "y": 1100,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "bg_word": "₹59 CR",
+   "still_label": "SCENE · 2026",
+   "still_s": 3,
+   "dur": 3.0
+  },
+  {
+   "kind": "match",
+   "in": "push",
+   "dur": 7.6,
+   "heading": "THE BOX OFFICE MATCH 🎾",
+   "bg_word": "VS",
+   "left": {
+    "name": "SCENE",
+    "color": "#78E0D0"
+   },
+   "right": {
+    "name": "O.M",
+    "color": "#F8C028"
+   },
+   "rounds": [
+    {
+     "label": "DAY 1",
+     "left": "19.2",
+     "right": "18.1",
+     "win": "left"
+    },
+    {
+     "label": "FIRST MONDAY",
+     "left": "90%",
+     "right": "40%",
+     "win": "left"
+    },
+    {
+     "label": "11 DAYS (₹ CR)",
+     "left": "139.5",
+     "right": "80.5",
+     "win": "left"
+    }
+   ],
+   "result": "SCENE 3 · O.M 0 🔥",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "om",
+   "fx": 0.5,
+   "fy": 0.4,
+   "kicker": "FIRST MONDAY: SCENE KEPT",
+   "value": 90,
+   "unit": "%",
+   "money": false,
+   "land": 1.4,
+   "tag": [
+    "OF ITS SUNDAY",
+    "O.M KEPT 40%"
+   ],
+   "bg_word": "MONDAY",
+   "still_label": "O.M · 2026",
+   "still_s": 2.0,
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "impact"
+    }
+   ],
+   "dur": 3.8
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "echo": "SAME START. DIFFERENT ROAD.",
+   "question": [
+    {
+     "text": "CAN O.M",
+     "size": 150
+    },
+    {
+     "text": "CATCH UP?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Scene had Diwali week",
+   "cta": "COMMENT YOUR SCORE 👇",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "bg_word": "?",
+   "dur": 3.8
+  }
+ ],
+ "package": {
+  "caption": [
+   "Scene vs O.M box office: the same Day 1, ₹59 Cr apart by Day 11 🔥",
+   "Our count from the daily India net: Scene made ₹139.5 Cr in its first 11 days, O.M ₹80.5 Cr. The split came on the first Monday: Scene kept 90% of its Sunday, O.M kept 40%. Scene also had Diwali week.",
+   "Can O.M still catch up?",
+   "Figures: Sacnilk estimates, 1 Dec 2026."
+  ],
+  "cover": "SAME OPENING · ₹59 CR APART",
+  "slot": "18:00",
+  "first_comment": "Scene 19.2 → 139.5 Cr · O.M 18.1 → 80.5 Cr in 11 days. What changed after the opening weekend?",
+  "hashtags": [
+   "#SceneMovie",
+   "#OMOperationMole",
+   "#Suriya",
+   "#Dhanush",
+   "#KollywoodBoxOffice"
+  ]
+ },
+ "slot_reason": "Today's 18:00 update in the new original look (Harish, 1 Dec).",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 5,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 8,
+  "total_100": 73
+ },
+ "ig_audio": {
+  "song": "God Mode",
+  "film": "Karuppu",
+  "id": "27399615783071878",
+  "search": "God Mode Karuppu"
+ },
+ "backdrop": "ours"
+}

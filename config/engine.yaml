@@ -153,6 +153,22 @@ originality:                    # Instagram's Original Content Guidelines (Haris
   still_screens_max: 2          # and on at most this many screens
   sources_in_caption: true      # the caption names where the facts came from ("Figures: ...")
 
+hashtags:                       # Harish, 1 Dec: different, topic-specific tags on every post (AGENT.md 5.5, engine/plancheck.py)
+  since: "2026-12-01"
+  max: 5                        # Instagram counts at most a few; more reads as spam
+  min_topic: 2                  # at least 2 tags about this reel: the film, the star, the director, the topic
+  generic: ["#fyp", "#foryou", "#foryoupage", "#viral", "#viralreels", "#reels", "#reelsinstagram", "#trending", "#explore", "#explorepage", "#instagood", "#instagram", "#reelitfeelit", "#trendingreels"]
+  generic_max: 1                # at most one of the generic tags on a post
+  generic_not_twice_in_a_row: true   # Harish, 1 Dec: #fyp and the like may be used, never on two posts one after the other
+  shared_with_previous_max: 2   # at most this many tags the same as the post before
+
+angles:                         # Harish, 1 Dec: the same kind of angle not over and over (AGENT.md 5.7, engine/plancheck.py)
+  since: "2026-12-01"
+  series: [movie-updates]
+  types: [same_start_different_road, long_wait, record, first_time, versus, momentum, drop_or_hold, ranking, milestone_pace, money_math, why_it_happened, what_next]
+  max_per_day: 2                # the same angle type on at most this many updates a day (3 only when the brief shows it still working)
+  build_window: 2               # an update's screens (the order of its charts) differ from the last 2 updates
+
 voice:
   # Main voice and backup (AGENT.md 4.4). Harish's live choice is config/agent.yaml `voice` (Control Room → Setup).
   provider: elevenlabs
@@ -207,6 +223,9 @@ music:
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
     music_only: { audio_volume: 100, video_volume: 30 }  # a music-only reel: the song leads at full, our sound effects underneath (Harish, 1 Dec: louder song on updates, it is a hook)
     trending_max: 25
+    blocked: ["30245449658409016"]   # Harish, 1 Dec: songs he heard and did not want (Veezha Veera, a spoof upload); never attached
+    approved: ["27243064078706294"]  # Harish, 1 Dec: songs he heard and liked (Pesamale); the backup song picks these first
+    one_per_day: true            # a song plays on at most one reel a day
     songs_max: 12
   licensed_only: true         # Harish, 1 Dec: the "own" library was film background scores (MassTamilan files); Instagram matched them and flagged the page as not original. Only tracks marked free to use are mixed in (Drive music/<free_folder>/, or "licence": "free" in engine/music_index.json); the rest never play (engine/own_music.py). false = the old library again
   free_folder: free           # Drive music/free/: drop Pixabay, YouTube Audio Library or self-made tracks here; the music job tags them as free

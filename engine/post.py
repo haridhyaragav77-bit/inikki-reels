@@ -793,8 +793,10 @@ def main():
         plan = json.loads((ROOT / a.sample).read_text(encoding="utf-8"))
         cap, comment = caption_of(plan)
         rid = plan.get("reel_id") or plan["id"]
+        main_id, _, voice_id = a.drive_reel.strip().partition(",")   # "<reel id>,<no-music copy id>": the copy takes Instagram's song
         if not (day.get(rid) or {}).get("state") == "posted":
-            day.upsert(rid, series=plan.get("series"), state="ready", drive_reel=a.drive_reel.strip(), caption=cap, first_comment=comment,
+            day.upsert(rid, series=plan.get("series"), state="ready", drive_reel=main_id.strip(), caption=cap, first_comment=comment,
+                       **({"drive_reel_voice": voice_id.strip()} if voice_id.strip() else {}),
                        voiced=bool((plan.get("voice") or {}).get("on")), trial=False, hook=(plan.get("package") or {}).get("cover"),
                        post_at=status.now().isoformat(timespec="seconds"), reason="Sample reel, posted now (Harish).")
             day.save()

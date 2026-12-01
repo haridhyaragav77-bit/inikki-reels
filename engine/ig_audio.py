@@ -137,7 +137,10 @@ def brief_lines(limit=15):
     if not d.get("ok"):
         return [f"- Instagram's music could not be read on {d.get('updated')} ({str(d.get('error'))[:120]}). "
                 "Still name one (\"search\"): if it is refused at posting, the reel keeps its own music."]
-    L = [f"- {s['song']} ({s.get('film') or ''}) · on Instagram as '{s.get('title')}' · {s.get('why') or ''}" for s in d.get("songs", []) if s.get("id")]
+    liked = {str(v) for v in cfg().get("approved") or []}
+    L = [f"- {s['song']} ({s.get('film') or ''}) · on Instagram as '{s.get('title')}' · {s.get('why') or ''}"
+         + (" · HARISH LIKES IT" if str(s["id"]) in liked else "")
+         for s in d.get("songs", []) if s.get("id") and str(s["id"]) not in blocked()]
     return L[:limit] or ["- The list is empty: name one with \"search\"."]
 
 
@@ -169,11 +172,18 @@ def backup(r, avoid=()):
         d = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in {str(v) for v in avoid}]
+    skip = {str(v) for v in avoid} | blocked()
+    pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in skip]
     if not pool:
         return None
     rid = str(r.get("reel_id") or r.get("id") or "")
-    return sorted(pool, key=lambda x: hashlib.sha1(f"{rid}|{x['id']}".encode()).hexdigest())[0]
+    liked = {str(v) for v in cfg().get("approved") or []}      # Harish's approved songs first (1 Dec)
+    return sorted(pool, key=lambda x: (str(x["id"]) not in liked, hashlib.sha1(f"{rid}|{x['id']}".encode()).hexdigest()))[0]
+
+
+def blocked():
+    """Songs Harish heard and did not want (music.ig_audio.blocked), never attached."""
+    return {str(v) for v in cfg().get("blocked") or []}
 
 
 def configuration(ig, r):
@@ -182,11 +192,15 @@ def configuration(ig, r):
     if not a:
         return None
     aid, why = a.get("id"), None
+    if aid and str(aid) in blocked():
+        aid, why = None, f"song {aid} is on Harish's blocked list"
     try:
         if not aid and a.get("song"):             # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
             hit = pick(ig, a["song"], a.get("film") or "")
             if not hit:
                 raise LookupError(f"'{a['song']}' ({a.get('film')}) is not on Instagram as the film's own song")
+            if str(hit["id"]) in blocked():
+                raise LookupError(f"'{a['song']}' on Instagram is a blocked upload")
             aid = hit["id"]
             a["picked"] = f"{hit.get('title')} (@{hit.get('user') or hit.get('artist')})"
         if not aid and a.get("search"):
@@ -279,7 +293,7 @@ def find_tamil(ig, song, film, limit=8):
     return sorted(found, key=lambda t: -score(t, song, film))
 
 
-NOT_THE_SONG = ("cover", "remix", "mix", "version", "reimagined", "re-imagined", "harmonium", "piano", "flute", "violin", "guitar",
+NOT_THE_SONG = ("spoof", "parody", "comedy", "funny", "meme", "troll", "fun version", "cover", "remix", "mix", "version", "reimagined", "re-imagined", "harmonium", "piano", "flute", "violin", "guitar",
                 "template", "karaoke", "instrumental", "slowed", "reverb", "lofi", "phonk", "mashup", "sings", "singing", "by ", " x ",
                 "ft.", "feat", "telugu", "hindi", "malayalam", "kannada", "dj ")
 
