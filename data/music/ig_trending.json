@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 10:42 UTC",
+ "updated": "2026-12-01 23:42 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -115,7 +115,7 @@
   },
   {
    "id": "1710711577333480",
-   "title": "DADA on Holiday Teaser Theme Music (From \"DADA on Holiday\")",
+   "title": "DADA on Holiday Title Teaser Theme Music (From \"DADA on Holiday\")",
    "artist": "Arjun Janya",
    "ms": 134150,
    "trending": null,
@@ -184,73 +184,73 @@
    "page": "https://www.instagram.com/reels/audio/1724799752405041/"
   },
   {
-   "id": "881420714862337",
-   "title": "Live It Up (Instrumental)",
-   "artist": "Giulio Cercato",
-   "ms": 124427,
-   "trending": null,
-   "type": "music",
-   "user": "giuliocercato",
-   "page": null
-  },
-  {
-   "id": "783766934011534",
-   "title": "Don't Let Me Go",
-   "artist": "Company Money",
-   "ms": 197770,
-   "trending": null,
-   "type": "music",
-   "user": "companymoneymusic",
-   "page": null
-  },
-  {
-   "id": "2577467116028599",
-   "title": "Unsettling",
-   "artist": "Vestevent",
-   "ms": 64709,
+   "id": "2063879894202305",
+   "title": "Quiet Lantern",
+   "artist": "Neon Avenue",
+   "ms": 61879,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1938471246729354",
-   "title": "Jingle Bells Disco (Instrumental)",
-   "artist": "Oshi",
-   "ms": 127550,
+   "id": "1932489630601445",
+   "title": "Get It",
+   "artist": "Chela Rivas",
+   "ms": 130610,
    "trending": null,
    "type": "music",
-   "user": "oshi",
+   "user": "chelarivas",
    "page": null
   },
   {
-   "id": "653583427620381",
-   "title": "Rnb Snaps (Reels Sound - Listicle)",
-   "artist": "POTG",
-   "ms": 17280,
+   "id": "658205606852883",
+   "title": "All You Gotta Do",
+   "artist": "Bryan Todd",
+   "ms": 144388,
    "trending": null,
    "type": "music",
-   "user": null,
+   "user": "btmusic",
    "page": null
   },
   {
-   "id": "2592486564452452",
-   "title": "Wolves At The Gate (feat. Dren McDonald)",
-   "artist": "Daria Novo",
-   "ms": 147274,
+   "id": "968870937779589",
+   "title": "Showdown",
+   "artist": "Dhruv Goel",
+   "ms": 97600,
    "trending": null,
    "type": "music",
-   "user": "darianovomusic",
+   "user": "dhruvgoel",
    "page": null
   },
   {
-   "id": "1043366841875951",
-   "title": "Glass Horizon",
+   "id": "387139071011986",
+   "title": "Nikkatha (Unstoppable)",
+   "artist": "4 Staan",
+   "ms": 164060,
+   "trending": null,
+   "type": "music",
+   "user": "4_staan",
+   "page": null
+  },
+  {
+   "id": "2295090501271599",
+   "title": "Corner Bistro",
    "artist": "Fellow Travelers",
-   "ms": 62180,
+   "ms": 174722,
    "trending": null,
    "type": "music",
    "user": null,
+   "page": null
+  },
+  {
+   "id": "742621338398127",
+   "title": "Send 'Em Down",
+   "artist": "Ruby Amanfu",
+   "ms": 143897,
+   "trending": null,
+   "type": "music",
+   "user": "rubyamanfu",
    "page": null
   }
  ],
@@ -396,7 +396,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwGLSJLa&_nc_oc=AdoJoTS8WH4oZbr9ozqzonuQFeOeF23bssV88dcjKR5ikZq4klXQv6ehH1NYfjzmU6c&_nc_zt=24&_nc_ht=scontent-iad3-2.xx&edm=AOP_XFkEAAAA&_nc_gid=8VI1Y_XAzyXA6Y5DEm6myg&oh=00_AQU8ZdfJ73JrktP7t_Lb6tjMvF1",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sea5-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwEg6JZE&_nc_oc=Ado-Mgree_IFc5Y76E9qS_wU5uFpXAx9l2sV4XtJH0FIreTdvX9mSa4Yvyvv_qzOHt8&_nc_zt=24&_nc_ht=scontent-sea5-1.xx&edm=AOP_XFkEAAAA&_nc_gid=-vS4B_G5fn3v2bUDMNZMIg&oh=00_AQVUfq02scD649BB4iPSvsb0Gqd",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
