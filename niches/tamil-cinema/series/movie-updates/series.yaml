@@ -29,6 +29,7 @@ trend_hooks: true
 success_metric: sends_per_reach
 variety: { film_days: 3 }   # same film again only after this many days, unless lead.new_event (plan check)
 rules:
+  - "Money reads as money (Harish, 1 Dec): every money figure on screen, scoreboard included, is written with ₹ in front and CR (or L) after, e.g. ₹139 CR, so no one mistakes it for a plain number. A scoreboard money round sets money: true."
   - "Reading pace (Harish, 1 Dec): slow enough to read every word, one idea at a time, few things moving at once. The plan check gives each screen 1 s plus 4.5 words a second, and a match 2.2 s a round plus 2.5 s; a 4-screen update runs about 21-23 s (27 s was too slow, 18 s too fast). On a VS hook the VS leaves with the two faces."
   - "Legible first (Harish, 1 Dec): the reel goes by fast, so every scoreboard, number and line is big, simple and readable at a glance on a phone. A match scoreboard shows only the running score and the round being played; short names, short labels, rounded numbers."
   - "The title screen says the insight in two short lines, with a number (e.g. '60 LAKH VS 8 LAKH? / IT'S CLOSER THAN IT LOOKS'), not just 'COOLIE · WEEK 1 BOX OFFICE'."

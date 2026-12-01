@@ -919,7 +919,7 @@ def check_pacing(plan, tpl, screens, rid):
     return E
 
 
-def check_scoreboard(screens):
+def check_scoreboard(screens, rid="9999"):
     """Harish, 1 Dec: the reel goes by fast, so a scoreboard is big and simple. Short names, short round labels,
     short numbers, at most 3 rounds; the template draws them large (a running tally and one round at a time)."""
     E = []
@@ -936,9 +936,16 @@ def check_scoreboard(screens):
         for r in rounds:
             if len(str(r.get("label") or "")) > 16:
                 E.append(f"Screen {n}: round label '{r.get('label')}' is over 16 characters; keep it short and big.")
+            money = rid[:10] >= "2026-12-02" and (bool(r.get("money")) or bool(re.search(r"₹|\bCR\b|\bcrore", str(r.get("label") or ""), re.I)))
             for side in ("left", "right"):
-                if len(str(r.get(side) or "")) > 6:
-                    E.append(f"Screen {n}: round value '{r.get(side)}' is over 6 characters; round it.")
+                v = str(r.get(side) or "")
+                if money:   # Harish, 1 Dec: money on a scoreboard reads as money: ₹ in front, CR after
+                    if not re.fullmatch(r"₹\s?[\d.,]+\s?(CR|L|K)", v):
+                        E.append(f"Screen {n}: round '{r.get('label')}' is money, so write '{v}' like ₹139 CR (₹ in front, CR after).")
+                    elif len(v) > 10:
+                        E.append(f"Screen {n}: round value '{v}' is too long; round it (e.g. ₹139 CR).")
+                elif len(v) > 6:
+                    E.append(f"Screen {n}: round value '{v}' is over 6 characters; round it.")
             if r.get("win") not in ("left", "right"):
                 E.append(f"Screen {n}: every round names its winner (win: left or right).")
     return E
@@ -1070,7 +1077,7 @@ def check_look(plan, series):
         E += check_angle_and_build(plan, tpl, rid)
 
     # a scoreboard reads at a glance (Harish, 1 Dec: big, simple, legible)
-    E += check_scoreboard(screens)
+    E += check_scoreboard(screens, rid)
     # reading pace: every screen stays up long enough to read (Harish, 1 Dec: too fast, align with reading)
     E += check_pacing(plan, tpl, screens, rid)
 

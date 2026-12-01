@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 18:05 — Money on the scoreboard reads as money
+Harish: show ₹ and CR on money values. The plan check now refuses a money round on a match scoreboard (money: true, or ₹/CR in its label) unless each value looks like ₹139 CR; such values may be up to 10 characters and the template shrinks them to fit. For future reels only.
+
 ## 1 Dec 17:50 — Pace in between; VS leaves with the faces
 Harish: 27 s is too slow, go in between; the VS stayed after the faces left. Pacing now 1 s + 4.5 words/s, match 2.2 s a round; tonight's update is 3.7 + 9.5 + 4.0 + 4.8 = 22 s. The VS title fades the faces, the VS and its ring out together, with no faint VS word behind.
 
