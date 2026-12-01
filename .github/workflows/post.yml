@@ -19,6 +19,12 @@ on:
       ig_song:
         description: "With the Instagram-song test: the song's words (empty = the film song the reel was made with)"
         default: ""
+      sample:
+        description: "Post a reviewed sample now: its plan file (plans/samples/...), with drive_reel"
+        default: ""
+      drive_reel:
+        description: "With sample: the Drive file id of the sample reel"
+        default: ""
   schedule:
     - cron: "48 2 * * *"      # 08:18 IST → 08:30 slot
     - cron: "18 5 * * *"      # 10:48 IST → 11:00 flex slot
@@ -53,6 +59,8 @@ jobs:
       BRAIN_FIRE_TOKEN: ${{ secrets.BRAIN_FIRE_TOKEN }}
       DRY: ${{ inputs.dry && '--dry' || '' }}
       NOW: ${{ inputs.now || '' }}
+      SAMPLE: ${{ inputs.sample || '' }}
+      DRIVE_REEL: ${{ inputs.drive_reel || '' }}
       NO_WAIT: ${{ github.event_name != 'schedule' && '--no-wait' || '' }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -65,7 +73,7 @@ jobs:
         run: python -m engine.edits
       - name: Post (or rehearse) the reel that is due
         if: inputs.ig_try == '' || inputs.ig_try == null
-        run: python -m engine.post $DRY $NO_WAIT ${NOW:+--now $NOW --no-wait}
+        run: python -m engine.post $DRY $NO_WAIT ${NOW:+--now $NOW --no-wait} ${SAMPLE:+--sample $SAMPLE --drive-reel $DRIVE_REEL --no-wait}
       - name: Instagram-song test (one made update as a Trial Reel with Instagram's own song; engine/ig_audio.py)
         if: inputs.ig_try != '' && inputs.ig_try != null
         env:

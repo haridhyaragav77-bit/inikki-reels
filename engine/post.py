@@ -766,6 +766,9 @@ def main():
     ap.add_argument("--no-wait", action="store_true")
     ap.add_argument("--skip-extras", action="store_true")
     ap.add_argument("--now", default="", help="post this made reel id at once (live phase only), outside its slot")
+    ap.add_argument("--sample", default="", help="with --drive-reel: a sample plan (plans/samples/) whose reel is already in "
+                                                 "Drive; it joins today and posts at once, like --now (Harish asked, 1 Dec)")
+    ap.add_argument("--drive-reel", default="", help="the Drive file of the --sample reel")
     a = ap.parse_args()
     from .drive import Drive
     drive = Drive()
@@ -785,6 +788,20 @@ def main():
     apply_commands(ctl, day)
     release_switch_holds(ctl, day, status.now())
     result = "nothing due"
+    if a.sample and a.drive_reel:                       # a reviewed sample reel (render workflow → Drive), posted at once
+        from .make import caption_of
+        plan = json.loads((ROOT / a.sample).read_text(encoding="utf-8"))
+        cap, comment = caption_of(plan)
+        rid = plan.get("reel_id") or plan["id"]
+        if not (day.get(rid) or {}).get("state") == "posted":
+            day.upsert(rid, series=plan.get("series"), state="ready", drive_reel=a.drive_reel.strip(), caption=cap, first_comment=comment,
+                       voiced=bool((plan.get("voice") or {}).get("on")), trial=False, hook=(plan.get("package") or {}).get("cover"),
+                       post_at=status.now().isoformat(timespec="seconds"), reason="Sample reel, posted now (Harish).")
+            day.save()
+        if any(x["reel_id"] == rid for x in bank.reels()):    # the bank's own copy of this film never posts as well
+            bank.upsert(rid, state="used", used_for="sample posted", used_at=status.now().isoformat(timespec="seconds"))
+            bank.save()
+        a.now = rid
     if a.now:
         r = next((x for x in day.reels() if x["reel_id"] == a.now.strip()), None)
         b = None if r else next((x for x in bank.reels("ready") if x["reel_id"] == a.now.strip() and x.get("drive_reel")), None)
