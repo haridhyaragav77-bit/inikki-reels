@@ -16,7 +16,7 @@ function ownBg(env, ctx, lt, o = {}) {
   radial(ctx, W * .18, H * .22, 950, [[0, 'rgba(120,224,208,.20)'], [1, 'rgba(10,15,24,0)']]);
   radial(ctx, W * .9, H * .74, 900, [[0, 'rgba(248,192,40,.11)'], [1, 'rgba(10,15,24,0)']]);
   ctx.save(); ctx.fillStyle = 'rgba(120,224,208,.09)';
-  const off = (lt * 14) % 64;
+  const off = (lt * 5) % 64;                       // slow drift: a calm backdrop (Harish, 1 Dec: fewer things moving)
   for (let y = -64; y < H + 64; y += 64) for (let x = 32; x < W; x += 64) ctx.fillRect(x, y + off, 4, 4);
   ctx.restore();
   if (o.word) {
@@ -25,8 +25,7 @@ function ownBg(env, ctx, lt, o = {}) {
     txt(ctx, o.word, 0, 0, { size, family: 'Anton', weight: 400, color: rgba(TEAL, .075 * ep(lt, 0, .6)) });
     ctx.restore();
   }
-  bands(ctx, lt);
-  dust(env, ctx, lt + 3, { n: 22, color: TEAL, alpha: .22, min: 2, max: 6, seed: 7 });
+  dust(env, ctx, lt + 3, { n: 8, color: TEAL, alpha: .14, min: 2, max: 5, seed: 7 });
 }
 // the film's still as a small framed tile, in for a moment and then away (o.show seconds, at most 3)
 function evidence(env, ctx, img, lt, o = {}) {
@@ -99,9 +98,9 @@ const KINDS = {
         if (lt <= show) [['left', -1], ['right', 1]].forEach(([k, dir], m) => {
           const c = s.vs[k] || {}, im = env.img[c.image];
           if (!im) return;
-          const ent = ep(lt, .05 + m * .08, .5 + m * .08, E.outBack), lunge = Math.pow(Math.max(0, Math.sin(lt * 7 + m * Math.PI)), 3) * 70;
+          const ent = ep(lt, .05 + m * .08, .5 + m * .08, E.outBack), lunge = Math.pow(Math.max(0, Math.sin(lt * 4 + m * Math.PI)), 3) * 50;
           const x = W / 2 + dir * (290 - lunge) + dir * (1 - ent) * 600, y = cy + Math.sin(lt * 5 + m * 2) * 16;
-          framed(ctx, im, x, y, 360, 500, { rot: dir * (.07 - .03 * Math.sin(lt * 7 + m * Math.PI)), zoom: c.zoom ?? 1.15, fx: c.fx ?? .5, fy: c.fy ?? .35, edge: c.color || (m ? YEL : TEAL), edgeW: 8, r: 30 });
+          framed(ctx, im, x, y, 360, 500, { rot: dir * (.07 - .03 * Math.sin(lt * 4 + m * Math.PI)), zoom: c.zoom ?? 1.15, fx: c.fx ?? .5, fy: c.fy ?? .35, edge: c.color || (m ? YEL : TEAL), edgeW: 8, r: 30 });
           pill(ctx, c.name || '', x, y + 300, lt - .35 - m * .1, { size: 32, bg: c.color || (m ? YEL : TEAL), color: NAVY, ls: .08 });
         });
         const hitT = .45, vsz = s.vs_size || 320;
@@ -207,13 +206,14 @@ const KINDS = {
   // rally per round, and a broadcast scoreboard that lights the winner of each round. Names only, never real faces.
   match(env, s, i, T) {
     const L = s.left || {}, R = s.right || {}, rounds = s.rounds || [], n = Math.max(1, rounds.length);
-    const lc = L.color || TEAL, rc = R.color || YEL, t0 = .7, per = Math.max(1.2, ((T.end - T.start) - t0 - .5) / n);
+    const lc = L.color || TEAL, rc = R.color || YEL, t0 = .7, tail = 1.8, per = Math.max(2.6, ((T.end - T.start) - t0 - tail) / n);
+    // reading pace (Harish, 1 Dec): each round = a short rally (first 45%), then the ball rests and the numbers hold
     const fy = 975, ny = 1470, fw = 560, nw = 980;                     // court: far and near baselines
     const at = (u, v) => [W / 2 + (u - .5) * lerp(fw, nw, v), lerp(fy, ny, v)];   // u across 0-1, v far 0 → near 1
     function player(ctx, x, y, sc, col, name, swing, lt) {
       ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, 0, 70, 18, 0, 0, 7); ctx.fill();
-      const bob = Math.sin(lt * 9) * 4;
+      const bob = Math.sin(lt * 4) * 3;
       ctx.fillStyle = col; rrect(ctx, -26, -170 + bob, 52, 120, 26); ctx.fill();                  // body
       ctx.strokeStyle = col; ctx.lineWidth = 14; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-14, -60 + bob); ctx.lineTo(-24, 0); ctx.moveTo(14, -60 + bob); ctx.lineTo(24, 0); ctx.stroke();  // legs
@@ -239,7 +239,7 @@ const KINDS = {
       ctx.restore();
       // the rally: round k, hits go near → far → near ..., the last shot passes the loser
       const k = Math.min(n - 1, Math.max(0, Math.floor((lt - t0) / per))), rl = lt - t0 - k * per, r = rounds[k] || {};
-      const shots = 3, sd = per * .8 / shots, j = Math.min(shots, Math.floor(Math.max(0, rl) / sd)), q = clamp((rl - j * sd) / sd);
+      const shots = 2, sd = per * .45 / shots, j = Math.min(shots, Math.floor(Math.max(0, rl) / sd)), q = clamp((rl - j * sd) / sd);
       const leftWins = (r.win || 'left') === 'left';
       const u0 = j % 2 ? .62 : .38, u1 = j % 2 ? .38 : .62;
       let v0 = j % 2 ? .06 : .94, v1 = j % 2 ? .94 : .06;
@@ -248,7 +248,7 @@ const KINDS = {
       const near = at(.42, .96), far = at(.58, .04);
       const sw = side => { const hitT = side === 'near' ? (j % 2 === 0) : (j % 2 === 1); return hitT ? E.outCubic(clamp(q * 4)) : 0; };
       player(ctx, far[0], far[1], .72, rc, R.name || 'B', sw('far'), lt);
-      if (lt > t0 && rl >= 0) {
+      if (lt > t0 && rl >= 0 && j < shots) {                          // the ball rests once the point is won
         const [bx, by] = at(u, clamp(v, -.3, 1.3));
         ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(bx, by, 16, 6, 0, 0, 7); ctx.fill();
         ctx.save(); ctx.shadowColor = '#E8FF60'; ctx.shadowBlur = 30; ctx.fillStyle = '#E8FF60'; ctx.beginPath(); ctx.arc(bx, by - hgt, 16 * lerp(.75, 1.15, v), 0, 7); ctx.fill(); ctx.restore();
@@ -257,7 +257,7 @@ const KINDS = {
       // the scoreboard: kept big and simple so it reads at a glance (rule: legible first)
       // one running tally (NAME  2 – 1  NAME) and, under it, only the round being played
       if (s.heading) wordsIn(ctx, s.heading, W / 2, 365, lt - .05, { size: fitSize(env, ctx, s.heading, 'Anton', 400, 940, 66, 48), family: 'Anton', weight: 400, color: '#fff', stagger: .07 });
-      const doneAt = m => t0 + (m + 1) * per - per * .12;
+      const doneAt = m => t0 + m * per + per * .45;
       let sl = 0, sr = 0; rounds.forEach((ro, m) => { if (lt >= doneAt(m)) ((ro.win || 'left') === 'left' ? sl++ : sr++); });
       const bx0 = 50, bw = 980, by0 = 390, bh = 220;
       ctx.save(); ctx.globalAlpha = ep(lt, .15, .5);
@@ -283,7 +283,7 @@ const KINDS = {
         }
         ctx.restore();
       }
-      if (s.result && lt > t0 + n * per - .1) slam(ctx, s.result, W / 2, 1560, lt - (t0 + n * per - .1), { size: fitSize(env, ctx, s.result, 'Anton', 400, 900, 96, 50), family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .5), glowBlur: 40, from: 2 });
+      if (s.result && lt > t0 + n * per) slam(ctx, s.result, W / 2, 1560, lt - (t0 + n * per), { size: fitSize(env, ctx, s.result, 'Anton', 400, 900, 96, 50), family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .5), glowBlur: 40, from: 2 });
     };
   },
   end(env, s, i, T) {

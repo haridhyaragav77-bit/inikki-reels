@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 17:35 — Reading pace, calmer motion
+Harish: the reel is too fast and too much moves at once. New plan check `pacing` (config/engine.yaml, bulletin): each screen at least 1.2 s + words/3.5 (min 2.5 s), a match 2.6 s per round + 2.5 s. The match plays a 2-shot rally per round, then the ball rests while the numbers hold; the result gets its own time. The own backdrop drifts slower, with fewer specks and no light bands; the VS cards and players bounce slower. Tonight's 18:00 plan: 4.6 + 12 + 4.6 + 5.8 = 27 s.
+
 ## 1 Dec 17:15 — Scoreboard: big and simple
 Harish: the reel goes by fast, so the scoreboard must be big, simple and legible. The match scoreboard is now a running tally (NAME 2 – 1 NAME, scores 112 px) with only the current round under it (label 46 px, numbers 62 px). New plan check: 1-3 rounds, names ≤10, labels ≤16, values ≤6. Movie Updates gets a "legible first" rule. Tonight's 18:00 Scene vs O.M plan drops its heading so the board has room.
 

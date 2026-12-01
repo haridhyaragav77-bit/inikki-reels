@@ -114,7 +114,7 @@
    ],
    "bg_word": "VS",
    "still_s": 3,
-   "dur": 3.0,
+   "dur": 4.6,
    "vs": {
     "left": {
      "image": "suriya",
@@ -137,7 +137,7 @@
   {
    "kind": "match",
    "in": "push",
-   "dur": 7.6,
+   "dur": 12.0,
    "bg_word": "VS",
    "left": {
     "name": "SCENE",
@@ -203,7 +203,7 @@
      "type": "impact"
     }
    ],
-   "dur": 3.8
+   "dur": 4.6
   },
   {
    "kind": "end",
@@ -230,7 +230,7 @@
     }
    ],
    "bg_word": "?",
-   "dur": 3.8
+   "dur": 5.8
   }
  ],
  "package": {
