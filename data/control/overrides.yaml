@@ -86,15 +86,17 @@ series:
     - '11:00'
     - '12:30'
     - '18:00'
-    paused: true
+    paused: false
 notes:
-- id: 5be8dd
-  at: '2026-11-13'
-  text: 'When posting always use "#" captions as #fyp #trending #viral #explorepage
-    #reels'
 - id: 5efe4d
   at: '2026-12-01'
   text: 'Every reel names a catchy, trending Tamil song from Instagram''s list in
     the brief ("ig_audio"), so it posts with a credited song. Never film music inside
     the file: only our own free tracks. On updates the song is the hook: pick the
     catchiest one that fits.'
+- id: bf886a
+  at: '2026-12-01'
+  text: 'Legible and readable at reading pace (Harish, 1 Dec): every text line, number
+    and scoreboard is big and simple enough to read at a glance on a phone; each screen
+    stays up for about 1.2 s plus 3.5 words a second; one idea per screen; few things
+    moving at once; no fast flashing or busy motion behind t'

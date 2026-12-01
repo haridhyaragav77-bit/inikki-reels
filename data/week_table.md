@@ -1,14 +1,14 @@
 # Week table · 2026-12-01 (computed by the Engine; rates per reach)
 
 
-## Whole page · 37 reels · median views 150
+## Whole page · 40 reels · median views 148
 Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 60.3% | 63.9% | green |
-| watch_through | 25.0% | 23.9% | green |
+| skip_rate | 60.1% | 63.3% | green |
+| watch_through | 25.1% | 24.2% | green |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 2.1% | 1.8% | green |
+| like_rate | 2.2% | 1.9% | green |
 | save_rate | 0.0% | 0.0% | grey |
 | comment_rate | 0.8% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
@@ -25,43 +25,45 @@ Weakest priority metric: none below median
 | comment_rate | 2.2% | 2.2% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## film-breakdown · 12 reels · median views 191
-Weakest priority metric: like_rate
+## film-breakdown · 12 reels · median views 229
+Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 55.8% | 61.3% | green |
-| watch_through | 19.6% | 18.1% | green |
+| skip_rate | 56.1% | 61.3% | green |
+| watch_through | 20.8% | 18.1% | green |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 2.1% | 2.1% | amber |
-| save_rate | 1.1% | 0.6% | green |
-| comment_rate | 0.7% | 0.6% | green |
+| like_rate | 2.6% | 2.3% | green |
+| save_rate | 1.2% | 0.6% | green |
+| comment_rate | 0.6% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-review · 1 reels · median views 222
+## movie-review · 1 reels · median views 223
 Weakest priority metric: skip_rate
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 68.3% | 67.6% | amber |
-| watch_through | 17.4% | 20.6% | amber |
+| skip_rate | 68.5% | 67.6% | amber |
+| watch_through | 17.3% | 20.6% | amber |
 | share_rate | 0.0% | 0.0% | grey |
 | like_rate | 0.0% | 2.8% | red |
 | save_rate | 0.0% | 0.0% | grey |
 | comment_rate | 0.5% | 0.5% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-updates · 22 reels · median views 137
+## movie-updates · 25 reels · median views 128
 Weakest priority metric: watch_through
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 61.8% | 64.4% | green |
-| watch_through | 28.0% | 28.2% | amber |
+| skip_rate | 60.4% | 63.7% | green |
+| watch_through | 28.3% | 28.4% | amber |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 1.9% | 1.6% | green |
+| like_rate | 2.1% | 1.6% | green |
 | save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.8% | 0.6% | green |
+| comment_rate | 0.9% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
 ## Did the recent changes help? (14 days before vs after, each series' own number)
+- #33 (film-breakdown): too early to judge (25 reels before, 0 after; 5 each needed)
+- #32 (movie-updates): too early to judge (53 reels before, 3 after; 5 each needed)
 - #31 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
 - #30 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
 - #29 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
@@ -95,11 +97,11 @@ Weakest priority metric: watch_through
 - #24 (movie-review): too early to judge (2 reels before, 1 after; 5 each needed)
 
 ## Changes in force (newest first)
+- #33 · 1 Dec 2026 · series (film-breakdown) · #31 ("at least 4 of 5 breakdowns on Tamil films") covered only planned reels, so the back-up bank stayed Hollywood → the bank
+- #32 · 1 Dec 2026 · series (movie-updates) · the key number or fact could come late, after context and dates → the update's one number or biggest fact is on screen by seco
 - #31 · 29 Nov 2026 · series (film-breakdown) · "Hollywood welcome" (#16), 5 of the last 11 breakdowns were Hollywood → at least 4 of 5 breakdowns on Tamil films; Hollywood
 - #30 · 29 Nov 2026 · series (film-breakdown) · endings with no easy reply → the last screen shows a 1/2/3 choice about the reel's point, on screen and as the pinned first 
 - #29 · 29 Nov 2026 · series (film-breakdown) · words could repeat back to back in the script or voice → no word said twice in a row; listen back to the voice track, redo a
 - #28 · 29 Nov 2026 · series (film-breakdown) · endings could add a bridging line or stop on a dangling word → the last spoken line runs straight into the hook, never ends 
 - #27 · 29 Nov 2026 · series (film-breakdown) · real people named with no introduction → each is introduced simply by who they are ("Bommi is based on Bhargavi, Gopinath's 
 - #26 · 29 Nov 2026 · series (film-breakdown) · stock grids and diagrams reused → graphics made fresh for each reel, each screen shows exactly what its line says, the visua
-- #25 · 29 Nov 2026 · series (film-breakdown) · points could be vague and the hook unclear → several points allowed, each clear, focused, worth it and in plain words; the h
-- #17 · 19 Nov 2026 · series (film-breakdown) · stock graphics reused across reels, scripts that let viewers drift → illustrated graphics drawn for the film's idea (at most
