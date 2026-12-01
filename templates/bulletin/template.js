@@ -279,9 +279,9 @@ const KINDS = {
         rrect(ctx, bx0 + 90, cy, bw - 180, 134, 24); ctx.fillStyle = 'rgba(6,10,16,.85)'; ctx.fill();
         txt(ctx, cur.label || `ROUND ${k + 1}`, W / 2, cy + 50, { size: fitSize(env, ctx, cur.label || 'ROUND', 'Inter', 900, 760, 46, 30), weight: 900, color: '#fff', ls: .06 });
         if (shown) {
-          txt(ctx, String(cur.left ?? ''), W / 2 - 200, cy + 116, { size: 62, family: 'Anton', weight: 400, color: lw ? lc : 'rgba(255,255,255,.5)' });
+          txt(ctx, String(cur.left ?? ''), W / 2 - 210, cy + 116, { size: fitSize(env, ctx, String(cur.left ?? ''), 'Anton', 400, 300, 62, 40), family: 'Anton', weight: 400, color: lw ? lc : 'rgba(255,255,255,.5)' });
           txt(ctx, 'vs', W / 2, cy + 110, { size: 40, weight: 800, color: 'rgba(255,255,255,.6)' });
-          txt(ctx, String(cur.right ?? ''), W / 2 + 200, cy + 116, { size: 62, family: 'Anton', weight: 400, color: !lw ? rc : 'rgba(255,255,255,.5)' });
+          txt(ctx, String(cur.right ?? ''), W / 2 + 210, cy + 116, { size: fitSize(env, ctx, String(cur.right ?? ''), 'Anton', 400, 300, 62, 40), family: 'Anton', weight: 400, color: !lw ? rc : 'rgba(255,255,255,.5)' });
         }
         ctx.restore();
       }
