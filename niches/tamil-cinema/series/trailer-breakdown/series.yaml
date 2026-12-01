@@ -3,7 +3,7 @@
 id: trailer-breakdown
 name: Trailer Breakdown
 promise: "Three things in a new trailer most viewers missed."
-status: paused           # paused 1 Dec (Harish): only trailer clips, the riskiest kind while Instagram flags the page as not original; was trial (12 Nov, AGENT.md 5.13)
+status: trial            # Harish, 12 Nov 2026 (AGENT.md 5.13)
 badge: { text: "TRAILER BREAKDOWN", color: gold }
 title_screen: "{FILM} · TRAILER BREAKDOWN"
 per_day: 1               # flex slot, only when a new trailer has landed in the library

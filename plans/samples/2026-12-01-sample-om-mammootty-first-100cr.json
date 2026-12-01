@@ -1,0 +1,251 @@
+{
+ "id": "2026-12-01-sample-om-mammootty-first-100cr",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 1 DEC 2026",
+ "lead": {
+  "film": "om",
+  "new_event": "O.M is Dhanush's 6th ₹100 Cr grosser and Mammootty's first (Koimoi); about ₹125 Cr worldwide in 11 days (Sacnilk).",
+  "topic": "O.M: Dhanush's 6th ₹100 Cr film, Mammootty's first",
+  "facts": [
+   "Dhanush's 6th ₹100 Cr grosser, a first for Mammootty (Koimoi)",
+   "About ₹125.25 Cr worldwide after 11 days (Sacnilk)"
+  ],
+  "sources": [
+   "https://www.koimoi.com/box-office/om-worldwide-box-office-becomes-dhanushs-6th-100-crore-grosser-a-first-for-mammootty/",
+   "https://www.sacnilk.com/quicknews/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_12"
+  ]
+ },
+ "worth_it": {
+  "fan_opens_because": "A first ₹100 Cr film for Mammootty.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: the bulletin look has no subtitles yet; our own design and our own music make it ours."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "bold, builds"
+   }
+  ],
+  "duck": 0.35,
+  "level_db": -12.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres2.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres1.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres3.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.0,
+   "lines": [
+    {
+     "text": "55 YEARS. 400+ FILMS.",
+     "size": 96,
+     "y": 1300
+    },
+    {
+     "text": "HIS FIRST ₹100 CR",
+     "size": 110,
+     "y": 1450,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "MAMMOOTTY'S ₹100 CR FILMS",
+   "value": 1,
+   "unit": " FILM",
+   "land": 1.6,
+   "tag": [
+    "HIS FIRST",
+    "KOIMOI"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.4,
+   "kicker": "DHANUSH'S ₹100 CR FILMS",
+   "value": 6,
+   "unit": " FILMS",
+   "land": 1.6,
+   "tag": [
+    "O.M IS NUMBER 6",
+    "KOIMOI"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false
+  },
+  {
+   "kind": "number",
+   "in": "whip",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "WORLDWIDE, 11 DAYS",
+   "value": 125,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "ABOUT · TRADE ESTIMATE",
+    "SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": true
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.6,
+   "echo": "O.M · DHANUSH 6 · MAMMOOTTY 1",
+   "question": [
+    {
+     "text": "WHO CARRIED",
+     "size": 150
+    },
+    {
+     "text": "O.M?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Dhanush or Mammootty",
+   "cta": "SEND TO A MAMMOOKKA FAN",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "55 years and 400+ films in, Mammootty finally has his first ₹100 Cr film: O.M (Koimoi).",
+   "For Dhanush it is number 6. About ₹125 Cr worldwide in 11 days (Sacnilk).",
+   "Who carried O.M: Dhanush or Mammootty?",
+   "Send this to the Mammookka fan in your group."
+  ],
+  "cover": "MAMMOOTTY · 55 YEARS · FIRST ₹100 CR",
+  "slot": "08:30",
+  "first_comment": "Who carried O.M: Dhanush or Mammootty?",
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ]
+ },
+ "slot_reason": "Reserve: posts only if a planned update fails.",
+ "reserve": true,
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 6,
+  "total_100": 63
+ }
+}
