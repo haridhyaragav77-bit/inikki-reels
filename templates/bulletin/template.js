@@ -33,7 +33,7 @@ function evidence(env, ctx, img, lt, o = {}) {
   if (!img) return;
   const show = Math.min(3, o.show ?? 2.4);
   if (lt > show) return;
-  const inn = ep(lt, .08, .45, E.outBack), out = ep(lt, show - .4, show, E.inCubic);
+  const inn = ep(lt, .08, .45, E.outBack), out = o.stay ? 0 : ep(lt, show - .4, show, E.inCubic);
   const w = o.w ?? 340, h = o.h ?? 210, x = (o.x ?? 780) + out * 520, y = o.y ?? 520;
   framed(ctx, img, x, y, w, h, { rot: (o.rot ?? .05) + Math.sin(lt * .7) * .01, zoom: 1.1, fx: o.fx ?? .5, fy: o.fy ?? .4, edge: rgba(TEAL, .85), scale: Math.max(.01, inn) });
   if (o.label) pill(ctx, o.label, x, y + h / 2 + 34, lt - .3 - out * 9, { size: 24, bg: 'rgba(10,15,24,.85)', color: '#fff', border: rgba(TEAL, .6), ls: .1 });
@@ -94,7 +94,7 @@ const KINDS = {
       ctx.save(); ctx.translate(sx, sy);
       if (ours(env)) {
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
-        evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 610, w: 440, h: 270, rot: -.03, fx: s.fx, fy: s.fy, show: s.still_s, label: s.still_label });
+        evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 610, w: 480, h: 290, rot: -.03, fx: s.fx, fy: s.fy, show: s.still_s ?? 3, label: s.still_label, stay: (T.end - T.start) <= 3.05 });
       } else if (s.band) {
         const bg = env.memo('blur:' + s.image, () => filtered(img, 'blur(16px) brightness(.55) saturate(1.2)', .5));
         fill(ctx, NAVY); cover(ctx, bg, 0, 0, W, H, { zoom: 1.3 + .05 * Math.sin(lt * .5), fx: s.fx });

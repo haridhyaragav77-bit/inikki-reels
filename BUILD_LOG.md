@@ -1,5 +1,14 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, 17:00 — Fresh every time: hashtags, songs, angles, builds, emoji, a playful match scene (Harish)
+The plan check now refuses (config/engine.yaml `hashtags`, `angles`, `music.ig_audio`): more than 5 tags, fewer than 2 about
+the reel, more than one of #fyp/#viral/#reels, a generic tag on two posts in a row, 3+ tags shared with the post before; a
+blocked song (Veezha Veera, a spoof upload) and one song on two reels a day; an update without `lead.angle_type`, the same
+angle on a third update a day, the same screen build as either of the last two updates. Backup songs pick Harish's approved
+ones first; spoof/parody/comedy uploads never match. Bulletin gets a `match` screen (two drawn players on a court with a
+broadcast scoreboard) and emoji in text (the render machines install the emoji font); the title card keeps the still for
+the whole 3 s title, which is the cover. Movie Updates' rules tell the Plan run all of this. Tests: tests/test_fresh.py.
+
 ## 1 Dec 2026, 14:30 — Original content built in: updates in our own look, checked before they are made (Harish)
 Instagram's Original Content Guidelines: a reel whose picture is someone else's (full-screen stills, posters) with our text
 on top is not original, and crediting does not change that. The Bulletin look gets `backdrop: ours`: our own background,
