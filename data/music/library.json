@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 14:04 UTC",
+ "updated": "2026-12-01 17:37 UTC",
  "note": "The strongest tracks of each mood in the Drive music folder (AGENT.md 5.4). A plan names a track by its key; 'from' = its hook_at starts on its strongest part. Written by the music job.",
  "tracks": [
   {
@@ -245,15 +245,28 @@
    "hook_at": 33.4
   },
   {
-   "key": "lib_jersey_the_book",
-   "title": "Jersey The Book",
-   "file": "Jersey-The-Book-MassTamilan.io.mp3",
+   "key": "lib_inikki_original_night_pulse",
+   "title": "inikki original night pulse",
+   "file": "inikki_original_night_pulse.mp3",
+   "best": [
+    "tension_pulse",
+    "suspense_ticks"
+   ],
+   "licence": "free",
+   "seconds": 96.0,
+   "hook_at": 54.8
+  },
+  {
+   "key": "lib_inikki_original_rise",
+   "title": "inikki original rise",
+   "file": "inikki_original_rise.mp3",
    "best": [
     "tension_pulse",
     "upbeat_percussive"
    ],
-   "seconds": 76.5,
-   "hook_at": 31.3
+   "licence": "free",
+   "seconds": 96.0,
+   "hook_at": 61.0
   },
   {
    "key": "lib_kabali_s_reunion",
@@ -597,6 +610,17 @@
    "hook_at": 28.2
   },
   {
+   "key": "lib_rajasekar_s_lab",
+   "title": "Rajasekar s Lab",
+   "file": "Rajasekar_s Lab.mp3",
+   "best": [
+    "stinger",
+    "tension_pulse"
+   ],
+   "seconds": 91.5,
+   "hook_at": 51.6
+  },
+  {
    "key": "lib_revolt",
    "title": "Revolt",
    "file": "Revolt-MassTamilan.io.mp3",
@@ -652,17 +676,6 @@
    "hook_at": 58.0
   },
   {
-   "key": "lib_shadow_s_journey",
-   "title": "Shadow s Journey",
-   "file": "Shadow_s-Journey-MassTamilan.fm.mp3",
-   "best": [
-    "upbeat_percussive",
-    "stinger"
-   ],
-   "seconds": 92.6,
-   "hook_at": 13.7
-  },
-  {
    "key": "lib_shoot_out",
    "title": "Shoot Out",
    "file": "Shoot-Out-MassTamilan.fm.mp3",
@@ -672,17 +685,6 @@
    ],
    "seconds": 110.5,
    "hook_at": 71.2
-  },
-  {
-   "key": "lib_stand_by_me",
-   "title": "Stand By Me",
-   "file": "Stand-By-Me-MassTamilan.dev.mp3",
-   "best": [
-    "tension_pulse",
-    "upbeat_percussive"
-   ],
-   "seconds": 120.6,
-   "hook_at": 22.8
   },
   {
    "key": "lib_tamilmaran",
