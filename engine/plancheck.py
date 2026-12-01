@@ -847,8 +847,11 @@ def check_look(plan, series):
 
     # voice: sound-on prompt and subtitles come with it (AGENT.md 5.3)
     if voiced:
-        if tpl not in SPEAKS:
-            E.append(f"The {tpl} look has no subtitles yet, so this reel must be music-only: set voice.on to false (AGENT.md 5.3).")
+        if tpl == "bulletin" and plan.get("backdrop") == "ours":
+            pass                                  # our own backdrop leaves the subtitles their band (1 Dec 2026)
+        elif tpl not in SPEAKS:
+            E.append(f"The {tpl} look has no subtitles yet, so this reel must be music-only: set voice.on to false "
+                     "(AGENT.md 5.3; the bulletin look speaks with \"backdrop\": \"ours\").")
         if plan.get("subtitles") is False:
             E.append("Voiced reels carry Tamil + Tanglish subtitles: remove 'subtitles: false' (AGENT.md 5.3).")
         for n, s in enumerate(screens, 1):
