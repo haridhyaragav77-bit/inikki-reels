@@ -142,6 +142,17 @@ instagram:
   trial_api_version: "v25.0"   # Trial Reels are created on this version (30 Nov: on v23 the trial setting was ignored and the reel went to the grid)
   reel_metrics_wanted: [views, reach, likes, comments, shares, saved, reposts, total_interactions, ig_reels_avg_watch_time, ig_reels_video_view_total_time, reels_skip_rate, ig_reels_skip_rate, skip_rate]
 
+originality:                    # Instagram's Original Content Guidelines (Harish, 1 Dec; AGENT.md 5.10 #11, engine/plancheck.py)
+  since: "2026-12-01"           # plans for this day on
+  strict_series: [movie-updates, film-breakdown, trailer-breakdown]   # a break here is an error (the reel is held); other series get a note
+  own_backdrop_series: [movie-updates]   # the bulletin look must use backdrop "ours": no full-screen stills or poster end card
+  angle_series: [movie-updates]          # lead.analysis: our comparison, record, pattern or why, in our words
+  angle_min_words: 8
+  data_screens_min: 2           # bulletin: at least this many number, bars or ladder screens drawn by us
+  still_max_s: 3                # a film still shows at most this long on a screen, as a small tile
+  still_screens_max: 2          # and on at most this many screens
+  sources_in_caption: true      # the caption names where the facts came from ("Figures: ...")
+
 voice:
   # Main voice and backup (AGENT.md 4.4). Harish's live choice is config/agent.yaml `voice` (Control Room → Setup).
   provider: elevenlabs

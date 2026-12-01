@@ -2,21 +2,22 @@
 # lots of animation, this series' own look.
 id: movie-updates
 name: Movie Updates
-promise: "The day's film news: dates, box office, trailers, songs, OTT."
+promise: "The day's film news with our own insight: what the number means, compared to what."
 status: live
 badge: { text: "MOVIE UPDATE", color: teal }
 title_screen: "{FILM} · {WHAT}"   # e.g. "COOLIE · WEEK 1 BOX OFFICE", "COOLIE CROSSES ₹100 CR", "JAILER 2 · RELEASE DATE"
 per_day: 3
 slots: ["08:30", "18:00", "21:30"]
-template: bulletin      # its own look: full-bleed stills, big numbers, bold type (AGENT.md 6.6)
-visuals: stills_first   # official stills and posters (official Instagram accounts first), trailer clips
-voice: case_by_case     # music-only for box office, dates and first looks; voice only when something needs explaining
-voice_default_by_type: { box_office: false, release_date: false, first_look: false, trailer_drop: false, cast_crew_news: true, explainer: true }
+template: bulletin      # its own look, with backdrop "ours": our own background, big numbers, bars, bold type (AGENT.md 6.6)
+backdrop: ours          # Harish, 1 Dec: Instagram's original-content rule (AGENT.md 5.10 #11)
+visuals: own_screens    # our charts and numbers; the official still only as a small tile (still_s <= 3) on at most 2 screens
+voice: false            # Harish, 1 Dec: music-only by default to save voice credits; the insight is on screen
+voice_default_by_type: { box_office: false, release_date: false, first_look: false, trailer_drop: false, cast_crew_news: false, explainer: false }
 captions: none_when_music_only
 length_s: [15, 30]
 image_cap_per_reel: 0
 lead_sources: [trusted_news, official_accounts, official_instagram, youtube_trailers, release_calendar, box_office_trackers, trends]
-story_shape: [title_screen, the_number_or_news, 1_to_2_supporting_facts, whats_next, light_question]
+story_shape: [insight_title, the_number_or_news, our_comparison_chart, what_it_means, light_question]
 hook_examples:
   - "Alien-aiyum kalaaippaaraa?"
   - "Old team. New chapter."
@@ -28,7 +29,7 @@ trend_hooks: true
 success_metric: sends_per_reach
 variety: { film_days: 3 }   # same film again only after this many days, unless lead.new_event (plan check)
 rules:
-  - "The title screen says exactly what the update is, e.g. 'COOLIE · WEEK 1 BOX OFFICE'."
+  - "The title screen says the insight in two short lines, with a number (e.g. '60 LAKH VS 8 LAKH? / IT'S CLOSER THAN IT LOOKS'), not just 'COOLIE · WEEK 1 BOX OFFICE'."
   - "No spoilers, ever: no plot, twists, cameos or endings. Report numbers, dates, cast, crew, trailers, songs, OTT dates."
   - "Before writing, answer: why would a fan open this? Report only that."
   - "Variety (Harish, 19 Nov): the same film at most once in 3 days; a second time only for real new news (release-day verdict, a box office milestone), written in lead.new_event. Name the film in lead.film. At least 3 different films a day, and one update a day from outside the week's top films (a smaller film, an OTT drop, another-language or Hollywood film releasing in Tamil Nadu, an industry story)."
@@ -36,7 +37,8 @@ rules:
   - "Off-screen industry news counts (Harish, 29 Nov): OTT and satellite deals, salaries and budgets, a star signing a new film, a studio's next project, milestones and awards, council and ticket-price rules. It is never gossip (affairs, divorces, feuds) and never politics. Two trusted sources, like any update; the brief lists it under 'Off-screen industry news'."
   - "What people like first (Harish, 29 Nov): pick from the top of the brief's 'News now' (importance + heat, how fast people are liking it on the fast page or the official channel). Off-screen industry news competes for the same slots on its heat."
   - "First sources (Harish, 29 Nov): an official upload (trailer, teaser, first look, release date on the studio's or label's own channel or account) is its own proof; cite its link in lead.sources. The brief marks it FIRST SOURCE."
-  - "Keep it simple: one big number or fact per screen, on a full-bleed still."
+  - "Keep it simple: one big number or fact per screen, on our own background (backdrop: ours)."
+  - "Original content (Harish, 1 Dec; Instagram's rule, AGENT.md 5.10 #11): never just repeat the news. Each update has OUR ANGLE in lead.analysis: compare it to something (the star's past films, a rival, a record, the time it took, last year) and work the numbers out ourselves. The title screen says the insight, e.g. 'RAJINI WAITED 32 YEARS. / MAMMOOTTY WAITED 55.' At least 2 screens are our own charts (number, bars, ladder). The film still is only a small tile: still_s at most 3, on at most 2 screens, 'still_label' like 'O.M · 2026'; no poster end card. The caption names the sources ('Figures: Koimoi, Sacnilk, 1 Dec'). Reference: plans/samples/2026-12-01-sample-original-mammootty-wait-music.json."
   - "Unconfirmed = say 'reportedly' or skip."
   - "End with a light, no-fan-war question."
 worth_it_extra:

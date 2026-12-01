@@ -1,0 +1,257 @@
+{
+ "id": "2026-12-01-sample-original-mammootty-wait-music",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 1 DEC 2026",
+ "lead": {
+  "film": "om",
+  "new_event": "O.M is Mammootty's first ₹100 Cr film (Koimoi), 55 years after his 1971 debut. Our comparison: years from debut to first ₹100 Cr for Rajinikanth (Sivaji, 2007), Vijay (Thuppakki, 2012) and Mohanlal (Pulimurugan, 2016).",
+  "topic": "Analysis: how long each star waited for a first ₹100 Cr film",
+  "facts": [
+   "Mammootty: debut 1971, first ₹100 Cr O.M 2026 (Koimoi)",
+   "Rajinikanth: debut 1975, Sivaji 2007 the first Tamil ₹100 Cr film (Republic World)",
+   "Vijay: debut as lead 1992, Thuppakki 2012 his first ₹100 Cr (Republic World)",
+   "Mohanlal: debut 1980, Pulimurugan 2016 the first Malayalam ₹100 Cr film (Koimoi)"
+  ],
+  "sources": [
+   "https://www.koimoi.com/box-office/om-worldwide-box-office-becomes-dhanushs-6th-100-crore-grosser-a-first-for-mammootty/",
+   "https://www.republicworld.com/galleries/entertainment/rajinikanth-s-sivaji-to-suriya-s-singam-2-kollywood-s-first-100-crore-grossers",
+   "https://koimoi.com/box-office/mohanlals-pulimurugan-sets-a-record-to-become-the-1st-100-cr-malayalam-film/amp"
+  ],
+  "analysis": "Our own: years waited = first ₹100 Cr year minus debut year."
+ },
+ "worth_it": {
+  "fan_opens_because": "A comparison nobody else made: Mammootty waited longer than any of these stars.",
+  "spoilers": "None.",
+  "voice": "Off: music-only to save voice credits; our comparison on screen carries the insight.",
+  "original": "Our backdrop and charts on every screen; the film still only as a small tile for about 2 s on two screens; no poster."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres2.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres1.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres3.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s3",
+   "fx": 0.5,
+   "fy": 0.4,
+   "lines": [
+    {
+     "text": "RAJINI WAITED 32 YEARS.",
+     "size": 92,
+     "y": 870
+    },
+    {
+     "text": "MAMMOOTTY WAITED 55.",
+     "size": 104,
+     "y": 1020,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "bg_word": "55",
+   "still_label": "O.M · 2026",
+   "still_s": 2.4,
+   "dur": 3.2
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "kicker": "MAMMOOTTY'S FIRST BOX OFFICE",
+   "value": 100,
+   "unit": " CR",
+   "money": true,
+   "land": 1.4,
+   "tag": [
+    "O.M · 2026",
+    "DEBUT 1971"
+   ],
+   "bg_word": "1971",
+   "still_label": "O.M · 2026",
+   "still_s": 2.2,
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "impact"
+    }
+   ],
+   "dur": 3.8
+  },
+  {
+   "kind": "bars",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "kicker": "YEARS FROM DEBUT TO FIRST ₹100 CR",
+   "unit": " YRS",
+   "money": false,
+   "items": [
+    {
+     "label": "VIJAY",
+     "value": 20,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "RAJINIKANTH",
+     "value": 32,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "MOHANLAL",
+     "value": 36,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "MAMMOOTTY",
+     "value": 55,
+     "color": "#F8C028"
+    }
+   ],
+   "note": "Our count · Koimoi, Republic World",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.7,
+     "type": "whoosh"
+    }
+   ],
+   "bg_word": "YEARS",
+   "still_s": 0,
+   "dur": 5.4
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "echo": "55 YEARS FOR ₹100 CR",
+   "question": [
+    {
+     "text": "WORTH",
+     "size": 150
+    },
+    {
+     "text": "THE WAIT?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Vijay 20 · Rajini 32 · Mohanlal 36",
+   "cta": "SEND TO A MAMMOOKKA FAN",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "bg_word": "?",
+   "dur": 3.8
+  }
+ ],
+ "package": {
+  "caption": [
+   "Rajinikanth waited 32 years for his first ₹100 Cr film. Mammootty waited 55.",
+   "Our count, debut to first ₹100 Cr: Vijay 20 years (Thuppakki), Rajini 32 (Sivaji), Mohanlal 36 (Pulimurugan), Mammootty 55 (O.M). Figures: Koimoi, Republic World, 1 Dec 2026.",
+   "Who had the toughest road?",
+   "Send this to the Mammookka fan in your group."
+  ],
+  "cover": "RAJINI 32 YEARS · MAMMOOTTY 55",
+  "slot": "18:00",
+  "first_comment": "Vijay 20 · Rajini 32 · Mohanlal 36 · Mammootty 55. Who surprised you?",
+  "hashtags": [
+   "#Mammootty",
+   "#Rajinikanth",
+   "#OperationMole",
+   "#TamilCinema",
+   "#BoxOffice"
+  ]
+ },
+ "slot_reason": "Reserve: posts only if a planned update fails.",
+ "reserve": true,
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 6,
+  "total_100": 63
+ },
+ "ig_audio": {
+  "song": "Veezha Veera",
+  "film": "O.M: Operation Mole",
+  "id": "30245449658409016",
+  "search": "Veezha Veera O.M: Operation Mole"
+ },
+ "backdrop": "ours"
+}

@@ -732,6 +732,60 @@ def check_money(plan, tpl, rid):
     return E
 
 
+SOURCE_LINE = re.compile(r"\b(figures?|sources?|data|via|according to|reported by|per)\b\s*[:·-]?", re.I)
+
+
+def check_originality(plan, tpl, screens, rid, voiced):
+    """Instagram's test: remove our part and is the reel still the same? Then it is not original and the whole account loses
+    reach. So: our angle, our own screens or voice, a film still only as a small tile for a moment, sources named.
+    Settings in config/engine.yaml `originality`. Returns (errors, notes); outside strict_series every error becomes a note."""
+    O = ENGINE.get("originality") or {}
+    if not O or plan.get("reference") or rid[:10] < str(O.get("since", "2026-12-01")):
+        return [], []
+    sid = str(plan.get("series") or "")
+    E = []
+    ours = plan.get("backdrop") == "ours"
+    if tpl == "bulletin":
+        if sid in (O.get("own_backdrop_series") or []) and not ours:
+            E.append("Original content: this look must draw its own background (\"backdrop\": \"ours\"). A full-screen still or "
+                     "poster with our text on top reads as someone else's picture to Instagram (AGENT.md 5.10 #11).")
+        data = sum(1 for s in screens if s.get("kind") in ("number", "bars", "ladder"))
+        if data < int(O.get("data_screens_min", 2)):
+            E.append(f"Original content: only {data} number, bars or ladder screens; at least {O.get('data_screens_min', 2)} "
+                     "of our own charts carry the reel (AGENT.md 5.10 #11).")
+        if ours:
+            mx, shown = float(O.get("still_max_s", 3)), 0
+            for n, s in enumerate(screens, 1):
+                if s.get("kind") == "end" or not s.get("image"):
+                    continue
+                t = float(s.get("still_s", 2.4))
+                if t > 0:
+                    shown += 1
+                if t > mx:
+                    E.append(f"Screen {n}: the film still shows {t:g} s; at most {mx:g} s, as a small tile (AGENT.md 5.10 #11).")
+            if shown > int(O.get("still_screens_max", 2)):
+                E.append(f"Original content: the film still shows on {shown} screens; at most {O.get('still_screens_max', 2)}. "
+                         "Set 'still_s': 0 on the others (AGENT.md 5.10 #11).")
+    if not voiced and not ours and not E:
+        E.append("Original content: no voice and no background of our own, so the pictures are someone else's with our text on "
+                 "top. Add our voice or draw our own screens (AGENT.md 5.10 #11).")
+    if sid in (O.get("angle_series") or []):
+        lead = plan.get("lead") or {}
+        angle = str(lead.get("analysis") or lead.get("angle") or "")
+        if _words(angle) < int(O.get("angle_min_words", 8)):
+            E.append("Original content: write our angle in 'lead.analysis' (a comparison, record, pattern or why the news did not "
+                     "say, in our words). Repeating the news is not original (AGENT.md 5.10 #11).")
+        if O.get("sources_in_caption", True):
+            pk = plan.get("package") or {}
+            cap = pk.get("caption") or (plan.get("caption") or {}).get("text") or ""
+            cap = " ".join(cap) if isinstance(cap, list) else str(cap)
+            if not SOURCE_LINE.search(cap):
+                E.append("Original content: name the sources in the caption, e.g. 'Figures: Koimoi, Sacnilk, 1 Dec' (AGENT.md 5.10 #11).")
+    if sid in (O.get("strict_series") or []):
+        return E, []
+    return [], [e + " (A note for now: this series is not yet held for it.)" for e in E]
+
+
 def check_first_source(fs):
     """lead.first_source = {"by": <an official channel or account in sources.yaml first_sources / trailers>, "link": <its upload>}."""
     if not isinstance(fs, dict) or not fs.get("by") or not fs.get("link"):
@@ -827,6 +881,11 @@ def check_look(plan, series):
     # the ₹ sign only for money (AGENT.md 5.3, Harish 29 Nov)
     E += check_money(plan, tpl, rid)
 
+    # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
+    oe, ow = check_originality(plan, tpl, screens, rid, voiced)
+    E += oe
+    W += ow
+
     # the breakdown graphics added on 19 Nov (AGENT.md 5.8) and the film-week badge (5.7)
     E += check_new_graphics(plan, screens)
     E += check_spine(plan, series, screens)
@@ -847,8 +906,11 @@ def check_look(plan, series):
 
     # voice: sound-on prompt and subtitles come with it (AGENT.md 5.3)
     if voiced:
-        if tpl not in SPEAKS:
-            E.append(f"The {tpl} look has no subtitles yet, so this reel must be music-only: set voice.on to false (AGENT.md 5.3).")
+        if tpl == "bulletin" and plan.get("backdrop") == "ours":
+            pass                                  # our own backdrop leaves the subtitles their band (1 Dec 2026)
+        elif tpl not in SPEAKS:
+            E.append(f"The {tpl} look has no subtitles yet, so this reel must be music-only: set voice.on to false "
+                     "(AGENT.md 5.3; the bulletin look speaks with \"backdrop\": \"ours\").")
         if plan.get("subtitles") is False:
             E.append("Voiced reels carry Tamil + Tanglish subtitles: remove 'subtitles: false' (AGENT.md 5.3).")
         for n, s in enumerate(screens, 1):

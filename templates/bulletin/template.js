@@ -2,9 +2,42 @@
 // no small floating card. Often music-only: numbers and stills tell the story. Teal series colour, yellow numbers.
 import { W, H, clamp, lerp, prog, ep, E, rng, cue, beatPulse, nearestBeat, shake, fill, grad, radial, cover, framed, rrect,
   txt, setFont, fitSize, slam, wordsIn, pill, dust, tint, sweep, ring, streak, flash, vignette, grain, rgba, filtered } from '../_shared/runtime.js';
-import { endCard, chipsRow } from '../_shared/motion.js';
+import { endCard, chipsRow, subtitles, soundOn } from '../_shared/motion.js';
 
 const TEAL = '#78E0D0', YEL = '#F8C028', NAVY = '#0A0F18';
+const SUB_Y = 1415;                                   // subtitles' own band when the reel has a voice
+
+// OUR OWN BACKDROP (plan "backdrop": "ours", Harish 1 Dec 2026, Instagram's original-content rule): every screen is
+// drawn by us; the film's still appears only as a small framed piece of evidence for a few seconds, never edge to edge,
+// and the end card has no poster.
+const ours = env => env.plan.backdrop === 'ours';
+function ownBg(env, ctx, lt, o = {}) {
+  fill(ctx, NAVY);
+  radial(ctx, W * .18, H * .22, 950, [[0, 'rgba(120,224,208,.20)'], [1, 'rgba(10,15,24,0)']]);
+  radial(ctx, W * .9, H * .74, 900, [[0, 'rgba(248,192,40,.11)'], [1, 'rgba(10,15,24,0)']]);
+  ctx.save(); ctx.fillStyle = 'rgba(120,224,208,.09)';
+  const off = (lt * 14) % 64;
+  for (let y = -64; y < H + 64; y += 64) for (let x = 32; x < W; x += 64) ctx.fillRect(x, y + off, 4, 4);
+  ctx.restore();
+  if (o.word) {
+    const size = fitSize(env, ctx, o.word, 'Anton', 400, W * 1.1, o.wordSize || 560, 200);
+    ctx.save(); ctx.translate(W / 2 + Math.sin(lt * .4) * 18, o.wordY ?? 1250); ctx.rotate(-.06);
+    txt(ctx, o.word, 0, 0, { size, family: 'Anton', weight: 400, color: rgba(TEAL, .075 * ep(lt, 0, .6)) });
+    ctx.restore();
+  }
+  bands(ctx, lt);
+  dust(env, ctx, lt + 3, { n: 22, color: TEAL, alpha: .22, min: 2, max: 6, seed: 7 });
+}
+// the film's still as a small framed tile, in for a moment and then away (o.show seconds, at most 3)
+function evidence(env, ctx, img, lt, o = {}) {
+  if (!img) return;
+  const show = Math.min(3, o.show ?? 2.4);
+  if (lt > show) return;
+  const inn = ep(lt, .08, .45, E.outBack), out = ep(lt, show - .4, show, E.inCubic);
+  const w = o.w ?? 340, h = o.h ?? 210, x = (o.x ?? 780) + out * 520, y = o.y ?? 520;
+  framed(ctx, img, x, y, w, h, { rot: (o.rot ?? .05) + Math.sin(lt * .7) * .01, zoom: 1.1, fx: o.fx ?? .5, fy: o.fy ?? .4, edge: rgba(TEAL, .85), scale: Math.max(.01, inn) });
+  if (o.label) pill(ctx, o.label, x, y + h / 2 + 34, lt - .3 - out * 9, { size: 24, bg: 'rgba(10,15,24,.85)', color: '#fff', border: rgba(TEAL, .6), ls: .1 });
+}
 
 // edge-to-edge still with a moving colour wash and diagonal light bands
 function fullStill(env, ctx, img, lt, o = {}) {
@@ -59,7 +92,10 @@ const KINDS = {
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [hit, hit + .35], 12);
       ctx.save(); ctx.translate(sx, sy);
-      if (s.band) {
+      if (ours(env)) {
+        ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
+        evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 610, w: 440, h: 270, rot: -.03, fx: s.fx, fy: s.fy, show: s.still_s, label: s.still_label });
+      } else if (s.band) {
         const bg = env.memo('blur:' + s.image, () => filtered(img, 'blur(16px) brightness(.55) saturate(1.2)', .5));
         fill(ctx, NAVY); cover(ctx, bg, 0, 0, W, H, { zoom: 1.3 + .05 * Math.sin(lt * .5), fx: s.fx });
         const ent = ep(lt, 0, .5, E.outCubic);
@@ -86,26 +122,30 @@ const KINDS = {
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [land], 14);
       ctx.save(); ctx.translate(sx, sy);
-      splitStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, dur: T.end - T.start, edge: 980 });
-      pill(ctx, s.kicker, W / 2, 1065, lt - .2, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
+      const own = ours(env), ky = own ? 700 : 1065, ny = own ? 990 : 1400;
+      if (own) { ownBg(env, ctx, lt, { word: s.bg_word, wordY: 1180 }); evidence(env, ctx, img, lt, { y: 470, fx: s.fx, fy: s.fy, show: s.still_s, label: s.still_label }); }
+      else splitStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, dur: T.end - T.start, edge: 980 });
+      pill(ctx, s.kicker, W / 2, ky, lt - .2, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
       const bp = 1 + beatPulse(env, t, 6) * .03 * (lt > land ? 1 : 0);
-      ctx.save(); ctx.translate(W / 2, 1400); ctx.scale(bp, bp);
+      ctx.save(); ctx.translate(W / 2, ny); ctx.scale(bp, bp);
       money(ctx, s.value, lt - .3, land - .3, 0, 0, { size: 300, unit: s.unit, money: s.money });
       ctx.restore();
-      ring(ctx, W / 2, 1300, lt - land, { color: YEL, r1: 820, w: 18 });
+      ring(ctx, W / 2, ny - 100, lt - land, { color: YEL, r1: 820, w: 18 });
       flash(ctx, lt, land, { alpha: .3, color: '#F8C028' });
       sweep(ctx, lt, land + .1, .9, { alpha: .28, width: 200 });
-      if (s.tag) chipsRow(ctx, s.tag, W / 2, 1500, lt - land - .25, { size: 30, bg: 'rgba(255,255,255,.12)', color: '#fff', border: 'rgba(255,255,255,.35)', stagger: .12 });
+      if (s.tag) chipsRow(ctx, s.tag, W / 2, own ? 1110 : 1500, lt - land - .25, { size: 30, bg: 'rgba(255,255,255,.12)', color: '#fff', border: 'rgba(255,255,255,.35)', stagger: .12 });
       ctx.restore();
     };
   },
   bars(env, s, i, T) {
     const img = env.img[s.image], max = Math.max(...s.items.map(b => b.value));
     return (ctx, lt, t) => {
-      splitStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, dur: T.end - T.start, edge: 860 });
-      pill(ctx, s.kicker, W / 2, 1010, lt - .15, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
+      const own = ours(env), y0 = own ? 820 : 1150, gap = own ? 140 : 190;
+      if (own) { ownBg(env, ctx, lt, { word: s.bg_word, wordY: 1500 }); evidence(env, ctx, img, lt, { y: 470, w: 300, h: 190, fx: s.fx, fy: s.fy, show: s.still_s, label: s.still_label }); }
+      else splitStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, dur: T.end - T.start, edge: 860 });
+      pill(ctx, s.kicker, W / 2, own ? 660 : 1010, lt - .15, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
       s.items.forEach((b, k) => {
-        const y = 1150 + k * 190, st = .35 + k * .35, p = E.outExpo(prog(lt, st, st + 1.2)), w = 860 * b.value / max * p;
+        const y = y0 + k * gap, st = .35 + k * .35, p = E.outExpo(prog(lt, st, st + 1.2)), w = 860 * b.value / max * p;
         if (lt < st) return;
         txt(ctx, b.label, 110, y - 26, { size: 40, weight: 900, ls: .12, color: rgba('#ffffff', clamp((lt - st) * 4)), align: 'left' });
         rrect(ctx, 110, y, 860, 70, 35); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
@@ -114,7 +154,7 @@ const KINDS = {
         txt(ctx, amount((b.value * p).toFixed(b.decimals || 0), b.unit ?? s.unit ?? ' CR', b.money ?? s.money), 110 + Math.max(70, w) - 24, y + 52, { size: 46, family: 'Anton', weight: 400, color: NAVY, align: 'right' });
         sweep(ctx, lt, st + 1.1, .7, { alpha: .18, width: 120 });
       });
-      if (s.note) txt(ctx, s.note, W / 2, 1520, { size: 28, weight: 700, color: rgba('#ffffff', .6 * ep(lt, 1.6, 2.2)) });
+      if (s.note) txt(ctx, s.note, W / 2, own ? 728 : 1520, { size: 28, weight: 700, color: rgba('#ffffff', .6 * ep(lt, 1.6, 2.2)) });
     };
   },
   ladder(env, s, i, T) {
@@ -148,12 +188,16 @@ const KINDS = {
     };
   },
   end(env, s, i, T) {
-    const bg = env.memo('blur:' + s.bg, () => filtered(env.img[s.bg], 'blur(12px) brightness(.5)', .5));
+    const own = ours(env), bg = own ? null : env.memo('blur:' + s.bg, () => filtered(env.img[s.bg], 'blur(12px) brightness(.5)', .5));
+    const voiced = env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false;
     return (ctx, lt, t) => {
-      fill(ctx, NAVY); cover(ctx, bg, 0, 0, W, H, { zoom: 1.2 + .05 * Math.sin(lt * .6) });
-      grad(ctx, 0, 0, 0, H, [[0, 'rgba(10,15,24,.85)'], [.5, 'rgba(10,15,24,.45)'], [1, 'rgba(10,15,24,.92)']]);
-      bands(ctx, lt);
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: s.sub, accent: TEAL });
+      if (own) ownBg(env, ctx, lt, { word: s.bg_word, wordY: 1000 });
+      else {
+        fill(ctx, NAVY); cover(ctx, bg, 0, 0, W, H, { zoom: 1.2 + .05 * Math.sin(lt * .6) });
+        grad(ctx, 0, 0, 0, H, [[0, 'rgba(10,15,24,.85)'], [.5, 'rgba(10,15,24,.45)'], [1, 'rgba(10,15,24,.92)']]);
+        bands(ctx, lt);
+      }
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: voiced ? null : s.sub, accent: TEAL });
     };
   },
 };
@@ -166,7 +210,13 @@ export async function build(env, plan, tl) {
   const lastStart = tl.screens[tl.screens.length - 1].start;
   return {
     screens,
-    overlay: (ctx, t) => { if (t < lastStart && plan.dateline) pill(ctx, plan.dateline, W / 2, 300, t - .05, { size: 30, bg: 'rgba(10,15,24,.7)', color: TEAL, border: rgba(TEAL, .6), ls: .14 }); },
+    overlay: (ctx, t) => {
+      if (t < lastStart && plan.dateline) pill(ctx, plan.dateline, W / 2, 300, t - .05, { size: 30, bg: 'rgba(10,15,24,.7)', color: TEAL, border: rgba(TEAL, .6), ls: .14 });
+      if (plan.voice && plan.voice.on) {
+        soundOn(ctx, t, W / 2, 390, { until: Math.min(2.8, tl.screens[0].end), accent: TEAL });
+        if (plan.subtitles !== false) subtitles(env, ctx, t, { cx: W / 2, y: SUB_Y, maxW: 840, accent: YEL });
+      }
+    },
     post: (ctx) => { vignette(env, ctx, .6); grain(env, ctx, .07); },
   };
 }

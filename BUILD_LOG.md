@@ -1,5 +1,14 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, 14:30 — Original content built in: updates in our own look, checked before they are made (Harish)
+Instagram's Original Content Guidelines: a reel whose picture is someone else's (full-screen stills, posters) with our text
+on top is not original, and crediting does not change that. The Bulletin look gets `backdrop: ours`: our own background,
+the film still only as a small framed tile for at most 3 s, no poster end card, and an optional voice with subtitles.
+Movie Updates use it, music-only by default (no voice credits). The plan check (`originality` in config/engine.yaml,
+AGENT.md 5.10 #11) refuses an update without our angle (`lead.analysis`), without 2 of our own charts, with a long or
+repeated still, or without its sources in the caption; breakdowns pass by their voice; other series get a note for now.
+Samples: plans/samples/2026-12-01-sample-original-*. Test: tests/test_originality.py.
+
 ## 1 Dec 2026, 13:00 — Today's reels remade with our own music and a credited Instagram song (Harish)
 Today's unposted reels (updates, breakdowns, reserves) had film music in the file: their plans now name our own free track,
 and the update's film song becomes its Instagram song (id from ig_trending.json). Breakdowns get a backup Instagram song.
