@@ -1,5 +1,9 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, noon — Undone: Trailer Breakdown pause, news cut to 2 a day, hook rules (Harish)
+Harish did not ask for these; they are undone (Control Room undo, series file, rules). New hooks are shown first as sample
+reels (plans/samples, Drive rehearsal/samples-1dec, never posted). The licensed-music fix and Trial Reels off stay.
+
 ## 1 Dec 2026, morning — Licensed music only, Trial Reels off, Trailer Breakdown paused: the "not original" flag (Harish)
 Instagram flagged 10 reels "may not be original to you" and stopped showing the page to non-followers (reach about 1,000 a reel
 before 24 Nov, about 150 after). Cause: the 30 Nov "own" music library is film background scores (MassTamilan files; the Scene

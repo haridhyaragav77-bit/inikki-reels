@@ -1,0 +1,346 @@
+{
+ "id": "2026-12-01-sample-kaaka-muttai-new-hook",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "royal",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (the film began with the director's son wanting pizza, and its boys were found on a beach), told as the question, the film, the casting, the backing and the awards: about 55 s.",
+ "lead": {
+  "topic": "Kaaka Muttai: a film born from one pizza question",
+  "angle": "behind_the_scenes",
+  "insight": "M. Manikandan, a wedding photographer turned director, got the idea when his son longed for pizza: what do kids who cannot buy one do? Auditions did not give him his leads; he found Vignesh and Ramesh playing on the beach at Kasimedu, Chennai, and lived with their family for about two months. Vetrimaaran, who had seen his short film at a festival, came to him; Dhanush and Vetrimaaran produced. It won the National Awards for Best Children's Film and Best Child Artist (both boys).",
+  "why_now": "Tuesday evening, rainy-season weeknight: a warm true story about a Tamil film families love. Tamil film (change #31). Not broken down before.",
+  "technique": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kaaka_Muttai (2015; produced by Dhanush and Vetrimaaran; boys found at Kasimedu; Vetrimaaran saw his short film at a festival; National Awards: Best Children's Film, Best Child Artist)",
+   "https://gulfnews.com/entertainment/south-indian/kaakka-muttai-inspired-by-a-slice-of-life-1.1528788 (inspired by his son's longing for pizza)",
+   "https://www.dnaindia.com/india/report-tamil-cinema-breaks-into-the-big-league-with-slum-drama-2018488 (lived with the children's family for nearly two months)",
+   "https://en.wikipedia.org/wiki/M._Manikandan (wedding photographer before films)"
+  ],
+  "inspired_by": "own idea (facts from interviews and Wikipedia; checked 1 Dec by web search)",
+  "point": "Kaaka Muttai began with the director's own son wanting pizza, and its two boys were found playing on Kasimedu beach, not at an audition.",
+  "spoilers": "None beyond the premise: two boys want to taste pizza. No ending."
+ },
+ "worth_it": {
+  "learn": "Where Kaaka Muttai's idea came from, and how its boys were found.",
+  "stop": "A whole film began with a kid asking for pizza.",
+  "why_now": "Tonight, a rainy weeknight: a warm true story to watch with family.",
+  "send_to": "The friend who still quotes the Kaaka Muttai brothers.",
+  "best_angle": "Yes: the director's own story, a real beach, two National Awards."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_a_passage",
+    "from": 1.6,
+    "screen": 0,
+    "mood": "warm"
+   },
+   {
+    "track": "lib_varman_theme",
+    "from": 36.0,
+    "screen": 3,
+    "mood": "build"
+   },
+   {
+    "track": "lib_bhavani_theme",
+    "from": 42.8,
+    "screen": 5,
+    "mood": "release"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/kaaka-muttai/bm6RCZgptkU_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "bm6RCZgptkU",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/kaaka-muttai/bm6RCZgptkU_maxres1.jpg",
+   "fetch": {
+    "youtube": "bm6RCZgptkU",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/kaaka-muttai/bm6RCZgptkU_maxres2.jpg",
+   "fetch": {
+    "youtube": "bm6RCZgptkU",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/kaaka-muttai/bm6RCZgptkU_maxres3.jpg",
+   "fetch": {
+    "youtube": "bm6RCZgptkU",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "film": "KAAKA MUTTAI",
+   "type": "TWO KIDS. ONE PIZZA. NO MONEY.",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "ஒரு பீட்சாவுக்காக காசு காசா சேர்த்த ரெண்டு பசங்க. இந்த கதை, ஒரு அப்பா தன் மகனோட ஆசைய பார்த்த நாள்ல தொடங்குச்சு.",
+   "voice_tg": "Oru pizza-vukkaaga kaasu kaasaa serththa rendu pasanga. Indha kadhai, oru appaa than maganoda aasaiya paartha naalla thodanguchu.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    1
+   ]
+  },
+  {
+   "kind": "quote",
+   "in": "push",
+   "src": [
+    3,
+    1
+   ],
+   "image": "s1",
+   "voice": "இயக்குநர் மணிகண்டன், சினிமாவுக்கு முன்னாடி கல்யாண போட்டோகிராபர். மகனோட ஆசைய பார்த்ததும் அவருக்குள்ள ஒரு கேள்வி வந்துச்சு. பீட்சா வாங்க முடியாத பசங்க என்ன பண்ணுவாங்க?",
+   "voice_tg": "Iyakkunar Manikandan, cinema-vukku munnaadi kalyaana photographer. Maganoda aasaiya paarthadhum avarukkulla oru kelvi vandhuchu. Pizza vaanga mudiyaadha pasanga enna pannuvaanga?",
+   "name": "M. MANIKANDAN",
+   "role": "DIRECTOR, EX-WEDDING PHOTOGRAPHER",
+   "phrase": "KIDS WHO CAN'T BUY PIZZA?",
+   "source": "GULF NEWS · 2015",
+   "cues": {
+    "name": "மணிகண்டன்,",
+    "phrase": "கேள்வி"
+   },
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "climb",
+   "in": "whip",
+   "src": [
+    0
+   ],
+   "heading": "THE CLIMB TO ONE PIZZA",
+   "rain": false,
+   "steps": 11,
+   "voice": "அந்த கேள்விக்கு பதில் தான் படம். ரெண்டு அண்ணன் தம்பிங்க, ஒரு பீட்சாவுக்காக காசு காசா சேர்க்குறாங்க. ஒவ்வொரு படியும், அந்த ஒரு துண்டை நோக்கி.",
+   "voice_tg": "Andha kelvikku badhil thaan padam. Rendu annan thambinga, oru pizza-vukkaaga kaasu kaasaa serkkuraanga. Ovvoru padiyum, andha oru thundai nokki.",
+   "phases": [
+    {
+     "dir": "up",
+     "label": "TWO BROTHERS",
+     "sub": "COIN BY COIN",
+     "cue": {
+      "word": "சேர்க்குறாங்க."
+     }
+    }
+   ],
+   "slam_text": "ONE PIZZA",
+   "slam_cue": {
+    "word": "துண்டை"
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "துண்டை"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "push",
+   "src": [
+    0,
+    2
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "கடற்கரையில"
+   },
+   "label": "FOUND AT KASIMEDU",
+   "label_cue": {
+    "word": "விக்னேஷ்,"
+   },
+   "heading": "NO AUDITION WORKED",
+   "voice": "ஆடிஷன்ல வந்த பசங்க யாரும் அவருக்கு செட் ஆகல. காசிமேடு கடற்கரையில விளையாடிட்டு இருந்த விக்னேஷ், ரமேஷ பார்த்ததும் முடிவு பண்ணிட்டார். அவங்க குடும்பத்தோட கிட்டத்தட்ட ரெண்டு மாசம் தங்கினார்.",
+   "voice_tg": "Audition-la vandha pasanga yaarum avarukku set aagala. Kaasimedu kadarkaraiyila vilaiyaadittu irundha Vignesh, Ramesh-a paarthadhum mudivu pannittaar. Avanga kudumbathoda kittathatta rendu maasam thanginaar.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "web",
+   "in": "zoom",
+   "src": [
+    0
+   ],
+   "heading": "WHO BACKED HIM",
+   "voice": "ஒரு திரைப்பட விழாவுல அவரோட குறும்படத்த பார்த்த வெற்றிமாறன், அவரை தேடி வந்தார். கடைசியில, தனுஷும் வெற்றிமாறனும் சேர்ந்து இந்த படத்த தயாரிச்சாங்க.",
+   "voice_tg": "Oru thiraippada vizhaavula avaroda kurumpadatha paartha Vetrimaaran, avarai thedi vandhaar. Kadaisiyila, Dhanush-um Vetrimaaran-um serndhu indha padatha thayaarichaanga.",
+   "center": {
+    "label": "KAAKA MUTTAI",
+    "image": "s1"
+   },
+   "nodes": [
+    {
+     "label": "SHORT FILM",
+     "link": "SEEN AT A FESTIVAL",
+     "cue": {
+      "word": "குறும்படத்த"
+     }
+    },
+    {
+     "label": "VETRIMAARAN",
+     "link": "CAME TO HIM",
+     "cue": {
+      "word": "வெற்றிமாறன்,"
+     }
+    },
+    {
+     "label": "DHANUSH",
+     "link": "PRODUCER",
+     "cue": {
+      "word": "தனுஷும்"
+     }
+    }
+   ],
+   "footer": "PRODUCED BY DHANUSH + VETRIMAARAN",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "layers",
+   "in": "push",
+   "src": [
+    0
+   ],
+   "heading": "WHAT ONE QUESTION BUILT",
+   "voice": "அதோட முடிவு, ரெண்டு தேசிய விருது. சிறந்த குழந்தைகள் படம். சிறந்த குழந்தை நட்சத்திரம், விக்னேஷுக்கும் ரமேஷுக்கும் சேர்த்து.",
+   "voice_tg": "Adhoda mudivu, rendu dhesiya virudhu. Sirandha kuzhandhaigal padam. Sirandha kuzhandhai natchathiram, Vignesh-ukkum Ramesh-ukkum serthu.",
+   "layers": [
+    {
+     "label": "A SON'S PIZZA WISH",
+     "sub": "THE QUESTION",
+     "cue": {
+      "word": "முடிவு,"
+     }
+    },
+    {
+     "label": "TWO BEACH KIDS",
+     "sub": "KASIMEDU",
+     "cue": {
+      "word": "படம்."
+     }
+    },
+    {
+     "label": "2 NATIONAL AWARDS",
+     "sub": "FILM + BOTH BOYS",
+     "cue": {
+      "word": "நட்சத்திரம்,"
+     }
+    }
+   ],
+   "split_cue": {
+    "word": "சேர்த்து."
+   },
+   "slam_text": "2 NATIONAL AWARDS",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "இதெல்லாம் எங்க ஆரம்பிச்சதுன்னு கேட்டா,",
+   "voice_tg": "Idhellaam enga aarambichadhunnu kettaa,",
+   "echo": "WHICH PART SURPRISED YOU?",
+   "question": [
+    {
+     "text": "1 SON'S PIZZA",
+     "size": 110
+    },
+    {
+     "text": "2 BEACH CASTING",
+     "size": 110,
+     "color": "#F8C028"
+    },
+    {
+     "text": "3 TWO AWARDS",
+     "size": 110
+    }
+   ],
+   "sub": "Comment 1, 2 or 3",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Kaaka Muttai began when director M. Manikandan saw his son longing for pizza and asked: what do kids who can't buy one do?",
+   "No audition gave him his leads. He found Vignesh and Ramesh playing on Kasimedu beach, and lived with their family for about two months.",
+   "Dhanush and Vetrimaaran produced it. It won two National Awards.",
+   "Which part surprised you: 1, 2 or 3?"
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "KAAKA MUTTAI · TWO KIDS. ONE PIZZA.",
+  "slot": "20:00",
+  "first_comment": "Which part surprised you? 1 the son's pizza, 2 the beach casting, 3 the two National Awards."
+ },
+ "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT, after work): a warm family story for a rainy weeknight. Tamil film (change #31).",
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 4,
+  "original": 7,
+  "total_100": 67
+ }
+}

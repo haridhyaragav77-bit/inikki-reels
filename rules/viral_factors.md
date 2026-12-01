@@ -5,23 +5,6 @@ The Engine and the weekly review update the counts. The Script Writer and Series
 list, never the raw data. Counts start from Harish's 11 sample reels and the page on 10 Nov 2026.
 Won = above the page median views for that week (week of 15 Nov: 599); lost = below. Week of 15 Nov is a small sample (8 reels). Week of 29 Nov: 35 reels, page median 197. Week to 1 Dec: 37 reels, page median 150 (only reels not counted before are added).
 
-## Standing rules from Harish, 1 Dec 2026 (reach plan; every series, every plan)
-Why: since about 24 Nov Instagram keeps the page from non-followers ("may not be original to you", 10 reels flagged). The
-page's hits share one shape: a loved Tamil film or a big star, a big feeling, a real-life fact worth sending to a friend.
-1. **Original first.** Film music never goes in the file (songs or scores; the Engine enforces it). A clip lasts 3 s or less and
-   always sits under our own voice, text or graphics; at least half of each reel is our own design. No reel that is mostly an
-   official trailer or song video ("video song out", "trailer out").
-2. **A feeling and a stake in the first 1.5 s**, spoken and on screen: a person and a moment, never a label
-   ("SCREENPLAY BREAKDOWN" is a label). E.g. "2021. HALF-EMPTY HALLS. / ONE FILM BROUGHT TAMIL NADU BACK."
-3. **Tie the hook to what Tamil Nadu talks about today** (a festival, news, a date, a birthday) when the link is true and in
-   2 trusted sources. Religion, caste, politics: respectful, never taking a side. E.g. Karthigai Deepam week and a film set in
-   Tiruvannamalai.
-4. **Open a question the reel answers at the end**, and give a reason to send it ("Send this to the one who ...").
-5. **Topics:** about 7 in 10 breakdowns on loved Tamil films and big stars; a foreign film only with a real-life secret
-   (Top Gun: "they really flew"). News only when it has a big star and a big number or a real turn; no "trailer out",
-   "this Friday", "in cinemas today" reels (skip 70-85%).
-6. **The "edit" feel, made ours:** fast cuts on the beat, a drop, big text, but every cut carries our line.
-
 ## Hook types
 | Hook type | Example | Won | Lost | Note |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,374 @@
+{
+ "id": "2026-12-01-sample-visaranai-new-hook",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "noir",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (the lock-up story is an auto driver's own 13 days, from his book), told as the arrest, the book, the film and Venice: about 55 s.",
+ "lead": {
+  "topic": "Visaranai: the auto driver who lived it",
+  "angle": "true_story",
+  "insight": "Visaranai is based on Lock Up, a book by M. Chandrakumar, a Coimbatore auto driver. In March 1983 he and three friends were held by police in Guntur, Andhra Pradesh, for 13 days with no warrant and no proof. Years later, urged by his friend Gnani, he wrote it down; the book came out in 2006. Vetrimaaran asked his permission to adapt it; the book is about half the film, the rest is the men's brush with the Tamil Nadu police. The film premiered at Venice in 2015, won the Amnesty International Italia award there with Chandrakumar at the screening, and was India's Oscar entry.",
+  "why_now": "Late night, Tuesday: a heavy true story for before you sleep. Tamil film (change #31). Not broken down before.",
+  "technique": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Visaranai (based on Lock Up; Venice Orizzonti 2015; Amnesty International Italia award; India's entry for the 89th Academy Awards)",
+   "https://www.thenewsminute.com/article/meet-auto-chandran-man-whose-book-inspired-visaranai-indias-nomination-oscars-50329 (Auto Chandran, Coimbatore auto driver; his own detention; at Venice)",
+   "https://www.business-standard.com/article/beyond-business/m-chandrakumar-drives-an-auto-scripts-a-film-115091101315_1.html (M Chandrakumar drives an auto; his book became the film)",
+   "https://openthemagazine.com/lounge/books/citizen-chained (13 days in March 1983, Guntur; three friends; no warrant, no proof; Gnani urged him to write)",
+   "https://www.onmanorama.com/entertainment/entertainment-news/m-chandrakumar-visaaranai-vetrimaran-dhanush-jail-story-tamil-film.html (Vetrimaaran sought permission; the book is half the film, the rest is the Tamil Nadu police)"
+  ],
+  "inspired_by": "own idea (facts from interviews and Wikipedia; checked 1 Dec by web search)",
+  "point": "Visaranai's lock-up is real: auto driver Chandrakumar spent 13 days in a police cell in 1983, wrote it as Lock Up, and reached Venice.",
+  "spoilers": "Light: the arrest is the film's set-up; no ending."
+ },
+ "worth_it": {
+  "learn": "Whose real story Visaranai tells, and how it became a film.",
+  "stop": "The torture in Visaranai happened to a real auto driver.",
+  "why_now": "Before you sleep: a true story that stays with you.",
+  "send_to": "The friend who couldn't sleep after Visaranai.",
+  "best_angle": "Yes: a real man, real dates, his own book, a Venice award."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_the_tragedy",
+    "from": 74.4,
+    "screen": 0,
+    "mood": "moody"
+   },
+   {
+    "track": "lib_revolt",
+    "from": 25.6,
+    "screen": 2,
+    "mood": "build"
+   },
+   {
+    "track": "lib_begging_for_my_love",
+    "from": 66.7,
+    "screen": 4,
+    "mood": "release"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres1.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres2.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres3.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "film": "VISARANAI",
+   "type": "HE DID NOTHING WRONG",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "ஒரு சாதாரண ஆட்டோ டிரைவர். செய்யாத தப்புக்கு, பதிமூணு நாள் போலீஸ் அடி. அவர் எழுதின கதை தான் விசாரணை.",
+   "voice_tg": "Oru saadhaarana auto driver. Seyyaadha thappukku, padhimoonu naal police adi. Avar ezhudhina kadhai thaan Visaranai.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "board",
+   "in": "zoom",
+   "src": [
+    3,
+    1
+   ],
+   "heading": "13 DAYS, MARCH 1983",
+   "voice": "அவர் பேரு சந்திரகுமார், கோயம்புத்தூர் ஆட்டோ டிரைவர். 1983 மார்ச்ல, ஆந்திரா குண்டூர்ல அவரையும் மூணு நண்பர்களையும் போலீஸ் பிடிச்சது. வாரண்ட் இல்ல, ஆதாரமும் இல்ல. பதிமூணு நாள், ஒரு சின்ன செல்லுக்குள்ள.",
+   "voice_tg": "Avar peru Chandrakumar, Coimbatore auto driver. 1983 March-la, Andhra Guntur-la avaraiyum moonu nanbargalaiyum police pidichadhu. Warrant illa, aadhaaramum illa. Padhimoonu naal, oru chinna cell-ukkulla.",
+   "center": {
+    "label": "M. CHANDRAKUMAR",
+    "sub": "AUTO DRIVER, COIMBATORE",
+    "image": "s1"
+   },
+   "clues": [
+    {
+     "label": "GUNTUR",
+     "sub": "ANDHRA PRADESH",
+     "cue": {
+      "word": "குண்டூர்ல"
+     }
+    },
+    {
+     "label": "3 FRIENDS",
+     "sub": "HELD WITH HIM",
+     "cue": {
+      "word": "நண்பர்களையும்"
+     }
+    },
+    {
+     "label": "NO WARRANT",
+     "sub": "NO PROOF",
+     "cue": {
+      "word": "வாரண்ட்"
+     }
+    },
+    {
+     "label": "13 DAYS",
+     "sub": "ONE SMALL CELL",
+     "cue": {
+      "word": "பதிமூணு"
+     }
+    }
+   ],
+   "slam_text": "13 DAYS. NO CHARGE.",
+   "slam_cue": {
+    "word": "செல்லுக்குள்ள."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "செல்லுக்குள்ள."
+     },
+     "type": "stamp"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "timeline",
+   "in": "whip",
+   "src": [
+    3
+   ],
+   "heading": "FROM A CELL TO A BOOK",
+   "voice": "வருஷங்கள் கழிச்சு, நண்பர் ஞானி சொன்னதால அந்த அனுபவத்த எழுதினார். 2006-ல அது லாக் அப் என்ற புத்தகமா வந்துச்சு.",
+   "voice_tg": "Varushangal kazhichu, nanbar Gnani sonnadhaala andha anubavatha ezhudhinaar. 2006-la adhu Lock Up endra puthagamaa vandhuchu.",
+   "events": [
+    {
+     "label": "1983",
+     "sub": "13 DAYS IN A CELL",
+     "cue": {
+      "word": "வருஷங்கள்"
+     }
+    },
+    {
+     "label": "FRIEND GNANI",
+     "sub": "'WRITE IT DOWN'",
+     "cue": {
+      "word": "ஞானி"
+     }
+    },
+    {
+     "label": "2006",
+     "sub": "THE BOOK 'LOCK UP'",
+     "cue": {
+      "word": "புத்தகமா"
+     }
+    }
+   ],
+   "links": [
+    [
+     0,
+     2
+    ]
+   ],
+   "footer": "LOCK UP · M. CHANDRAKUMAR",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "source",
+   "in": "push",
+   "src": [
+    4,
+    0
+   ],
+   "heading": "BOOK VS FILM",
+   "voice": "வெற்றிமாறன் அந்த புத்தகத்த படிச்சு, அனுமதி கேட்டு படமாக்கினார். புத்தகம், படத்தோட பாதி தான். மீதி பாதி, தமிழ்நாட்டு போலீஸ் கிட்ட அவங்க மாட்டுற கதை.",
+   "voice_tg": "Vetrimaaran andha puthagatha padichu, anumadhi kettu padamaakkinaar. Puthagam, padathoda paadhi thaan. Meedhi paadhi, Tamilnaattu police kitta avanga maattura kadhai.",
+   "left": {
+    "title": "THE BOOK",
+    "beats": [
+     {
+      "label": "GUNTUR CELL",
+      "cue": {
+       "word": "புத்தகம்,"
+      }
+     },
+     {
+      "label": "13 DAYS",
+      "cue": {
+       "word": "பாதி"
+      }
+     }
+    ]
+   },
+   "right": {
+    "title": "THE FILM",
+    "beats": [
+     {
+      "label": "GUNTUR CELL",
+      "cue": {
+       "word": "படத்தோட"
+      }
+     },
+     {
+      "label": "TAMIL NADU POLICE",
+      "cue": {
+       "word": "தமிழ்நாட்டு"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "from": 0,
+     "to": 0,
+     "cue": {
+      "word": "பாதி"
+     }
+    }
+   ],
+   "slam_text": "THE BOOK IS HALF THE FILM",
+   "slam_cue": {
+    "word": "கதை."
+   },
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "push",
+   "src": [
+    0,
+    1
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "வெனிஸ்"
+   },
+   "label": "VENICE, 2015",
+   "label_cue": {
+    "word": "விருதும்"
+   },
+   "heading": "HIS STORY TRAVELLED",
+   "voice": "2015-ல வெனிஸ் திரைப்பட விழாவுல படம் திரையிடப்பட்டது. ஆம்னெஸ்டி இன்டர்நேஷனல் இத்தாலியா விருதும் வாங்குச்சு. அந்த திரையிடல்ல சந்திரகுமாரும் இருந்தார். பிறகு, இந்தியாவோட ஆஸ்கர் என்ட்ரியும் இதே படம்.",
+   "voice_tg": "2015-la Venice thiraippada vizhaavula padam thiraiyidappattadhu. Amnesty International Italia virudhum vaanguchu. Andha thiraiyidalla Chandrakumar-um irundhaar. Piragu, Indhiyaavoda Oscar entry-um idhe padam.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "அதனால, ஒண்ணு மட்டும் நினைவுல வெச்சுக்கோங்க,",
+   "voice_tg": "Adhanaala, onnu mattum ninaivula vechukkonga,",
+   "echo": "WHAT HIT YOU HARDEST?",
+   "question": [
+    {
+     "text": "1 NO WARRANT",
+     "size": 110
+    },
+    {
+     "text": "2 AN AUTO DRIVER'S BOOK",
+     "size": 100,
+     "color": "#E5484D"
+    },
+    {
+     "text": "3 HE SAT AT VENICE",
+     "size": 110
+    }
+   ],
+   "sub": "Comment 1, 2 or 3",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Visaranai is based on Lock Up, a book by M. Chandrakumar, a Coimbatore auto driver.",
+   "In March 1983 he and three friends were held by police in Guntur for 13 days, with no warrant and no proof.",
+   "Vetrimaaran adapted his book; the film won the Amnesty International Italia award at Venice in 2015, with Chandrakumar at the screening.",
+   "What hit you hardest: 1, 2 or 3?"
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "VISARANAI · HE DID NOTHING WRONG",
+  "slot": "21:30",
+  "first_comment": "What hit you hardest? 1 no warrant, 2 an auto driver's book, 3 he sat at Venice."
+ },
+ "slot_reason": "Late-night evergreen breakdown at 21:30 (before you sleep): a heavy, true Tamil story (change #31).",
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 8,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 4,
+  "original": 7,
+  "total_100": 69
+ }
+}
