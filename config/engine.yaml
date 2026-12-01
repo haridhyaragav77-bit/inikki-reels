@@ -162,13 +162,13 @@ hashtags:                       # Harish, 1 Dec: different, topic-specific tags 
   generic_not_twice_in_a_row: true   # Harish, 1 Dec: #fyp and the like may be used, never on two posts one after the other
   shared_with_previous_max: 2   # at most this many tags the same as the post before
 
-pacing:                         # Harish, 1 Dec: slow enough to read; fewer things moving at once
+pacing:                         # Harish, 1 Dec: readable but not slow (27 s was too slow, 18 s too fast)
   since: "2026-12-01"
   templates: [bulletin]
-  words_per_s: 3.5              # on-screen words a viewer reads per second
-  lead_s: 1.2                   # time for the eye to find the text
+  words_per_s: 4.5              # on-screen words a viewer reads per second
+  lead_s: 1.0                   # time for the eye to find the text
   min_screen_s: 2.5
-  match_round_s: 2.6            # a short rally, then the numbers hold
+  match_round_s: 2.2            # a short rally, then the numbers hold
   match_tail_s: 2.5             # lead-in + the result line
 angles:                         # Harish, 1 Dec: the same kind of angle not over and over (AGENT.md 5.7, engine/plancheck.py)
   since: "2026-12-01"

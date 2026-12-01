@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 17:50 — Pace in between; VS leaves with the faces
+Harish: 27 s is too slow, go in between; the VS stayed after the faces left. Pacing now 1 s + 4.5 words/s, match 2.2 s a round; tonight's update is 3.7 + 9.5 + 4.0 + 4.8 = 22 s. The VS title fades the faces, the VS and its ring out together, with no faint VS word behind.
+
 ## 1 Dec 17:35 — Reading pace, calmer motion
 Harish: the reel is too fast and too much moves at once. New plan check `pacing` (config/engine.yaml, bulletin): each screen at least 1.2 s + words/3.5 (min 2.5 s), a match 2.6 s per round + 2.5 s. The match plays a 2-shot rally per round, then the ball rests while the numbers hold; the result gets its own time. The own backdrop drifts slower, with fewer specks and no light bands; the VS cards and players bounce slower. Tonight's 18:00 plan: 4.6 + 12 + 4.6 + 5.8 = 27 s.
 

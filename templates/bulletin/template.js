@@ -93,9 +93,10 @@ const KINDS = {
       ctx.save(); ctx.translate(sx, sy);
       if (ours(env) && s.vs) {
         // VERSUS opener (Harish, 1 Dec): the two films' stills as cards on each side, squaring up, a huge VS in the middle
-        ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
-        const show = Math.min(3, s.still_s ?? 3), cy = s.vs_y ?? 760;
-        if (lt <= show) [['left', -1], ['right', 1]].forEach(([k, dir], m) => {
+        ownBg(env, ctx, lt, {});                                           // no faint word: the VS leaves with the faces
+        const show = Math.min(3, s.still_s ?? 3), cy = s.vs_y ?? 760, out = 1 - ep(lt, show - .3, show);
+        ctx.save(); ctx.globalAlpha = Math.max(0, out);                    // faces and VS go together (Harish, 1 Dec)
+        if (out > 0) [['left', -1], ['right', 1]].forEach(([k, dir], m) => {
           const c = s.vs[k] || {}, im = env.img[c.image];
           if (!im) return;
           const ent = ep(lt, .05 + m * .08, .5 + m * .08, E.outBack), lunge = Math.pow(Math.max(0, Math.sin(lt * 4 + m * Math.PI)), 3) * 50;
@@ -104,8 +105,9 @@ const KINDS = {
           pill(ctx, c.name || '', x, y + 300, lt - .35 - m * .1, { size: 32, bg: c.color || (m ? YEL : TEAL), color: NAVY, ls: .08 });
         });
         const hitT = .45, vsz = s.vs_size || 320;
-        ring(ctx, W / 2, cy, lt - hitT, { color: YEL, r1: 700, w: 18 });
-        slam(ctx, 'VS', W / 2, cy + vsz * .35, lt - hitT, { size: vsz, family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .7), glowBlur: 60, from: 3 });
+        if (out > 0) ring(ctx, W / 2, cy, lt - hitT, { color: YEL, r1: 700, w: 18 });
+        if (out > 0) slam(ctx, 'VS', W / 2, cy + vsz * .35, lt - hitT, { size: vsz, family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .7), glowBlur: 60, from: 3 });
+        ctx.restore();
         flash(ctx, lt, hitT, { alpha: .35, color: '#F8C028' });
       } else if (ours(env)) {
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
@@ -206,7 +208,7 @@ const KINDS = {
   // rally per round, and a broadcast scoreboard that lights the winner of each round. Names only, never real faces.
   match(env, s, i, T) {
     const L = s.left || {}, R = s.right || {}, rounds = s.rounds || [], n = Math.max(1, rounds.length);
-    const lc = L.color || TEAL, rc = R.color || YEL, t0 = .7, tail = 1.8, per = Math.max(2.6, ((T.end - T.start) - t0 - tail) / n);
+    const lc = L.color || TEAL, rc = R.color || YEL, t0 = .7, tail = 1.8, per = Math.max(2.2, ((T.end - T.start) - t0 - tail) / n);
     // reading pace (Harish, 1 Dec): each round = a short rally (first 45%), then the ball rests and the numbers hold
     const fy = 975, ny = 1470, fw = 560, nw = 980;                     // court: far and near baselines
     const at = (u, v) => [W / 2 + (u - .5) * lerp(fw, nw, v), lerp(fy, ny, v)];   // u across 0-1, v far 0 → near 1
