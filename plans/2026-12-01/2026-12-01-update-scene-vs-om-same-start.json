@@ -67,24 +67,37 @@
     "youtube": "LM4ByXufv2w",
     "frame": "maxresdefault"
    }
+  },
+  "suriya": {
+   "src": "engine/.cache/stills/scene/DdyGfq0-2uo_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "DdyGfq0-2uo",
+    "frame": "maxresdefault"
+   }
+  },
+  "dhanush": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres2.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres2"
+   }
   }
  },
  "screens": [
   {
    "kind": "title",
-   "image": "scene",
    "fx": 0.5,
    "fy": 0.4,
    "lines": [
     {
      "text": "SAME OPENING 🔥",
      "size": 92,
-     "y": 950
+     "y": 1230
     },
     {
      "text": "₹59 CR APART BY DAY 11",
      "size": 104,
-     "y": 1100,
+     "y": 1380,
      "color": "#F8C028",
      "glow": "rgba(248,192,40,.5)"
     }
@@ -92,17 +105,34 @@
    "sfx": [
     {
      "at": 0.1,
-     "type": "impact"
+     "type": "whoosh"
     },
     {
      "at": 0.45,
-     "type": "whoosh"
+     "type": "impact"
     }
    ],
-   "bg_word": "₹59 CR",
-   "still_label": "SCENE · 2026",
+   "bg_word": "VS",
    "still_s": 3,
-   "dur": 3.0
+   "dur": 3.0,
+   "vs": {
+    "left": {
+     "image": "suriya",
+     "name": "SURIYA · SCENE",
+     "color": "#78E0D0",
+     "fx": 0.78,
+     "fy": 0.3,
+     "zoom": 1.25
+    },
+    "right": {
+     "image": "dhanush",
+     "name": "DHANUSH · O.M",
+     "color": "#F8C028",
+     "fx": 0.48,
+     "fy": 0.38,
+     "zoom": 1.2
+    }
+   }
   },
   {
    "kind": "match",
@@ -211,7 +241,7 @@
    "Can O.M still catch up?",
    "Figures: Sacnilk estimates, 1 Dec 2026."
   ],
-  "cover": "SAME OPENING · ₹59 CR APART",
+  "cover": "SCENE VS O.M · ₹59 CR APART",
   "slot": "18:00",
   "first_comment": "Scene 19.2 → 139.5 Cr · O.M 18.1 → 80.5 Cr in 11 days. What changed after the opening weekend?",
   "hashtags": [

@@ -92,7 +92,23 @@ const KINDS = {
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [hit, hit + .35], 12);
       ctx.save(); ctx.translate(sx, sy);
-      if (ours(env)) {
+      if (ours(env) && s.vs) {
+        // VERSUS opener (Harish, 1 Dec): the two films' stills as cards on each side, squaring up, a huge VS in the middle
+        ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
+        const show = Math.min(3, s.still_s ?? 3), cy = s.vs_y ?? 760;
+        if (lt <= show) [['left', -1], ['right', 1]].forEach(([k, dir], m) => {
+          const c = s.vs[k] || {}, im = env.img[c.image];
+          if (!im) return;
+          const ent = ep(lt, .05 + m * .08, .5 + m * .08, E.outBack), lunge = Math.pow(Math.max(0, Math.sin(lt * 7 + m * Math.PI)), 3) * 70;
+          const x = W / 2 + dir * (290 - lunge) + dir * (1 - ent) * 600, y = cy + Math.sin(lt * 5 + m * 2) * 16;
+          framed(ctx, im, x, y, 360, 500, { rot: dir * (.07 - .03 * Math.sin(lt * 7 + m * Math.PI)), zoom: c.zoom ?? 1.15, fx: c.fx ?? .5, fy: c.fy ?? .35, edge: c.color || (m ? YEL : TEAL), edgeW: 8, r: 30 });
+          pill(ctx, c.name || '', x, y + 300, lt - .35 - m * .1, { size: 32, bg: c.color || (m ? YEL : TEAL), color: NAVY, ls: .08 });
+        });
+        const hitT = .45, vsz = s.vs_size || 320;
+        ring(ctx, W / 2, cy, lt - hitT, { color: YEL, r1: 700, w: 18 });
+        slam(ctx, 'VS', W / 2, cy + vsz * .35, lt - hitT, { size: vsz, family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .7), glowBlur: 60, from: 3 });
+        flash(ctx, lt, hitT, { alpha: .35, color: '#F8C028' });
+      } else if (ours(env)) {
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
         evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 610, w: 480, h: 290, rot: -.03, fx: s.fx, fy: s.fy, show: s.still_s ?? 3, label: s.still_label, stay: (T.end - T.start) <= 3.05 });
       } else if (s.band) {
