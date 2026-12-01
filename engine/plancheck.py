@@ -878,6 +878,47 @@ def _key_song(x):
     return re.sub(r"[^a-z0-9]+", "", str(x or "").lower())
 
 
+_NOT_READ = {"kind", "in", "in_d", "image", "color", "bg", "fx", "fy", "zoom", "unit", "sfx", "bg_word", "still_label",
+             "glow", "family", "win", "type", "money", "backdrop", "still_s", "y", "size", "vs_y", "vs_size", "dur", "at",
+             "land", "x", "w", "h", "edge", "stay", "show"}
+
+
+def _words(x, key=None):
+    if key in _NOT_READ:
+        return 0
+    if isinstance(x, str):
+        return sum(1 for w in x.split() if any(c.isalnum() for c in w))   # emoji, ₹ and · are not words
+    if isinstance(x, (int, float)) and not isinstance(x, bool):
+        return 1
+    if isinstance(x, list):
+        return sum(_words(v) for v in x)
+    if isinstance(x, dict):
+        return sum(_words(v, k) for k, v in x.items())
+    return 0
+
+
+def check_pacing(plan, tpl, screens, rid):
+    """Harish, 1 Dec: the reel went by too fast to read. Each screen gets lead-in time plus time to read its words
+    (config/engine.yaml `pacing`); a match gets a few seconds per round and time for the result."""
+    P = ENGINE.get("pacing") or {}
+    if not P or rid[:10] < str(P.get("since", "2026-12-01")) or tpl not in (P.get("templates") or []):
+        return []
+    wps, lead, floor = float(P.get("words_per_s", 3.5)), float(P.get("lead_s", 1.2)), float(P.get("min_screen_s", 2.5))
+    per, tail = float(P.get("match_round_s", 2.6)), float(P.get("match_tail_s", 2.5))
+    E = []
+    for n, s in enumerate(screens, 1):
+        dur = s.get("dur")
+        if dur is None:
+            continue
+        if s.get("kind") == "match":
+            need = per * max(1, len(s.get("rounds") or [])) + tail
+        else:
+            need = max(floor, lead + _words(s) / wps)
+        if float(dur) + .05 < need:
+            E.append(f"Screen {n} ({s.get('kind')}): {dur} s is too fast to read; give it at least {need:.1f} s (reading pace).")
+    return E
+
+
 def check_scoreboard(screens):
     """Harish, 1 Dec: the reel goes by fast, so a scoreboard is big and simple. Short names, short round labels,
     short numbers, at most 3 rounds; the template draws them large (a running tally and one round at a time)."""
@@ -1030,6 +1071,8 @@ def check_look(plan, series):
 
     # a scoreboard reads at a glance (Harish, 1 Dec: big, simple, legible)
     E += check_scoreboard(screens)
+    # reading pace: every screen stays up long enough to read (Harish, 1 Dec: too fast, align with reading)
+    E += check_pacing(plan, tpl, screens, rid)
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)
