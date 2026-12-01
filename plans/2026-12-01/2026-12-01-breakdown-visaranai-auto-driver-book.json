@@ -42,22 +42,10 @@
  "music": {
   "sections": [
    {
-    "track": "lib_the_tragedy",
-    "from": 74.4,
+    "track": "inikki_night_pulse",
+    "from": 0.0,
     "screen": 0,
-    "mood": "moody"
-   },
-   {
-    "track": "lib_revolt",
-    "from": 25.6,
-    "screen": 2,
-    "mood": "build"
-   },
-   {
-    "track": "lib_begging_for_my_love",
-    "from": 66.7,
-    "screen": 4,
-    "mood": "release"
+    "mood": "ours, free to use"
    }
   ],
   "duck": 0.32,

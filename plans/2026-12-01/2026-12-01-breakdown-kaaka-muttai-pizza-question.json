@@ -41,22 +41,10 @@
  "music": {
   "sections": [
    {
-    "track": "lib_a_passage",
-    "from": 1.6,
+    "track": "inikki_night_pulse",
+    "from": 0.0,
     "screen": 0,
-    "mood": "warm"
-   },
-   {
-    "track": "lib_varman_theme",
-    "from": 36.0,
-    "screen": 3,
-    "mood": "build"
-   },
-   {
-    "track": "lib_bhavani_theme",
-    "from": 42.8,
-    "screen": 5,
-    "mood": "release"
+    "mood": "ours, free to use"
    }
   ],
   "duck": 0.32,

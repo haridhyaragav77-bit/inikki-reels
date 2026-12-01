@@ -37,13 +37,13 @@
  "music": {
   "sections": [
    {
-    "track": "song_god_mode",
-    "from": 44.9,
+    "track": "inikki_rise",
+    "from": 0.0,
     "screen": 0,
-    "mood": "bold"
+    "mood": "ours, free to use"
    }
   ],
-  "level_db": -12.5,
+  "level_db": -10.0,
   "fade_out": 1.0
  },
  "assets": {
@@ -229,5 +229,12 @@
   "timely": 7,
   "original": 5,
   "total_100": 60
+ },
+ "ig_audio": {
+  "song": "God Mode",
+  "film": "Karuppu",
+  "id": "27399615783071878",
+  "title": "God Mode-Karuppu(Sai Abbyankar)",
+  "search": "God Mode Karuppu"
  }
 }
