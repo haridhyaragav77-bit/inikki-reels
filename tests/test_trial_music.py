@@ -67,7 +67,7 @@ if songs:
     plan = {"reel_id": "2026-12-01-update-x", "music": {"sections": [{"track": songs[0], "screen": 0, "from": 50}, {"track": "the_story", "screen": 2}]}}
     sw = own_music.swap(plan)
     new = plan["music"]["sections"][0]
-    check(len(sw) == 1 and new["track"] not in songs, "a film song in a plan is swapped for our own track")
+    check(len(sw) >= 1 and new["track"] not in songs, "a film song in a plan is swapped for our own track")
     again = {"reel_id": "2026-12-01-update-x", "music": {"sections": [{"track": songs[0], "screen": 0}, {"track": "the_story", "screen": 2}]}}
     own_music.swap(again)
     check(again["music"]["sections"][0] == new, "the same plan always gets the same track, from its strongest part")
@@ -77,6 +77,9 @@ if songs:
     real = json.loads(Path("plans/2026-11-30/2026-11-30-update-om-second-sunday.json").read_text(encoding="utf-8"))
     real["music"]["sections"][0]["track"] = songs[0]
     real["series"] = "film-breakdown"          # updates may name one (it becomes their Instagram song); others may not
+    from engine.settings import ENGINE
+    igc = ENGINE["music"]["ig_audio"]
+    keep_ser, igc["series"] = igc.get("series"), ["movie-updates"]    # since 1 Dec every series may; this checks the rule itself
     PC.AT_MAKE = False
     errs, _ = PC.check(real)
     check(any("Film songs are off" in e for e in errs), "the plan check refuses a film song while planning (outside movie updates)")
@@ -85,6 +88,7 @@ if songs:
     check(not any("Film songs are off" in e for e in errs) and any("Film songs are off" in w for w in warns),
           "at Make a film song is only noted (it is swapped), never holds the reel")
     PC.AT_MAKE = False
+    igc["series"] = keep_ser
 
 # --- Instagram's own song on a Trial Reel (Harish, 30 Nov: "trendy music, like I would post manually")
 from engine import ig_audio
@@ -101,6 +105,8 @@ class MusicIG(IG):
 
 
 keep_cfg = ig_audio.cfg
+keep_post_cfg = post._post_cfg                     # Trial Reels are off in config since 1 Dec; these checks test them on
+post._post_cfg = lambda: {"trial_reels": {"enabled": True, "series": "all"}}
 ig_audio.cfg = lambda: {"enabled": True, "series": ["movie-updates"], "voiced": {"audio_volume": 25, "video_volume": 100}, "music_only": {"audio_volume": 100, "video_volume": 40}}
 song = {"reel_id": "s1", "series": "movie-updates", "drive_reel": "OWN", "drive_reel_voice": "VOICE", "caption": "c", "voiced": True,
         "ig_audio": {"id": "777", "title": "Veezha Veera", "why": "bold"}}
@@ -198,4 +204,5 @@ check(tr is None and ig.urls and ig.urls[0][0] == "VOICE" and ig.urls[0][1]["aud
       "a normal reel (over the cap) still gets the update's song from Instagram")
 ig_audio.cfg = keep_cfg
 
+post._post_cfg = keep_post_cfg
 sys.exit(1 if failed else 0)

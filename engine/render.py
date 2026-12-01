@@ -140,6 +140,17 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
     if not (os.path.exists(outdir / "cover.jpg") and os.path.getsize(outdir / "cover.jpg") > 5000):
         report["problems"].append("the cover is missing")
         report["pass"] = False
+    from .own_music import licensed_only, allowed      # Harish, 1 Dec: no film music in the file
+    if licensed_only():
+        secs = (plan.get("music") or {}).get("sections") or []
+        bad = [s.get("track") for s in secs if s.get("track") and not allowed(s.get("track"))]
+        if bad:
+            report["problems"].append("music not free to use: " + ", ".join(bad))
+            report["pass"] = False
+        voiced = bool((plan.get("voice") or {}).get("on", True)) if isinstance(plan.get("voice"), dict) else bool(plan.get("voice", True))
+        if not voiced and not any(s.get("track") for s in secs) and not plan.get("ig_audio"):
+            report["problems"].append("no free-to-use music and no Instagram song: a music-only reel would be silent")
+            report["pass"] = False
     report["fixed"] = fixed
     with open(outdir / "qc.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)

@@ -1,5 +1,15 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, morning — Licensed music only, Trial Reels off, Trailer Breakdown paused: the "not original" flag (Harish)
+Instagram flagged 10 reels "may not be original to you" and stopped showing the page to non-followers (reach about 1,000 a reel
+before 24 Nov, about 150 after). Cause: the 30 Nov "own" music library is film background scores (MassTamilan files; the Scene
+Respectaa reel matched "Sai Abhyankkar · OG Aadhiyaman"), plus reels made mostly of official song or trailer video. Now
+`music.licensed_only`: only tracks marked free to use (Drive `music/free/`, or `"licence": "free"`) are mixed in; the rest are
+swapped for a free track or dropped at Make and named by the plan check; a music-only reel with no music is held. Every series may
+name an Instagram song (`music.ig_audio.series: all`). Trial Reels off (they reach only non-followers). Trailer Breakdown paused.
+Hook and originality rules in rules/viral_factors.md. AGENT.md 5.4; test `tests/test_licensed_music.py`. Posting stays on hold
+until Harish checks a test reel.
+
 ## 30 Nov 2026, near midnight — Why Trial Reels stopped: Instagram's daily cap (Harish)
 A live test (an update as a Trial Reel with "Veezha Veera" attached) was refused with the same "unexpected error" as every
 Trial Reel since 15:30 IST; normal posts still work. Instagram caps Trial Reels per day (unpublished, about 5) and blocks them
