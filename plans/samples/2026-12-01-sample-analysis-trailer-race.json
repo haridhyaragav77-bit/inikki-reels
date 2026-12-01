@@ -1,0 +1,253 @@
+{
+ "id": "2026-12-01-sample-analysis-trailer-race",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 1 DEC 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train's trailer: about 63 lakh views in about 4 days (out 27 Nov). Makkal Kaavalan's: 8.3 lakh in about 32 hours (out 29 Nov 21:09). Our analysis: about 7.5x apart in total, but per day only about 2.5x.",
+  "topic": "Analysis: the Friday trailer race is closer than the totals say",
+  "facts": [
+   "Train trailer about 63 lakh views by Sunday evening, out 27 Nov (urdupoint; DT Next)",
+   "Makkal Kaavalan trailer 832,620 views at 05:13 on 1 Dec, out 29 Nov 21:09 (Think Music India)",
+   "Per day (our maths): Train about 16 lakh, Makkal Kaavalan about 6 lakh",
+   "Both in theatres Fri 4 Dec"
+  ],
+  "sources": [
+   "https://www.urdupoint.com/showbiz/en/showbiz-updates/train-trailer-vijay-sethupathi-mysskin-shruti-haasan-releases-december-4.html",
+   "https://www.dtnext.in/entertainment/cinema/vijay-sethupathi-starrer-trains-trailer-promises-an-exciting-edge-of-the-seat-thriller",
+   "https://www.youtube.com/watch?v=_kmYit57O_4"
+  ],
+  "analysis": "Our own: views divided by days online."
+ },
+ "worth_it": {
+  "fan_opens_because": "Friday's two Tamil releases side by side.",
+  "spoilers": "None: dates, names and numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres2.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres1.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres3.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxresdefault"
+   }
+  },
+  "mk": {
+   "src": "engine/.cache/stills/train/_kmYit57O_4_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "_kmYit57O_4",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.0,
+   "lines": [
+    {
+     "text": "60 LAKH VS 8 LAKH?",
+     "size": 120,
+     "y": 1290
+    },
+    {
+     "text": "IT'S CLOSER THAN IT LOOKS",
+     "size": 84,
+     "y": 1440,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ]
+  },
+  {
+   "kind": "bars",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 4.4,
+   "kicker": "TRAILER VIEWS, TOTAL",
+   "unit": " LAKH",
+   "money": false,
+   "items": [
+    {
+     "label": "MAKKAL KAAVALAN",
+     "value": 8,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "TRAIN",
+     "value": 63,
+     "color": "#F8C028"
+    }
+   ],
+   "note": "YouTube · 1 Dec morning",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.7,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "bars",
+   "in": "whip",
+   "image": "mk",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 4.8,
+   "kicker": "BUT PER DAY ONLINE",
+   "unit": " LAKH",
+   "money": false,
+   "items": [
+    {
+     "label": "MAKKAL KAAVALAN",
+     "value": 6,
+     "color": "#78E0D0"
+    },
+    {
+     "label": "TRAIN",
+     "value": 16,
+     "color": "#F8C028"
+    }
+   ],
+   "note": "Our maths: views ÷ days since release",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.7,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.6,
+   "echo": "FRIDAY 4 DEC",
+   "question": [
+    {
+     "text": "WHICH",
+     "size": 150
+    },
+    {
+     "text": "FIRST?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Train or Makkal Kaavalan",
+   "cta": "SEND TO YOUR MOVIE BUDDY",
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "60 lakh vs 8 lakh looks like no contest. Per day, it's only about 2.5x.",
+   "Train's trailer has had about 4 days online, Makkal Kaavalan's about 32 hours. Our maths: about 16 lakh a day vs 6 lakh a day. Both open Friday 4 Dec.",
+   "Which one are you watching first?",
+   "Send this to your Friday movie buddy."
+  ],
+  "cover": "60 LAKH VS 8 LAKH? CLOSER THAN IT LOOKS",
+  "slot": "12:30",
+  "first_comment": "Train or Makkal Kaavalan first?",
+  "hashtags": [
+   "#Train",
+   "#MakkalKaavalan",
+   "#VijaySethupathi",
+   "#TamilCinema",
+   "#FridayRelease"
+  ]
+ },
+ "slot_reason": "Reserve: posts only if a planned update fails.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 5,
+  "total_100": 63
+ },
+ "ig_audio": {
+  "song": "God Mode",
+  "film": "Karuppu",
+  "id": "27399615783071878",
+  "search": "God Mode Karuppu"
+ }
+}
