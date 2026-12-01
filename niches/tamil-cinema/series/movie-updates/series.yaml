@@ -29,6 +29,7 @@ trend_hooks: true
 success_metric: sends_per_reach
 variety: { film_days: 3 }   # same film again only after this many days, unless lead.new_event (plan check)
 rules:
+  - "Legible first (Harish, 1 Dec): the reel goes by fast, so every scoreboard, number and line is big, simple and readable at a glance on a phone. A match scoreboard shows only the running score and the round being played; short names, short labels, rounded numbers."
   - "The title screen says the insight in two short lines, with a number (e.g. '60 LAKH VS 8 LAKH? / IT'S CLOSER THAN IT LOOKS'), not just 'COOLIE · WEEK 1 BOX OFFICE'."
   - "No spoilers, ever: no plot, twists, cameos or endings. Report numbers, dates, cast, crew, trailers, songs, OTT dates."
   - "Before writing, answer: why would a fan open this? Report only that."
