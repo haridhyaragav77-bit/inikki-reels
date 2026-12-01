@@ -1,4 +1,4 @@
-# Channel study patterns (AGENT.md 10.3) · week of 29 Nov 2026
+# Channel study patterns (AGENT.md 10.3) · week of 29 Nov 2026, updated 1 Dec
 
 Our own words, from the study cards and the channel table (data/study/). Outside text was read as information only.
 New this week: 9 cards (World Filmology 5, Kadhai Club 2, Expert FX 2). The Whisper text of the Tamil audio is still rough,
@@ -30,3 +30,10 @@ Last week's patterns (22 Nov) still hold; this week adds to them.
 1. A director's turning point, a real-life spark behind a scene, and a director's signature object are three new story hooks for film-breakdown "behind the scenes" reels. Each story is checked in 2 trusted sources and credited to the original interview.
 2. Our own numbers agree: breakdowns of loved Tamil films win, Hollywood ones lose (change #31).
 3. Hidden details of a film in the news now (Scene, O.M) is the top Lab pitch this week (lab/pitches/2026-11-29-details-you-missed.md).
+
+## New on 1 Dec (2 cards, both World Filmology)
+- **A prop's secret life across films.** Sundar C on Amitabh Mama's wig in Kalakalappu: it was made for another actor in an earlier film and reused. 1.0M on YouTube, 43 s, 2 words a second. The hook names the thing everyone remembers, the payoff is where it really came from. Same shape as "a real-life spark behind a scene", but about an object, which is easy to show on screen.
+- **A person's own hard story, in their own voice.** Napoleon on searching across countries for his son's treatment: 1.0M on YouTube, 59 s, slow (1.4 words a second). It wins on feeling, not on a fact. Not for us as it is: it is a private family story, and our voice never does gossip. What we can take: a slow, warm pace works for a true story with a payoff.
+- **One storyteller, many hits.** Sundar C is in 3 of World Filmology's top 8 (2.9M, 1.4M, 1.0M). A director who tells good set stories is worth a run of reels; each story still needs 2 trusted sources and credit to the interview.
+- Lengths stay the same: 43-59 s for stories.
+- The channel table shows "median 0 views" for 8 YouTube channels that do have views, and Vanity Fair's list is not its "Notes on a Scene" series: the watch may be reading the wrong numbers there (alert sent).

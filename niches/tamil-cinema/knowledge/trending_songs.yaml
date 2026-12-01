@@ -1,17 +1,17 @@
-# Trending songs (AGENT.md 5.4, Harish 22 Nov). The Weekly run rewrites this list from a web search every Sunday; the laptop run
-# (py clip_helper.py) downloads each song's audio, the music job tags it and lists it in data/music/trending.json.
-# Plans use them on music-only reels (updates, Watch This Next, reviews, breaking), from the song's hook. Organic posts only.
+# Trending songs (AGENT.md 5.4). The Weekly run rewrites this list every week. The Engine finds each song in Instagram's
+# own music (engine/ig_audio.py, data/music/ig_trending.json); a plan names one for a movie update and Instagram attaches
+# it at posting. The video file always keeps our own music (music.own_only). Organic posts only.
 # Format: - {song: "...", film: "...", why: "...", search: "words that find its official audio on YouTube"}
-# Week of 29 Nov 2026: no dated November chart for Tamil reels was found; this list comes from Instagram-trending Tamil playlists
-# (Filtr India and others) and news of reel trends. Check the Reels audio count before use.
-# Dropped this week (no fresh sign): Pattampoochi, Mutta Kalakki, Oorum Blood, Monica.
+# Week of 1 Dec 2026: no dated December chart for Tamil reels was found (one search). Kept the songs Instagram already
+# matched last week; added the two Scene songs from this week's news watch (Sony Music South uploads, 30 Nov).
+# Dropped this week (no fresh sign): Tum Tum (Enemy), Bullet Song (The Warrior).
 songs:
-  - {song: "Veezha Veera", film: "O.M: Operation Mole", why: "the month's biggest release, still in theatres; on Instagram-trending Tamil playlists", search: "Veezha Veera O.M Operation Mole official lyric video"}
-  - {song: "God Mode", film: "Karuppu", why: "still on Instagram-trending Tamil playlists", search: "God Mode Karuppu Suriya official video song"}
+  - {song: "Kombendhi", film: "Scene", why: "out 30 Nov, about 8 lakh YouTube views in a day (10x the usual pace); Scene comes to Netflix on 4 Dec", search: "Kombendhi Scene Suriya Sushin Shyam official video song"}
+  - {song: "Respectaa", film: "Scene", why: "out 30 Nov, about 4.4 lakh YouTube views in a day (7.7x the usual pace); playful, for light updates", search: "Respectaa Scene Suriya Sushin Shyam official video song"}
+  - {song: "Veezha Veera", film: "O.M: Operation Mole", why: "the month's biggest release, still in theatres; matched on Instagram last week", search: "Veezha Veera O.M Operation Mole official lyric video"}
+  - {song: "God Mode", film: "Karuppu", why: "still on Instagram-trending Tamil playlists; matched on Instagram", search: "God Mode Karuppu Suriya official video song"}
   - {song: "Raga of Revenge", film: "DC", why: "still on Instagram-trending Tamil playlists; strong for tense updates", search: "Raga of Revenge DC official audio"}
-  - {song: "Pesamale", film: "independent single (Siri Xander, Arra Aria Khayal)", why: "on two Instagram-trending Tamil playlists", search: "Pesamale Siri Xander official song"}
+  - {song: "Pesamale", film: "independent single (Siri Xander, Arra Aria Khayal)", why: "on two Instagram-trending Tamil playlists; matched on Instagram", search: "Pesamale Siri Xander official song"}
   - {song: "Pavazha Malli", film: "Sai Abhyankkar single", why: "over 357K reels this year; still a go-to soft track", search: "Pavazha Malli Sai Abhyankkar official video"}
-  - {song: "Adiye Sonali", film: "A.R. Ameen single", why: "reported as a trending reels song, 2M plays in 4 days", search: "Adiye Sonali AR Ameen official video"}
+  - {song: "Adiye Sonali", film: "A.R. Ameen single", why: "DT Next still lists it as trending on Tamil reels (undated); not yet matched on Instagram", search: "Adiye Sonali AR Ameen official video"}
   - {song: "Don'u Don'u Don'u", film: "Maari", why: "Anirudh classic still on Instagram-trending Tamil playlists; playful updates", search: "Donu Donu Donu Maari official video song"}
-  - {song: "Tum Tum", film: "Enemy", why: "long-running reels dance trend", search: "Tum Tum Enemy official video song"}
-  - {song: "Bullet Song", film: "The Warrior", why: "still listed as a go-to for intense reels", search: "Bullet Song The Warrior Tamil official video"}

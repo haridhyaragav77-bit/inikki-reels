@@ -1,33 +1,32 @@
-# Weekly report · Sun 29 Nov 2026
+# Weekly report · Tue 1 Dec 2026
 
-**1. Pace:** 2,328 followers on 28 Nov (786 a week ago, 37 at the start). The 1,000 target for day 90 is already passed: well ahead. The page is now in stage 3 (Earn). Middle reel 197 views over 35 reels this week (203 last week).
+**1. Pace:** 2,881 followers on 30 Nov (2,328 on 28 Nov, 786 a week before that). The 1,000 target for day 90 is long passed: well ahead. Middle reel 150 views over 37 reels this week (197 last week).
 
 **2. Three wins**
-- Virumaandi breakdown: 2,524 views, 13× the middle reel. A loved Tamil film, posted at 12:31.
-- O.M first weekend: 1,875 views, 9.5×. The week's big film, the morning after.
-- Master "theatres came back" breakdown: 1,593 views and the most shares (1.4%). A Tamil film with a story people lived through.
+- Virumaandi breakdown: 2,577 views, 17× the middle reel. A loved Tamil film.
+- Master "theatres came back" breakdown: 1,625 views and 1.4% shares, the page's best. A story people lived through.
+- Mookuthi Amman 2 update: 784 views, 5×. A big name and a clear date.
 
 **Three misses**
-- Shawshank breakdown: 19 views. A Hollywood film at 21:30. Fixed by #31 (mostly Tamil films).
-- O.M second Saturday: 27 views. The 4th reel on the same film's box office; people had moved on.
-- Fallout breakdown: 36 views. Hollywood again, at 21:30.
+- Memento and Parasite breakdowns: 32 and 26 views. The planned Tamil breakdowns failed to make on 29 Nov and Hollywood back-ups went out. Fixed by #33.
+- Avengers: Doomsday presales: 31 views, 86% skipped. Hollywood news at 08:30.
+- O.M day 10: 62 views. The 5th box-office reel on one film; people had moved on.
 
 **3. Health** (this week vs the last 14 days)
-Skip 62.6% ↓ green · Watch-through 25.3% ↑ green · Likes 2.2% ↑ green · Comments 0.6% → green · Shares 0.0% grey · Saves 0.0% grey · Reposts 0.0% grey · Follows grey (no data)
-Breakdowns: comments slipped to amber (0.5%). Shares and saves are still near zero across the page: the biggest gap.
+Skip 60.3% ↓ green · Watch-through 25.0% ↑ green · Likes 2.1% ↑ green · Comments 0.8% ↑ green · Shares 0.0% grey · Saves 0.0% grey · Reposts 0.0% grey · Follows grey (no data)
+Updates: watch-through just under their usual (28.0% vs 28.2%, amber). Breakdowns: likes level with their usual (amber). Shares and saves are still near zero: the biggest gap.
 
 **4. What I changed and why**
-- #30 Breakdowns: the last screen asks an easy 1/2/3 question about the point (on screen and as the pinned comment, never read aloud, so the loop stays smooth). Tested on 1 breakdown in 5. Undo: delete its line in the playbook.
-- #31 Breakdowns: at least 4 of 5 on Tamil films. Tamil breakdowns' middle reel got 1,441 views, Hollywood ones 124. Undo: delete its line in the playbook.
-- Your 5 standing rules from 20 Nov are now fixed rules: #25 clear points and a clear hook · #26 graphics made fresh for each reel, a person gets a portrait card · #27 real people introduced by who they are · #28 a seamless loop, no dangling word · #29 no word said twice in a row. Undo: remove the standing rule.
-- Your own rules stay in force: #4 to #8, #15, #18 to #29.
-- No change undone: no change hurt its numbers.
+- #32 Updates: the number or biggest fact is on screen by second 3. Updates that open on a big number keep 40-44% to the end; lists and promos with no number keep 16-19%. Tried on 1 update in 5. Undo: delete its line in the playbook.
+- #33 Breakdowns: the back-up bank is mostly Tamil films too (3 of 4), so a failed breakdown is replaced by a Tamil one. Undo: delete its sentence in the playbook.
+- No new breakdown test: #30 and #31 started on 30 Nov and have only 4 reels so far.
+- Your own rules stay in force: #4 to #8, #15, #18 to #29. All 10 of your standing rules are already in the playbook. No change undone: none hurt its numbers.
 
-**5. Testing next week:** #30 (1/2/3 question) and #31 (Tamil films) on breakdowns · #18 still to reach 5 reels · #15 (whole faces) on updates. Release calendar: 7 films added, including Thagappan 24 Dec and Pocket Novel 14 Jan (both confirmed). Trending songs: 9 listed for the laptop run.
+**5. Testing next week:** #32 (number first) on updates · #30 (1/2/3 question), #31 and #33 (Tamil films) on breakdowns. Release calendar: 9 December films added, all unconfirmed for now. Trending songs: 9, with Scene's Kombendhi and Respectaa new.
 
-**6. Lab:** 3 new pitches, ranked: 1. **Details You Missed** (3 details in a film people are watching now; hidden-detail shorts get 405K for Expert FX) · 2. Director's Signature · 3. Box Office Ladder. In autopilot the top pitch runs as 3 Trial Reels if you don't answer in 48 hours (Scene on 4 Dec, O.M, Train trailer on 3 Dec). New channel worth studying: Delite Cinemas (2M views over 8 "hidden details" shorts). [Add it] · [Skip]
+**6. Lab:** not a Lab week. Details You Missed (3 details in a film people are watching now) is still the top pitch. Its 3 Trial Reels go ahead in autopilot unless you say no.
 
-**7. Money and limits:** pictures ₹26 of ₹500 (5%) · runner minutes 10,591 used (no limit, public repository) · storage 7.84 of 15 GB (52%).
+**7. Money and limits:** pictures ₹0 of ₹500 this month · runner minutes 12,199 in November (no limit, public repository) · storage 8.48 of 15 GB (57%).
 
-**8. One decision:** breakdowns at 21:30 do worst (Shawshank 19, Fallout 36, Prestige 124); reels around 08:00 get 1,410 views in the middle, around 21:00 only 204. Swap the 21:30 breakdown with the 12:30 update for a week?
-[Swap for a week] · [Keep as is]
+**8. One decision:** reels posted around 20:00 get 1,175 views in the middle, around 21:00 only 216. Move the second breakdown from 21:30 to 19:00 for a week?
+[Move to 19:00] · [Keep 21:30]

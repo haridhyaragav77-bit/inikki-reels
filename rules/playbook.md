@@ -5,6 +5,7 @@ These are starting rules taken from Harish's 11 sample reels, the page as it sto
 ## What the page has proven so far
 - An interactive guess format (**Guess the Tamil Movie #3**, 3D style) reached **104K views**. The newest cinematic stories got 203 and 17. Early evidence that **play-along formats travel to non-followers**. Treat this as one data point, not a law.
 - Week of 15 Nov (8 reels, median 599 views, small sample): money and big-star news win (Suriya ₹200 cr 1704, OM trailer 1101); the Kaithi breakdown got 1237. Small films' trailers lose (119 and 457). No rule changes until 10 reels over 14 days.
+- Week to 1 Dec (37 reels, middle reel 150 views): updates that lead with a big number hold viewers to the end (Suriya ₹643 Cr year 44%, O.M first weekend 40%); lists and promos with no number lose them (16-19%). Hollywood stand-ins from the bank lose (Memento 32, Parasite 26); the 5th reel on one film's box office loses (O.M day 10, 62).
 - Week of 29 Nov (35 reels, middle reel 197 views): breakdowns of loved Tamil films win (Virumaandi 2524, Master 1593, Viduthalai 1289); the big film's first weekend wins on the morning after (O.M 1875). Late-night 21:30 breakdowns of Hollywood films lose (Shawshank 19, Fallout 36, Prestige 124).
 - Breakdowns are the page's identity (Kaithi, Jigarthanda, Ratsasan). What makes them worth watching is the insight, explained with motion graphics.
 
@@ -59,9 +60,11 @@ Every reel in every series is made the same way: worth it → script first → c
 - Cover title inside the middle 3:4 area of the frame.
 - Soft rule, movie-updates (change #15, test on the next 5 reels from 16 Nov): keep faces and the key subject whole; crop only to cut baked-in text or channel marks, never into heads. The title says the news in plain words: who + what, with a number if there is one.
 
+- Soft rule, movie-updates (change #32, test on 1 update in 5, from 2 Dec, until 10 reels): the update's one number or biggest fact is on screen by second 3 (the first body screen); context and "what's next" come after it. A list of small films leads with the one film people know best.
+
 - Soft rule, film-breakdown (change #30, test on 1 breakdown in 5, from 30 Nov, until 10 reels): the last screen shows an easy 1/2/3 choice about the reel's point, on screen and as the pinned first comment ("Which detail got you? 1, 2 or 3"). About the craft or the story, never about stars. The voice does not read it, so the loop (#28) stays seamless.
 
-- Soft rule, film-breakdown (change #31, from 30 Nov, judged after 10 breakdowns): at least 4 of every 5 breakdowns are on Tamil films (cult classics or films in the news). A Hollywood film only when it is in this week's Tamil news (a Tamil-dub release, a Tamil star or crew link).
+- Soft rule, film-breakdown (change #31, from 30 Nov, judged after 10 breakdowns): at least 4 of every 5 breakdowns are on Tamil films (cult classics or films in the news). A Hollywood film only when it is in this week's Tamil news (a Tamil-dub release, a Tamil star or crew link). The back-up bank follows this too (change #33, from 1 Dec): at least 3 of its 4 reels are on Tamil films, and a failed breakdown is replaced by a Tamil one when the bank has one.
 
 ## Endings that invite sends
 - "Send this to your cinema friend." · "Know someone starting over?" · "Which scene would you try on mute?" · "Got it at clue 1 or 2? Comment."
