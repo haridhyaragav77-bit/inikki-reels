@@ -1,24 +1,9 @@
 {
- "updated": "2026-12-01 14:04 IST",
+ "updated": "2026-12-01 23:43 IST",
  "drop_folder": "from-laptop",
  "trailers": [],
  "topup": [],
  "study": [],
- "songs": [
-  {
-   "key": "song_kombendhi",
-   "song": "Kombendhi",
-   "film": "Scene",
-   "search": "Kombendhi Scene Suriya Sushin Shyam official video song",
-   "link": null
-  },
-  {
-   "key": "song_respectaa",
-   "song": "Respectaa",
-   "film": "Scene",
-   "search": "Respectaa Scene Suriya Sushin Shyam official video song",
-   "link": null
-  }
- ],
+ "songs": [],
  "note": "Read by tools/clip_helper.py on Harish's laptop (AGENT.md 16.6). Film names, public links and song names only."
 }
