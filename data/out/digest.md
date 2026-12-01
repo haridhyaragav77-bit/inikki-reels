@@ -1,6 +1,6 @@
-**Mon 30 Nov** · 5 posted, both breakdowns failed to render again
-**Best:** Train five-days update: 48% watched, best yesterday
-**Weak:** Avengers presales update: 86% skipped, only 18% watched
-**Tomorrow:** 1 Dec releases unconfirmed. Trusted Reviews skipped: critics never reviewed.
-**Changed:** No evening rewrite needed. Aaranya Kaandam breakdown banked.
-**Needs you:** 2 shorts to study: command in Drive requests/study_to_get.md
+**Tue 1 Dec** · 3 updates and 1 breakdown posted, 2 breakdowns tonight
+**Best:** O.M Mammootty sample: 437 views in 2 hours, best today
+**Weak:** No shares yet on any reel; Scene update 21% watched
+**Tomorrow:** Friday's films: Train, Makkal Kaavalan, Hello Kadhal. Trusted Reviews skipped: no critics.
+**Changed:** No evening rewrite needed. Super Deluxe breakdown banked (bank 1 of 4).
+**Needs you:** Nothing today.
