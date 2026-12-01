@@ -101,84 +101,50 @@
    ],
    "bg_word": "₹59 CR",
    "still_label": "SCENE · 2026",
-   "still_s": 2.2,
-   "dur": 3.2
+   "still_s": 3,
+   "dur": 3.0
   },
   {
-   "kind": "bars",
+   "kind": "match",
    "in": "push",
-   "image": "scene",
-   "fx": 0.5,
-   "fy": 0.4,
-   "kicker": "DAY 1 · INDIA NET",
-   "unit": " CR",
-   "money": true,
-   "items": [
+   "dur": 7.6,
+   "heading": "THE BOX OFFICE MATCH 🎾",
+   "bg_word": "VS",
+   "left": {
+    "name": "SCENE",
+    "color": "#78E0D0"
+   },
+   "right": {
+    "name": "O.M",
+    "color": "#F8C028"
+   },
+   "rounds": [
     {
-     "label": "SCENE",
-     "value": 19.2,
-     "decimals": 1,
-     "color": "#78E0D0"
+     "label": "DAY 1",
+     "left": "19.2",
+     "right": "18.1",
+     "win": "left"
     },
     {
-     "label": "O.M",
-     "value": 18.1,
-     "decimals": 1,
-     "color": "#F8C028"
+     "label": "FIRST MONDAY",
+     "left": "90%",
+     "right": "40%",
+     "win": "left"
+    },
+    {
+     "label": "11 DAYS (₹ CR)",
+     "left": "139.5",
+     "right": "80.5",
+     "win": "left"
     }
    ],
-   "note": "Box office · Sacnilk estimates",
+   "result": "SCENE 3 · O.M 0 🔥",
    "sfx": [
     {
-     "at": 0.35,
-     "type": "whoosh"
-    },
-    {
-     "at": 0.7,
+     "at": 0.3,
      "type": "whoosh"
     }
-   ],
-   "bg_word": "DAY 1",
-   "still_s": 0,
-   "dur": 4.4
-  },
-  {
-   "kind": "bars",
-   "in": "push",
-   "image": "scene",
-   "fx": 0.5,
-   "fy": 0.4,
-   "kicker": "FIRST 11 DAYS · INDIA NET",
-   "unit": " CR",
-   "money": true,
-   "items": [
-    {
-     "label": "SCENE",
-     "value": 139.5,
-     "decimals": 1,
-     "color": "#78E0D0"
-    },
-    {
-     "label": "O.M",
-     "value": 80.5,
-     "decimals": 1,
-     "color": "#F8C028"
-    }
-   ],
-   "note": "Our sum of the daily box office · Sacnilk",
-   "sfx": [
-    {
-     "at": 0.35,
-     "type": "whoosh"
-    },
-    {
-     "at": 0.7,
-     "type": "whoosh"
-    }
-   ],
-   "bg_word": "DAY 11",
-   "still_s": 0,
-   "dur": 4.6
+   ]
   },
   {
    "kind": "number",
@@ -226,8 +192,8 @@
      "color": "#F8C028"
     }
    ],
-   "sub": "Scene opened in Diwali week · O.M did not",
-   "cta": "SEND TO YOUR BOX OFFICE FRIEND",
+   "sub": "Scene had Diwali week",
+   "cta": "COMMENT YOUR SCORE 👇",
    "sfx": [
     {
      "at": 0.95,
@@ -251,9 +217,9 @@
   "hashtags": [
    "#SceneMovie",
    "#OMOperationMole",
+   "#Suriya",
    "#Dhanush",
-   "#KollywoodBoxOffice",
-   "#fyp"
+   "#KollywoodBoxOffice"
   ]
  },
  "slot_reason": "Today's 18:00 update in the new original look (Harish, 1 Dec).",

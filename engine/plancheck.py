@@ -32,7 +32,7 @@ def _words(t):
 LOOK_KINDS = {
     "stage": {"title", "pins", "technique", "loop", "cards", "moral", "standoff", "timeline", "meter", "versus", "web",
               "detail", "chain", "quote", "source", "board", "climb", "track", "layers", "scene", "end"},
-    "bulletin": {"title", "number", "bars", "ladder", "end"},
+    "bulletin": {"title", "number", "bars", "ladder", "match", "end"},
     "poster-wall": {"title", "film", "recap"},
     "verdict": {"title", "stamp", "scale", "critics", "who", "stars", "end"},
     "flash": {"title", "date", "team", "fact", "end"},
@@ -749,7 +749,7 @@ def check_originality(plan, tpl, screens, rid, voiced):
         if sid in (O.get("own_backdrop_series") or []) and not ours:
             E.append("Original content: this look must draw its own background (\"backdrop\": \"ours\"). A full-screen still or "
                      "poster with our text on top reads as someone else's picture to Instagram (AGENT.md 5.10 #11).")
-        data = sum(1 for s in screens if s.get("kind") in ("number", "bars", "ladder"))
+        data = sum(1 for s in screens if s.get("kind") in ("number", "bars", "ladder", "match"))
         if data < int(O.get("data_screens_min", 2)):
             E.append(f"Original content: only {data} number, bars or ladder screens; at least {O.get('data_screens_min', 2)} "
                      "of our own charts carry the reel (AGENT.md 5.10 #11).")
@@ -784,6 +784,122 @@ def check_originality(plan, tpl, screens, rid, voiced):
     if sid in (O.get("strict_series") or []):
         return E, []
     return [], [e + " (A note for now: this series is not yet held for it.)" for e in E]
+
+
+def _slot(p):
+    pk = p.get("package") or {}
+    return str(pk.get("slot") or (p.get("caption") or {}).get("slot") or p.get("slot") or "99:99")
+
+
+def _tags(p):
+    pk = p.get("package") or {}
+    t = pk.get("hashtags") or (p.get("caption") or {}).get("hashtags") or []
+    return [str(x).strip().lower() for x in (t if isinstance(t, list) else str(t).split())]
+
+
+def day_plans(rid, days=1):
+    """Plans of this day and the `days` before it (not samples or references), in posting order: (date, slot)."""
+    import datetime as _dt
+    try:
+        d0 = _dt.date.fromisoformat(rid[:10])
+    except ValueError:
+        return []
+    out = []
+    for k in range(days + 1):
+        folder = ROOT / "plans" / (d0 - _dt.timedelta(days=k)).isoformat()
+        for f in sorted(folder.glob("*.json")) if folder.exists() else []:
+            try:
+                p = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if p.get("reference") or p.get("reserve") or p.get("dropped"):
+                continue
+            out.append(p)
+    return sorted(out, key=lambda p: (str(p.get("id") or p.get("reel_id") or "")[:10], _slot(p)))
+
+
+def _before(plan, rid, plans):
+    """The plans that post before this one (by date and slot)."""
+    me = (rid[:10], _slot(plan))
+    return [p for p in plans if (str(p.get("id") or p.get("reel_id") or ""))[:10] + "|" + _slot(p) < me[0] + "|" + me[1]
+            and (p.get("id") or p.get("reel_id")) != rid]
+
+
+def check_hashtags(plan, rid):
+    """Harish, 1 Dec: different, topic-specific tags on every post; #fyp and the like at most one, never on two posts in a row."""
+    H = ENGINE.get("hashtags") or {}
+    tags = _tags(plan)
+    if not H or not tags or rid[:10] < str(H.get("since", "2026-12-01")):
+        return []
+    E, generic = [], {str(g).lower() for g in H.get("generic") or []}
+    if len(tags) > int(H.get("max", 5)):
+        E.append(f"Hashtags: {len(tags)} tags; at most {H.get('max', 5)} (more reads as spam).")
+    gen = [t for t in tags if t in generic]
+    topic = [t for t in tags if t not in generic]
+    if len(gen) > int(H.get("generic_max", 1)):
+        E.append(f"Hashtags: {', '.join(gen)} are all generic; at most {H.get('generic_max', 1)} of #fyp, #viral, #reels and the like.")
+    if len(topic) < int(H.get("min_topic", 2)):
+        E.append(f"Hashtags: at least {H.get('min_topic', 2)} tags about this reel (the film, the star, the director, the topic).")
+    before = _before(plan, rid, day_plans(rid))
+    if before:
+        prev = _tags(before[-1])
+        if H.get("generic_not_twice_in_a_row", True) and gen and any(t in generic for t in prev):
+            E.append(f"Hashtags: the post before ({before[-1].get('id')}) already has a generic tag; leave {', '.join(gen)} off this one "
+                     "(Harish, 1 Dec: never two in a row).")
+        shared = [t for t in tags if t in prev]
+        if len(shared) > int(H.get("shared_with_previous_max", 2)):
+            E.append(f"Hashtags: {len(shared)} tags are the same as the post before ({', '.join(shared)}); at most "
+                     f"{H.get('shared_with_previous_max', 2)}. Use this reel's own film, star and topic.")
+    return E
+
+
+def check_song(plan, rid):
+    """Instagram's song: never one Harish blocked, and one song on at most one reel a day."""
+    a = plan.get("ig_audio")
+    if not isinstance(a, dict) or not (a.get("id") or a.get("song")):
+        return []
+    c = ((ENGINE.get("music") or {}).get("ig_audio") or {})
+    E = []
+    if a.get("id") and str(a["id"]) in {str(v) for v in c.get("blocked") or []}:
+        E.append(f"Song: '{a.get('song') or a['id']}' is on Harish's blocked list (a spoof or a song he did not want). Pick another.")
+    if c.get("one_per_day", True):
+        key = str(a.get("id") or "").strip() or _key_song(a.get("song"))
+        for p in day_plans(rid, days=0):
+            b = p.get("ig_audio")
+            if (p.get("id") or p.get("reel_id")) == rid or not isinstance(b, dict):
+                continue
+            if key and key in (str(b.get("id") or "").strip(), _key_song(b.get("song"))):
+                E.append(f"Song: '{a.get('song') or key}' already plays on {p.get('id')} today; one song on one reel a day.")
+                break
+    return E
+
+
+def _key_song(x):
+    return re.sub(r"[^a-z0-9]+", "", str(x or "").lower())
+
+
+def check_angle_and_build(plan, tpl, rid):
+    """Harish, 1 Dec: the same kind of angle not over and over, and the motion graphics not the same build each time."""
+    A = ENGINE.get("angles") or {}
+    if not A or rid[:10] < str(A.get("since", "2026-12-01")) or plan.get("series") not in (A.get("series") or []):
+        return []
+    E = []
+    types = list(A.get("types") or [])
+    at = str((plan.get("lead") or {}).get("angle_type") or "")
+    if at not in types:
+        E.append(f"Name the angle in lead.angle_type, one of: {', '.join(types)} (Harish, 1 Dec: angles must vary).")
+    same_day = [p for p in day_plans(rid, days=0) if p.get("series") == plan.get("series") and (p.get("id") or p.get("reel_id")) != rid]
+    if at and sum(1 for p in same_day if (p.get("lead") or {}).get("angle_type") == at) >= int(A.get("max_per_day", 2)):
+        E.append(f"The '{at}' angle is already on {A.get('max_per_day', 2)} updates today. Take another angle.")
+    if tpl == "bulletin":
+        prev = [p for p in _before(plan, rid, day_plans(rid)) if p.get("series") == plan.get("series") and p.get("template") == "bulletin"]
+        mine = [s.get("kind") for s in plan.get("screens") or []]
+        for p in prev[-int(A.get("build_window", 2)):]:
+            if [s.get("kind") for s in p.get("screens") or []] == mine:
+                E.append(f"The screens ({' → '.join(mine)}) are the same build as {p.get('id')}. Change the order or the charts "
+                         "(Harish, 1 Dec: the motion graphics must not repeat).")
+                break
+    return E
 
 
 def check_first_source(fs):
@@ -880,6 +996,12 @@ def check_look(plan, series):
 
     # the ₹ sign only for money (AGENT.md 5.3, Harish 29 Nov)
     E += check_money(plan, tpl, rid)
+
+    # hashtags, songs, angles and builds that do not repeat (Harish, 1 Dec; AGENT.md 5.5, 5.7)
+    if not plan.get("reference"):
+        E += check_hashtags(plan, rid)
+        E += check_song(plan, rid)
+        E += check_angle_and_build(plan, tpl, rid)
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)

@@ -23,7 +23,8 @@
    "https://www.republicworld.com/galleries/entertainment/rajinikanth-s-sivaji-to-suriya-s-singam-2-kollywood-s-first-100-crore-grossers",
    "https://koimoi.com/box-office/mohanlals-pulimurugan-sets-a-record-to-become-the-1st-100-cr-malayalam-film/amp"
   ],
-  "analysis": "Our own: years waited = first ₹100 Cr year minus debut year."
+  "analysis": "Our own: years waited = first ₹100 Cr year minus debut year.",
+  "angle_type": "long_wait"
  },
  "worth_it": {
   "fan_opens_because": "A comparison nobody else made: Mammootty waited longer than any of these stars.",
@@ -248,10 +249,10 @@
   "total_100": 63
  },
  "ig_audio": {
-  "song": "Veezha Veera",
-  "film": "O.M: Operation Mole",
-  "id": "30245449658409016",
-  "search": "Veezha Veera O.M: Operation Mole"
+  "song": "Pesamale",
+  "film": "independent single",
+  "id": "27243064078706294",
+  "search": "Pesamale"
  },
  "backdrop": "ours"
 }
