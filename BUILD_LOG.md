@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 17:15 — Scoreboard: big and simple
+Harish: the reel goes by fast, so the scoreboard must be big, simple and legible. The match scoreboard is now a running tally (NAME 2 – 1 NAME, scores 112 px) with only the current round under it (label 46 px, numbers 62 px). New plan check: 1-3 rounds, names ≤10, labels ≤16, values ≤6. Movie Updates gets a "legible first" rule. Tonight's 18:00 Scene vs O.M plan drops its heading so the board has room.
+
 ## 1 Dec 2026, 17:00 — Fresh every time: hashtags, songs, angles, builds, emoji, a playful match scene (Harish)
 The plan check now refuses (config/engine.yaml `hashtags`, `angles`, `music.ig_audio`): more than 5 tags, fewer than 2 about
 the reel, more than one of #fyp/#viral/#reels, a generic tag on two posts in a row, 3+ tags shared with the post before; a

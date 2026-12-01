@@ -878,6 +878,31 @@ def _key_song(x):
     return re.sub(r"[^a-z0-9]+", "", str(x or "").lower())
 
 
+def check_scoreboard(screens):
+    """Harish, 1 Dec: the reel goes by fast, so a scoreboard is big and simple. Short names, short round labels,
+    short numbers, at most 3 rounds; the template draws them large (a running tally and one round at a time)."""
+    E = []
+    for n, s in enumerate(screens, 1):
+        if s.get("kind") != "match":
+            continue
+        rounds = s.get("rounds") or []
+        if not 1 <= len(rounds) <= 3:
+            E.append(f"Screen {n}: a match has 1 to 3 rounds, so the scoreboard stays simple.")
+        for side in ("left", "right"):
+            nm = str((s.get(side) or {}).get("name") or "")
+            if not nm or len(nm) > 10:
+                E.append(f"Screen {n}: the {side} name '{nm}' must be 1-10 characters so it reads big.")
+        for r in rounds:
+            if len(str(r.get("label") or "")) > 16:
+                E.append(f"Screen {n}: round label '{r.get('label')}' is over 16 characters; keep it short and big.")
+            for side in ("left", "right"):
+                if len(str(r.get(side) or "")) > 6:
+                    E.append(f"Screen {n}: round value '{r.get(side)}' is over 6 characters; round it.")
+            if r.get("win") not in ("left", "right"):
+                E.append(f"Screen {n}: every round names its winner (win: left or right).")
+    return E
+
+
 def check_angle_and_build(plan, tpl, rid):
     """Harish, 1 Dec: the same kind of angle not over and over, and the motion graphics not the same build each time."""
     A = ENGINE.get("angles") or {}
@@ -1002,6 +1027,9 @@ def check_look(plan, series):
         E += check_hashtags(plan, rid)
         E += check_song(plan, rid)
         E += check_angle_and_build(plan, tpl, rid)
+
+    # a scoreboard reads at a glance (Harish, 1 Dec: big, simple, legible)
+    E += check_scoreboard(screens)
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)

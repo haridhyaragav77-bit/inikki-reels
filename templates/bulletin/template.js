@@ -254,24 +254,35 @@ const KINDS = {
         ctx.save(); ctx.shadowColor = '#E8FF60'; ctx.shadowBlur = 30; ctx.fillStyle = '#E8FF60'; ctx.beginPath(); ctx.arc(bx, by - hgt, 16 * lerp(.75, 1.15, v), 0, 7); ctx.fill(); ctx.restore();
       }
       player(ctx, near[0], near[1], 1.05, lc, L.name || 'A', sw('near'), lt);
-      // the scoreboard
-      if (s.heading) wordsIn(ctx, s.heading, W / 2, 420, lt - .05, { size: fitSize(env, ctx, s.heading, 'Anton', 400, 900, 72, 44), family: 'Anton', weight: 400, color: '#fff', stagger: .07 });
-      const bx0 = 110, bw = 860, rh = 58, by0 = 480;
+      // the scoreboard: kept big and simple so it reads at a glance (rule: legible first)
+      // one running tally (NAME  2 – 1  NAME) and, under it, only the round being played
+      if (s.heading) wordsIn(ctx, s.heading, W / 2, 365, lt - .05, { size: fitSize(env, ctx, s.heading, 'Anton', 400, 940, 66, 48), family: 'Anton', weight: 400, color: '#fff', stagger: .07 });
+      const doneAt = m => t0 + (m + 1) * per - per * .12;
+      let sl = 0, sr = 0; rounds.forEach((ro, m) => { if (lt >= doneAt(m)) ((ro.win || 'left') === 'left' ? sl++ : sr++); });
+      const bx0 = 50, bw = 980, by0 = 390, bh = 220;
       ctx.save(); ctx.globalAlpha = ep(lt, .15, .5);
-      rrect(ctx, bx0, by0, bw, rh * (n + 1) + 16, 18); ctx.fillStyle = 'rgba(6,10,16,.88)'; ctx.fill(); ctx.strokeStyle = rgba(TEAL, .6); ctx.lineWidth = 3; ctx.stroke();
-      txt(ctx, L.name || 'A', bx0 + 520, by0 + 46, { size: 30, weight: 900, color: lc, ls: .08 });
-      txt(ctx, R.name || 'B', bx0 + 720, by0 + 46, { size: 30, weight: 900, color: rc, ls: .08 });
-      rounds.forEach((ro, m) => {
-        const y = by0 + rh * (m + 1) + 42, done = lt >= t0 + (m + 1) * per - per * .12, lw = (ro.win || 'left') === 'left';
-        txt(ctx, ro.label || `ROUND ${m + 1}`, bx0 + 30, y, { size: 30, weight: 800, color: 'rgba(255,255,255,.85)', align: 'left', ls: .06 });
-        if (!done) return;
-        const pop = 1 + .25 * Math.exp(-(lt - (t0 + (m + 1) * per - per * .12)) * 8);
-        [[ro.left, 520, lw, lc], [ro.right, 720, !lw, rc]].forEach(([val, x, won, col]) => {
-          ctx.save(); ctx.translate(bx0 + x, y - 10); ctx.scale(pop, pop);
-          txt(ctx, String(val ?? ''), 0, 10, { size: 40, family: 'Anton', weight: 400, color: won ? col : 'rgba(255,255,255,.45)' }); ctx.restore();
-        });
-      });
+      rrect(ctx, bx0, by0, bw, bh, 28); ctx.fillStyle = 'rgba(6,10,16,.92)'; ctx.fill(); ctx.strokeStyle = rgba(TEAL, .8); ctx.lineWidth = 5; ctx.stroke();
+      const nameSize = (nm) => fitSize(env, ctx, nm, 'Inter', 900, 300, 46, 30);
+      txt(ctx, L.name || 'A', bx0 + 170, by0 + 62, { size: nameSize(L.name || 'A'), weight: 900, color: lc, ls: .04 });
+      txt(ctx, R.name || 'B', bx0 + bw - 170, by0 + 62, { size: nameSize(R.name || 'B'), weight: 900, color: rc, ls: .04 });
+      const lastDone = rounds.reduce((k, ro, m) => lt >= doneAt(m) ? m : k, -1), pop = lastDone < 0 ? 1 : 1 + .3 * Math.exp(-(lt - doneAt(lastDone)) * 8);
+      [[sl, bx0 + 170, lc], [sr, bx0 + bw - 170, rc]].forEach(([v, x, col]) => { ctx.save(); ctx.translate(x, by0 + 196); ctx.scale(pop, pop); txt(ctx, String(v), 0, 0, { size: 112, family: 'Anton', weight: 400, color: col }); ctx.restore(); });
+      txt(ctx, '–', W / 2, by0 + 180, { size: 110, family: 'Anton', weight: 400, color: 'rgba(255,255,255,.7)' });
       ctx.restore();
+      // the round being played: label, then its two numbers, the winner's in colour
+      const cur = rounds[k];
+      if (cur && lt > t0) {
+        const cy = by0 + bh + 14, lw = (cur.win || 'left') === 'left', shown = lt >= doneAt(k);
+        ctx.save(); ctx.globalAlpha = ep(rl, 0, .25);
+        rrect(ctx, bx0 + 90, cy, bw - 180, 134, 24); ctx.fillStyle = 'rgba(6,10,16,.85)'; ctx.fill();
+        txt(ctx, cur.label || `ROUND ${k + 1}`, W / 2, cy + 50, { size: fitSize(env, ctx, cur.label || 'ROUND', 'Inter', 900, 760, 46, 30), weight: 900, color: '#fff', ls: .06 });
+        if (shown) {
+          txt(ctx, String(cur.left ?? ''), W / 2 - 200, cy + 116, { size: 62, family: 'Anton', weight: 400, color: lw ? lc : 'rgba(255,255,255,.5)' });
+          txt(ctx, 'vs', W / 2, cy + 110, { size: 40, weight: 800, color: 'rgba(255,255,255,.6)' });
+          txt(ctx, String(cur.right ?? ''), W / 2 + 200, cy + 116, { size: 62, family: 'Anton', weight: 400, color: !lw ? rc : 'rgba(255,255,255,.5)' });
+        }
+        ctx.restore();
+      }
       if (s.result && lt > t0 + n * per - .1) slam(ctx, s.result, W / 2, 1560, lt - (t0 + n * per - .1), { size: fitSize(env, ctx, s.result, 'Anton', 400, 900, 96, 50), family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .5), glowBlur: 40, from: 2 });
     };
   },
