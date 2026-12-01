@@ -885,6 +885,13 @@ def check_look(plan, series):
         if (ENGINE.get("music") or {}).get("own_only") and not ig_here and any(sec.get("track") in trend for sec in secs):
             (W if AT_MAKE else E).append("Film songs are off (Harish, 30 Nov: copyright matches and the unoriginal label): use our own "
                                          "library music (brief: Fresh music; data/music/library.json, from = hook_at). At Make it is swapped for one.")
+        if (ENGINE.get("music") or {}).get("licensed_only"):     # Harish, 1 Dec: film scores got the page flagged
+            from .own_music import allowed
+            for sec in secs:
+                if sec.get("track") and not allowed(sec.get("track")):
+                    W.append(f"Music '{sec.get('track')}' is not marked free to use (film music got the page "
+                                                 "flagged, 1 Dec). Name a free track from the brief, or none and pick an Instagram song "
+                                                 "(\"ig_audio\"). At Make it is swapped for a free track or dropped.")
         ia = plan.get("ig_audio")
         if ia is not None and not (isinstance(ia, str) and ia.strip() or isinstance(ia, dict) and (ia.get("id") or ia.get("search"))):
             E.append("\"ig_audio\" needs an Instagram song id from the brief, or {\"search\": \"<song> <film>\"} (engine/ig_audio.py).")

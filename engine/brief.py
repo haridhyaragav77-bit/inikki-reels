@@ -568,10 +568,20 @@ def build(drive, run, date):
             ig_lines = []
             print("Instagram music left out:", str(e)[:100])
         if ig_lines:
-            L += ["", "## Trending Tamil songs on Instagram (movie updates only): attached from Instagram when posted, like \"Use audio\" by hand. "
+            L += ["", "## Trending Tamil songs on Instagram (the series in music.ig_audio.series): attached from Instagram when posted, like \"Use audio\" by hand. "
                   "Name one whose mood fits: \"ig_audio\": {\"song\": \"<song>\", \"film\": \"<film>\"} (or its key in the music, as before). "
                   "Not the same song twice in a day. The file keeps our own music (the fallback)."] + ig_lines
-        if (ENGINE.get("music") or {}).get("own_only"):
+        if (ENGINE.get("music") or {}).get("licensed_only"):     # Harish, 1 Dec: the old library is film scores
+            try:
+                from .own_music import free_keys
+                free = sorted(free_keys())
+            except Exception:
+                free = []
+            L += ["", "## Music (1 Dec): film music, songs AND background scores, got the page flagged as not original. Only tracks "
+                  "marked free to use go in the file: " + (", ".join(free) if free else "none yet (Harish adds them to Drive music/free)")
+                  + ". Every reel also names an Instagram song (\"ig_audio\") from the list above when one fits; with no free track "
+                  "the reel has voice and sound effects only, and a music-only reel needs its Instagram song."]
+        elif (ENGINE.get("music") or {}).get("own_only"):
             L += ["", "## Our own music (every plan, the fallback when Instagram's song is not taken): never a film song in the file "
                   "(copyright matches). Pick from Fresh music or engine/music_index.json, from = hook_at (the strongest part)."]
         if songs:

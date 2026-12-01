@@ -161,6 +161,9 @@ def library(tracks, per_mood=12):
     for m in MOODS:
         for t in sorted(pool, key=lambda t: t["moods"].get(m, 0), reverse=True)[:per_mood]:
             keep[t["id"]] = t
+    for t in pool:                                       # every free-to-use track stays on the list (1 Dec)
+        if t.get("licence") == "free":
+            keep[t["id"]] = t
     out, seen = [], set()
     for t in sorted(keep.values(), key=lambda t: t["name"].lower()):
         stem = re.sub(r"[-_ ]*masstamilan[.\w]*", "", os.path.splitext(t["name"])[0], flags=re.I)
@@ -169,6 +172,7 @@ def library(tracks, per_mood=12):
             key += "_2"
         seen.add(key)
         out.append({"key": key, "title": re.sub(r"[-_]+", " ", stem).strip(), "file": t["name"], "best": t.get("best") or [],
+                    **({"licence": "free"} if t.get("licence") == "free" else {}),
                     "seconds": t.get("seconds"), "hook_at": (t.get("f") or {}).get("hook_s", 0.0)})
     p = ROOT / "data" / "music" / "library.json"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -206,6 +210,13 @@ def main():
     known = {t["id"]: t for t in idx.get("tracks", [])}
     inbox = d.find_child(mid, "inbox", "application/vnd.google-apps.folder")
     files = [(f, None) for f in d.children(mid) if f.get("mimeType", "").startswith("audio/")]
+    from .drive import free_folder
+    free = d.find_child(mid, free_folder(), "application/vnd.google-apps.folder")
+    free_ids = set()
+    if free:                                             # free-to-use tracks (Harish, 1 Dec): tagged, never moved
+        got = [f for f in d.children(free["id"]) if f.get("mimeType", "").startswith("audio/")]
+        free_ids = {f["id"] for f in got}
+        files += [(f, None) for f in got]
     if inbox:
         files += [(f, inbox["id"]) for f in d.children(inbox["id"]) if f.get("mimeType", "").startswith("audio/")]
     work = OUT / "work" / "music"
@@ -236,6 +247,11 @@ def main():
         done += 1
         if done % 50 == 0:
             print(f"tagged {done} tracks ({time.time() - t0:.0f} s)", flush=True)
+    for t in known.values():
+        if t["id"] in free_ids:
+            t["licence"] = "free"
+        elif t.get("licence") == "free":
+            t.pop("licence")
     live = {f["id"] for f, _ in files}
     tracks = [t for t in known.values() if t["id"] in live]       # tracks deleted from Drive leave the index
     score_moods(tracks)

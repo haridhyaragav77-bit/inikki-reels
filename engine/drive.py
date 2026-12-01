@@ -305,6 +305,11 @@ def plan_tracks(plan):
     return [s["track"] for s in (plan.get("music") or {}).get("sections", []) if s.get("track")]
 
 
+def free_folder():
+    """Drive music/<this>/ holds tracks free to use (Pixabay, YouTube Audio Library, our own): AGENT.md 5.4, 1 Dec."""
+    return str((ENGINE.get("music") or {}).get("free_folder", "free"))
+
+
 def sync_music(drive, keys=None):
     """Download the named tracks (all when none) into engine/.cache/music; tracks already there are skipped."""
     idx = music_index()
@@ -326,6 +331,9 @@ def sync_music(drive, keys=None):
                         inbox = drive.find_child(mid, "inbox", FOLDER) if mid else None
                         if inbox:
                             by_name.update({f["name"]: f["id"] for f in drive.children(inbox["id"])})
+                        free = drive.find_child(mid, free_folder(), FOLDER) if mid else None   # free-to-use tracks (1 Dec)
+                        if free:
+                            by_name.update({f["name"]: f["id"] for f in drive.children(free["id"])})
                     fid = by_name.get(idx[key].get("file") or "")
                     if not fid:
                         raise FileNotFoundError(f"no file named '{idx[key].get('file')}' in the music folder")

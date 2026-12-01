@@ -51,7 +51,7 @@ def stand_in(key, rid, avoid=()):
 def swap(plan):
     """Replace every trending song in the plan's music with our own track (in place). Returns [(old, new)]."""
     if not own_only():
-        return []
+        return licensed(plan)
     songs = trending_keys()
     secs = (plan.get("music") or {}).get("sections") or []
     rid = plan.get("reel_id") or plan.get("id") or ""
@@ -75,4 +75,57 @@ def swap(plan):
                 sec["track"], sec["from"] = new, frm
                 used.add(new)
                 out.append((old, new))
+    return out + licensed(plan)
+
+
+# Licensed music only (Harish, 1 Dec; AGENT.md 5.4). The 30 Nov "own" library turned out to be film background scores
+# (file names from a film-music download site), and Instagram matched them ("May contain Sai Abhyankkar · OG Aadhiyaman")
+# and flagged the page as not original. With `music.licensed_only` a track plays only when it is marked free to use: a
+# file in Drive `music/<free_folder>/` (tagged licence "free" by the music job), or a music_index.json entry with
+# `"licence": "free"`. Anything else is never mixed into a reel; the reel gets Instagram's own song at upload instead,
+# or no music (a voiced reel) and is held when it would be silent (a music-only reel).
+def licensed_only():
+    return bool((ENGINE.get("music") or {}).get("licensed_only", False))
+
+
+def free_keys():
+    keys = {t["key"] for t in _tracks("library.json") if t.get("key") and t.get("licence") == "free"}
+    keys |= {k for k, t in _approved().items() if isinstance(t, dict) and t.get("licence") == "free"}
+    return keys
+
+
+def allowed(key):
+    """True when this track may be mixed into a reel."""
+    return bool(key) and (not licensed_only() or key in free_keys())
+
+
+def free_stand_in(key, rid, avoid=()):
+    """A free track instead of `key` (same mood first), chosen by the reel id; (track key, from second) or (None, 0)."""
+    lib = [t for t in _tracks("library.json") if t.get("key") in free_keys() and t["key"] not in avoid]
+    old = next((t for t in _tracks("library.json") + _tracks("trending.json") if t.get("key") == key), {})
+    moods = set(old.get("best") or [])
+    same = [t for t in lib if moods & set(t.get("best") or [])]
+    for pool in (same, lib):
+        if pool:
+            t = sorted(pool, key=lambda t: hashlib.sha1(f"{rid}|{key}|{t['key']}".encode()).hexdigest())[0]
+            return t["key"], float(t.get("hook_at") or 0)
+    return None, 0.0
+
+
+def licensed(plan):
+    """Replace or drop every track that is not free to use (in place). Returns [(old, new or None)]."""
+    if not licensed_only():
+        return []
+    secs = (plan.get("music") or {}).get("sections") or []
+    rid = plan.get("reel_id") or plan.get("id") or ""
+    used = {s.get("track") for s in secs if allowed(s.get("track"))}
+    out = []
+    for sec in secs:
+        old = sec.get("track")
+        if old and not allowed(old):
+            new, frm = free_stand_in(old, rid, used)
+            sec["track"], sec["from"] = new, frm
+            if new:
+                used.add(new)
+            out.append((old, new))
     return out

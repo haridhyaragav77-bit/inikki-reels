@@ -183,6 +183,17 @@ def track_ok(key):
     return False
 
 
+def licence_ok(key):
+    """Licensed music only (Harish, 1 Dec; engine/own_music.py): a track not marked free to use is never mixed in."""
+    try:
+        sys.path.insert(0, ROOT)
+        from engine.own_music import allowed
+        return allowed(key)
+    except Exception as e:                      # cannot tell: play safe, no music
+        print("music: licence check failed:", str(e)[:120], file=sys.stderr)
+        return False
+
+
 def stand_in_track(key, rid):
     """Another library track for a section whose track is missing or broken (30 Nov audit: one missing track held whole
     breakdowns). Same mood first (engine/music_index.json), then any track here; chosen by the reel id, so the same
@@ -193,7 +204,7 @@ def stand_in_track(key, rid):
         idx = {}
     mood = set(str((idx.get(key) or {}).get("mood", "")).replace(",", " ").lower().split())
     here = sorted(f[:-4] for f in os.listdir(MUSIC_DIR) if f.endswith(".mp3") and f[:-4] != key) if os.path.isdir(MUSIC_DIR) else []
-    here = [k for k in here if "_x" not in k]
+    here = [k for k in here if "_x" not in k and licence_ok(k)]
     same = [k for k in here if mood & set(str((idx.get(k) or {}).get("mood", "")).replace(",", " ").lower().split())]
     for pool in (same, here):
         pool = sorted(pool, key=lambda k: hashlib.sha1(f"{rid}|{key}|{k}".encode()).hexdigest())
@@ -330,6 +341,11 @@ def main(plan_path, work):
     target = 10 ** ((m.get("level_db", -18 if voice_on else -15)) / 20)
     rid = plan.get("reel_id") or plan.get("id") or ""
     for k, sec in enumerate(secs):                 # a missing or broken track gets a stand-in, never holds the reel
+        if sec.get("track") and not licence_ok(sec["track"]):   # Harish, 1 Dec: film music never goes into the file
+            print(f"music: '{sec['track']}' is not free to use; this section has no music", file=sys.stderr)
+            secs[k] = sec = {**sec, "track": None}
+        if not sec.get("track"):
+            continue
         if not track_ok(sec["track"]):
             alt = stand_in_track(sec["track"], rid)
             print(f"music: '{sec['track']}' is not here; " + (f"'{alt}' plays instead" if alt else "this section has no music"), file=sys.stderr)
