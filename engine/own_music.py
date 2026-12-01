@@ -102,6 +102,8 @@ def allowed(key):
 def free_stand_in(key, rid, avoid=()):
     """A free track instead of `key` (same mood first), chosen by the reel id; (track key, from second) or (None, 0)."""
     lib = [t for t in _tracks("library.json") if t.get("key") in free_keys() and t["key"] not in avoid]
+    lib += [{"key": k, "best": [], "mood": t.get("mood"), "hook_at": 0} for k, t in _approved().items()      # our own tracks (1 Dec)
+            if isinstance(t, dict) and t.get("licence") == "free" and k not in avoid]
     old = next((t for t in _tracks("library.json") + _tracks("trending.json") if t.get("key") == key), {})
     moods = set(old.get("best") or [])
     same = [t for t in lib if moods & set(t.get("best") or [])]

@@ -34,13 +34,13 @@
  "music": {
   "sections": [
    {
-    "track": "song_raga_of_revenge",
-    "from": 87.8,
+    "track": "inikki_rise",
+    "from": 0.0,
     "screen": 0,
-    "mood": "bold"
+    "mood": "ours, free to use"
    }
   ],
-  "level_db": -12.5,
+  "level_db": -10.0,
   "fade_out": 1.0
  },
  "assets": {
@@ -219,5 +219,12 @@
   "timely": 8,
   "original": 5,
   "total_100": 62
+ },
+ "ig_audio": {
+  "song": "Raga of Revenge",
+  "film": "DC",
+  "id": "26739005155780582",
+  "title": "Raga of Revenge from DC",
+  "search": "Raga of Revenge DC"
  }
 }

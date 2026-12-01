@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, 13:00 — Today's reels remade with our own music and a credited Instagram song (Harish)
+Today's unposted reels (updates, breakdowns, reserves) had film music in the file: their plans now name our own free track,
+and the update's film song becomes its Instagram song (id from ig_trending.json). Breakdowns get a backup Instagram song.
+Updates' song louder against our sound effects (`music_only.video_volume` 30). A film track with no free stand-in in the
+library now takes our own tracks from engine/music_index.json.
+
 ## 1 Dec 2026, afternoon — A credited Instagram song on every reel, with a backup (Harish)
 The 08:30 O.M update went up with Instagram's own song (the API works); the 11:00 Scene reel's song (Tum Tum) was not on
 Instagram, so it fell back to the film-score folder and was flagged. Now every reel gets its no-music copy and an Instagram
