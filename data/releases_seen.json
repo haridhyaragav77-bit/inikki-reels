@@ -173,6 +173,60 @@
    "date": "2027-01-14",
    "first_seen": "2026-11-29",
    "history": []
+  },
+  "golmaal": {
+   "film": "Golmaal",
+   "date": "2026-12-07",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "iniorukadhalseivom": {
+   "film": "Ini Oru Kadhal Seivom",
+   "date": "2026-12-07",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "606": {
+   "film": "606",
+   "date": "2026-12-11",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "arivu": {
+   "film": "Arivu",
+   "date": "2026-12-11",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "gurukulam": {
+   "film": "Gurukulam",
+   "date": "2026-12-12",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "rakkayie": {
+   "film": "Rakkayie",
+   "date": "2026-12-14",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "vettripayanam": {
+   "film": "Vettri Payanam",
+   "date": "2026-12-14",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "achamillaiachamillai": {
+   "film": "Achamillai Achamillai",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-01",
+   "history": []
+  },
+  "thamizhmurugan": {
+   "film": "Thamizh Murugan",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-01",
+   "history": []
   }
  },
  "alerted": {
