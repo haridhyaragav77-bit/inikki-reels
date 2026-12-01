@@ -1,5 +1,12 @@
 # Build log (plain words, newest first)
 
+## 1 Dec 2026, afternoon — A credited Instagram song on every reel, with a backup (Harish)
+The 08:30 O.M update went up with Instagram's own song (the API works); the 11:00 Scene reel's song (Tum Tum) was not on
+Instagram, so it fell back to the film-score folder and was flagged. Now every reel gets its no-music copy and an Instagram
+song: the plan's, else a backup from the songs Instagram already took, chosen by the reel id (`music.ig_audio.backup`).
+Also: a reviewed sample can be posted at once (post workflow `sample` + `drive_reel`); two code-made tracks of our own in
+Drive music/free. Test `tests/test_backup_song.py`.
+
 ## 1 Dec 2026, noon — Undone: Trailer Breakdown pause, news cut to 2 a day, hook rules (Harish)
 Harish did not ask for these; they are undone (Control Room undo, series file, rules). New hooks are shown first as sample
 reels (plans/samples, Drive rehearsal/samples-1dec, never posted). The licensed-music fix and Trial Reels off stay.

@@ -189,6 +189,8 @@ depth:
 music:
   ig_audio:                   # Harish, 30 Nov: "post with trendy music, like I would post manually". The Plan run picks a song from Instagram's own licensed library per reel (data/music/ig_trending.json, refreshed before each Plan and Refresh run); the Post run attaches it to the Trial Reel at upload, on a copy of the reel without our music. Refused: the reel keeps our own music (engine/ig_audio.py, AGENT.md 5.4)
     enabled: true             # 30 Nov, tested live: Instagram's "music" search has no Tamil film songs, but its original sounds do (the audio of the pages' reels that "Use audio" reuses): the film's own song is picked among them (ig_audio.pick: names the song and film, not a cover or mix) and Instagram took it on test Trial Reels with a clean copyright check
+    backup: true              # Harish, 1 Dec ("auto, with a backup song"): a reel whose song is missing or not on Instagram gets one of the songs Instagram already took (ig_trending.json "songs"), chosen by the reel id
+    voice_copy_always: true   # every reel gets its copy without our music, so Instagram's song can go on any reel
     min_score: 4              # how surely an Instagram audio is the film's own song (ig_audio.score); lower takes covers and mixes
     series: all               # Harish, 1 Dec: every series (was updates only, 30 Nov); with no free library yet, Instagram's own song is the reel's music
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath

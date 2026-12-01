@@ -155,7 +155,25 @@ def choice(r):
     a = r.get("ig_audio")
     if isinstance(a, str):
         a = {"search": a}
-    return a if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")) else None
+    if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")):
+        return a
+    return {"backup": True} if cfg().get("backup", False) else None     # Harish, 1 Dec: every reel gets a credited song
+
+
+def backup(r, avoid=()):
+    """A song Instagram already took (data/music/ig_trending.json "songs": Tamil film songs found on Instagram with their ids),
+    for a reel whose own pick is missing or not on Instagram (Harish, 1 Dec: "auto, with a backup song"). Chosen by the
+    reel id, so the same reel always gets the same song (CLAUDE.md rule 2). None when the list is empty."""
+    import hashlib
+    try:
+        d = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in {str(v) for v in avoid}]
+    if not pool:
+        return None
+    rid = str(r.get("reel_id") or r.get("id") or "")
+    return sorted(pool, key=lambda x: hashlib.sha1(f"{rid}|{x['id']}".encode()).hexdigest())[0]
 
 
 def configuration(ig, r):
@@ -163,18 +181,28 @@ def configuration(ig, r):
     a = choice(r)
     if not a:
         return None
-    aid = a.get("id")
-    if not aid and a.get("song"):                 # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
-        hit = pick(ig, a["song"], a.get("film") or "")
-        if not hit:
-            raise LookupError(f"'{a['song']}' ({a.get('film')}) is not on Instagram as the film's own song")
-        aid = hit["id"]
-        a["picked"] = f"{hit.get('title')} (@{hit.get('user') or hit.get('artist')})"
-    if not aid:
-        hit = search(ig, a["search"], limit=1)
-        if not hit:
-            raise LookupError(f"no song for '{a['search']}' in Instagram's library")
-        aid = hit[0]["id"]
+    aid, why = a.get("id"), None
+    try:
+        if not aid and a.get("song"):             # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
+            hit = pick(ig, a["song"], a.get("film") or "")
+            if not hit:
+                raise LookupError(f"'{a['song']}' ({a.get('film')}) is not on Instagram as the film's own song")
+            aid = hit["id"]
+            a["picked"] = f"{hit.get('title')} (@{hit.get('user') or hit.get('artist')})"
+        if not aid and a.get("search"):
+            hit = search(ig, a["search"], limit=1)
+            if not hit:
+                raise LookupError(f"no song for '{a['search']}' in Instagram's library")
+            aid = hit[0]["id"]
+    except Exception as e:
+        why = str(e)[:160]
+    if not aid:                                   # the backup song (Harish, 1 Dec)
+        b = backup(r) if cfg().get("backup", False) else None
+        if not b:
+            raise LookupError(why or "no song picked and no backup song on the list")
+        aid = b["id"]
+        a["picked"] = f"backup: {b.get('title') or b.get('song')}" + (f" (the plan's song: {why})" if why else "")
+        print(f"[{r.get('reel_id')}] Instagram's song: {a['picked']}")
     c = cfg()
     voiced = bool(r.get("voiced", True))
     vol = c.get("voiced" if voiced else "music_only") or {}
