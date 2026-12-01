@@ -1,0 +1,275 @@
+{
+ "id": "2026-12-01-breaking-pocket-novel-aasa-aththaan",
+ "series": "breaking-news",
+ "template": "flash",
+ "fps": 30,
+ "length_s": [
+  15,
+  25
+ ],
+ "badge": "FIRST SINGLE",
+ "when": "1 DEC",
+ "ticker": "POCKET NOVEL · AASA ATHTHAAN · FIRST SINGLE OUT · GV PRAKASH · VIJAY SETHUPATHI · PONGAL 2027",
+ "post_at": "2026-12-01T17:50:00+05:30",
+ "lead": {
+  "film": "pocket-novel",
+  "new_event": "The Aasa Aththaan video song, first single of Pocket Novel, went up on Think Music India at 17:01 IST, 1 Dec.",
+  "topic": "Pocket Novel first single Aasa Aththaan out: GV Prakash music, Kumararaja film, Pongal 2027",
+  "facts": [
+   "Aasa Aththaan video song posted by Think Music India, 1 Dec 17:01 IST (first source; thumbnail says FIRST SINGLE)",
+   "Music GV Prakash; Thiagarajan Kumararaja film; Vijay Sethupathi, Malavika, Wamiqa (video title and thumbnail)",
+   "Set for Pongal 2027 (Outlook India; releases calendar, checked 29 Nov)"
+  ],
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=x_gMjS-JiJ0"
+  },
+  "sources": [
+   "https://www.youtube.com/watch?v=x_gMjS-JiJ0",
+   "https://www.outlookindia.com/art-entertainment/south-cinema/pocket-novel-release-date-vijay-sethupathi-malavika-mohanan-film-with-thiagarajan-kumararaja-pongal-2027-release"
+  ],
+  "visuals": [
+   "Official song thumbnail (key art, FIRST SINGLE)",
+   "Song video frames: the candle-lit dance"
+  ],
+  "note": "Pocket Novel last had an update on 22 Nov; the first single is a new event (a drop, AGENT.md 10.2.7). Breaking reels today: 1 of 2."
+ },
+ "worth_it": {
+  "confirmed": "Yes: the official upload on Think Music India (on the first_sources list) is its own proof; checked the link opens on the official channel.",
+  "today": "Out 17:01 today: first song from Kumararaja's first film since Super Deluxe; fans look for it tonight.",
+  "stills": "Official song thumbnail and song video frames only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_night_pulse",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "night, intrigue"
+   }
+  ],
+  "level_db": -12.5,
+  "xfade": 0.5,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxresdefault"
+   },
+   "crop": [
+    0.3,
+    0.0,
+    0.62,
+    1.0
+   ]
+  },
+  "dance": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres2.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "candle": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres1.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "poster": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxresdefault"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    0.5,
+    1.0
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.55,
+   "fy": 0.35,
+   "dur": 3.2,
+   "film": "POCKET NOVEL",
+   "what": "FIRST SINGLE OUT",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.8,
+     "type": "glitch"
+    }
+   ],
+   "poster": "poster",
+   "poster_tag": "AASA ATHTHAAN"
+  },
+  {
+   "kind": "team",
+   "in": "glitch",
+   "image": "dance",
+   "fx": 0.45,
+   "dur": 4.2,
+   "heading": "THE TEAM",
+   "gap": 0.55,
+   "people": [
+    {
+     "name": "GV PRAKASH",
+     "role": "MUSIC"
+    },
+    {
+     "name": "THIAGARAJAN KUMARARAJA",
+     "role": "DIRECTOR"
+    },
+    {
+     "name": "VIJAY SETHUPATHI",
+     "role": "STARRING"
+    },
+    {
+     "name": "MALAVIKA · WAMIQA",
+     "role": "STARRING"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.85,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.95,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "fact",
+   "in": "glitch",
+   "image": "candle",
+   "fx": 0.5,
+   "fy": 0.4,
+   "zoom": 1.2,
+   "dur": 3.4,
+   "lines": [
+    "KUMARARAJA'S FIRST FILM",
+    "SINCE SUPER DELUXE."
+   ],
+   "source": "Source: Outlook India",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.55,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "date",
+   "in": "glitch",
+   "image": "dance",
+   "fx": 0.4,
+   "dur": 3.8,
+   "month": "PONGAL",
+   "day": 2027,
+   "year": "",
+   "land": 1.0,
+   "line": "IN THEATRES · PONGAL 2027",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "riser"
+    },
+    {
+     "at": 1.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.6,
+   "echo": "BREAKING · AASA ATHTHAAN OUT",
+   "question": [
+    {
+     "text": "FIRST SINGLE:",
+     "size": 120
+    },
+    {
+     "text": "ON REPEAT?",
+     "size": 140,
+     "color": "#E5484D"
+    }
+   ],
+   "cta": "SEND TO THAT FRIEND",
+   "sub": "Pocket Novel · Pongal 2027",
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Aasa Aththaan, the first single from Pocket Novel, is out.",
+   "Music by GV Prakash, in Thiagarajan Kumararaja's first film since Super Deluxe, with Vijay Sethupathi, Malavika and Wamiqa.",
+   "Set for Pongal 2027. On repeat already?",
+   "Send this to your GV Prakash fan friend.",
+   "பாக்கெட் நாவல் — முதல் பாடல்."
+  ],
+  "hashtags": [
+   "#pocketnovel",
+   "#aasaaththaan",
+   "#gvprakash",
+   "#vijaysethupathi",
+   "#tamilcinema"
+  ],
+  "cover": "BREAKING · POCKET NOVEL FIRST SINGLE",
+  "slot": "as soon as rendered",
+  "first_comment": "Heard Aasa Aththaan yet? Rate it out of 10."
+ }
+}
