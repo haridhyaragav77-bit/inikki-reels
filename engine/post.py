@@ -817,7 +817,7 @@ def main():
         elif r.get("state") == "posted":
             result = f"{a.now}: already posted"
         else:
-            result = f"{a.now}: " + ("posted now" if publish(drive, day, r, ctl) else "not posted (see alerts)")
+            result = f"{a.now}: " + ("posted now" if publish(drive, day, r, ctl, forced=bool(a.sample)) else "not posted (see alerts)")
     elif a.dry:
         r = next((x for x in reversed(day.reels("ready", "rehearsed", "held")) if x.get("drive_reel")), None) \
             or next((x for x in bank.reels("ready") if x.get("drive_reel")), None)
