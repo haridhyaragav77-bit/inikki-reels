@@ -1,0 +1,486 @@
+{
+ "id": "2026-11-30-breakdown-aaranya-kaandam-censor-to-award",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "forest",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (the film the censor board would not pass won two National Awards): hook, the refusal, the cuts, the awards, end: about 50 s.",
+ "lead": {
+  "topic": "Aaranya Kaandam: refused by the censor board, then two National Awards",
+  "angle": "making",
+  "insight": "In 2010-11 the censor board first refused to certify Aaranya Kaandam over its violence and language. Producer SPB Charan and director Thiagarajan Kumararaja appealed; it was passed with an A certificate and many cuts. At the 59th National Film Awards it won Best Debut Film of a Director and Best Editing.",
+  "why_now": "Bank breakdown for a back-up day: evergreen Tamil film (#31), no spoilers, the trailer is in our library.",
+  "technique": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aaranya_Kaandam (censor board refused certification, asked for cuts; appeal; A certificate; two awards at the 59th National Film Awards)",
+   "https://www.behindwoods.com/tamil-movie-news-1/jan-11-05/aaranya-kaandam-spb-charan-31-01-11.html (Aaranya Kaandam goes for appeal against the censor board)",
+   "https://www.galatta.com/tamil/movie/news/charan-unhappy-with-censor-board/ (SPB Charan unhappy with the censor board; A certificate with cuts)",
+   "https://www.galatta.com/tamil/movie/news/aaranya-kaandam-wins-national-award/ (Aaranya Kaandam wins National Award)",
+   "https://en.wikipedia.org/wiki/Thiagarajan_Kumararaja (his first film; Indira Gandhi Award for Best Debut Film of a Director)"
+  ],
+  "inspired_by": "own idea (facts from Wikipedia, Behindwoods and Galatta)",
+  "point": "Aaranya Kaandam was first refused by the censor board, released cut with an A certificate, then won two National Awards.",
+  "spoilers": "None: only the film's release story, no plot."
+ },
+ "worth_it": {
+  "learn": "A film the censor board refused went on to win two National Awards.",
+  "stop": "Blocked by the censor, then honoured by the nation.",
+  "why_now": "A true Tamil making story; the film is a cult favourite.",
+  "send_to": "The friend who says Aaranya Kaandam is the best Tamil neo-noir.",
+  "best_angle": "Yes: refused, then awarded is the whole story."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_night_pulse",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "tension, builds"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Our own track (made by code, free to use). Under the voice."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/aaranya-kaandam/haI-Rq8PX3g_maxres2.jpg",
+   "fetch": {
+    "youtube": "haI-Rq8PX3g",
+    "frame": "maxres2"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/aaranya-kaandam/haI-Rq8PX3g_maxres1.jpg",
+   "fetch": {
+    "youtube": "haI-Rq8PX3g",
+    "frame": "maxres1"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/aaranya-kaandam/haI-Rq8PX3g_maxres3.jpg",
+   "fetch": {
+    "youtube": "haI-Rq8PX3g",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/aaranya-kaandam/haI-Rq8PX3g_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "haI-Rq8PX3g",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "voice": "அவரோட முதல் படம். சென்சார் போர்டு, இந்த படத்த வெளியிடவே முடியாதுன்னு சொல்லிடுச்சு. அதே படம், ரெண்டு தேசிய விருது வாங்குச்சு.",
+   "voice_tg": "Avaroda mudhal padam. Censor board, indha padatha veliyidave mudiyaadhunnu solliduchu. Adhe padam, rendu thesiya virudhu vaanguchu.",
+   "image": "key",
+   "film": "AARANYA KAANDAM",
+   "type": "HIS FIRST FILM. THE CENSOR SAID NO.",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": 0
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    0,
+    4
+   ],
+   "voice": "படம் ஆரண்ய காண்டம். இயக்குநர் தியாகராஜன் குமாரராஜா, இது அவரோட முதல் படம். தயாரிப்பாளர், பாடகர் எஸ்.பி.பி-யோட மகன், எஸ்.பி.பி. சரண்.",
+   "voice_tg": "Padam Aaranya Kaandam. Iyakkunar Thiagarajan Kumararaja, idhu avaroda mudhal padam. Thayaarippaalar, paadagar SPB-yoda magan, SPB Charan.",
+   "heading": "A FIRST FILM",
+   "ground": "floor",
+   "props": [
+    {
+     "id": "dir",
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 1.3,
+     "cue": {
+      "word": "குமாரராஜா,"
+     },
+     "label": "KUMARARAJA",
+     "label_at": "below",
+     "enter": "rise"
+    },
+    {
+     "id": "cl",
+     "icon": "clapper",
+     "x": 0.3,
+     "y": 0.28,
+     "size": 0.8,
+     "cue": {
+      "word": "முதல்"
+     },
+     "label": "FILM NO. 1",
+     "label_at": "above",
+     "enter": "pop"
+    },
+    {
+     "id": "pr",
+     "icon": "person",
+     "x": 0.72,
+     "y": 0.6,
+     "size": 1.2,
+     "color": "accent",
+     "cue": {
+      "word": "தயாரிப்பாளர்,"
+     },
+     "label": "SPB CHARAN",
+     "label_at": "below",
+     "enter": "rise"
+    },
+    {
+     "id": "mic",
+     "icon": "mic",
+     "x": 0.72,
+     "y": 0.28,
+     "size": 0.8,
+     "cue": {
+      "word": "மகன்,"
+     },
+     "label": "SPB'S SON",
+     "label_at": "above",
+     "enter": "pop"
+    }
+   ],
+   "links": [
+    {
+     "from": "dir",
+     "to": "pr",
+     "cue": {
+      "word": "தயாரிப்பாளர்,"
+     },
+     "style": "beam"
+    }
+   ],
+   "slam_text": "DEBUT DIRECTOR",
+   "slam_cue": {
+    "word": "முதல்"
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "குமாரராஜா,"
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "தயாரிப்பாளர்,"
+     },
+     "type": "whoosh"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "scene",
+   "in": "whip",
+   "src": [
+    0,
+    1
+   ],
+   "voice": "சென்சார் போர்டு பார்த்துச்சு. வன்முறை அதிகம், வார்த்தைகள் கடுமை. சர்டிஃபிகேட் கொடுக்க முடியாதுன்னு மறுத்துடுச்சு.",
+   "voice_tg": "Censor board paarthuchu. Vanmurai adhigam, vaarthaigal kadumai. Certificate kodukka mudiyaadhunnu maruthuduchu.",
+   "heading": "THE CENSOR SAYS NO",
+   "ground": "floor",
+   "props": [
+    {
+     "id": "fl",
+     "icon": "film",
+     "x": 0.25,
+     "y": 0.6,
+     "size": 1.2,
+     "cue": {
+      "word": "பார்த்துச்சு."
+     },
+     "label": "THE FILM",
+     "label_at": "below",
+     "enter": "slide"
+    },
+    {
+     "id": "eye",
+     "icon": "eye",
+     "x": 0.7,
+     "y": 0.35,
+     "size": 1.0,
+     "cue": {
+      "word": "சென்சார்"
+     },
+     "label": "CENSOR BOARD",
+     "label_at": "above",
+     "enter": "drop"
+    },
+    {
+     "id": "kn",
+     "icon": "knife",
+     "x": 0.5,
+     "y": 0.7,
+     "size": 0.7,
+     "color": "red",
+     "cue": {
+      "word": "வன்முறை"
+     },
+     "label": "VIOLENCE",
+     "label_at": "below",
+     "enter": "pop"
+    },
+    {
+     "id": "lk",
+     "icon": "lock",
+     "x": 0.75,
+     "y": 0.65,
+     "size": 1.1,
+     "color": "red",
+     "cue": {
+      "word": "மறுத்துடுச்சு."
+     },
+     "label": "NO CERTIFICATE",
+     "label_at": "below",
+     "enter": "pop",
+     "acts": [
+      {
+       "do": "shake",
+       "cue": {
+        "word": "மறுத்துடுச்சு."
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "eye",
+     "to": "fl",
+     "cue": {
+      "word": "பார்த்துச்சு."
+     },
+     "style": "beam"
+    }
+   ],
+   "slam_text": "REFUSED",
+   "slam_cue": {
+    "word": "மறுத்துடுச்சு."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "சென்சார்"
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "மறுத்துடுச்சு."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "chain",
+   "in": "push",
+   "src": [
+    1,
+    2
+   ],
+   "heading": "HOW IT GOT OUT",
+   "voice": "சரணும் குமாரராஜாவும் அப்பீல் பண்ணாங்க. நிறைய கட்ஸோட, ஏ சர்டிஃபிகேட் கிடைச்சுது. 2011-ல படம் ரிலீஸ் ஆச்சு.",
+   "voice_tg": "Charanum Kumararajavum appeal pannaanga. Niraiya cuts-oda, A certificate kidaichudhu. 2011-la padam release aachu.",
+   "steps": [
+    {
+     "label": "APPEAL",
+     "cue": {
+      "word": "அப்பீல்"
+     }
+    },
+    {
+     "label": "MANY CUTS",
+     "cue": {
+      "word": "கட்ஸோட,"
+     }
+    },
+    {
+     "label": "'A' CERTIFICATE",
+     "cue": {
+      "word": "ஏ"
+     }
+    },
+    {
+     "label": "RELEASED 2011",
+     "cue": {
+      "word": "ரிலீஸ்"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "word": "அப்பீல்"
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "ரிலீஸ்"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "timeline",
+   "in": "zoom",
+   "src": [
+    0,
+    3,
+    4
+   ],
+   "voice": "அப்புறம், அம்பத்தொன்பதாவது தேசிய விருதுகள். சிறந்த அறிமுக இயக்குநர் விருது, குமாரராஜாவுக்கு. சிறந்த எடிட்டிங் விருது, பிரவீன், ஸ்ரீகாந்த் ரெண்டு பேருக்கும்.",
+   "voice_tg": "Appuram, ambatthonbadhaavadhu thesiya virudhugal. Sirandha arimuga iyakkunar virudhu, Kumararajavukku. Sirandha editing virudhu, Praveen, Srikanth rendu perukkum.",
+   "heading": "59TH NATIONAL AWARDS",
+   "events": [
+    {
+     "label": "CENSOR SAYS NO",
+     "sub": "FIRST",
+     "cue": {
+      "word": "அப்புறம்,"
+     }
+    },
+    {
+     "label": "BEST DEBUT",
+     "sub": "KUMARARAJA",
+     "cue": {
+      "word": "குமாரராஜாவுக்கு."
+     }
+    },
+    {
+     "label": "BEST EDITING",
+     "sub": "PRAVEEN · SRIKANTH",
+     "cue": {
+      "word": "எடிட்டிங்"
+     }
+    }
+   ],
+   "links": [
+    [
+     0,
+     2
+    ]
+   ],
+   "footer": "2 NATIONAL AWARDS",
+   "sfx": [
+    {
+     "at": {
+      "word": "தேசிய"
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "ரெண்டு"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "voice": "வெட்டு வாங்கின படம் தான். ஆனா இன்னைக்கும் தமிழ் நியோ-நுவார்னு சொன்னா, முதல்ல வர்றது இது தான். ஏன்னா,",
+   "voice_tg": "Vettu vaangina padam thaan. Aanaa innaikkum Tamil neo-noir-nnu sonnaa, mudhalla varradhu idhu thaan. Yennaa,",
+   "echo": "WHICH PART SURPRISED YOU?",
+   "question": [
+    {
+     "text": "1 CENSOR SAID NO",
+     "size": 110
+    },
+    {
+     "text": "2 FIRST FILM",
+     "size": 110,
+     "color": "#F8C028"
+    },
+    {
+     "text": "3 TWO NATIONAL AWARDS",
+     "size": 100
+    }
+   ],
+   "sub": "Comment 1, 2 or 3",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "His first film. The censor board refused it. It went on to win two National Awards.",
+   "Aaranya Kaandam, Thiagarajan Kumararaja's first film, was first refused a certificate over its violence and language. Producer SPB Charan appealed; it came out in 2011 with an A certificate and many cuts. At the 59th National Film Awards it won Best Debut Film of a Director and Best Editing (Praveen K. L., N. B. Srikanth). Sources: Wikipedia, Behindwoods, Galatta. No spoilers here.",
+   "Which part surprised you: 1, 2 or 3?",
+   "Send this to the friend who still hasn't watched Aaranya Kaandam."
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "AARANYA KAANDAM · THE CENSOR SAID NO",
+  "slot": "21:30",
+  "first_comment": "1 censor said no · 2 first film · 3 two National Awards. Which one surprised you?"
+ },
+ "slot_reason": "Back-up breakdown for the bank: evergreen Tamil film, no spoilers, a verified making story.",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 4,
+  "original": 7,
+  "total_100": 69
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished"
+}

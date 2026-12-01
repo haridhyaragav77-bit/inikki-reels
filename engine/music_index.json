@@ -80,6 +80,20 @@
    "title": "Varun Intro",
    "mood": "bold, catchy, punchy",
    "file": "Varun-Intro-MassTamilan.fm.mp3"
+  },
+  "inikki_night_pulse": {
+   "title": "iNiKKi Original · Night Pulse",
+   "mood": "tension, intrigue, builds",
+   "file": "inikki_original_night_pulse.mp3",
+   "licence": "free",
+   "note": "Made by code for iNiKKi (1 Dec): ours, free to use"
+  },
+  "inikki_rise": {
+   "title": "iNiKKi Original · Rise",
+   "mood": "bold, confident, builds",
+   "file": "inikki_original_rise.mp3",
+   "licence": "free",
+   "note": "Made by code for iNiKKi (1 Dec): ours, free to use"
   }
  }
 }
