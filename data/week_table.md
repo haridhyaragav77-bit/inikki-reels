@@ -1,68 +1,75 @@
-# Week table · 2026-11-29 (computed by the Engine; rates per reach)
+# Week table · 2026-12-01 (computed by the Engine; rates per reach)
 
 
-## Whole page · 39 reels · median views 202
+## Whole page · 37 reels · median views 150
 Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 62.6% | 64.0% | green |
-| watch_through | 25.3% | 24.7% | green |
+| skip_rate | 60.3% | 63.9% | green |
+| watch_through | 25.0% | 23.9% | green |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 2.2% | 1.8% | green |
+| like_rate | 2.1% | 1.8% | green |
 | save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.6% | 0.6% | green |
+| comment_rate | 0.8% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## film-breakdown · 11 reels · median views 231
-Weakest priority metric: comment_rate
+## breaking-news · 2 reels · median views 91
+Weakest priority metric: none below median
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 60.2% | 61.3% | green |
-| watch_through | 20.7% | 18.1% | green |
-| share_rate | 0.6% | 0.0% | grey |
-| like_rate | 2.9% | 2.3% | green |
-| save_rate | 0.5% | 0.5% | green |
-| comment_rate | 0.5% | 0.6% | amber |
+| skip_rate | 60.5% | 60.5% | green |
+| watch_through | 32.1% | 32.1% | green |
+| share_rate | 0.4% | 0.4% | green |
+| like_rate | 3.0% | 3.0% | green |
+| save_rate | 0.0% | 0.0% | grey |
+| comment_rate | 2.2% | 2.2% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-review · 1 reels · median views 211
+## film-breakdown · 12 reels · median views 191
+Weakest priority metric: like_rate
+| metric | this week | 14-day median | health |
+| --- | --- | --- | --- |
+| skip_rate | 55.8% | 61.3% | green |
+| watch_through | 19.6% | 18.1% | green |
+| share_rate | 0.0% | 0.0% | grey |
+| like_rate | 2.1% | 2.1% | amber |
+| save_rate | 1.1% | 0.6% | green |
+| comment_rate | 0.7% | 0.6% | green |
+| repost_rate | 0.0% | 0.0% | grey |
+
+## movie-review · 1 reels · median views 222
 Weakest priority metric: skip_rate
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 69.1% | 67.6% | amber |
-| watch_through | 17.2% | 20.6% | amber |
+| skip_rate | 68.3% | 67.6% | amber |
+| watch_through | 17.4% | 20.6% | amber |
 | share_rate | 0.0% | 0.0% | grey |
 | like_rate | 0.0% | 2.8% | red |
 | save_rate | 0.0% | 0.0% | grey |
 | comment_rate | 0.5% | 0.5% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
-## movie-updates · 26 reels · median views 188
-Weakest priority metric: none below median
+## movie-updates · 22 reels · median views 137
+Weakest priority metric: watch_through
 | metric | this week | 14-day median | health |
 | --- | --- | --- | --- |
-| skip_rate | 62.7% | 64.0% | green |
-| watch_through | 29.1% | 28.5% | green |
+| skip_rate | 61.8% | 64.4% | green |
+| watch_through | 28.0% | 28.2% | amber |
 | share_rate | 0.0% | 0.0% | grey |
-| like_rate | 2.2% | 1.7% | green |
+| like_rate | 1.9% | 1.6% | green |
 | save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.7% | 0.5% | green |
-| repost_rate | 0.0% | 0.0% | grey |
-
-## trusted-review · 1 reels · median views 194
-Weakest priority metric: none below median
-| metric | this week | 14-day median | health |
-| --- | --- | --- | --- |
-| skip_rate | 70.1% | 70.1% | green |
-| watch_through | 18.8% | 18.8% | green |
-| share_rate | 0.0% | 0.0% | grey |
-| like_rate | 4.0% | 4.0% | green |
-| save_rate | 0.0% | 0.0% | grey |
-| comment_rate | 0.6% | 0.6% | green |
+| comment_rate | 0.8% | 0.6% | green |
 | repost_rate | 0.0% | 0.0% | grey |
 
 ## Did the recent changes help? (14 days before vs after, each series' own number)
-- #17 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
+- #31 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #30 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #29 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #28 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #27 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #26 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #25 (film-breakdown): too early to judge (24 reels before, 4 after; 5 each needed)
+- #17 (film-breakdown): share rate 0.0% → 0.0% (+0%) · keep
 - #16 (all series): share rate 0.0% → 0.0% (+0%) · keep
 - #15 (movie-updates): share rate 0.0% → 0.0% (+0%) · keep
 - #14 (all series): too early to judge (2 reels before, 87 after; 5 each needed)
@@ -79,20 +86,20 @@ Weakest priority metric: none below median
 - #3 (viral-story): too early to judge (0 reels before, 0 after; 5 each needed)
 - #2 (all series): too early to judge (0 reels before, 75 after; 5 each needed)
 - #1 (all series): too early to judge (0 reels before, 75 after; 5 each needed)
-- #18 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
-- #19 (film-breakdown): share rate 0.0% → 0.1% (+0%) · keep
+- #18 (film-breakdown): share rate 0.0% → 0.0% (+0%) · keep
+- #19 (film-breakdown): share rate 0.0% → 0.0% (+0%) · keep
 - #20 (all series): share rate 0.0% → 0.0% (+0%) · keep
-- #21 (breaking-news): too early to judge (0 reels before, 0 after; 5 each needed)
-- #22 (film-breakdown): share rate 0.0% → 0.6% (+0%) · keep
+- #21 (breaking-news): too early to judge (0 reels before, 2 after; 5 each needed)
+- #22 (film-breakdown): share rate 0.0% → 0.0% (+0%) · keep
 - #23 (movie-recommendations): too early to judge (3 reels before, 0 after; 5 each needed)
 - #24 (movie-review): too early to judge (2 reels before, 1 after; 5 each needed)
 
 ## Changes in force (newest first)
+- #31 · 29 Nov 2026 · series (film-breakdown) · "Hollywood welcome" (#16), 5 of the last 11 breakdowns were Hollywood → at least 4 of 5 breakdowns on Tamil films; Hollywood
+- #30 · 29 Nov 2026 · series (film-breakdown) · endings with no easy reply → the last screen shows a 1/2/3 choice about the reel's point, on screen and as the pinned first 
+- #29 · 29 Nov 2026 · series (film-breakdown) · words could repeat back to back in the script or voice → no word said twice in a row; listen back to the voice track, redo a
+- #28 · 29 Nov 2026 · series (film-breakdown) · endings could add a bridging line or stop on a dangling word → the last spoken line runs straight into the hook, never ends 
+- #27 · 29 Nov 2026 · series (film-breakdown) · real people named with no introduction → each is introduced simply by who they are ("Bommi is based on Bhargavi, Gopinath's 
+- #26 · 29 Nov 2026 · series (film-breakdown) · stock grids and diagrams reused → graphics made fresh for each reel, each screen shows exactly what its line says, the visua
+- #25 · 29 Nov 2026 · series (film-breakdown) · points could be vague and the hook unclear → several points allowed, each clear, focused, worth it and in plain words; the h
 - #17 · 19 Nov 2026 · series (film-breakdown) · stock graphics reused across reels, scripts that let viewers drift → illustrated graphics drawn for the film's idea (at most
-- #16 · 19 Nov 2026 · series (film-breakdown, trailer-breakdown) · a named technique as the hook, 40-62 s, one film once in 21 days → lead with one specific detail or a tru
-- #15 · 15 Nov 2026 · series (movie-updates) · stills cropped tight and titles that did not say the news → soft rule: keep faces and the key subject whole (crop only to cut
-- #14 · 14 Nov 2026 · rule (news watch) · a small film's trailer could not reach the score that wakes the Breaking run → fast pages (@chennaiist) are read at every pass; a 
-- #13 · 14 Nov 2026 · rule (all series) · hooks and titles were timeless → every brief opens with Today (day, hour, season, festivals, title angles); Watch This Next must u
-- #12 · 14 Nov 2026 · rule (film-breakdown, trailer-breakdown) · every breakdown had the same gold stage and the same six screens in the same order → each names a design ki
-- #11 · 14 Nov 2026 · series (movie-recommendations) · weak hook frame, 7.6 s per film, plot never shown → title big in the middle of a moving poster wall with a timely kic
-- #10 · 14 Nov 2026 · rule (voice) · Microsoft voice on every reel → ElevenLabs is the main voice (Ashwin, speed 1.1), Microsoft the backup; one take per line, kept and reu
