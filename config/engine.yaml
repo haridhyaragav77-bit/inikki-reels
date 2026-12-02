@@ -237,8 +237,16 @@ music:
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
     music_only: { audio_volume: 100, video_volume: 30 }  # a music-only reel: the song leads at full, our sound effects underneath (Harish, 1 Dec: louder song on updates, it is a hook)
     trending_max: 25
-    blocked: ["30245449658409016"]   # Harish, 1 Dec: songs he heard and did not want (Veezha Veera, a spoof upload); never attached
-    approved: ["27243064078706294"]  # Harish, 1 Dec: songs he heard and liked (Pesamale); the backup song picks these first
+    blocked: ["30245449658409016", "25293677783624070"]   # Harish: songs he heard and did not want, never attached. 1 Dec: Veezha Veera (a spoof upload); 2 Dec: Don'u Don'u Don'u (a spoof upload)
+    approved_only: true          # Harish, 2 Dec ("again a spoof song... never use spoofs"): only a song he heard and approved goes on a reel, by its id; no search, no title match, no backup outside this list
+    approved_since: "2026-12-02"
+    approved: ["27243064078706294", "27399615783071878"]  # Pesamale (Harish, 1 Dec: liked it); God Mode, Karuppu (on the Scene vs O.M reel he called a great job, 1 Dec)
+    moods:                       # Harish, 2 Dec: "songs that don't even fit": a plan names the reel's mood (ig_audio.mood) and the song must fit it
+      "27243064078706294": [romance, feel_good]                  # Pesamale
+      "27399615783071878": [mass, hype, rivalry, celebration]    # God Mode (Karuppu)
+    to_hear:                     # waiting for Harish's yes (he listens on Instagram: instagram.com/reels/audio/<id>); never attached until approved
+      - { id: "26739005155780582", song: "Raga of Revenge (DC)", moods: [tense, revenge] }
+      - { id: "24561201036911060", song: "Pavazha Malli", moods: [romance, feel_good, soft] }
     one_per_day: true            # a song plays on at most one reel a day
     songs_max: 12
   licensed_only: true         # Harish, 1 Dec: the "own" library was film background scores (MassTamilan files); Instagram matched them and flagged the page as not original. Only tracks marked free to use are mixed in (Drive music/<free_folder>/, or "licence": "free" in engine/music_index.json); the rest never play (engine/own_music.py). false = the old library again

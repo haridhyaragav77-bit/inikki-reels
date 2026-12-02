@@ -138,10 +138,32 @@ def brief_lines(limit=15):
         return [f"- Instagram's music could not be read on {d.get('updated')} ({str(d.get('error'))[:120]}). "
                 "Still name one (\"search\"): if it is refused at posting, the reel keeps its own music."]
     liked = {str(v) for v in cfg().get("approved") or []}
+    if only():                                    # Harish, 2 Dec: only the songs he approved, each for the moods it fits
+        moods = moods_of()
+        names = {str(s.get("id")): s for s in d.get("songs", []) if s.get("id")}
+        L = [f"- id {i} · {(names.get(i) or {}).get('song') or 'approved song'} ({(names.get(i) or {}).get('film') or ''}) · fits: "
+             f"{', '.join(moods.get(i) or []) or 'no mood set: do not use'}" for i in sorted(liked)]
+        L.append("- Write \"ig_audio\": {\"id\": \"<id>\", \"song\": \"<name>\", \"mood\": \"<the reel's mood>\"}; the mood must be one the song fits. "
+                 "No approved song fits the reel, or it already plays today: {\"none\": \"why\"} (the reel keeps our own music). "
+                 "Never any other song, not even a famous one: Instagram's uploads of film songs are often spoofs.")
+        wait = [f"{x.get('song')}" for x in cfg().get("to_hear") or [] if str(x.get("id")) not in liked]
+        if wait:
+            L.append("- Waiting for Harish's yes, never used until then: " + ", ".join(wait) + ".")
+        return L
     L = [f"- {s['song']} ({s.get('film') or ''}) · on Instagram as '{s.get('title')}' · {s.get('why') or ''}"
          + (" · HARISH LIKES IT" if str(s["id"]) in liked else "")
          for s in d.get("songs", []) if s.get("id") and str(s["id"]) not in blocked()]
     return L[:limit] or ["- The list is empty: name one with \"search\"."]
+
+
+def only():
+    """Harish, 2 Dec: only songs he heard and approved go on a reel (music.ig_audio.approved_only)."""
+    return bool(cfg().get("approved_only"))
+
+
+def moods_of():
+    """{song id: [moods it fits]} for the approved songs (music.ig_audio.moods)."""
+    return {str(k): [str(m) for m in v or []] for k, v in (cfg().get("moods") or {}).items()}
 
 
 def for_series(sid):
@@ -158,8 +180,12 @@ def choice(r):
     a = r.get("ig_audio")
     if isinstance(a, str):
         a = {"search": a}
+    if isinstance(a, dict) and a.get("none"):
+        return None                               # the plan chose no song: the reel keeps our own music
     if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")):
         return a
+    if only():                                    # Harish, 2 Dec: a song only when the plan picked an approved one that fits
+        return None
     return {"backup": True} if cfg().get("backup", False) else None     # Harish, 1 Dec: every reel gets a credited song
 
 
@@ -174,6 +200,10 @@ def backup(r, avoid=()):
         return None
     skip = {str(v) for v in avoid} | blocked()
     pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in skip]
+    if only():                                    # Harish, 2 Dec: approved songs only, and only one that fits the reel's mood
+        ok, mood = {str(v) for v in cfg().get("approved") or []}, str((r.get("ig_audio") or {}).get("mood") or "") \
+            if isinstance(r.get("ig_audio"), dict) else ""
+        pool = [x for x in pool if str(x["id"]) in ok and mood and mood in moods_of().get(str(x["id"]), [])]
     if not pool:
         return None
     rid = str(r.get("reel_id") or r.get("id") or "")
@@ -194,8 +224,12 @@ def configuration(ig, r):
     aid, why = a.get("id"), None
     if aid and str(aid) in blocked():
         aid, why = None, f"song {aid} is on Harish's blocked list"
+    if only():                                    # Harish, 2 Dec: never a song he did not approve (no title match, no search)
+        if aid and str(aid) not in {str(v) for v in cfg().get("approved") or []}:
+            aid, why = None, f"song {aid} is not on Harish's approved list"
+        a = {k: v for k, v in a.items() if k not in ("song", "search")} if not aid else a
     try:
-        if not aid and a.get("song"):             # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
+        if not aid and a.get("song") and not only():   # a trending Tamil song: the film's own song among Instagram's audio (30 Nov)
             hit = pick(ig, a["song"], a.get("film") or "")
             if not hit:
                 raise LookupError(f"'{a['song']}' ({a.get('film')}) is not on Instagram as the film's own song")
