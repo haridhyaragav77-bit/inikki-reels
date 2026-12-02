@@ -139,8 +139,11 @@ def _save(path, plan):
 
 
 def _checked(plan):
+    """Harish's own word changes are checked like any plan, except the rules made for the Brain's picks: the song (the
+    Post run attaches only approved songs anyway), the crazy hook and the scene (2 Dec). His words win over those."""
     from . import plancheck
     errors, _ = plancheck.check(plan)
+    errors = [e for e in errors if not e.startswith(("Song:", "Hook:", "Scene:"))]
     if errors:
         raise ValueError("the plan check says: " + " ".join(errors[:2]))
 
