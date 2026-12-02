@@ -1,5 +1,10 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 14:45 — "Look" at Harish's own phone videos (too big for the Drive connector)
+- Workshop helper engine/look.py, run as the `look` job of peek.yml (Run workflow with `look` = Drive file ids): frames
+  every few seconds and the speech as text, sealed to a one-time key only the session holds, pushed to the throwaway
+  `look` branch (ciphertext only, deleted after). Nothing posted, nothing written to Drive. Not part of the daily Engine.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".
