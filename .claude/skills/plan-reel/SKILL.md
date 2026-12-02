@@ -33,6 +33,11 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   Scene (templates/README.md, bulletin) by the story: head to head → match, fight or tug (1-3 rounds, names ≤10,
   labels ≤16); 3-4 rivals → race; a climb over time → rocket; one big number vs a record → speedo; a milestone →
   levelup. Never the scene of another update today or of the last 3 (the brief lists them). Views and likes: money: false.
+  Cover (Harish, 2 Dec: actors too small, poster words cut): the title still card shows only the middle of the picture,
+  so download the title picture (i.ytimg.com) and look at it. Give its asset "crop": [x, y, w, h] (0-1, at least 0.3
+  a side) around the stars' faces with no poster word inside, about the card's shape (w/h = 0.83 for a YouTube picture).
+  If the faces sit on the poster's words, use a trailer frame (maxres1-3) with a clear face and "still_face": 0.45 on
+  the title instead (it zooms onto the faces). The plan check refuses a title picture with neither.
 - Updates and breaking: music-only, no spoilers, 2 trusted sources in lead.sources.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.

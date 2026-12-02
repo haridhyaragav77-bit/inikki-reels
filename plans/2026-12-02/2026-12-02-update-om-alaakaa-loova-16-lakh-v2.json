@@ -61,7 +61,13 @@
       "fetch": {
         "youtube": "srSGDJOz4BM",
         "frame": "maxres1"
-      }
+      },
+      "crop": [
+        0,
+        0.13,
+        1,
+        0.74
+      ]
     },
     "s2": {
       "src": "engine/.cache/stills/om/srSGDJOz4BM_maxres2.jpg",
@@ -142,7 +148,7 @@
           "color": "#F8C028",
           "fx": 0.5,
           "fy": 0.35,
-          "zoom": 1.2
+          "zoom": 1.05
         },
         "right": {
           "image": "pn",

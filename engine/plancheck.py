@@ -916,7 +916,7 @@ def _key_song(x):
 
 _NOT_READ = {"kind", "in", "in_d", "image", "color", "bg", "fx", "fy", "zoom", "unit", "sfx", "bg_word", "still_label",
              "glow", "family", "win", "type", "money", "backdrop", "still_s", "y", "size", "vs_y", "vs_size", "dur", "at",
-             "land", "x", "w", "h", "edge", "stay", "show"}
+             "land", "x", "w", "h", "edge", "stay", "show", "still_face"}
 
 
 def _words(x, key=None):
@@ -1023,6 +1023,41 @@ def check_fun_scene(plan, tpl, screens, rid):
                        "updates in a row look alike (Harish, 2 Dec).")
             break
     return E, W
+
+
+def check_cover(plan, screens, rid):
+    """Harish, 2 Dec: the thumbnails were weak, the actors too small, and poster words were cut at the card's edges.
+    A movie update's title picture (the cover) is cropped to the stars' faces with no poster word inside (its asset's
+    "crop", chosen by looking at the picture), or it is a trailer frame with a clear face zoomed onto the faces
+    ("still_face" on the title). Returns (errors, notes); at Make it only notes (a planned reel is never held for this)."""
+    C = ENGINE.get("cover_rules") or {}
+    if not C or plan.get("dropped") or rid[:10] < str(C.get("since", "2026-12-03")) \
+            or plan.get("series") not in (C.get("series") or []):
+        return [], []
+    t = screens[0] if screens else {}
+    if t.get("kind") != "title" or t.get("vs") or not t.get("image"):
+        return [], []
+    out = []
+    a = (plan.get("assets") or {}).get(t.get("image")) or {}
+    crop, face = a.get("crop"), t.get("still_face")
+    if crop:
+        try:
+            x, y, w, h = (float(v) for v in crop)
+            ok = min(x, y) >= 0 and x + w <= 1.001 and y + h <= 1.001 and min(w, h) >= float(C.get("min_crop", 0.3))
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            out.append(f"Cover: the title picture's crop {crop} must be [x, y, w, h] inside the picture (0..1), each side at "
+                       f"least {C.get('min_crop', 0.3)} of it, or the stars come out blurred.")
+    elif face:
+        if not 0.3 <= float(face) <= 0.7:
+            out.append("Cover: \"still_face\" is the share of the card the faces fill: 0.3 to 0.7 (0.45 is a good close-up).")
+    else:
+        out.append("Cover: the stars' faces must be big and no poster word cut at the card's edges (Harish, 2 Dec). Look at "
+                   "the title picture and give its asset a \"crop\" [x, y, w, h] around the stars' faces with no poster word "
+                   "inside (the card shows about the middle three quarters, so a word near an edge gets cut), or use a trailer "
+                   "frame with a clear face and set \"still_face\": 0.45 on the title.")
+    return ([], out) if AT_MAKE else (out, [])
 
 
 def check_scoreboard(screens, rid="9999"):
@@ -1192,6 +1227,10 @@ def check_look(plan, series):
     fe, fw = check_fun_scene(plan, tpl, screens, rid)
     E += fe
     W += fw
+    # the cover (Harish, 2 Dec): the stars' faces big, no poster word cut at the card's edges
+    ce, cw = check_cover(plan, screens, rid)
+    E += ce
+    W += cw
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)

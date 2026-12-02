@@ -143,7 +143,7 @@ def _checked(plan):
     Post run attaches only approved songs anyway), the crazy hook and the scene (2 Dec). His words win over those."""
     from . import plancheck
     errors, _ = plancheck.check(plan)
-    errors = [e for e in errors if not e.startswith(("Song:", "Hook:", "Scene:"))]
+    errors = [e for e in errors if not e.startswith(("Song:", "Hook:", "Scene:", "Cover:"))]
     if errors:
         raise ValueError("the plan check says: " + " ".join(errors[:2]))
 

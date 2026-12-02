@@ -181,6 +181,10 @@ fun_scenes:                     # Harish, 2 Dec: every update its own viral scen
   kinds: [match, fight, tug, race, rocket, speedo, levelup]   # templates/bulletin: drawn by us, names on tags, never a real face on a drawn body
   unique_per_day: true          # no two updates of a day share a scene
   not_in_last: 3                # and not the scene of any of the last 3 updates
+cover_rules:                    # Harish, 2 Dec: thumbnails weak, actors too small, poster words cut (engine/plancheck.py check_cover)
+  since: "2026-12-03"
+  series: [movie-updates]
+  min_crop: 0.3                 # a crop smaller than this blurs the stars
 pacing:                         # Harish, 1 Dec: readable but not slow (27 s was too slow, 18 s too fast)
   since: "2026-12-01"
   templates: [bulletin]

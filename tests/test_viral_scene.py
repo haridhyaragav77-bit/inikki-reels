@@ -93,5 +93,24 @@ for doc in (".claude/skills/plan-reel/SKILL.md", "runs/plan.md", "runs/refresh.m
 ref = ROOT / "plans/reference/update-viral-scene.json"
 check(ref.exists() and not pc.check(__import__("json").loads(ref.read_text(encoding="utf-8")))[0], "the new reference plan passes the plan check")
 
+# the cover (Harish, 2 Dec: thumbnails weak, actors too small, poster words cut at the card's edges)
+p = plan(); p["screens"][0] = dict(TITLE, image="key"); p["assets"] = {"key": {"src": "x.jpg"}}
+check(any(e.startswith("Cover:") for e in pc.check_cover(p, p["screens"], RID)[0]), "a cover picture with no crop and no face zoom is refused")
+p["assets"]["key"]["crop"] = [0.45, 0.1, 0.42, 0.5]
+check(not pc.check_cover(p, p["screens"], RID)[0], "a cover cropped to the stars' faces passes")
+p["assets"]["key"]["crop"] = [0.8, 0.1, 0.42, 0.5]
+check(pc.check_cover(p, p["screens"], RID)[0], "a crop that leaves the picture is refused")
+p["assets"]["key"]["crop"] = [0.5, 0.5, 0.1, 0.1]
+check(pc.check_cover(p, p["screens"], RID)[0], "a tiny crop (blurred stars) is refused")
+p["assets"]["key"].pop("crop"); p["screens"][0]["still_face"] = 0.45
+check(not pc.check_cover(p, p["screens"], RID)[0], "a trailer frame zoomed onto the faces passes")
+check(not pc.check_pacing(p, "bulletin", p["screens"], RID), "the face zoom is not a word to read")
+p["screens"][0].pop("still_face"); pc.AT_MAKE = True
+e, w = pc.check_cover(p, p["screens"], RID); pc.AT_MAKE = False
+check(not e and w, "at Make a missing crop is only noted (a planned reel is never held for its cover)")
+check(not pc.check_cover(plan(), plan()["screens"], RID)[0], "a VS opener or a title without a picture is left alone")
+check("function faceFit(" in tpl and "face: s.still_face" in tpl, "the title card zooms onto the stars' faces")
+check(E["cover_rules"]["series"] == ["movie-updates"], "config: the cover rule covers the updates")
+
 print("all passed" if not failed else f"{failed} failed")
 sys.exit(1 if failed else 0)
