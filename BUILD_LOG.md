@@ -1,5 +1,13 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 17:45 — The promise card on every reel (watch-only)
+Reel Lab round 1: before a reel is made, the plan fills one card: Stop (what the viewer sees in second 1 and why they
+stop), Stay (the payoff and the second it lands), Send (who they would send it to and why), and the views band. The Engine
+adds each gate's target and its own rough estimate, and logs it with the reel (day log, posted log, metrics, panel's
+TODAY line). It replaces the old 8-line virality score in the log and blocks nothing: the plan check only notes it.
+Faces, names, gate targets and weights: `niches/tamil-cinema/knowledge/promise.yaml`. Posting is unchanged.
+Tests: tests/test_promise.py.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".

@@ -171,7 +171,7 @@ def reels_today(day, plans_dir):
     for n, r in enumerate(day.reels(), 1):
         row = {"n": n, "id": r["reel_id"], "series": r.get("series"), "state": r.get("state"), "slot": r.get("slot"),
                "post_at": r.get("post_at"), "reserve": bool(r.get("reserve")), "manual": bool(r.get("manual")), "hook": r.get("hook"),
-               "why": r.get("reason"), "seconds": r.get("seconds"), "score": r.get("virality"), "folder": r.get("link"),
+               "why": r.get("reason"), "seconds": r.get("seconds"), "score": r.get("virality"), "promise": (r.get("promise") or {}).get("line"), "folder": r.get("link"),
                "video": f"https://drive.google.com/file/d/{r['drive_reel']}/view" if r.get("drive_reel") else None,
                "posted": r.get("permalink"), "posted_at": r.get("posted_at"), "caption": (r.get("caption") or "")[:240],
                "youtube": r.get("yt_url"), "youtube_note": r.get("yt_reason") if not r.get("yt_url") else None}
@@ -495,7 +495,7 @@ def text(P):
         link = r.get("posted") or r.get("video") or ""
         L.append(f"{r['n']}. {when} · {str(r.get('state')).upper()}{' (waits for post now)' if r.get('manual') and r.get('state') == 'ready' else ''} · {r['id']} · {r.get('series')} · \"{r.get('hook') or ''}\""
                  + (f" · {link}" if link else "") + (f" · YouTube: {r['youtube']}" if r.get("youtube") else "")
-                 + (f" · note: {r['why'][:90]}" if r.get("why") else "") + (f" · {r['youtube_note'][:80]}" if r.get("youtube_note") else ""))
+                 + (f" · promise: {r['promise']}" if r.get("promise") else "") + (f" · note: {r['why'][:90]}" if r.get("why") else "") + (f" · {r['youtube_note'][:80]}" if r.get("youtube_note") else ""))
     if not reels:
         L.append("No reels made yet today.")
     fr = P.get("failed_runs") or []

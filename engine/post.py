@@ -449,7 +449,7 @@ def _publish(drive, day, r, ctl, dry, forced, stack):
                    ig_song=(song.get("title") or song.get("search") or IG_MUSIC[rid]["audio_id"]) if IG_MUSIC.get(rid) else None)
         _append_line(drive, "status", "posted.jsonl", {"reel_id": rid, "media_id": mid, "series": r.get("series"), "posted_at": when,
                                                         "permalink": info.get("permalink"), "seconds": r.get("seconds"), "hook": r.get("hook"),
-                                                        "virality": r.get("virality"), "music": r.get("music"), "trial": bool(used_trial),
+                                                        "virality": r.get("virality"), "promise": r.get("promise"), "music": r.get("music"), "trial": bool(used_trial),
                                                         "ig_song": (IG_MUSIC.get(rid) or {}).get("audio_id")})
         print(f"Posted {rid}: {info.get('permalink')}")
         return True

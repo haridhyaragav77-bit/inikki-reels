@@ -1,0 +1,26 @@
+# The promise card (AGENT.md 5.2). Watch-only from 2 Dec 2026: it is logged with every reel and blocks nothing.
+# The Reel Lab tunes the numbers below after each round; the plan never types them.
+round: 1
+band_bar: "1k-2k"          # the current round's bar (1k, 2k, 3k, 5k, 10k; move up at 5 of the last 10)
+
+# Each gate's target this round, and what a typical reel does now (round 1 insights, 2 Dec).
+gates:
+  stop: { target_skip_pct: 45, typical_skip_pct: 58 }    # % who leave in the first 3 s
+  stay: { target_hold_pct: 30, typical_hold_pct: 20 }    # % still watching when the payoff lands
+  send: { target_share_pct: 1.0, typical_share_pct: 0.2 } # shares per 100 viewers
+
+# The rough views estimate: base test pool x pool boosts x (estimate / typical) ^ weight for each gate.
+# Send only counts when the stop gate is met: Se7en had a 7.1% share rate and a 67% skip, and never spread.
+base_pool: 350
+weights: { stop: 1.5, stay: 1.0, send: 0.5 }
+pool_boost: { star_face: 1.3, actress_face: 1.3, big_name: 1.4 }   # a face or name in second 1 buys a bigger test
+bands: [[0, "under 500"], [500, "500-1k"], [1000, "1k-2k"], [2000, "2k-3k"], [3000, "3k-5k"], [5000, "5k-10k"], [10000, "10k+"]]
+
+# Faces and names that may lift the test pool when they are in second 1 (a guess to test, not a rule:
+# Vijay Sethupathi at the Emmys got 136 views). The audience is 84-97% men, 18-34.
+star_faces: [Rajinikanth, Kamal Haasan, Vijay, Ajith, Suriya, Vikram, Dhanush, Sivakarthikeyan, Vijay Sethupathi,
+             Karthi, Silambarasan, Simbu, Fahadh Faasil, Mohanlal, Mammootty, Prabhas, Allu Arjun, Yash]
+actress_faces: [Nayanthara, Trisha, Samantha, Keerthy Suresh, Sai Pallavi, Rashmika Mandanna, Priyanka Mohan,
+                Aishwarya Rajesh, Tamannaah, Pooja Hegde, Shruti Haasan, Kalyani Priyadarshan, Mamitha Baiju]
+big_names: [Tom Cruise, Christopher Nolan, Lokesh Kanagaraj, Mani Ratnam, Anirudh, A.R. Rahman, Ilaiyaraaja, Vetrimaaran,
+            Nelson, Atlee, Shankar, Marvel, Hollywood, Oscar]

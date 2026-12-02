@@ -18,6 +18,14 @@ from .settings import ROOT, niche_dir
 from . import dayplan, status
 from .control import Control
 from .day import Bank, Day, slot_time, today
+from .promise import summary as _promise
+
+
+def promise_summary(plan):
+    try:                                              # fail soft: a bad card is only left out of the log
+        return _promise(plan)
+    except Exception:
+        return None
 
 
 def plan_files(date):
@@ -264,7 +272,8 @@ def main():
                     slot=when.strftime("%H:%M") if when and not is_bank else None, reserve=bool(plan.get("reserve")),
                     for_slot=plan.get("for_slot"), trial=plan.get("trial"), tribute=bool(plan.get("tribute")) or None,
                     manual=bool(plan.get("manual")), remake_of=plan.get("remake_of"),
-                    hash=plan_hash(path), hook=first.get("headline") or first.get("line") or (plan.get("package") or {}).get("cover"), virality=(plan.get("virality") or {}).get("total_100"))
+                    hash=plan_hash(path), hook=first.get("headline") or first.get("line") or (plan.get("package") or {}).get("cover"), virality=(plan.get("virality") or {}).get("total_100"),
+                    promise=promise_summary(plan))
         why = "The series is paused." if ctl.series_paused(series) else dayplan.off(ctl, series)
         cap = dayplan.chosen(ctl.overrides, series) if dayplan.roles(ctl.settings).get(series, ("",))[0] == "extra" else None
         if not why and cap and not is_bank and len([r for r in day.reels("ready", "posted", "rendering") if r.get("series") == series and r["reel_id"] != rid]) >= cap:
