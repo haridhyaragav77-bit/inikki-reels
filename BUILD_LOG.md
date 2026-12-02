@@ -1,5 +1,18 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
+Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
+more, suggest more songs, let me approve, keep a log, keep adding diversity".
+- Pavazha Malli approved (romance, feel good, soft); Raga of Revenge blocked.
+- `niches/tamil-cinema/knowledge/song_log.csv`: every song suggested, approved or blocked, with the date and why. The
+  Refresh run adds up to 3 new hits a day (status to_hear), moods no approved song fits first; the panel lists them under
+  SONGS TO APPROVE with their Instagram links. Only a Workshop session records his yes or no.
+- The plan check refuses yesterday's song when another approved song fits the same mood.
+- He chose to post the new Tamil Song War version at 21:30: it is no longer a reserve; the Nayakan breakdown moved to the
+  bank with no song (its Raga of Revenge is blocked) and its 21:30 entry is skipped. Make now clears a reel's reserve and
+  manual marks when its plan drops them.
+Tests: tests/test_approved_songs.py; tests/test_history.py uses another film (Nayakan is in the bank now).
+
 ## 2 Dec 12:45 — Covers: the stars' faces big, no poster word cut at the edges
 The remade updates' covers still showed the YouTube thumbnail in a card that keeps only its middle three quarters, so the
 poster's own words were cut at both edges ("RAILE", "Hell Kadh", "KET VEL") and the faces stayed small (Hello Kadhal's

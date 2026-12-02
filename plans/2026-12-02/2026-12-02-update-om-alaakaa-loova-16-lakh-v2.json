@@ -262,7 +262,7 @@
       "Figures: the official YouTube uploads (Divo Music, Think Music India), 2 Dec 05:13."
     ],
     "cover": "TAMIL SONG WAR · ALAAKAA VS AASA",
-    "slot": "reserve",
+    "slot": "21:30",
     "first_comment": "Alaakaa Loova on repeat? Rate the video out of 10 👇",
     "hashtags": [
       "#AlaakaaLoova",
@@ -271,7 +271,7 @@
       "#SaiAbhyankkar"
     ]
   },
-  "slot_reason": "Morning: the day's hottest story (358.9x heat, FIRST SOURCE). No film is out today, so the hottest fresh news takes 08:30.",
+  "slot_reason": "Harish, 2 Dec 13:18: post the new Tamil Song War version at 21:30; the Nayakan breakdown moves to the bank.",
   "virality": {
     "value": 6,
     "hook": 7,
@@ -288,7 +288,5 @@
     "none": "God Mode plays on Makkal Kaavalan today and Pesamale is a love song; no other approved song fits a rivalry."
   },
   "backdrop": "ours",
-  "reserve": true,
-  "manual": true,
   "remake_of": "2026-12-02-update-om-alaakaa-loova-16-lakh"
 }

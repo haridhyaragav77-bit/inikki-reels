@@ -146,9 +146,14 @@ def brief_lines(limit=15):
         L.append("- Write \"ig_audio\": {\"id\": \"<id>\", \"song\": \"<name>\", \"mood\": \"<the reel's mood>\"}; the mood must be one the song fits. "
                  "No approved song fits the reel, or it already plays today: {\"none\": \"why\"} (the reel keeps our own music). "
                  "Never any other song, not even a famous one: Instagram's uploads of film songs are often spoofs.")
-        wait = [f"{x.get('song')}" for x in cfg().get("to_hear") or [] if str(x.get("id")) not in liked]
+        wait = [f"{x.get('song')}" for x in to_hear()]
         if wait:
             L.append("- Waiting for Harish's yes, never used until then: " + ", ".join(wait) + ".")
+        L.append(f"- Suggest (Refresh run, up to {cfg().get('suggest_per_day', 3)} a day): new hit songs for Harish to hear, added to "
+                 f"{cfg().get('song_log') or 'the song log'} as rows with status to_hear (date, Instagram id from the list above, song, "
+                 "film, the moods it fits joined by |, note). Only the official upload of a real hit, never a spoof or a cover, never "
+                 "one already in the log. Moods no approved song fits yet come first: "
+                 + (", ".join(uncovered_moods()) or "none") + ".")
         return L
     L = [f"- {s['song']} ({s.get('film') or ''}) · on Instagram as '{s.get('title')}' · {s.get('why') or ''}"
          + (" · HARISH LIKES IT" if str(s["id"]) in liked else "")
@@ -214,6 +219,41 @@ def backup(r, avoid=()):
 def blocked():
     """Songs Harish heard and did not want (music.ig_audio.blocked), never attached."""
     return {str(v) for v in cfg().get("blocked") or []}
+
+
+MOODS = ["mass", "hype", "rivalry", "celebration", "romance", "feel_good", "soft", "tense", "sad", "emotional", "comedy", "nostalgia"]
+
+
+def log_rows():
+    """The song log (music.ig_audio.song_log; Harish, 2 Dec: "suggest more songs, let me approve, keep a log"): every song
+    suggested, approved or blocked, with the date and why. The Refresh run adds suggestions (status to_hear); only a
+    Workshop session moves a song to approved or blocked, in config and here, after Harish says so."""
+    import csv
+    p = ROOT / str(cfg().get("song_log") or "niches/tamil-cinema/knowledge/song_log.csv")
+    try:
+        with p.open(encoding="utf-8", newline="") as f:
+            return [r for r in csv.DictReader(f) if r.get("id")]
+    except OSError:
+        return []
+
+
+def to_hear():
+    """Songs waiting for Harish's yes: config to_hear plus the log's suggestions, never an approved or blocked one."""
+    done = {str(v) for v in cfg().get("approved") or []} | blocked()
+    out, seen = [], set()
+    for x in list(cfg().get("to_hear") or []) + [dict(r, moods=[m for m in (r.get("moods") or "").split("|") if m])
+                                                  for r in log_rows() if (r.get("status") or "").strip() == "to_hear"]:
+        i = str(x.get("id") or "").strip()
+        if i and i not in done and i not in seen:
+            seen.add(i)
+            out.append({"id": i, "song": x.get("song"), "film": x.get("film"), "moods": x.get("moods") or []})
+    return out
+
+
+def uncovered_moods():
+    """Moods no approved song fits yet: suggestions start there, so the songs stay varied."""
+    have = {m for v in moods_of().values() for m in v}
+    return [m for m in MOODS if m not in have]
 
 
 def configuration(ig, r):

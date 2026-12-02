@@ -51,6 +51,8 @@ check(any("222" in l and "mass" in l for l in lines) and not any("Spoof" in l fo
 ig_audio.OUT, ig_audio.cfg, ig_audio.pick, ig_audio.search = keep
 
 # the plan check: approved id + a mood the song fits, or none
+_real_dp = plancheck.day_plans
+plancheck.day_plans = lambda rid, days=1: []          # no other plans: the variety rule is tested below
 ia = plancheck.ENGINE["music"]["ig_audio"]
 ok_id, ok_moods = next(iter(plancheck.song_moods().items()))
 base = {"id": "2026-12-03-update-test", "series": "movie-updates", "screens": []}
@@ -67,6 +69,26 @@ check(not E, "plan check: no song, with the reason, passes")
 check(ia.get("approved_only") is True and "25293677783624070" in ia.get("blocked") and "30245449658409016" in ia.get("blocked"),
       "config: approved songs only; both spoofs blocked")
 check(all(str(i) in (ia.get("moods") or {}) for i in ia.get("approved") or []), "config: every approved song says which moods it fits")
+
+# the song log (Harish, 2 Dec: suggest more songs, let me approve, keep a log, keep them diverse)
+rows = ig_audio.log_rows()
+check(any(r["status"] == "approved" and r["id"] == "24561201036911060" for r in rows), "log: Pavazha Malli approved")
+check(any(r["status"] == "blocked" and r["id"] == "26739005155780582" for r in rows), "log: Raga of Revenge blocked")
+check("26739005155780582" in {str(v) for v in ia.get("blocked")} and "24561201036911060" in {str(v) for v in ia.get("approved")},
+      "config matches the log")
+keep_rows = ig_audio.log_rows
+ig_audio.log_rows = lambda: rows + [{"id": "555", "song": "New Hit", "film": "F", "moods": "sad|emotional", "status": "to_hear"},
+                                    {"id": "26739005155780582", "song": "Raga of Revenge", "status": "to_hear"}]
+waiting = [x["id"] for x in ig_audio.to_hear()]
+check(waiting == ["555"], "suggestions wait for his yes; a blocked or approved song is never suggested again")
+ig_audio.log_rows = keep_rows
+check("tense" in ig_audio.uncovered_moods() and "romance" not in ig_audio.uncovered_moods(), "suggestions start with moods no song covers")
+plancheck.day_plans = lambda rid, days=1: [{"id": "2026-12-02-update-y", "ig_audio": {"id": "27243064078706294"}}]
+E = plancheck.check_song(dict(base, ig_audio={"id": "27243064078706294", "song": "Pesamale", "mood": "romance"}), "2026-12-03-update-test")
+check(E and "variety" in E[0], "yesterday's song is refused when another approved song fits the mood")
+E = plancheck.check_song(dict(base, ig_audio={"id": "24561201036911060", "song": "Pavazha Malli", "mood": "soft"}), "2026-12-03-update-test")
+check(not E, "a song that did not play yesterday passes")
+plancheck.day_plans = _real_dp
 
 print("all passed" if not failed else f"{failed} failed")
 sys.exit(1 if failed else 0)

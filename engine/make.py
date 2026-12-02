@@ -261,9 +261,9 @@ def main():
             when = None
         first = (plan.get("screens") or [{}])[0]
         base = dict(series=series, post_at=when.isoformat() if when and not is_bank else None,
-                    slot=when.strftime("%H:%M") if when and not is_bank else None, reserve=bool(plan.get("reserve")) or None,
+                    slot=when.strftime("%H:%M") if when and not is_bank else None, reserve=bool(plan.get("reserve")),
                     for_slot=plan.get("for_slot"), trial=plan.get("trial"), tribute=bool(plan.get("tribute")) or None,
-                    manual=bool(plan.get("manual")) or None, remake_of=plan.get("remake_of"),
+                    manual=bool(plan.get("manual")), remake_of=plan.get("remake_of"),
                     hash=plan_hash(path), hook=first.get("headline") or first.get("line") or (plan.get("package") or {}).get("cover"), virality=(plan.get("virality") or {}).get("total_100"))
         why = "The series is paused." if ctl.series_paused(series) else dayplan.off(ctl, series)
         cap = dayplan.chosen(ctl.overrides, series) if dayplan.roles(ctl.settings).get(series, ("",))[0] == "extra" else None
