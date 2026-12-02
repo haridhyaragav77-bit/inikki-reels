@@ -18,12 +18,13 @@ check(cfg.get("gates") and cfg.get("weights") and cfg.get("star_faces") and cfg.
 
 CARD = {"stop": {"see": "Nayanthara's face, huge, with ₹100 CR", "why": "a star and a number", "skip_pct": 40},
         "stay": {"payoff": "the real box office", "at_s": 9, "hold_pct": 30},
-        "send": {"to": "the friend who argued about it", "why": "proves a point", "share_pct": 1.2}, "band": "1k-2k"}
+        "send": {"to": "the friend who argued about it", "why": "proves a point", "share_pct": 1.2}, "band": "1k-2k", "p_clear": 0.6}
 plan = {"reel_id": "2026-12-03-test", "series": "movie-updates", "screens": [{"kind": "title", "lines": [{"text": "BOX OFFICE WAR 🔥"}]}], "promise": CARD}
 s = pr.summary(plan, cfg)
 check(s["band"] == "1k-2k" and s["targets"]["skip_pct"] == cfg["gates"]["stop"]["target_skip_pct"], "summary keeps the band and adds the round's targets")
 check("Nayanthara" in (s.get("pulls") or []), "an actress face in second 1 is found")
 check(isinstance(s.get("calc_views"), int) and s.get("calc_band"), f"a rough estimate and band ({s.get('calc_views')}, {s.get('calc_band')})")
+check(s.get("p_clear") == 0.6, "the chance of clearing the bar is logged")
 check(s["line"].startswith("Stop 40% skip"), "one-line read for the panel")
 
 # Se7en (26 Nov): 7.1% shares but 67% skip -> the send gate does not count, the estimate stays small

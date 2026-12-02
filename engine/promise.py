@@ -71,7 +71,7 @@ def summary(plan, cfg=None):
     st, sy, se = (card.get(k) or {} for k in ("stop", "stay", "send"))
     line = (f"Stop {st.get('skip_pct', '—')}% skip · Stay {sy.get('hold_pct', '—')}% at {sy.get('at_s', '—')} s · "
             f"Send {se.get('share_pct', '—')}% · band {card.get('band', '—')}" + (f" (calc {band_of(views, cfg)})" if views is not None else ""))
-    return {k: v for k, v in {"stop": st, "stay": sy, "send": se, "band": card.get("band"), "calc_views": views,
+    return {k: v for k, v in {"stop": st, "stay": sy, "send": se, "band": card.get("band"), "p_clear": _num(card.get("p_clear")), "calc_views": views,
                               "calc_band": band_of(views, cfg) if views is not None else None, "pulls": pulls or None,
                               "targets": targets, "round": cfg.get("round"), "line": line}.items() if v not in (None, {}, [])}
 
