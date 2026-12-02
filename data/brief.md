@@ -1,10 +1,14 @@
-# Brief · plan run · 2026-12-02 (written 2026-12-02 05:13 IST)
+# Brief · refresh run · 2026-12-02 (written 2026-12-02 16:13 IST)
 
-Switch: **hold_posts** · Phase: **live** · Respect mode: **off** · Approval: autopilot
+Switch: **run** · Phase: **live** · Respect mode: **off** · Approval: autopilot
 Control Room settings copied to data/control/: switch.json, overrides.yaml, feedback.jsonl, commands.jsonl
 
 ## To do
-1. Plan 6 reel(s) for 2026-12-02 at the slots below, plus 2 reserve(s) ("reserve": true). Save each to plans/2026-12-02/<reel_id>.json and check it with: python -m engine.plancheck <file>.
+1. Breaking check: the top stories are below.
+2. Fresh evening updates (Harish, 19 Nov): rewrite the movie-updates plans for 18:00 in plans/2026-12-02/ with news from today (since the morning run): new films, new numbers, new announcements, checked in 2 sources, variety rule. Keep a morning plan only if it is still the day's strongest story. Same file name per slot, so Make renders the new one.
+3. Breakdown bank: 1 of 4 ready. Add 1 breakdown plan to plans/bank/.
+4. Feedback: nothing new.
+5. Write the daily digest (6 lines, each one fact in 12 words at most, AGENT.md 16.4) to data/out/digest.md.
 
 ## Harish's standing rules (set in the Control Room; follow them in every plan, AGENT.md 8.4)
 - every series: Every reel names a catchy, trending Tamil song from Instagram's list in the brief ("ig_audio"), so it posts with a credited song. Never film music inside the file: only our own free tracks. On updates the song is the hook: pick the catchiest one that fits. (2026-12-01)
@@ -42,29 +46,33 @@ Too late, skipped (do not plan them): Delivery Boy (Trusted), Minnum Oar Iravu (
 Breakdowns lead with one specific detail or a true story (AGENT.md 5.7). Patterns, in our words: lab/study/patterns.md. Their best recent shorts: data/study/channels.md. Never copy their wording or order; check any story in 2 trusted sources and credit the original interview.
 
 ## Films the updates covered in the last 3 days (pick other films unless there is real new news; lead.film, lead.new_event)
-- avengers-doomsday · jailer-2 · makkal-kaavalan · om · raawadi · scene · suriya-comeback · train
+- avengers-doomsday · hello-kadhal · jailer-2 · makkal-kaavalan · om · pocket-novel · raawadi · scene · suriya-comeback · train
 Today: at least 3 different films, and one update from outside the top films (smaller film, OTT drop, another-language or Hollywood release in Tamil Nadu, industry story). Use the news watch's lower-ranked stories too.
 
+## Playful scenes (every update and reserve: ONE of its own; skill plan-reel, templates/README.md)
+- Last 3 updates: none, none, match · today so far: none, speedo, levelup, rocket, fight
+- Free to use: tug, race
+
 ## Breakdown designs used lately (the next breakdown names another kit in "design" and a different build; AGENT.md 5.8)
+- 2026-12-02-breakdown-sarpatta-real-clans: kit paper · board → quote → detail → layers
+- 2026-12-02-breakdown-nayakan-real-don: kit blueprint · versus → quote → chain → detail
 - 2026-12-01-breakdown-visaranai-auto-driver-book: kit noir · board → timeline → source → detail
 - 2026-12-01-breakdown-super-deluxe-four-writers: kit neon · web → quote → layers → detail
-- 2026-12-01-breakdown-kaaka-muttai-pizza-question: kit royal · quote → climb → detail → web → layers
-- 2026-11-30-breakdown-soorarai-pottru-real-gopinath: kit spotlight · versus → scene → chain → quote
-- Cooling now (refused in the next breakdown): timeline (used in 2026-12-01-breakdown-visaranai-auto-driver-book), source (used in 2026-12-01-breakdown-visaranai-auto-driver-book)
+- Cooling now (refused in the next breakdown): versus (used in 2026-12-02-breakdown-nayakan-real-don), chain (used in 2026-12-02-breakdown-nayakan-real-don)
 - Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.
-- Music played by breakdowns in the last 7 days (refused): inikki_night_pulse, inikki_rise, the_story, giant_emerges, climax_theme, lone_wolf, true_love, suspects, hunt_begins, under_attack, plan_is_on, threat_north, villains_strategy
-- Fresh music for breakdowns (track · from): suspense: lib_betrayed (from 71.3), lib_16_missing_girl_investigation (from 65.3), lib_maya_nadhi_piano (from 7.2) | tension: lib_riots (from 28.9), lib_the_chase_anxious (from 64.9), lib_inikki_original_rise (from 61.0) | emotional: lib_break_the_cost_and_cast_barrier_backgrou (from 40.5), lib_we_re_here_for_a_reason_background_score (from 25.4), lib_father_son_drama (from 17.5) | confident: lib_bhavani_theme (from 42.8), lib_10_revenge_of_petta (from 36.4), lib_thiruchitrambalam_title_theme (from 30.8) | stinger: lib_hyderabad_v_mumbai_2 (from 38.0), lib_arasiyal_balam (from 47.7), lib_rajasekar_s_lab (from 51.6)
-- Closing lines used lately (refused next): adhanaala thaan solrom. End on this film's own question.
+- Music played by breakdowns in the last 7 days (refused): lib_inikki_original_rise, lib_inikki_original_night_pulse, inikki_night_pulse, inikki_rise, the_story, giant_emerges, climax_theme, lone_wolf, true_love, suspects, hunt_begins, under_attack, plan_is_on, threat_north, villains_strategy
+- Fresh music for breakdowns (track · from): suspense: lib_betrayed (from 71.3), lib_16_missing_girl_investigation (from 65.3), lib_maya_nadhi_piano (from 7.2) | tension: lib_riots (from 28.9), lib_the_chase_anxious (from 64.9), lib_kural_breaks (from 35.0) | emotional: lib_break_the_cost_and_cast_barrier_backgrou (from 40.5), lib_we_re_here_for_a_reason_background_score (from 25.4), lib_father_son_drama (from 17.5) | confident: lib_bhavani_theme (from 42.8), lib_10_revenge_of_petta (from 36.4), lib_thiruchitrambalam_title_theme (from 30.8) | stinger: lib_hyderabad_v_mumbai_2 (from 38.0), lib_arasiyal_balam (from 47.7), lib_rajasekar_s_lab (from 51.6)
+- Angles taken today: real_story, behind_the_scenes (a second breakdown today takes another angle)
 
 ## Breakdown films already done (engine/history.py; the plan check refuses a repeat)
-- Breakdown films already done (33; the plan check refuses them again, except a declared part 2/3 within a week): 96, Aaranya Kaandam, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Se7en, Soodhu Kavvum, Super Deluxe, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
+- Breakdown films already done (35; the plan check refuses them again, except a declared part 2/3 within a week): 96, Aaranya Kaandam, Amaran, Anbe Sivam, Aramm, F1, Jai Bhim, Jigarthanda, Joker, Kaithi, Karnan, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Nayakan, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Sarpatta Parambarai, Se7en, Soodhu Kavvum, Super Deluxe, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
 
 ## Trending Tamil songs on Instagram (the series in music.ig_audio.series): attached from Instagram when posted, like "Use audio" by hand. Name one whose mood fits: "ig_audio": {"song": "<song>", "film": "<film>"} (or its key in the music, as before). Not the same song twice in a day. The file keeps our own music (the fallback).
-- God Mode (Karuppu) · on Instagram as 'God Mode-Karuppu(Sai Abbyankar)' · still on Instagram-trending Tamil playlists; matched on Instagram
-- Raga of Revenge (DC) · on Instagram as 'Raga of Revenge from DC' · still on Instagram-trending Tamil playlists; strong for tense updates
-- Pesamale (independent single (Siri Xander, Arra Aria Khayal)) · on Instagram as 'Pesamale' · on two Instagram-trending Tamil playlists; matched on Instagram · HARISH LIKES IT
-- Pavazha Malli (Sai Abhyankkar single) · on Instagram as 'Pavazha Malli' · over 357K reels this year; still a go-to soft track
-- Don'u Don'u Don'u (Maari) · on Instagram as 'Don’u Don’u Don’u from maari' · Anirudh classic still on Instagram-trending Tamil playlists; playful updates
+- id 24561201036911060 · Pavazha Malli (Sai Abhyankkar single) · fits: romance, feel_good, soft
+- id 27243064078706294 · Pesamale (independent single (Siri Xander, Arra Aria Khayal)) · fits: romance, feel_good
+- id 27399615783071878 · God Mode (Karuppu) · fits: mass, hype, rivalry, celebration
+- Write "ig_audio": {"id": "<id>", "song": "<name>", "mood": "<the reel's mood>"}; the mood must be one the song fits. No approved song fits the reel, or it already plays today: {"none": "why"} (the reel keeps our own music). Never any other song, not even a famous one: Instagram's uploads of film songs are often spoofs.
+- Suggest (Refresh run, up to 3 a day): new hit songs for Harish to hear, added to niches/tamil-cinema/knowledge/song_log.csv as rows with status to_hear (date, Instagram id from the list above, song, film, the moods it fits joined by |, note). Only the official upload of a real hit, never a spoof or a cover, never one already in the log. Moods no approved song fits yet come first: tense, sad, emotional, comedy, nostalgia.
 
 ## Music (1 Dec): film music, songs AND background scores, got the page flagged as not original. Only tracks marked free to use go in the file: inikki_night_pulse, inikki_rise, lib_inikki_original_night_pulse, lib_inikki_original_rise. Every reel also names an Instagram song ("ig_audio") from the list above when one fits; with no free track the reel has voice and sound effects only, and a music-only reel needs its Instagram song.
 
@@ -85,6 +93,11 @@ Breakdowns, updates, Watch This Next, reviews and breaking use official YouTube 
 ## Trailer ids for the official frames (YouTube id in brackets)
 Lubber Pandhu [oP88LHBukW8], Master [1_iUFT3nWHk], Maaveeran [EcNACt-LOi0], Amaran [hylIXfZeB4c], Jailer [Y5BeWdODPqo], Leo [Po3jStA673E], Virumaandi [RVN_g9XYUsY], Pizza [1ORbkrHs5JU], Soodhu Kavvum [JwDc_9J9QqI], Vikram Vedha [eLucCWmf6V4], 96 [r0synl-lI4I], Karnan [pgfUzQ8nzBY], Viduthalai Part 1 [GYeSfq_bj_M], Maharaja [Otcr-vRuaQs], Jai Bhim [Gc6dEDnL8JA], Soorarai Pottru [fa_DIwRsa9o], Pariyerum Perumal [GMNsUxJe4R4], Aaranya Kaandam [haI-Rq8PX3g], Super Deluxe [3-Xq_Zz3nPA], Vikram [OKBMCL-frPU], Ratsasan [GsrN7rNch9Y], Jigarthanda [_T8n-EHr4ZE], Kaithi [g79CvhHaj5I], Mission: Impossible – Fallout [wb49-oV0F78], The Matrix [vKQi3bBA1y8], Avengers: Endgame [ee1172yeqyE], Top Gun: Maverick [giXco2jaZ_4], F1 [69ffwl-8pCU], Dune: Part Two [Way9Dexny3w], Taxi Driver [T5IligQP7Fo], Goodfellas [2ilzidi_J8Q], The Shawshank Redemption [NmzuHjWmXOc], Prisoners [bpXfcTF6iVk], Gone Girl [2-_-1nJf8Vg], Se7en [u5pP9dWGCu8], Fight Club [qtRKdVHc-cE], Whiplash [zIP_gtjDtfE], Joker [4xr59w5r6Hw], Parasite [isOGD_7hNIY], Memento [xpmSH3nx6Sw]
 
+## Trailers to get (Harish runs the laptop helper; the command is in Drive requests/trailers_to_get.md)
+Waiting: Vrushakarma. Plans for these wait until they arrive.
+Researcher: for each, find the official YouTube trailer (studio or music label channel) and add a line 'Film = link' to data/notes/trailer_links.md, so the command has the exact video.
+Digest 'Needs you' line: 1 trailer(s) to get, command in Drive requests/trailers_to_get.md.
+
 ## Trailers expected (announced dates)
 - Hello Kadhal: To Drop Today (Hello Kadhal Trailer Release Time: Arya, Nikhila Vimal & Vaishnavi Chaitanya's F)
 - Train: Date (Train Trailer: Vijay Sethupathi, Mysskin Cast and December 4 Release Date)
@@ -99,6 +112,20 @@ Lubber Pandhu [oP88LHBukW8], Master [1_iUFT3nWHk], Maaveeran [EcNACt-LOi0], Amar
 Flex slot: plan one trailer-breakdown (AGENT.md 5.13) for the newest of these that is a new release.
 Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-review (Quick Review) on release days, trusted-review 1-4 days after a release. Turned off by Harish: artwork-quote.
 
+## Today's reels
+| slot | reel | series | state | note |
+| --- | --- | --- | --- | --- |
+| 08:30 | 2026-12-02-update-om-alaakaa-loova-16-lakh | movie-updates | posted |  |
+| 11:00 | 2026-12-02-update-scene-netflix-88-cr | movie-updates | posted |  |
+| 12:30 | 2026-12-01-breakdown-super-deluxe-four-writers | film-breakdown | posted |  |
+| 15:30 | 2026-12-02-update-pocket-novel-aasa-aththaan-14-lakh | movie-updates | posted |  |
+| 17:00 | 2026-12-02-update-hello-kadhal-arya-40th-friday | movie-updates | ready |  |
+| 18:00 | 2026-12-02-update-makkal-kaavalan-trailer-15-lakh | movie-updates | ready |  |
+| 20:00 | 2026-12-02-breakdown-sarpatta-real-clans | film-breakdown | ready |  |
+| 21:30 | 2026-12-02-breakdown-nayakan-real-don | film-breakdown | skipped | Skipped by Harish. |
+| 21:30 | 2026-12-02-update-om-alaakaa-loova-16-lakh-v2 | movie-updates | ready |  |
+| - | 2026-12-02-update-train-friday-mysskin-vjs | movie-updates | held | Held by Harish. |
+
 ## Yesterday's numbers (per reach; colour against the series median)
 | reel | series | views | skip | watch | share | follow |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -106,15 +133,23 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 | 2026-11-30-breakdown-aaranya-kaandam-censor-to-award | film-breakdown | 1867 | 46.2% green | 32.3% green | 0.8% green | - grey |
 | 2026-12-01-update-scene-vs-om-same-start | movie-updates | 1640 | 38.7% green | 45.7% green | 0.1% grey | - grey |
 
+## Early numbers (2 hours after posting)
+- 2026-12-01-update-scene-respectaa-netflix-friday: 15 views, share 0.0%, skip 23.1%
+- 2026-12-01-sample-om-mammootty-first-100cr: 437 views, share 0.0%, skip 38.9%
+- 2026-12-01-sample-original-mammootty-wait-music: 1196 views, share 0.0%, skip 36.6%
+- 2026-11-30-breakdown-aaranya-kaandam-censor-to-award: 530 views, share 0.0%, skip 42.1%
+- 2026-12-01-update-scene-vs-om-same-start: 592 views, share 0.3%, skip 32.7%
+- 2026-12-01-breakdown-super-deluxe-four-writers: 295 views, share 0.0%, skip 51.5%
+
 ## News now: hot and important first (no AI; rank = importance + heat; heat = how fast people like it against the page's usual; FIRST SOURCE = the official upload, its own proof). Movie updates pick from the top (AGENT.md 10.2)
-- [16.0] Makkal Kaavalan Trailer | Manikandan | Santhosh Kumar | Pa Ranjith | Nivas | In Cinemas from Dec 4 · 5 src (3 trusted) · FIRST SOURCE Think Music India 21:09 https://www.youtube.com/watch?v=_kmYit57O_4 · heat 14.29x (1536784 views)
+- [16.0] Makkal Kaavalan Trailer | Manikandan | Santhosh Kumar | Pa Ranjith | Nivas | In Cinemas from Dec 4 · 6 src (3 trusted) · FIRST SOURCE Think Music India 21:09 https://www.youtube.com/watch?v=_kmYit57O_4 · heat 14.29x (1536784 views)
 - [14.0] OM box office collection Day 2: Dhanush-Mammootty film sees 14.9% drop, earns Rs 60 crore · 35 src (10 trusted)
 - [13.0] Kombendhi - Video Song | Scene | Suriya | Nazriya Nazim | Naslen | Sushin Shyam | Jithu Madhavan · 1 src (1 trusted) · FIRST SOURCE Sony Music South 17:00 https://www.youtube.com/watch?v=rMNcCeKys6I · heat 10.16x (805786 views)
 - [13.0] Respectaa - Video Song | Scene | Suriya | Nazriya Nazim | Naslen | Sushin Shyam | Jithu Madhavan · 1 src (1 trusted) · FIRST SOURCE Sony Music South 17:00 https://www.youtube.com/watch?v=DdyGfq0-2uo · heat 7.65x (440011 views) · breaking asked
-- [13.0] Aasa Aththaan Video Song | Pocket Novel | TK | GV Prakash | Vijay Sethupathi | Malavika | Wamiqa · 1 src (1 trusted) · FIRST SOURCE Think Music India 17:01 https://www.youtube.com/watch?v=x_gMjS-JiJ0 · heat 12.4x (1425893 views) · breaking asked
-- [12.2] Alaakaa Loova (Tamil) Video Song | OM | Dhanush | Mammootty | Sai Pallavi | Rajkumar | Sai · 2 src (1 trusted) · FIRST SOURCE Divo Music 19:00 https://www.youtube.com/watch?v=srSGDJOz4BM · heat 358.89x (1639030 views)
-- [11.2] 'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer · 22 src (3 trusted)
-- [10.1] Makkal Kaavalan - Trailer | Manikandan | Santhosh Kumar | Pa Ranjith | Nivas | In Cinemas from Dec 4 · 1 src (1 trusted) · FIRST SOURCE Think Music India 21:09 https://www.youtube.com/watch?v=_kmYit57O_4 · heat 2.69x (178730 views) · breaking asked
+- [13.0] Aasa Aththaan Video Song | Pocket Novel | TK | GV Prakash | Vijay Sethupathi | Malavika | Wamiqa · 1 src (1 trusted) · FIRST SOURCE Think Music India 17:01 https://www.youtube.com/watch?v=x_gMjS-JiJ0 · heat 22.33x (2450166 views) · breaking asked
+- [12.2] Alaakaa Loova (Tamil) Video Song | OM | Dhanush | Mammootty | Sai Pallavi | Rajkumar | Sai · 2 src (1 trusted) · FIRST SOURCE Divo Music 19:00 https://www.youtube.com/watch?v=srSGDJOz4BM · heat 1090.19x (2360622 views)
+- [11.2] 'Scene' OTT release date confirmed: When and where to stream Suriya, Nazriya, and Naslen starrer · 23 src (3 trusted)
+- [11.0] Kaarkuzhal Kadavaiye - Video with Lyrics |Vadachennai |Dhanush, Aishwarya Rajesh |Santhosh Narayanan · 1 src (1 trusted) · FIRST SOURCE Wunderbar Films 09:00 https://www.youtube.com/watch?v=OEysWevAyIM · heat 4.31x (3979 views)
 - What people like on @update.machi (14 days, middle heat): projects 0.7x (2), box office 0.1x (3)
 
 ## Changes in force (newest first)
@@ -124,16 +159,9 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - #34 · 1 Dec 2026 · rule (every series) · busy screens, nothing still for more than a second → legible at reading pace: big, simple text; each screen about 1.2 s plus 3.5 
 - #33 · 1 Dec 2026 · series (film-breakdown) · #31 ("at least 4 of 5 breakdowns on Tamil films") covered only planned reels, so the back-up bank stayed Hollywood → the bank
 
-## Open alerts
-- 2026-12-01 23:11 IST: A note from the thinking run
-- 2026-12-01 22:52 IST: 1 reel(s) held for 2026-12-01
-- 2026-12-01 17:00 IST: A change you asked for was not made
-- 2026-12-01 17:00 IST: A change you asked for was not made
-- 2026-12-01 16:49 IST: 4 reel(s) held for 2026-12-01
-
 ## Money and limits
 - Images ₹0 of ₹500 this month
-- Runner minutes: 14376 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
+- Runner minutes: 1648 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
 - Storage: 9.31 GB of 15 GB
 
 Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>

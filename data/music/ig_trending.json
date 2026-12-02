@@ -1,28 +1,8 @@
 {
- "updated": "2026-12-01 23:42 UTC",
+ "updated": "2026-12-02 10:42 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
-  {
-   "id": "30719210004335261",
-   "title": "Amma Amma Kahi Ke",
-   "artist": "Ankush Raja, Shilpi Raj",
-   "ms": 205360,
-   "trending": null,
-   "type": "music",
-   "user": "ankush_raja_official",
-   "page": "https://www.instagram.com/reels/audio/30719210004335261/"
-  },
-  {
-   "id": "2049021335646556",
-   "title": "Perfume (feat. Sargi Maan)",
-   "artist": "Cheema Y, Gur Sidhu",
-   "ms": 137000,
-   "trending": null,
-   "type": "music",
-   "user": "cheema.y1",
-   "page": "https://www.instagram.com/reels/audio/2049021335646556/"
-  },
   {
    "id": "1488642823182546",
    "title": "Jawani Pa",
@@ -34,74 +14,24 @@
    "page": "https://www.instagram.com/reels/audio/1488642823182546/"
   },
   {
-   "id": "4516137632048083",
-   "title": "Kana Ki Bali",
-   "artist": "Bali Sharma",
-   "ms": 165818,
+   "id": "1027503139505006",
+   "title": "Prathamastami Kahani",
+   "artist": "Namita Agrawal",
+   "ms": 778794,
    "trending": null,
    "type": "music",
-   "user": "balisharmaofficial__",
-   "page": "https://www.instagram.com/reels/audio/4516137632048083/"
+   "user": "namitaagrawalofficial",
+   "page": "https://www.instagram.com/reels/audio/1027503139505006/"
   },
   {
-   "id": "1430576766806713",
-   "title": "Daddy Cool - KING Version (From “KING”)",
-   "artist": "Sachin-Jigar, Boney M., Arijit Singh, Shilpa Rao, Kumaar",
-   "ms": 200024,
+   "id": "30719210004335261",
+   "title": "Amma Amma Kahi Ke",
+   "artist": "Ankush Raja, Shilpi Raj",
+   "ms": 205360,
    "trending": null,
    "type": "music",
-   "user": "sachinjigar",
-   "page": "https://www.instagram.com/reels/audio/1430576766806713/"
-  },
-  {
-   "id": "1675285680659753",
-   "title": "Milale Akela Me",
-   "artist": "Aashish Yadav",
-   "ms": 188010,
-   "trending": null,
-   "type": "music",
-   "user": "singer_aashish_yadav6262",
-   "page": "https://www.instagram.com/reels/audio/1675285680659753/"
-  },
-  {
-   "id": "29691523300445779",
-   "title": "Mhane Sardi Maai Bhave Ghani Chai (feat. Hava Panwar)",
-   "artist": "ABHAY MUSIC",
-   "ms": 245360,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/29691523300445779/"
-  },
-  {
-   "id": "1476700641097528",
-   "title": "Sampati Se Aapati Hokhta",
-   "artist": "Tuntun Yadav",
-   "ms": 219306,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/1476700641097528/"
-  },
-  {
-   "id": "1429408869100855",
-   "title": "Jhuthe Jhuthe",
-   "artist": "Ashish Yadav",
-   "ms": 188235,
-   "trending": null,
-   "type": "music",
-   "user": "singer_aashish_yadav6262",
-   "page": "https://www.instagram.com/reels/audio/1429408869100855/"
-  },
-  {
-   "id": "1087794130903409",
-   "title": "Hawa Mein Asle",
-   "artist": "Girik Aman, Shiva Choudhary, Vampire, Jerry",
-   "ms": 140021,
-   "trending": null,
-   "type": "music",
-   "user": "girikaman",
-   "page": "https://www.instagram.com/reels/audio/1087794130903409/"
+   "user": "ankush_raja_official",
+   "page": "https://www.instagram.com/reels/audio/30719210004335261/"
   },
   {
    "id": "2162807557937947",
@@ -114,14 +44,14 @@
    "page": "https://www.instagram.com/reels/audio/2162807557937947/"
   },
   {
-   "id": "1710711577333480",
-   "title": "DADA on Holiday Title Teaser Theme Music (From \"DADA on Holiday\")",
-   "artist": "Arjun Janya",
-   "ms": 134150,
+   "id": "1675285680659753",
+   "title": "Milale Akela Me",
+   "artist": "Aashish Yadav",
+   "ms": 188010,
    "trending": null,
    "type": "music",
-   "user": "arjun_janya_musician",
-   "page": "https://www.instagram.com/reels/audio/1710711577333480/"
+   "user": "singer_aashish_yadav6262",
+   "page": "https://www.instagram.com/reels/audio/1675285680659753/"
   },
   {
    "id": "1912869986245088",
@@ -134,26 +64,6 @@
    "page": "https://www.instagram.com/reels/audio/1912869986245088/"
   },
   {
-   "id": "1395421769157364",
-   "title": "Mirchan (feat. Mahi Sharma)",
-   "artist": "Gurman Maan, Dilmaan, Teji Nabheala",
-   "ms": 136296,
-   "trending": null,
-   "type": "music",
-   "user": "gurmanmaanofficial",
-   "page": "https://www.instagram.com/reels/audio/1395421769157364/"
-  },
-  {
-   "id": "1491378039271157",
-   "title": "Sunder Dulahawa",
-   "artist": "Golu Raja",
-   "ms": 290031,
-   "trending": null,
-   "type": "music",
-   "user": "golurajaofficial7",
-   "page": "https://www.instagram.com/reels/audio/1491378039271157/"
-  },
-  {
    "id": "1465004332404958",
    "title": "Thok Dele Bani",
    "artist": "Arvind Akela Kallu Ji, Shilpi Raj",
@@ -164,93 +74,183 @@
    "page": "https://www.instagram.com/reels/audio/1465004332404958/"
   },
   {
-   "id": "3860937737378028",
-   "title": "Ashke Kuddiye",
-   "artist": "Harnoor Kaur",
-   "ms": 258925,
+   "id": "1637016673463890",
+   "title": "Otro Intento Fallido",
+   "artist": "Paula van Hissenhoven",
+   "ms": 172500,
    "trending": null,
    "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/3860937737378028/"
+   "user": "paulavanhissenhoven",
+   "page": null
   },
   {
-   "id": "1724799752405041",
-   "title": "Saari Raat ",
-   "artist": "Sanjh Shammi, Bloody Beat",
-   "ms": 41638,
-   "trending": null,
-   "type": "music",
-   "user": "sanjh_shammi_official",
-   "page": "https://www.instagram.com/reels/audio/1724799752405041/"
-  },
-  {
-   "id": "2063879894202305",
-   "title": "Quiet Lantern",
-   "artist": "Neon Avenue",
-   "ms": 61879,
+   "id": "1192454942324781",
+   "title": "Just Get It (Reels Sound - Photo Dump)",
+   "artist": "POTG",
+   "ms": 16800,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1932489630601445",
-   "title": "Get It",
-   "artist": "Chela Rivas",
-   "ms": 130610,
-   "trending": null,
-   "type": "music",
-   "user": "chelarivas",
-   "page": null
-  },
-  {
-   "id": "658205606852883",
-   "title": "All You Gotta Do",
-   "artist": "Bryan Todd",
-   "ms": 144388,
-   "trending": null,
-   "type": "music",
-   "user": "btmusic",
-   "page": null
-  },
-  {
-   "id": "968870937779589",
-   "title": "Showdown",
-   "artist": "Dhruv Goel",
-   "ms": 97600,
-   "trending": null,
-   "type": "music",
-   "user": "dhruvgoel",
-   "page": null
-  },
-  {
-   "id": "387139071011986",
-   "title": "Nikkatha (Unstoppable)",
-   "artist": "4 Staan",
-   "ms": 164060,
-   "trending": null,
-   "type": "music",
-   "user": "4_staan",
-   "page": null
-  },
-  {
-   "id": "2295090501271599",
-   "title": "Corner Bistro",
-   "artist": "Fellow Travelers",
-   "ms": 174722,
+   "id": "2195964317914323",
+   "title": "Ditto",
+   "artist": "Jordan Olmos",
+   "ms": 65501,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "742621338398127",
-   "title": "Send 'Em Down",
-   "artist": "Ruby Amanfu",
-   "ms": 143897,
+   "id": "234995266358150",
+   "title": "My Birthday (feat. Cecilia Cassandra)",
+   "artist": "Last Jerónimo",
+   "ms": 178670,
    "trending": null,
    "type": "music",
-   "user": "rubyamanfu",
+   "user": "lastjeronimo",
+   "page": null
+  },
+  {
+   "id": "664333378393539",
+   "title": "Soledad (feat. Agustin Leonelli)",
+   "artist": "Emy Smith",
+   "ms": 156428,
+   "trending": null,
+   "type": "music",
+   "user": "emysmithyt",
+   "page": null
+  },
+  {
+   "id": "1224412709707142",
+   "title": "Blue Room",
+   "artist": "bbox",
+   "ms": 183435,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "1596890892115965",
+   "title": "Empty Rooms Remember",
+   "artist": "Magnetic Sirens",
+   "ms": 62260,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "938268750771978",
+   "title": "Coco",
+   "artist": "Trout Recording",
+   "ms": 163859,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "904632707708198",
+   "title": "With The Wind",
+   "artist": "Sleeping Lion",
+   "ms": 202105,
+   "trending": null,
+   "type": "music",
+   "user": "sleepinglionmusic",
+   "page": null
+  },
+  {
+   "id": "1171698123426288",
+   "title": "Dance Avec Moi (feat. OG Skott)",
+   "artist": "Afro Sound Machine",
+   "ms": 194450,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "1223976581860991",
+   "title": "The Bull And The Fighter",
+   "artist": "Symphonic Planet",
+   "ms": 269181,
+   "trending": null,
+   "type": "music",
+   "user": "symphonicplanet",
+   "page": null
+  },
+  {
+   "id": "393762313669438",
+   "title": "Live Deliberately (Reels Sound - Listicle)",
+   "artist": "Ross Lara",
+   "ms": 17380,
+   "trending": null,
+   "type": "music",
+   "user": "rosslara",
+   "page": null
+  },
+  {
+   "id": "1321276102476498",
+   "title": "Back Back (feat. Mic Coats)",
+   "artist": "E.M.E",
+   "ms": 68500,
+   "trending": null,
+   "type": "music",
+   "user": "heiseme",
+   "page": null
+  },
+  {
+   "id": "1166298192090096",
+   "title": "I Miss Holidays With You Baby",
+   "artist": "Makana",
+   "ms": 168240,
+   "trending": null,
+   "type": "music",
+   "user": "makanamusic",
+   "page": null
+  },
+  {
+   "id": "6361346593904629",
+   "title": "Heyr Himna Smiour",
+   "artist": "Mike Block",
+   "ms": 163440,
+   "trending": null,
+   "type": "music",
+   "user": "blockcello",
+   "page": null
+  },
+  {
+   "id": "603469005237317",
+   "title": "Truth",
+   "artist": "Zayvo",
+   "ms": 197518,
+   "trending": null,
+   "type": "music",
+   "user": "viking_zayvo",
+   "page": null
+  },
+  {
+   "id": "1414418883881995",
+   "title": "The Miracle",
+   "artist": "Mark Rudin",
+   "ms": 69050,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "28473683348895849",
+   "title": "Rise Up",
+   "artist": "LAVLO",
+   "ms": 51860,
+   "trending": null,
+   "type": "music",
+   "user": null,
    "page": null
   }
  ],
@@ -338,22 +338,22 @@
   "search 'Tamil'": [
    "Maya Maya (Instrumental) · Neha Karode",
    "Peaceful Piano · Dr. Pheel",
-   "Shizuka · Adam Griffith, Austin Woodward",
    "Motive (Instrumental) · Giulio Cercato",
    "Vayam · Satish Raghunathan",
    "Soft Kisses · Giulio Cercato",
    "Pyar Ka Kalma (Instrumental) · Prateek Gandhi",
-   "Knockout · Adam Griffith"
+   "Knockout · Adam Griffith",
+   "Everything All At Once · Makana"
   ],
   "search 'Anirudh'": [
-   "Dark (Slowed) · Tony Dark Eyes",
+   "Vayam · Satish Raghunathan",
    "Perfect World (Instrumental) · The Sheen",
+   "Trust · Dhruv Goel",
    "Velvet · stereogully",
+   "Friday The 13th (feat. dark eyes, 31 Ronin) (Reels Sound - L",
    "Flip Flip · Tupakeys",
    "Walk (Instrumental) · Tony Dark Eyes",
-   "Friday The 13th (feat. dark eyes, 31 Ronin) (Reels Sound - L",
-   "Retro Bollywood (Instrumental) · stereogully",
-   "Aura (feat. dark eyes) · Tony Dark Eyes"
+   "Dark (Slowed) · Tony Dark Eyes"
   ],
   "search 'Kuthu'": [
    "Vaa Nanba (feat. Lokeshwaran) · Jose Franklin",
@@ -362,13 +362,13 @@
   ],
   "search 'Tamil mass BGM'": [
    "Peaceful Piano · Dr. Pheel",
-   "Dark (Slowed) · Tony Dark Eyes",
-   "Flip Flip · Tupakeys",
    "Friday The 13th (feat. dark eyes, 31 Ronin) (Reels Sound - L",
-   "Aura (feat. dark eyes) · Tony Dark Eyes",
-   "Dark · Tony Dark Eyes",
+   "Flip Flip · Tupakeys",
+   "Dark (Slowed) · Tony Dark Eyes",
    "Big Screen Blockbuster · Global Genius",
-   "Traka (Instrumental) · Tony Dark Eyes"
+   "Traka (Instrumental) · Tony Dark Eyes",
+   "Walk · Tony Dark Eyes",
+   "Bass (Reels Sound - Before And After) · Tony Dark Eyes"
   ],
   "search 'Kollywood'": [],
   "music trending": {
@@ -377,18 +377,18 @@
     "paging"
    ],
    "rows": 25,
-   "first": "{\"audio_id\": \"30719210004335261\", \"duration_in_ms\": 205360, \"title\": \"Amma Amma Kahi Ke\", \"display_artist\": \"Ankush Raja, Shilpi Raj\", \"audio_type\": \"music\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/30719210004335261/\", \"ig_username\": \"ankush_raja_official\", \"is_ads_eligible\": false}",
+   "first": "{\"audio_id\": \"1488642823182546\", \"duration_in_ms\": 160629, \"title\": \"Jawani Pa\", \"display_artist\": \"Pramod Premi Yadav\", \"audio_type\": \"music\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/1488642823182546/\", \"ig_username\": \"pramodpremiofficial_\", \"is_ads_eligible\": false}",
    "titles": [
-    "Amma Amma Kahi Ke",
-    "Perfume (feat. Sargi Maan)",
     "Jawani Pa",
-    "Kana Ki Bali",
-    "Daddy Cool - KING Version (From “KING”)",
+    "Prathamastami Kahani",
+    "Amma Amma Kahi Ke",
+    "Mhare Ranbanka Rathoda",
     "Milale Akela Me",
-    "Mhane Sardi Maai Bhave Ghani Chai (feat.",
-    "Sampati Se Aapati Hokhta",
-    "Jhuthe Jhuthe",
-    "Hawa Mein Asle"
+    "म्हारा सरस्यू का सा फूल मत जाज्यो मोंन्ह",
+    "Thok Dele Bani",
+    "Otro Intento Fallido",
+    "Just Get It (Reels Sound - Photo Dump)",
+    "Ditto"
    ]
   },
   "music 'Monica'": {
@@ -396,18 +396,18 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sea5-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwEg6JZE&_nc_oc=Ado-Mgree_IFc5Y76E9qS_wU5uFpXAx9l2sV4XtJH0FIreTdvX9mSa4Yvyvv_qzOHt8&_nc_zt=24&_nc_ht=scontent-sea5-1.xx&edm=AOP_XFkEAAAA&_nc_gid=-vS4B_G5fn3v2bUDMNZMIg&oh=00_AQVUfq02scD649BB4iPSvsb0Gqd",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-ord5-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwGAuTG_&_nc_oc=AdqVPAaJGUU_YMGzxHIUh4aMU9ES31naD6z0hnLj6IrM7WIx-ys8835SDOjoCeWL-Lc&_nc_zt=24&_nc_ht=scontent-ord5-1.xx&edm=AOP_XFkEAAAA&_nc_gid=QwryhfAp8tizVo2XVnXfvA&oh=00",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
     "Mostly Sunny (Instrumental)",
-    "Vinyl",
-    "Come On (feat. Nikal Fieldz)",
+    "Show Me Your Fire (Instrumental)",
     "Children's Playground (Reels Sound - Pho",
-    "Fitness Chase",
-    "Being Me",
+    "Over and Over (Instrumental)",
     "Good Day (Instrumental)",
-    "Birthday Wish"
+    "Being Me",
+    "Birthday Wish",
+    "William Tell Overture"
    ]
   },
   "original sound": {
@@ -416,7 +416,7 @@
     "paging"
    ],
    "rows": 25,
-   "first": "{\"audio_id\": \"30407163682218312\", \"duration_in_ms\": 22000, \"title\": \"Original audio\", \"audio_type\": \"original_sound\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/30407163682218312/\", \"ig_username\": \"90s__bollywoodhits\"}",
+   "first": "{\"audio_id\": \"28814226754876041\", \"duration_in_ms\": 20000, \"title\": \"Original audio\", \"audio_type\": \"original_sound\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/28814226754876041/\", \"ig_username\": \"i_am_reyaant_22\"}",
    "titles": [
     "Original audio",
     "Original audio",
@@ -425,7 +425,7 @@
     "Original audio",
     "Original audio",
     "Original audio",
-    "Kisi se koi umeed nahi - @smile_witmee",
+    "Original audio",
     "Original audio",
     "Original audio"
    ]
