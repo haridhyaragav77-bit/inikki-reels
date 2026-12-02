@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 07:30 — Today's updates brought up to Harish's rules; hook rules in the plan check
+The 05:37 Plan run wrote plain news hooks without emoji, a versus angle (Alaakaa Loova vs Aasa Aththaan) without the VS opener, and Makkal Kaavalan without a song. Fixed by hand: emoji insight hooks on all four, a VS opener with both songs' stills, Bullet Song (The Warrior) for the cop film. New plan check `hook_rules` (movie-updates, from 2 Dec): an emoji on the title lines, title.vs for angle_type versus, ig_audio required.
+
 ## 1 Dec 18:05 — Money on the scoreboard reads as money
 Harish: show ₹ and CR on money values. The plan check now refuses a money round on a match scoreboard (money: true, or ₹/CR in its label) unless each value looks like ₹139 CR; such values may be up to 10 characters and the template shrinks them to fit. For future reels only.
 

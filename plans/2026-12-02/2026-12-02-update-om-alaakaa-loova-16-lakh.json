@@ -83,25 +83,31 @@
     "youtube": "aGSOpb_6kv8",
     "frame": "maxresdefault"
    }
+  },
+  "pn": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres1.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres1"
+   }
   }
  },
  "screens": [
   {
    "kind": "title",
-   "image": "key",
    "fx": 0.5,
    "fy": 0.4,
-   "dur": 3.2,
+   "dur": 4.1,
    "lines": [
     {
-     "text": "ALAAKAA LOOVA",
-     "size": 140,
-     "y": 1310
+     "text": "SONG WAR 🔥",
+     "size": 104,
+     "y": 1230
     },
     {
-     "text": "VIDEO SONG OUT",
+     "text": "16.4 VS 14.3 LAKH OVERNIGHT",
      "size": 86,
-     "y": 1470,
+     "y": 1370,
      "color": "#F8C028",
      "glow": "rgba(248,192,40,.5)"
     }
@@ -120,7 +126,25 @@
     330,
     640
    ],
-   "still_s": 3
+   "still_s": 3,
+   "vs": {
+    "left": {
+     "image": "s1",
+     "name": "ALAAKAA LOOVA · O.M",
+     "color": "#F8C028",
+     "fx": 0.5,
+     "fy": 0.35,
+     "zoom": 1.2
+    },
+    "right": {
+     "image": "pn",
+     "name": "AASA ATHTHAAN",
+     "color": "#78E0D0",
+     "fx": 0.5,
+     "fy": 0.35,
+     "zoom": 1.2
+    }
+   }
   },
   {
    "kind": "number",

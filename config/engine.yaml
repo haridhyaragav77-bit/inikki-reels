@@ -162,6 +162,12 @@ hashtags:                       # Harish, 1 Dec: different, topic-specific tags 
   generic_not_twice_in_a_row: true   # Harish, 1 Dec: #fyp and the like may be used, never on two posts one after the other
   shared_with_previous_max: 2   # at most this many tags the same as the post before
 
+hook_rules:                     # Harish, 1 Dec: emoji hook, VS opener for versus angles, a credited song on every update
+  since: "2026-12-02"
+  series: [movie-updates]
+  emoji: true
+  versus_needs_vs: true
+  song: true
 pacing:                         # Harish, 1 Dec: readable but not slow (27 s was too slow, 18 s too fast)
   since: "2026-12-01"
   templates: [bulletin]

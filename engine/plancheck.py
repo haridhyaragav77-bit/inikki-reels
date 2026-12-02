@@ -919,6 +919,28 @@ def check_pacing(plan, tpl, screens, rid):
     return E
 
 
+_EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B06\u2194-\u21FF]")
+
+
+def check_hook(plan, screens, rid):
+    """Harish, 1 Dec, for Movie Updates from 2 Dec: the hook carries an emoji (🔥 for the stars, etc.), a versus angle
+    opens on the two faces and a huge VS (title.vs), and every update names its Instagram song (ig_audio)."""
+    H = ENGINE.get("hook_rules") or {}
+    if not H or plan.get("reserve") or plan.get("dropped") or rid[:10] < str(H.get("since", "2026-12-02")) \
+            or plan.get("series") not in (H.get("series") or []):
+        return []
+    E = []
+    t = screens[0] if screens else {}
+    text = " ".join(str(l.get("text", "")) for l in (t.get("lines") or []))
+    if H.get("emoji") and not _EMOJI.search(text):
+        E.append("Hook: put one emoji on the title lines (e.g. 🔥 for a star, 💘 for a romance) (Harish, 1 Dec).")
+    if H.get("versus_needs_vs") and (plan.get("lead") or {}).get("angle_type") == "versus" and not t.get("vs"):
+        E.append("Hook: a versus angle opens on the two faces and a huge VS (title.vs with left and right) (Harish, 1 Dec).")
+    if H.get("song") and not plan.get("ig_audio"):
+        E.append("Song: name the Instagram song in ig_audio, a hit that fits the mood (Harish, 1 Dec).")
+    return E
+
+
 def check_scoreboard(screens, rid="9999"):
     """Harish, 1 Dec: the reel goes by fast, so a scoreboard is big and simple. Short names, short round labels,
     short numbers, at most 3 rounds; the template draws them large (a running tally and one round at a time)."""
@@ -1080,6 +1102,8 @@ def check_look(plan, series):
     E += check_scoreboard(screens, rid)
     # reading pace: every screen stays up long enough to read (Harish, 1 Dec: too fast, align with reading)
     E += check_pacing(plan, tpl, screens, rid)
+    # the hook rules (Harish, 1 Dec): emoji on the hook, VS opener for a versus angle, a credited song
+    E += check_hook(plan, screens, rid)
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)
