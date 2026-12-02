@@ -1,0 +1,246 @@
+{
+ "id": "2026-12-02-update-pocket-novel-aasa-aththaan-14-lakh",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 2 DEC 2026",
+ "lead": {
+  "film": "pocket-novel",
+  "new_event": "Pocket Novel's first single Aasa Aththaan (Think Music India, 1 Dec 17:01) had about 14.3 lakh views 12 hours later.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=x_gMjS-JiJ0"
+  },
+  "topic": "Pocket Novel: Aasa Aththaan at 14 lakh in 12 hours; in cinemas 14 Jan",
+  "facts": [
+   "Aasa Aththaan video song, Think Music India: 1,425,893 views at 05:13 on 2 Dec (the official upload, posted 17:01 on 1 Dec)",
+   "Music G.V. Prakash Kumar, who replaced Ilaiyaraaja (NewKerala, 30 Oct)",
+   "In cinemas 14 Jan 2027, Pongal (NewKerala 19 Nov; releases.yaml confirmed)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=x_gMjS-JiJ0",
+   "https://www.newkerala.com/news/a/vijay-sethupathis-pocket-novel-hit-screens-january-14-812.htm",
+   "https://www.newkerala.com/news/a/prakash-kumar-comes-board-thiagarajan-kumararajas-pocket-novel-856.htm"
+  ],
+  "note": "Yesterday's breaking reel said the song was out; today's new fact is how fast it climbed (12.4x heat).",
+  "angle_type": "milestone_pace",
+  "analysis": "Our own: about 1.2 lakh views an hour for its first 12 hours, for a film still 6 weeks from release."
+ },
+ "worth_it": {
+  "fan_opens_because": "Kumararaja and Vijay Sethupathi's first song since Super Deluxe is climbing fast.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres1.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres2.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres3.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.2,
+   "lines": [
+    {
+     "text": "AASA ATHTHAAN",
+     "size": 140,
+     "y": 1310
+    },
+    {
+     "text": "14 LAKH IN 12 HOURS",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ],
+   "still_s": 3
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "FIRST SINGLE VIEWS",
+   "value": 14,
+   "unit": " LAKH",
+   "land": 1.6,
+   "tag": [
+    "IN 12 HOURS",
+    "THINK MUSIC INDIA"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 2.0
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s2",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "IN CINEMAS FROM",
+   "value": 14,
+   "unit": " JAN",
+   "land": 1.6,
+   "tag": [
+    "PONGAL 2027",
+    "VIJAY SETHUPATHI"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 0
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 4.8,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "POCKET NOVEL · PONGAL",
+   "question": [
+    {
+     "text": "GVP",
+     "size": 150
+    },
+    {
+     "text": "DID IT?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "He took over from Ilaiyaraaja",
+   "cta": "RATE IT OUT OF 10 👇",
+   "bg_word": "?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Pocket Novel's first single Aasa Aththaan: about 14 lakh views in 12 hours (Think Music India).",
+   "G.V. Prakash Kumar scores Thiagarajan Kumararaja's film after Ilaiyaraaja left it. Vijay Sethupathi stars; in cinemas 14 Jan, Pongal.",
+   "Did GVP deliver? Rate it out of 10.",
+   "Figures: Think Music India's upload, 2 Dec 05:13; date: NewKerala."
+  ],
+  "cover": "AASA ATHTHAAN · 14 LAKH IN 12 HRS",
+  "slot": "12:30",
+  "first_comment": "Aasa Aththaan out of 10? 👇",
+  "hashtags": [
+   "#PocketNovel",
+   "#AasaAththaan",
+   "#VijaySethupathi",
+   "#Kumararaja"
+  ]
+ },
+ "slot_reason": "Afternoon: a third film's fresh number (12.4x heat, FIRST SOURCE).",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 5,
+  "total_100": 61
+ },
+ "ig_audio": {
+  "song": "Pavazha Malli",
+  "film": "Sai Abhyankkar single",
+  "search": "Pavazha Malli"
+ },
+ "backdrop": "ours"
+}

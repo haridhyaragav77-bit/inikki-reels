@@ -1,0 +1,264 @@
+{
+ "id": "2026-12-02-update-hello-kadhal-arya-40th-friday",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 2 DEC 2026",
+ "lead": {
+  "film": "hello-kadhal",
+  "new_event": "Hello Kadhal, Arya's 40th film as a lead, opens in cinemas this Friday, 4 Dec; its trailer is out on Think Music India.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=w_xelqOAdRk"
+  },
+  "topic": "Hello Kadhal: Arya's 40th film, in cinemas Friday 4 Dec",
+  "facts": [
+   "Arya's 40th film as a lead actor (Newstodaynet, NewKerala)",
+   "In cinemas 4 Dec (AP7AM, NewKerala; releases.yaml confirmed)",
+   "Dir. Nikhil Muraly (Pranaya Vilasam); with Nikhila Vimal, Vaishnavi Chaitanya; music G.V. Prakash Kumar (NewKerala, NewsKarnataka)",
+   "Also in Telugu as Hello Prema (AP7AM)"
+  ],
+  "sources": [
+   "https://www.newkerala.com/news/a/aryas-romantic-entertainer-hello-kaadhal-hit-screens-december-332.htm",
+   "https://www.ap7am.com/en/137639/aryas-romantic-entertainer-hello-kaadhal-to-hit-screens-on-december-4",
+   "https://newstodaynet.com/2026/10/13/aryas-40th-film-titled-hello-kadhal/"
+  ],
+  "note": "The day's update from outside the top films: a smaller romance in Friday's crowded week.",
+  "angle_type": "what_next",
+  "analysis": "Our own: Friday 4 Dec has three Tamil films in cinemas; Hello Kadhal is the only romance among them, against a cop film and a thriller."
+ },
+ "worth_it": {
+  "fan_opens_because": "Arya's 40th film is a romance, out this Friday, and most people have not noticed.",
+  "spoilers": "None: names, dates, numbers.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres1.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres2.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres3.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.2,
+   "lines": [
+    {
+     "text": "HELLO KADHAL",
+     "size": 140,
+     "y": 1310
+    },
+    {
+     "text": "ARYA'S 40TH FILM",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ],
+   "still_s": 3
+  },
+  {
+   "kind": "ladder",
+   "in": "whip",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 5.6,
+   "heading": "IN CINEMAS · FRIDAY 4 DEC",
+   "max": 3,
+   "step": 1,
+   "unit": " FILMS",
+   "stops": [
+    {
+     "value": 1,
+     "at": 1.0,
+     "label": "MAKKAL KAAVALAN"
+    },
+    {
+     "value": 2,
+     "at": 2.0,
+     "label": "TRAIN"
+    },
+    {
+     "value": 3,
+     "at": 3.0,
+     "label": "HELLO KADHAL"
+    }
+   ],
+   "footer": "THE ONLY ROMANCE: HELLO KADHAL",
+   "still_s": 2.0,
+   "sfx": [
+    {
+     "at": 1.0,
+     "type": "tick"
+    },
+    {
+     "at": 2.0,
+     "type": "tick"
+    },
+    {
+     "at": 3.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "ARYA'S FILM NUMBER",
+   "value": 40,
+   "unit": "",
+   "land": 1.6,
+   "tag": [
+    "AS LEAD ACTOR",
+    "A ROMANCE THIS TIME"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 0
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 4.8,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "HELLO KADHAL · 4 DEC",
+   "question": [
+    {
+     "text": "ARYA IN",
+     "size": 150
+    },
+    {
+     "text": "LOVE MODE?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Music: G.V. Prakash Kumar",
+   "cta": "SEND TO YOUR DATE 👇",
+   "bg_word": "?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Hello Kadhal is Arya's 40th film as a lead, and it opens in cinemas this Friday, 4 Dec.",
+   "Nikhil Muraly (Pranaya Vilasam) directs; Nikhila Vimal and Vaishnavi Chaitanya co-star; G.V. Prakash Kumar scores. In Telugu it is Hello Prema.",
+   "Arya in love mode: in or out?",
+   "Sources: NewKerala, AP7AM, Newstodaynet."
+  ],
+  "cover": "HELLO KADHAL · ARYA'S 40TH",
+  "slot": "11:00",
+  "first_comment": "Arya's best romance so far: Raja Rani or Madrasapattinam? 👇",
+  "hashtags": [
+   "#HelloKadhal",
+   "#Arya",
+   "#NikhilaVimal",
+   "#GVPrakash"
+  ]
+ },
+ "slot_reason": "Late morning: same-week release news from outside the top films (brief: one update from outside the top films).",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 62
+ },
+ "ig_audio": {
+  "song": "Pesamale",
+  "film": "independent single",
+  "search": "Pesamale"
+ },
+ "backdrop": "ours"
+}

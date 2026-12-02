@@ -1,0 +1,252 @@
+{
+ "id": "2026-12-02-update-om-alaakaa-loova-16-lakh",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 2 DEC 2026",
+ "lead": {
+  "film": "om",
+  "new_event": "The Alaakaa Loova (Tamil) full video song from O.M went up on Divo Music at 19:00 IST, 1 Dec, and had about 16.4 lakh views by 05:13 the next morning.",
+  "first_source": {
+   "by": "Divo Music",
+   "link": "https://www.youtube.com/watch?v=srSGDJOz4BM"
+  },
+  "topic": "O.M: Alaakaa Loova video song, 16 lakh views overnight",
+  "facts": [
+   "Alaakaa Loova (Tamil) video song, Divo Music, posted 1 Dec 19:00 IST: 1,639,030 views at 05:13 on 2 Dec (the official upload)",
+   "The song first came out as O.M's first single on 28 July, Dhanush's birthday (Social News XYZ, ThePrint)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=srSGDJOz4BM",
+   "https://www.socialnews.xyz/2026/07/29/dhanushs-alaakaa-loova-becomes-an-instant-hit-om-first-single-crosses-25-million-views-in-record-time/"
+  ],
+  "note": "Real new event: the full video song (heat 358.9x, the hottest story in the news watch). Not box office again.",
+  "angle_type": "versus",
+  "analysis": "Our own: the two big song drops of 1 Dec, side by side. Alaakaa Loova (posted 19:00) passed Aasa Aththaan (posted 17:01) by 5 AM with 2 fewer hours online."
+ },
+ "worth_it": {
+  "fan_opens_because": "Dhanush's dance number from O.M is finally out as the full video, and it is flying.",
+  "spoilers": "None: a song video, numbers only.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/om/srSGDJOz4BM_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "srSGDJOz4BM",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/om/srSGDJOz4BM_maxres1.jpg",
+   "fetch": {
+    "youtube": "srSGDJOz4BM",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/om/srSGDJOz4BM_maxres2.jpg",
+   "fetch": {
+    "youtube": "srSGDJOz4BM",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres3.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.2,
+   "lines": [
+    {
+     "text": "ALAAKAA LOOVA",
+     "size": 140,
+     "y": 1310
+    },
+    {
+     "text": "VIDEO SONG OUT",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ],
+   "still_s": 3
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "VIEWS OVERNIGHT",
+   "value": 16,
+   "unit": "  LAKH",
+   "land": 1.6,
+   "tag": [
+    "IN ABOUT 10 HOURS",
+    "DIVO MUSIC"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 2.0
+  },
+  {
+   "kind": "bars",
+   "in": "push",
+   "image": "s2",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 6.0,
+   "kicker": "1 DEC SONG DROPS · VIEWS BY 5 AM",
+   "unit": " LAKH",
+   "items": [
+    {
+     "label": "ALAAKAA LOOVA",
+     "value": 16.4,
+     "decimals": 1,
+     "color": "#F8C028"
+    },
+    {
+     "label": "AASA ATHTHAAN",
+     "value": 14.3,
+     "decimals": 1,
+     "color": "#78E0D0"
+    }
+   ],
+   "note": "Official uploads · Divo Music, Think Music",
+   "still_s": 0,
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.7,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 4.8,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "ALAAKAA LOOVA · O.M",
+   "question": [
+    {
+     "text": "SONG",
+     "size": 150
+    },
+    {
+     "text": "OF THE YEAR?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Dhanush · Sai Abhyankkar",
+   "cta": "TAG THE DANCER FRIEND 👇",
+   "bg_word": "?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "O.M's Alaakaa Loova full video song is out: about 16 lakh views in its first 10 hours (Divo Music).",
+   "The song first came out on 28 July, Dhanush's birthday. Now the full video, with Dhanush's funk look.",
+   "Song of the year?",
+   "Figures: the official YouTube uploads (Divo Music, Think Music India), 2 Dec 05:13."
+  ],
+  "cover": "ALAAKAA LOOVA · 16 LAKH OVERNIGHT",
+  "slot": "08:30",
+  "first_comment": "Alaakaa Loova on repeat? Rate the video out of 10 👇",
+  "hashtags": [
+   "#AlaakaaLoova",
+   "#OMMovie",
+   "#Dhanush",
+   "#SaiAbhyankkar"
+  ]
+ },
+ "slot_reason": "Morning: the day's hottest story (358.9x heat, FIRST SOURCE). No film is out today, so the hottest fresh news takes 08:30.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 63
+ },
+ "ig_audio": {
+  "song": "Don'u Don'u Don'u",
+  "film": "Maari",
+  "search": "Don'u Don'u Don'u Maari"
+ },
+ "backdrop": "ours"
+}

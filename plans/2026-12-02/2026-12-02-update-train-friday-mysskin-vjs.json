@@ -1,0 +1,255 @@
+{
+ "id": "2026-12-02-update-train-friday-mysskin-vjs",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 2 DEC 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train, Mysskin's film with Vijay Sethupathi, opens in cinemas this Friday, 4 Dec, rated U/A.",
+  "first_source": {
+   "by": "Saregama Tamil",
+   "link": "https://www.youtube.com/watch?v=RpjvbsqyUUQ"
+  },
+  "topic": "Train: Mysskin and Vijay Sethupathi, out Friday 4 Dec",
+  "facts": [
+   "In cinemas 4 Dec, U/A (trailer; NewKerala + Nationpress, releases.yaml confirmed)",
+   "Official trailer on Saregama Tamil, out 27 Nov"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=RpjvbsqyUUQ",
+   "https://www.newkerala.com/"
+  ],
+  "note": "Reserve: posts only if a slot's reel is held, before Friday.",
+  "angle_type": "what_next",
+  "analysis": "Our own: Train opens in a three-film Friday; it is the one with the biggest star."
+ },
+ "worth_it": {
+  "fan_opens_because": "Mysskin and Vijay Sethupathi together, in two days.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres1.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres2.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres3.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.2,
+   "lines": [
+    {
+     "text": "TRAIN",
+     "size": 140,
+     "y": 1310
+    },
+    {
+     "text": "OUT THIS FRIDAY",
+     "size": 86,
+     "y": 1470,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    }
+   ],
+   "band": [
+    330,
+    640
+   ],
+   "still_s": 3
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s1",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "IN CINEMAS FROM",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "THIS FRIDAY",
+    "RATED U/A"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 2.0
+  },
+  {
+   "kind": "ladder",
+   "in": "whip",
+   "image": "s2",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 5.6,
+   "heading": "IN CINEMAS · FRIDAY 4 DEC",
+   "max": 3,
+   "step": 1,
+   "unit": " FILMS",
+   "stops": [
+    {
+     "value": 1,
+     "at": 1.0,
+     "label": "HELLO KADHAL"
+    },
+    {
+     "value": 2,
+     "at": 2.0,
+     "label": "MAKKAL KAAVALAN"
+    },
+    {
+     "value": 3,
+     "at": 3.0,
+     "label": "TRAIN"
+    }
+   ],
+   "footer": "VIJAY SETHUPATHI × MYSSKIN",
+   "still_s": 0,
+   "sfx": [
+    {
+     "at": 1.0,
+     "type": "tick"
+    },
+    {
+     "at": 2.0,
+     "type": "tick"
+    },
+    {
+     "at": 3.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 4.8,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN · 4 DEC",
+   "question": [
+    {
+     "text": "MYSSKIN",
+     "size": 150
+    },
+    {
+     "text": "MAGIC?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Vijay Sethupathi stars",
+   "cta": "TAG YOUR MOVIE BUDDY 👇",
+   "bg_word": "?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Train, Mysskin's film with Vijay Sethupathi, is in cinemas this Friday, 4 Dec (U/A).",
+   "Booking it?",
+   "Sources: Saregama Tamil trailer, NewKerala, Nationpress."
+  ],
+  "cover": "TRAIN · THIS FRIDAY",
+  "slot": "",
+  "first_comment": "Best Mysskin film so far? 👇",
+  "hashtags": [
+   "#TrainMovie",
+   "#Mysskin",
+   "#VijaySethupathi"
+  ]
+ },
+ "slot_reason": "Reserve: a release-week reel good until Friday.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 4,
+  "total_100": 57
+ },
+ "reserve": true,
+ "backdrop": "ours"
+}
