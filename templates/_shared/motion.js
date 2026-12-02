@@ -30,7 +30,12 @@ export function mascot(ctx, x, y, s, t, enter = 1) {
 // ---------------------------------------------------------------- end card: question + send prompt + mascot + echo of the title
 export function endCard(env, ctx, lt, t, o) {
   const acc = o.accent || '#F8C028', cx = o.cx ?? W / 2;
-  const ey = o.echoY ?? 330, qy = o.qy ?? 760, cy = o.ctaY ?? 1180, sy = o.subY ?? 1385, [mx, my, ms] = o.mascot || [860, 1440, .85];
+  const ey = o.echoY ?? 330, qy = o.qy ?? 760, cy = o.ctaY ?? 1180, sy = o.subY ?? 1385;
+  let [mx, my, ms] = o.mascot || [860, 1440, .85];
+  if (o.sub && !o.mascot) {                     // a long sub line: the ticket steps down and shrinks, never over the words (Harish, 2 Dec)
+    ctx.save(); setFont(ctx, o.subSize || 44, o.subFamily || 'Inter', 700); const sw = ctx.measureText(o.sub).width; ctx.restore();
+    if (cx + sw / 2 > mx - ms * 125 - 16) { ms = .7; my = sy + (o.subSize || 44) / 2 + 14 + ms * 80 + 8; }
+  }
   if (o.echo) {
     const a = ep(lt, .05, .5);
     txt(ctx, o.echo, cx, ey - (1 - a) * 30, { size: o.echoSize || 34, weight: 800, ls: .14, color: rgba('#ffffff', .75 * a) });

@@ -1,5 +1,15 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 12:10 — Every update a viral scene of its own, a crazy hook with an emoji burst, words never out of frame
+Harish (10:36-10:41): none of yesterday's ask reached the reels; every update needs its own viral render like the tennis match, a crazy hook ("TAMIL SONG WAR" with fire emojis popping), bigger actors on the cover, no word ever out of frame, all of it drilled in from the run to publishing. The gap: the plan-reel skill, runs/plan.md, runs/refresh.md and the series reference still said "same build as the reference (26 Nov): number, bars, ladder; not less, not more", and nothing checked the new rules. Now:
+- Six new playful scenes in the bulletin look (fight, tug, race, rocket, speedo, levelup) next to the match; `title.burst` pops emojis around the title.
+- The plan check refuses an update (reserves too) without a hype word and a burst on the title, without a playful scene, or with the scene of another update that day or of the last 3 (`hook_rules`, `fun_scenes`; at Make a repeat is only noted). Pacing minimums for the new scenes; fight and tug scoreboards follow the match rules; views on a race, rocket or speedo must say money: false.
+- The Brain's notes (skill, run cards, series rules, story shape, title pattern), the brief (scenes lately, free scenes) and a new reference plan (plans/reference/update-viral-scene.json) all describe the same build. AGENT.md 5.8 and 5.4 first.
+- The runtime shrinks any text line to the safe area at every moment (slams, word-by-word lines, pills, money lines); the end card's ticket steps below a long line instead of covering it.
+- Covers: taken while the title still or the VS cards are fully in view; the still card is 880 x 600 on the remade updates, the VS cards 450 x 620.
+- Today: Aasa Aththaan speedometer (15:30), Arya level up (17:00), Makkal Kaavalan trailer rocket (18:00, God Mode), a TAMIL SONG WAR boxing version of the 08:30 reel that waits for Harish's "post now". Sarpatta gives God Mode to the update (one song a day). The 11:00 slot had already posted the old-style Scene reserve (the reserves were held 4 minutes too late); the Train reserve stays held.
+Tests: tests/test_viral_scene.py (new), all 23 pass.
+
 ## 2 Dec 11:20 — Songs: only the ones Harish approved, each on a reel whose mood it fits
 Harish: the song war reel got a spoof song again, and songs often do not fit. Cause: Instagram has no official Tamil film songs, so the Post run matched user uploads by title, and anyone can upload a spoof under a hit's name; the backup song was picked by reel id, whatever the mood. Now (music.ig_audio.approved_only): a song goes on a reel only by its id from Harish's approved list (Pesamale; God Mode from the Scene vs O.M reel he liked), and only when the plan names the reel's mood and the song fits it (music.ig_audio.moods). No title match, no library search, no backup outside the list; otherwise the reel keeps our own free music. Don'u Don'u Don'u (the spoof) is blocked. New songs wait in music.ig_audio.to_hear until he says yes. The plan check refuses any other song from 2 Dec (tests/test_approved_songs.py).
 

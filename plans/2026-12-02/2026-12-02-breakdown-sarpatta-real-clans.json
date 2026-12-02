@@ -1,327 +1,323 @@
 {
- "series": "film-breakdown",
- "template": "stage",
- "fps": 30,
- "length_s": [
-  50,
-  90
- ],
- "voice": {
-  "on": true,
-  "voice": "ta-IN-ValluvarNeural",
-  "rate": "+40%",
-  "pitch": "-2Hz"
- },
- "subtitles": true,
- "captions": "tamil_tanglish_subtitles",
- "drive_folder": "finished",
- "id": "2026-12-02-breakdown-sarpatta-real-clans",
- "design": "paper",
- "length_reason": "One point (the clans were real, and so was Ali in Chennai), told as the clans, where boxing began, Ali, and the family who disagree: about 55 s.",
- "lead": {
-  "topic": "Sarpatta Parambarai: the boxing clans were real",
-  "angle": "real_story",
-  "point": "Sarpatta and Idiyappa were real North Madras boxing clans, and Kabilan's Ali-style boxing echoes the real Muhammad Ali, who boxed in Chennai in 1980.",
-  "insight": "After independence, North Madras boxing split into many clans; the two biggest were Sarpatta and Idiyappa. One account gives Sarpatta's full name as Chathur Surya Sarpatta Parambarai. Historian P. Veeramani says modern boxing in Tamil Nadu began in North Chennai. Kabilan's style is said to borrow from Muhammad Ali, who really boxed an exhibition at Chennai's Nehru Stadium in January 1980. The family of boxer Kitheri Muthu say the film bends their history.",
-  "why_now": "Arya's 40th film, Hello Kadhal, opens this Friday: a night to remember his best role. Tamil film (change #31). Not broken down before.",
-  "technique": "",
-  "sources": [
-   "https://en.wikipedia.org/wiki/Sarpatta_Parambarai (1970s North Chennai, Idiyappa vs Sarpatta clans)",
-   "https://thefederal.com/the-eighth-column/boxing-culture-and-the-forgotten-heroes-of-real-life-sarpatta-parambarai (clans split after independence; Chathur Surya Sarpatta)",
-   "https://www.dtnext.in/news/chennai/sarpatta-parambarai-distorts-history-claim-kin-of-real-hero (historian P. Veeramani; Kitheri Muthu's family)",
-   "https://www.thenewsminute.com/article/muhammad-ali-prince-naseem-real-life-boxers-who-inspired-sarpatta-characters-152825 (Kabilan's style inspired by Ali)",
-   "https://en.wikipedia.org/wiki/Muhammad_Ali_in_India (Jan 1980 exhibition bouts in Delhi, Bombay, Chennai)"
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
   ],
-  "inspired_by": "own idea (facts checked 2 Dec by web search)",
-  "spoilers": "None: the clan rivalry is the premise. No match results, no ending."
- },
- "worth_it": {
-  "learn": "The clans in Sarpatta were real, and Ali really boxed in Chennai.",
-  "stop": "Sarpatta wasn't a made-up name.",
-  "why_now": "Arya's 40th film opens Friday.",
-  "send_to": "The friend who still shouts 'Dancing Rose'.",
-  "best_angle": "Yes: real clans, a real Ali visit, and a family who disagree."
- },
- "music": {
-  "sections": [
-   {
-    "track": "lib_inikki_original_rise",
-    "from": 61.0,
-    "screen": 0,
-    "mood": "ours, free to use"
-   }
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-02-breakdown-sarpatta-real-clans",
+  "design": "paper",
+  "length_reason": "One point (the clans were real, and so was Ali in Chennai), told as the clans, where boxing began, Ali, and the family who disagree: about 55 s.",
+  "lead": {
+    "topic": "Sarpatta Parambarai: the boxing clans were real",
+    "angle": "real_story",
+    "point": "Sarpatta and Idiyappa were real North Madras boxing clans, and Kabilan's Ali-style boxing echoes the real Muhammad Ali, who boxed in Chennai in 1980.",
+    "insight": "After independence, North Madras boxing split into many clans; the two biggest were Sarpatta and Idiyappa. One account gives Sarpatta's full name as Chathur Surya Sarpatta Parambarai. Historian P. Veeramani says modern boxing in Tamil Nadu began in North Chennai. Kabilan's style is said to borrow from Muhammad Ali, who really boxed an exhibition at Chennai's Nehru Stadium in January 1980. The family of boxer Kitheri Muthu say the film bends their history.",
+    "why_now": "Arya's 40th film, Hello Kadhal, opens this Friday: a night to remember his best role. Tamil film (change #31). Not broken down before.",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sarpatta_Parambarai (1970s North Chennai, Idiyappa vs Sarpatta clans)",
+      "https://thefederal.com/the-eighth-column/boxing-culture-and-the-forgotten-heroes-of-real-life-sarpatta-parambarai (clans split after independence; Chathur Surya Sarpatta)",
+      "https://www.dtnext.in/news/chennai/sarpatta-parambarai-distorts-history-claim-kin-of-real-hero (historian P. Veeramani; Kitheri Muthu's family)",
+      "https://www.thenewsminute.com/article/muhammad-ali-prince-naseem-real-life-boxers-who-inspired-sarpatta-characters-152825 (Kabilan's style inspired by Ali)",
+      "https://en.wikipedia.org/wiki/Muhammad_Ali_in_India (Jan 1980 exhibition bouts in Delhi, Bombay, Chennai)"
+    ],
+    "inspired_by": "own idea (facts checked 2 Dec by web search)",
+    "spoilers": "None: the clan rivalry is the premise. No match results, no ending."
+  },
+  "worth_it": {
+    "learn": "The clans in Sarpatta were real, and Ali really boxed in Chennai.",
+    "stop": "Sarpatta wasn't a made-up name.",
+    "why_now": "Arya's 40th film opens Friday.",
+    "send_to": "The friend who still shouts 'Dancing Rose'.",
+    "best_angle": "Yes: real clans, a real Ali visit, and a family who disagree."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_inikki_original_rise",
+        "from": 61.0,
+        "screen": 0,
+        "mood": "ours, free to use"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "XTTAHt4VlUA",
+        "frame": "maxresdefault"
+      }
+    },
+    "s1": {
+      "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres1.jpg",
+      "fetch": {
+        "youtube": "XTTAHt4VlUA",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres2.jpg",
+      "fetch": {
+        "youtube": "XTTAHt4VlUA",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres3.jpg",
+      "fetch": {
+        "youtube": "XTTAHt4VlUA",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "SARPATTA PARAMBARAI",
+      "type": "THE CLANS WERE REAL",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "சார்பட்டா பரம்பரை, வெறும் சினிமா பேரு இல்ல. வட சென்னையில நிஜமா இருந்த ஒரு குத்துச்சண்டை பரம்பரை.",
+      "voice_tg": "Sarpatta Parambarai, verum cinema peru illa. Vada Chennai-yila nijamaa irundha oru kuthuchandai parambarai.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "board",
+      "in": "zoom",
+      "src": [
+        1,
+        0
+      ],
+      "heading": "NORTH MADRAS RINGS",
+      "voice": "சுதந்திரத்துக்கு அப்புறம், வட சென்னை குத்துச்சண்டை பல பரம்பரைகளா பிரிஞ்சது. அதுல பெரியது ரெண்டு, சார்பட்டாவும் இடியாப்பமும். சார்பட்டாவோட முழு பேரு, சதுர் சூர்ய சார்பட்டா பரம்பரை.",
+      "voice_tg": "Sudhandhirathukku appuram, Vada Chennai kuthuchandai pala parambaraigalaa pirinjadhu. Adhula periyadhu rendu, Sarpatta-vum Idiyappam-um. Sarpatta-voda muzhu peru, Chathur Surya Sarpatta Parambarai.",
+      "center": {
+        "label": "NORTH MADRAS",
+        "sub": "BOXING CLANS",
+        "image": "s1"
+      },
+      "clues": [
+        {
+          "label": "AFTER 1947",
+          "sub": "CLANS SPLIT",
+          "cue": {
+            "word": "சுதந்திரத்துக்கு"
+          }
+        },
+        {
+          "label": "SARPATTA",
+          "sub": "ONE OF THE TWO BIG",
+          "cue": {
+            "word": "சார்பட்டாவும்"
+          }
+        },
+        {
+          "label": "IDIYAPPA",
+          "sub": "THE RIVAL",
+          "cue": {
+            "word": "இடியாப்பமும்."
+          }
+        },
+        {
+          "label": "CHATHUR SURYA",
+          "sub": "SARPATTA'S FULL NAME",
+          "cue": {
+            "word": "சதுர்"
+          }
+        }
+      ],
+      "slam_text": "TWO REAL CLANS",
+      "slam_cue": {
+        "word": "பரம்பரை."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "பரம்பரை."
+          },
+          "type": "stamp"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "quote",
+      "in": "push",
+      "src": [
+        2
+      ],
+      "image": "s2",
+      "voice": "வரலாற்று ஆய்வாளர் பி. வீரமணி சொல்றார், தமிழ்நாட்டுல நவீன குத்துச்சண்டை முதல்ல வந்தது சென்னைக்கு, அதுவும் வட சென்னைக்கு தான்.",
+      "voice_tg": "Varalaatru aaivaalar P. Veeramani solraar, Thamizhnaattula naveena kuthuchandai mudhalla vandhadhu Chennai-kku, adhuvum Vada Chennai-kku thaan.",
+      "name": "P. VEERAMANI",
+      "role": "HISTORIAN",
+      "phrase": "MODERN BOXING STARTED IN NORTH CHENNAI",
+      "source": "DT NEXT · 2021",
+      "cues": {
+        "name": "வீரமணி",
+        "phrase": "நவீன"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "detail",
+      "in": "whip",
+      "src": [
+        3,
+        4
+      ],
+      "image": "s3",
+      "spot": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "zoom": 1.5,
+      "cue": {
+        "word": "கபிலனோட"
+      },
+      "label": "ALI · CHENNAI 1980",
+      "label_cue": {
+        "word": "ஸ்டேடியத்துல"
+      },
+      "heading": "KABILAN BOXES LIKE ALI",
+      "voice": "கபிலனோட ஸ்டைல், முகமது அலிய பார்த்து உருவானதுன்னு சொல்றாங்க. அந்த அலி, 1980 ஜனவரியில, சென்னை நேரு ஸ்டேடியத்துல நிஜமாவே காட்சி போட்டியில குத்துச்சண்டை போட்டார்.",
+      "voice_tg": "Kabilan-oda style, Muhammad Ali-ya paarthu uruvaanadhunnu solraanga. Andha Ali, 1980 January-yila, Chennai Nehru Stadium-thula nijamaave kaatchi pottiyila kuthuchandai pottaar.",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "layers",
+      "in": "push",
+      "src": [
+        2
+      ],
+      "heading": "WHO OWNS THE STORY?",
+      "voice": "ஆனா எல்லாருக்கும் இது சந்தோஷம் இல்ல. குத்துச்சண்டை வீரர் கித்தேரி முத்துவோட குடும்பம், படம் தங்க வரலாற்ற மாத்திடுச்சுன்னு சொன்னாங்க.",
+      "voice_tg": "Aanaa ellaarukkum idhu sandhosham illa. Kuthuchandai veerar Kitheri Muthu-voda kudumbam, padam thanga varalaatra maathiduchunnu sonnaanga.",
+      "layers": [
+        {
+          "label": "THE FILM",
+          "sub": "1970s, TWO CLANS",
+          "cue": {
+            "word": "சந்தோஷம்"
+          }
+        },
+        {
+          "label": "THE REAL CLANS",
+          "sub": "NORTH MADRAS",
+          "cue": {
+            "word": "வீரர்"
+          }
+        },
+        {
+          "label": "A FAMILY SAYS",
+          "sub": "'NOT OUR HISTORY'",
+          "cue": {
+            "word": "குடும்பம்,"
+          }
+        }
+      ],
+      "split_cue": {
+        "word": "மாத்திடுச்சுன்னு"
+      },
+      "slam_text": "REAL CLANS. DISPUTED STORY.",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s1",
+      "voice": "இப்போ சொல்லுங்க,",
+      "voice_tg": "Ippo sollunga,",
+      "echo": "WHICH PART SURPRISED YOU?",
+      "question": [
+        {
+          "text": "1 REAL CLANS",
+          "size": 110
+        },
+        {
+          "text": "2 ALI IN CHENNAI",
+          "size": 110,
+          "color": "#F8C028"
+        },
+        {
+          "text": "3 THE FAMILY'S CLAIM",
+          "size": 100
+        }
+      ],
+      "sub": "Comment 1, 2 or 3",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
   ],
-  "duck": 0.32,
-  "level_db": -20,
-  "xfade": 0.8,
-  "fade_out": 1.2,
-  "note": "Harish 13 Nov: music under the voice, never over it."
- },
- "assets": {
-  "key": {
-   "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxresdefault.jpg",
-   "fetch": {
-    "youtube": "XTTAHt4VlUA",
-    "frame": "maxresdefault"
-   }
+  "package": {
+    "caption": [
+      "Sarpatta Parambarai wasn't a made-up name. North Madras really had boxing clans, and Sarpatta and Idiyappa were the two biggest.",
+      "Kabilan's style is said to come from Muhammad Ali, who really boxed an exhibition at Chennai's Nehru Stadium in January 1980.",
+      "But boxer Kitheri Muthu's family say the film changed their history.",
+      "Which part surprised you: 1, 2 or 3?",
+      "Sources: The Federal, DT Next, The News Minute, Wikipedia."
+    ],
+    "hashtags": [
+      "#SarpattaParambarai",
+      "#Arya",
+      "#PaRanjith",
+      "#NorthMadras"
+    ],
+    "cover": "SARPATTA · THE CLANS WERE REAL",
+    "slot": "20:00",
+    "first_comment": "Which surprised you? 1 the real clans, 2 Ali in Chennai, 3 the family's claim."
   },
-  "s1": {
-   "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres1.jpg",
-   "fetch": {
-    "youtube": "XTTAHt4VlUA",
-    "frame": "maxres1"
-   }
+  "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT): Arya's best-loved role, two days before his 40th film opens. Tamil film (change #31).",
+  "virality": {
+    "value": 7,
+    "hook": 8,
+    "send_trigger": 7,
+    "comment_trigger": 8,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 6,
+    "original": 7,
+    "total_100": 70
   },
-  "s2": {
-   "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres2.jpg",
-   "fetch": {
-    "youtube": "XTTAHt4VlUA",
-    "frame": "maxres2"
-   }
-  },
-  "s3": {
-   "src": "engine/.cache/stills/sarpatta-parambarai/XTTAHt4VlUA_maxres3.jpg",
-   "fetch": {
-    "youtube": "XTTAHt4VlUA",
-    "frame": "maxres3"
-   }
+  "ig_audio": {
+    "none": "God Mode goes on the Makkal Kaavalan update today (one song a reel a day; a music-only update needs it more than a voiced breakdown)."
   }
- },
- "screens": [
-  {
-   "kind": "title",
-   "image": "key",
-   "film": "SARPATTA PARAMBARAI",
-   "type": "THE CLANS WERE REAL",
-   "fy": 0.4,
-   "slam_at": 0.1,
-   "voice": "சார்பட்டா பரம்பரை, வெறும் சினிமா பேரு இல்ல. வட சென்னையில நிஜமா இருந்த ஒரு குத்துச்சண்டை பரம்பரை.",
-   "voice_tg": "Sarpatta Parambarai, verum cinema peru illa. Vada Chennai-yila nijamaa irundha oru kuthuchandai parambarai.",
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "impact"
-    }
-   ],
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "kind": "board",
-   "in": "zoom",
-   "src": [
-    1,
-    0
-   ],
-   "heading": "NORTH MADRAS RINGS",
-   "voice": "சுதந்திரத்துக்கு அப்புறம், வட சென்னை குத்துச்சண்டை பல பரம்பரைகளா பிரிஞ்சது. அதுல பெரியது ரெண்டு, சார்பட்டாவும் இடியாப்பமும். சார்பட்டாவோட முழு பேரு, சதுர் சூர்ய சார்பட்டா பரம்பரை.",
-   "voice_tg": "Sudhandhirathukku appuram, Vada Chennai kuthuchandai pala parambaraigalaa pirinjadhu. Adhula periyadhu rendu, Sarpatta-vum Idiyappam-um. Sarpatta-voda muzhu peru, Chathur Surya Sarpatta Parambarai.",
-   "center": {
-    "label": "NORTH MADRAS",
-    "sub": "BOXING CLANS",
-    "image": "s1"
-   },
-   "clues": [
-    {
-     "label": "AFTER 1947",
-     "sub": "CLANS SPLIT",
-     "cue": {
-      "word": "சுதந்திரத்துக்கு"
-     }
-    },
-    {
-     "label": "SARPATTA",
-     "sub": "ONE OF THE TWO BIG",
-     "cue": {
-      "word": "சார்பட்டாவும்"
-     }
-    },
-    {
-     "label": "IDIYAPPA",
-     "sub": "THE RIVAL",
-     "cue": {
-      "word": "இடியாப்பமும்."
-     }
-    },
-    {
-     "label": "CHATHUR SURYA",
-     "sub": "SARPATTA'S FULL NAME",
-     "cue": {
-      "word": "சதுர்"
-     }
-    }
-   ],
-   "slam_text": "TWO REAL CLANS",
-   "slam_cue": {
-    "word": "பரம்பரை."
-   },
-   "sfx": [
-    {
-     "at": {
-      "word": "பரம்பரை."
-     },
-     "type": "stamp"
-    }
-   ],
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "quote",
-   "in": "push",
-   "src": [
-    2
-   ],
-   "image": "s2",
-   "voice": "வரலாற்று ஆய்வாளர் பி. வீரமணி சொல்றார், தமிழ்நாட்டுல நவீன குத்துச்சண்டை முதல்ல வந்தது சென்னைக்கு, அதுவும் வட சென்னைக்கு தான்.",
-   "voice_tg": "Varalaatru aaivaalar P. Veeramani solraar, Thamizhnaattula naveena kuthuchandai mudhalla vandhadhu Chennai-kku, adhuvum Vada Chennai-kku thaan.",
-   "name": "P. VEERAMANI",
-   "role": "HISTORIAN",
-   "phrase": "MODERN BOXING STARTED IN NORTH CHENNAI",
-   "source": "DT NEXT · 2021",
-   "cues": {
-    "name": "வீரமணி",
-    "phrase": "நவீன"
-   },
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "detail",
-   "in": "whip",
-   "src": [
-    3,
-    4
-   ],
-   "image": "s3",
-   "spot": {
-    "x": 0.5,
-    "y": 0.45
-   },
-   "zoom": 1.5,
-   "cue": {
-    "word": "கபிலனோட"
-   },
-   "label": "ALI · CHENNAI 1980",
-   "label_cue": {
-    "word": "ஸ்டேடியத்துல"
-   },
-   "heading": "KABILAN BOXES LIKE ALI",
-   "voice": "கபிலனோட ஸ்டைல், முகமது அலிய பார்த்து உருவானதுன்னு சொல்றாங்க. அந்த அலி, 1980 ஜனவரியில, சென்னை நேரு ஸ்டேடியத்துல நிஜமாவே காட்சி போட்டியில குத்துச்சண்டை போட்டார்.",
-   "voice_tg": "Kabilan-oda style, Muhammad Ali-ya paarthu uruvaanadhunnu solraanga. Andha Ali, 1980 January-yila, Chennai Nehru Stadium-thula nijamaave kaatchi pottiyila kuthuchandai pottaar.",
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "layers",
-   "in": "push",
-   "src": [
-    2
-   ],
-   "heading": "WHO OWNS THE STORY?",
-   "voice": "ஆனா எல்லாருக்கும் இது சந்தோஷம் இல்ல. குத்துச்சண்டை வீரர் கித்தேரி முத்துவோட குடும்பம், படம் தங்க வரலாற்ற மாத்திடுச்சுன்னு சொன்னாங்க.",
-   "voice_tg": "Aanaa ellaarukkum idhu sandhosham illa. Kuthuchandai veerar Kitheri Muthu-voda kudumbam, padam thanga varalaatra maathiduchunnu sonnaanga.",
-   "layers": [
-    {
-     "label": "THE FILM",
-     "sub": "1970s, TWO CLANS",
-     "cue": {
-      "word": "சந்தோஷம்"
-     }
-    },
-    {
-     "label": "THE REAL CLANS",
-     "sub": "NORTH MADRAS",
-     "cue": {
-      "word": "வீரர்"
-     }
-    },
-    {
-     "label": "A FAMILY SAYS",
-     "sub": "'NOT OUR HISTORY'",
-     "cue": {
-      "word": "குடும்பம்,"
-     }
-    }
-   ],
-   "split_cue": {
-    "word": "மாத்திடுச்சுன்னு"
-   },
-   "slam_text": "REAL CLANS. DISPUTED STORY.",
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "end",
-   "in": "zoom",
-   "bg": "s1",
-   "voice": "இப்போ சொல்லுங்க,",
-   "voice_tg": "Ippo sollunga,",
-   "echo": "WHICH PART SURPRISED YOU?",
-   "question": [
-    {
-     "text": "1 REAL CLANS",
-     "size": 110
-    },
-    {
-     "text": "2 ALI IN CHENNAI",
-     "size": 110,
-     "color": "#F8C028"
-    },
-    {
-     "text": "3 THE FAMILY'S CLAIM",
-     "size": 100
-    }
-   ],
-   "sub": "Comment 1, 2 or 3",
-   "tail": 0.35,
-   "lead": 0.05,
-   "sfx": [
-    {
-     "at": 0.8,
-     "type": "pop"
-    }
-   ]
-  }
- ],
- "package": {
-  "caption": [
-   "Sarpatta Parambarai wasn't a made-up name. North Madras really had boxing clans, and Sarpatta and Idiyappa were the two biggest.",
-   "Kabilan's style is said to come from Muhammad Ali, who really boxed an exhibition at Chennai's Nehru Stadium in January 1980.",
-   "But boxer Kitheri Muthu's family say the film changed their history.",
-   "Which part surprised you: 1, 2 or 3?",
-   "Sources: The Federal, DT Next, The News Minute, Wikipedia."
-  ],
-  "hashtags": [
-   "#SarpattaParambarai",
-   "#Arya",
-   "#PaRanjith",
-   "#NorthMadras"
-  ],
-  "cover": "SARPATTA · THE CLANS WERE REAL",
-  "slot": "20:00",
-  "first_comment": "Which surprised you? 1 the real clans, 2 Ali in Chennai, 3 the family's claim."
- },
- "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT): Arya's best-loved role, two days before his 40th film opens. Tamil film (change #31).",
- "virality": {
-  "value": 7,
-  "hook": 8,
-  "send_trigger": 7,
-  "comment_trigger": 8,
-  "save_value": 6,
-  "pacing": 7,
-  "loop": 7,
-  "timely": 6,
-  "original": 7,
-  "total_100": 70
- },
- "ig_audio": {
-  "song": "God Mode",
-  "film": "Karuppu",
-  "id": "27399615783071878",
-  "title": "God Mode-Karuppu(Sai Abbyankar)",
-  "search": "God Mode Karuppu"
- }
 }

@@ -26,6 +26,20 @@ FPS = 30
 W, H = 1080, 1920
 
 
+
+def cover_moment(plan, title):
+    """Harish, 2 Dec (covers were weak, the faces small or gone): on our own backdrop the cover is taken while the title
+    still shows the stars (the VS cards or the still card) with the hook and its emojis landed: half a second before the
+    cards leave. The plan can name it (title "cover_s", seconds into the title)."""
+    s0 = (plan.get("screens") or [{}])[0]
+    if s0.get("cover_s") is not None:
+        return float(title["start"]) + float(s0["cover_s"])
+    if plan.get("backdrop") != "ours" or not (s0.get("vs") or s0.get("image")):
+        return None
+    dur = float(title["end"]) - float(title["start"])
+    show = min(3.0, float(s0.get("still_s") if s0.get("still_s") is not None else 3.0), dur)
+    return float(title["start"]) + max(1.6, show - 0.5)
+
 def _ffmpeg():
     return shutil.which("ffmpeg") or __import__("imageio_ffmpeg").get_ffmpeg_exe()
 
@@ -126,7 +140,8 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
     title = tl["screens"][0]
     cover_t, crep = None, {}
     try:
-        cover_t, crep = visual.pick_cover(final, tl, outdir / "cover.jpg", bool(faces_by.get(str((plan.get("screens") or [{}])[0].get("image")))))
+        cover_t, crep = visual.pick_cover(final, tl, outdir / "cover.jpg", bool(faces_by.get(str((plan.get("screens") or [{}])[0].get("image")))),
+                                          prefer=cover_moment(plan, title))
     except Exception as e:
         print("cover check skipped:", str(e)[:120])
     if cover_t is None:

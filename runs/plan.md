@@ -42,8 +42,9 @@ Branding Expert → Virality Advisor. Plan the lineup the brief asks for, with s
   for the approved looks; for the older looks, trailer moments from the shot list in `data/trailers.json`.
 - "Ideas from Harish" in the brief are leads: use one if it passes the worth-it test (5.7).
 - Check every plan: `for f in plans/$TODAY/*.json; do python -m engine.plancheck "$f" | tail -n 3; done`. Fix what it reports.
-- **Same build as the reference (26 Nov).** Build each reel like its series' reference plan: an update shows its number or
-  date as a count-up (`number`), a comparison as `bars`; plain title cards only for the opening. Not less, not more (the build is in skill `plan-reel`).
+- **Every update is a viral scene (Harish, 2 Dec), reserves too.** A crazy hook with an emoji burst, ONE playful scene that
+  fits the story (match, fight, tug, race, rocket, speedo, levelup), different from today's other updates and the last 3,
+  an approved song that fits the mood or none. The build is in skill `plan-reel`; the plan check refuses anything less.
 - For each film under "Trailers to get" in the brief, find its official YouTube trailer and add "Film = link" to
   `data/notes/trailer_links.md`.
 - **Updates are what people already like (Harish, 29 Nov).** Pick movie updates (and off-screen industry news, which goes

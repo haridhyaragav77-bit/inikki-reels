@@ -35,7 +35,7 @@ p = copy.deepcopy(good); [s.__setitem__("still_s", 2) for s in p["screens"]]
 t("a still on more than 2 screens is refused", any("on 3 screens" in e for e in PC.check(p)[0]))
 
 p = copy.deepcopy(good); p["screens"] = [s for s in p["screens"] if s["kind"] != "bars"]
-t("fewer than 2 of our charts is refused", any("number, bars or ladder" in e for e in PC.check(p)[0]))
+t("fewer than 2 of our charts is refused", any("of our own charts" in e for e in PC.check(p)[0]))
 
 p = copy.deepcopy(good); p["reference"] = True; p.pop("backdrop")
 t("reference plans are not checked", not [e for e in PC.check(p)[0] if "Original content" in e])
