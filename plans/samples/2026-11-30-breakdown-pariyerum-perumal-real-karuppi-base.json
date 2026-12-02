@@ -1,0 +1,365 @@
+{
+ "id": "2026-11-30-breakdown-pariyerum-perumal-real-karuppi-base",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "paper",
+ "length_s": [
+  50,
+  90
+ ],
+ "length_reason": "One point (Karuppi was a real dog from Mari Selvaraj's life, and her role grew during the shoot), told as the director, the dog, the shoot and what she means: about 52 s.",
+ "lead": {
+  "topic": "Pariyerum Perumal: Karuppi was a real dog",
+  "angle": "true_story",
+  "insight": "Mari Selvaraj, from Puliyankulam near Tirunelveli, studied law like his heroes and calls the film 'a platform built by my experiences'. Karuppi was based on a real dog his brother owned, who was always with him. On paper Karuppi had a small role; when a friend from his village came to the shoot with his dog, Mari changed the script and made her role bigger. He calls Karuppi the metaphor that carries the film's emotion.",
+  "why_now": "Late-night Monday: a quiet, true story about a film people love. Tamil film (change #31). Not broken down before.",
+  "technique": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pariyerum_Perumal (2018; Mari Selvaraj's debut; Karuppi; Puliyankulam)",
+   "https://www.thenewsminute.com/article/when-new-generation-creates-art-there-will-be-tremors-director-mari-selvaraj-82968 (interview: 'a platform built by my experiences'; Karuppi, his brother's dog; role grew on set; a metaphor)",
+   "https://www.deccanchronicle.com/entertainment/kollywood/060318/film-inspired-by-maari-selvarajs-life.html (film inspired by his life; law college)",
+   "https://www.theweek.in/theweek/leisure/2025/11/08/from-puliankulam-to-kollywood-inside-mari-selvarajs-cinematic-universe.html (from Puliyankulam)"
+  ],
+  "inspired_by": "own idea (facts from Mari Selvaraj's interviews; checked 30 Nov by web search)",
+  "point": "Karuppi in Pariyerum Perumal was a real dog from Mari Selvaraj's life, and her small role grew big during the shoot.",
+  "spoilers": "Light: what happens to Karuppi is the film's opening, before the title; no later plot."
+ },
+ "worth_it": {
+  "learn": "Karuppi was real, and how her role grew.",
+  "stop": "The dog in Pariyerum Perumal was not made up.",
+  "why_now": "Before you sleep: a true story behind a film that hurt.",
+  "send_to": "The friend who still can't hear 'Karuppi' without tearing up.",
+  "best_angle": "Yes: the director's own words, a real dog, a script that changed on set."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_night_pulse",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/pariyerum-perumal/GMNsUxJe4R4_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "GMNsUxJe4R4",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/pariyerum-perumal/GMNsUxJe4R4_maxres1.jpg",
+   "fetch": {
+    "youtube": "GMNsUxJe4R4",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/pariyerum-perumal/GMNsUxJe4R4_maxres2.jpg",
+   "fetch": {
+    "youtube": "GMNsUxJe4R4",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/pariyerum-perumal/GMNsUxJe4R4_maxres3.jpg",
+   "fetch": {
+    "youtube": "GMNsUxJe4R4",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "film": "PARIYERUM PERUMAL",
+   "type": "KARUPPI WAS REAL",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "பரியேறும் பெருமாள் படத்தோட கருப்பி, கற்பனை நாய் இல்ல. மாரி செல்வராஜ் வாழ்க்கையில நிஜமா இருந்த நாய்.",
+   "voice_tg": "Pariyerum Perumal padathoda Karuppi, karpanai naai illa. Mari Selvaraj vaazhkkaiyila nijamaa irundha naai.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "quote",
+   "in": "push",
+   "src": [
+    3,
+    2,
+    1
+   ],
+   "image": "s1",
+   "voice": "மாரி செல்வராஜ், திருநெல்வேலி பக்கத்துல புளியங்குளம் கிராமத்துக்காரர். பரியன் மாதிரியே சட்டம் படிச்சவர். இந்த படம், என் அனுபவங்கள் மேல கட்டின மேடைன்னு அவரே சொல்றார். 2018-ல வந்த அவரோட முதல் படம் இது.",
+   "voice_tg": "Mari Selvaraj, Tirunelveli pakkathula Puliyankulam graamathukkaarar. Pariyan maadhiriye sattam padichavar. Indha padam, en anubavangal mela kattina medainnu avare solraar. 2018-la vandha avaroda mudhal padam idhu.",
+   "name": "MARI SELVARAJ",
+   "role": "DIRECTOR, FROM PULIYANKULAM",
+   "phrase": "A PLATFORM BUILT BY MY EXPERIENCES",
+   "source": "THE NEWS MINUTE · 2018",
+   "cues": {
+    "name": "மாரி",
+    "phrase": "அனுபவங்கள்"
+   },
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    1
+   ],
+   "voice": "நிஜ கருப்பி, மாரியோட அண்ணன் வளர்த்த நாய். எப்பவும் மாரி கூடவே சுத்தும். அந்த பாசம் தான், படத்துல பரியனுக்கும் கருப்பிக்கும் நடுவுல வந்துச்சு.",
+   "voice_tg": "Nija Karuppi, Mari-yoda annan valartha naai. Eppavum Mari koodave suthum. Andha paasam thaan, padathula Pariyan-ukkum Karuppi-kkum naduvula vandhuchu.",
+   "heading": "THE REAL KARUPPI",
+   "ground": "floor",
+   "props": [
+    {
+     "id": "home",
+     "icon": "house",
+     "x": 0.25,
+     "y": 0.6,
+     "size": 1.3,
+     "label": "MARI'S HOME",
+     "label_at": "above",
+     "cue": {
+      "word": "அண்ணன்"
+     }
+    },
+    {
+     "id": "mari",
+     "icon": "person",
+     "x": 0.55,
+     "y": 0.74,
+     "size": 0.7,
+     "color": "accent",
+     "label": "MARI",
+     "label_at": "below",
+     "cue": {
+      "word": "மாரி"
+     }
+    },
+    {
+     "id": "karuppi",
+     "icon": "heart",
+     "x": 0.75,
+     "y": 0.78,
+     "size": 0.5,
+     "color": "red",
+     "label": "KARUPPI",
+     "label_at": "below",
+     "cue": {
+      "word": "நாய்."
+     },
+     "path": [
+      [
+       0.75,
+       0.78
+      ],
+      [
+       0.65,
+       0.78
+      ]
+     ],
+     "move": 0.8,
+     "move_cue": {
+      "word": "சுத்தும்."
+     }
+    },
+    {
+     "id": "film",
+     "icon": "film",
+     "x": 0.75,
+     "y": 0.35,
+     "size": 0.8,
+     "color": "white",
+     "label": "ON SCREEN",
+     "label_at": "above",
+     "cue": {
+      "word": "படத்துல"
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "karuppi",
+     "to": "film",
+     "cue": {
+      "word": "படத்துல"
+     },
+     "style": "string"
+    }
+   ],
+   "slam_text": "A REAL BOND, PUT ON FILM.",
+   "slam_cue": {
+    "word": "வந்துச்சு."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "படத்துல"
+     },
+     "type": "whoosh"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "chain",
+   "in": "whip",
+   "src": [
+    1
+   ],
+   "voice": "ஸ்கிரிப்ட்ல, கருப்பிக்கு முதல்ல சின்ன ரோல் தான். ஷூட்டிங் அப்போ, ஊர்ல இருந்து ஒரு நண்பர் தன்னோட நாயோட வந்தார். அத பார்த்ததும், மாரி கதைய மாத்தினார்.",
+   "voice_tg": "Script-la, Karuppi-kku mudhalla chinna role thaan. Shooting appo, oorla irundhu oru nanbar thannoda naayoda vandhaar. Adha paarthadhum, Mari kadhaiya maathinaar.",
+   "heading": "HOW HER ROLE GREW",
+   "steps": [
+    {
+     "label": "SMALL ROLE, PAPER",
+     "cue": {
+      "word": "சின்ன"
+     }
+    },
+    {
+     "label": "FRIEND'S DOG ARRIVES",
+     "cue": {
+      "word": "நண்பர்"
+     }
+    },
+    {
+     "label": "THE SCRIPT CHANGES",
+     "cue": {
+      "word": "மாத்தினார்."
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "word": "மாத்தினார்."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "push",
+   "src": [
+    1,
+    0
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "கருப்பி"
+   },
+   "label": "THE FILM'S HEART",
+   "label_cue": {
+    "word": "வலி"
+   },
+   "heading": "WHY IT HURTS",
+   "voice": "மாரி சொல்றார், கருப்பி இந்த படத்தோட உணர்ச்சிய சுமக்குற ஒரு உருவகம். அதனால தான், அந்த வலி இன்னும் நம்ம கூடவே இருக்கு.",
+   "voice_tg": "Mari solraar, Karuppi indha padathoda unarchiya sumakkura oru uruvagam. Adhanaala thaan, andha vali innum namma koodave irukku.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "அந்த வலி நிஜம். அதனால தான் சொல்றோம்,",
+   "voice_tg": "Andha vali nijam. Adhanaala thaan solrom,",
+   "echo": "PARIYERUM PERUMAL · KARUPPI WAS REAL",
+   "question": [
+    {
+     "text": "DID YOU",
+     "size": 130
+    },
+    {
+     "text": "KNOW THIS?",
+     "size": 140,
+     "color": "#E5484D"
+    }
+   ],
+   "sub": "கருப்பிய மறக்காத நண்பனுக்கு அனுப்புங்க",
+   "subFamily": "Noto Sans Tamil",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Karuppi, the dog in Pariyerum Perumal, was based on a real dog from Mari Selvaraj's life: his brother's dog, always at his side.",
+   "On paper her role was small. When a friend came to the shoot with his dog, Mari changed the script.",
+   "He calls Karuppi the metaphor that carries the film's feeling.",
+   "Send this to the friend who never forgot Karuppi."
+  ],
+  "hashtags": [
+   "#fyp",
+   "#trending",
+   "#viral",
+   "#explorepage",
+   "#reels"
+  ],
+  "cover": "PARIYERUM PERUMAL · KARUPPI WAS REAL",
+  "slot": "21:30",
+  "first_comment": "Which Mari Selvaraj film hit you hardest: Pariyerum Perumal, Karnan, Maamannan or Vaazhai?"
+ },
+ "slot_reason": "Late-night evergreen breakdown at 21:30 (before you sleep): a quiet, emotional Tamil film (change #31).",
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 8,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 4,
+  "original": 7,
+  "total_100": 68
+ },
+ "reference": true,
+ "ig_audio": {
+  "none": "baseline re-render for the Reel Lab, never posted"
+ }
+}

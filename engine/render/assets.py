@@ -16,7 +16,7 @@ UA = "iNiKKiReels/1.0 (reel engine)"
 
 
 CACHE = os.path.join(ROOT, "engine", ".cache") + os.sep
-FRAMES = ("maxresdefault", "maxres1", "maxres2", "maxres3", "sddefault", "hqdefault")
+FRAMES = ("maxresdefault", "maxres1", "maxres2", "maxres3", "sddefault", "hqdefault", "hq1", "hq2", "hq3")   # hq1-3: the 3 auto frames older videos still have
 
 
 def get(url, out):

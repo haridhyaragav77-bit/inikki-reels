@@ -73,7 +73,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out/peek/render
-          for d in out/reels/*/; do n=$(basename "$d"); mkdir -p "out/peek/render/$n"; cp "$d"sheet.jpg "$d"cover.jpg "$d"notes.md "$d"qc.json "out/peek/render/$n/" 2>/dev/null || true; done
+          for d in out/reels/*/; do n=$(basename "$d"); mkdir -p "out/peek/render/$n"; cp "$d"sheet.jpg "$d"opening.jpg "$d"cover.jpg "$d"notes.md "$d"qc.json "out/peek/render/$n/" 2>/dev/null || true; done
           cp out/status/*.json out/peek/render/ 2>/dev/null || true
           python -m engine.guard preview --dir out/peek     # this branch is public: private details masked, a key stops the push
           B=review; [ -n "$STAND_INS" ] && B=review-test        # a stand-in test never overwrites the real review

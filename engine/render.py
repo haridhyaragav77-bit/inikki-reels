@@ -131,6 +131,11 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
     problems = [plain.get(k, k) + (f" (at {', '.join(str(t) + ' s' for t in c['at'])})" if c.get("at") else "")
                 for k, c in checks["checks"].items() if not c.get("ok")]
     report = {"pass": bool(checks.get("pass")), "problems": problems, "warnings": [], "checks": checks["checks"]}
+    if (work / "opening.jpg").exists():                       # the first 6 s as a strip, for the Reel Lab (2 Dec)
+        try:
+            shutil.copy(work / "opening.jpg", outdir / "opening.jpg")
+        except Exception:
+            pass
     if lost:
         report["warnings"].append("a face may be out of frame on screen " + ", ".join(str(i + 1) for i, _ in lost))
     if tl.get("voice_note"):

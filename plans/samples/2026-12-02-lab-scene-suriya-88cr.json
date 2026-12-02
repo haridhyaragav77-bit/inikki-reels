@@ -1,0 +1,272 @@
+{
+ "id": "2026-12-02-lab-scene-suriya-88cr",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "OTT UPDATE · 2 DEC 2026",
+ "lead": {
+  "film": "scene",
+  "new_event": "Scene is reported to stream on Netflix from 4 Dec, four weeks after its 6 Nov release; Netflix reportedly paid ₹88 Cr for it.",
+  "topic": "Scene on Netflix: a reported ₹88 Cr deal, streaming from 4 Dec",
+  "facts": [
+   "Netflix reportedly paid ₹88 Cr, nearly 3 times the production budget (Sacnilk)",
+   "Streaming 4 Dec in 5 languages (Times of India via Kiosk + NewsBytes; releases.yaml confirmed)",
+   "In cinemas since 6 Nov (Telangana Today)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/news/suriya-starrer-scene-reportedly-fetches-88-cr-from-netflix-nearly-3x-its-production-budget",
+   "https://www.newsbytesapp.com/news/entertainment/scene-ott-release-details-what-to-know/story"
+  ],
+  "note": "Reserve: posts only if a slot's reel is held.",
+  "angle_type": "money_math",
+  "analysis": "Our own: the theatre gang vs the sofa gang. The friend who said 'wait for OTT' gets Scene at home 4 weeks after release, in 5 languages, on a reported ₹88 CR deal."
+ },
+ "worth_it": {
+  "fan_opens_because": "Missed Scene in cinemas? It is two days from home, and the deal number is big.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres1.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres3.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxres3"
+   }
+  },
+  "poster": {
+   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "LM4ByXufv2w",
+    "frame": "maxresdefault"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "still_face": 0.55,
+   "still_w": 820,
+   "still_h": 700,
+   "still_y": 640,
+   "still_s": 3,
+   "dur": 4.2,
+   "lines": [
+    {
+     "text": "SURIYA'S ₹88 CR SMASH 💰",
+     "size": 130,
+     "y": 1180
+    },
+    {
+     "text": "NETFLIX PAID ₹88 CR 😱",
+     "size": 96,
+     "y": 1320,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "💰",
+     "😱",
+     "🔥"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "match",
+   "in": "push",
+   "dur": 11.4,
+   "heading": "SCENE · WHO WON?",
+   "left": {
+    "name": "THEATRE",
+    "color": "#F8C028"
+   },
+   "right": {
+    "name": "SOFA",
+    "color": "#78E0D0"
+   },
+   "rounds": [
+    {
+     "label": "SAW IT FIRST",
+     "left": "6 NOV",
+     "right": "4 DEC",
+     "win": "left"
+    },
+    {
+     "label": "LANGUAGES",
+     "left": "-",
+     "right": "5",
+     "win": "right"
+    },
+    {
+     "label": "NETFLIX PAID",
+     "left": "-",
+     "right": "₹88 CR",
+     "win": "right"
+    }
+   ],
+   "result": "SOFA GANG WINS 😎",
+   "sfx": [
+    {
+     "at": 1.6,
+     "type": "impact"
+    },
+    {
+     "at": 3.8,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "image": "s2",
+   "fx": 0.5,
+   "fy": 0.4,
+   "dur": 3.9,
+   "kicker": "NETFLIX PAID (REPORTED)",
+   "value": 88,
+   "unit": " CR",
+   "land": 1.6,
+   "tag": [
+    "ABOUT 3X THE BUDGET",
+    "SACNILK"
+   ],
+   "money": true,
+   "still_s": 2.0,
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.2,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "SCENE · NETFLIX · FRIDAY 4 DEC",
+   "question": [
+    {
+     "text": "YOUR 'WAIT FOR",
+     "size": 120
+    },
+    {
+     "text": "OTT' FRIEND WON 😎",
+     "size": 120,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Suriya · Nazriya · Naslen",
+   "cta": "FRIDAY: SOFA OR SCREEN? 👇",
+   "bg_word": "?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Every gang has one friend who says 'wait for OTT'. This Friday, he wins.",
+   "Scene streams on Netflix from 4 Dec, 4 weeks after its 6 Nov release, in 5 languages. Netflix reportedly paid ₹88 CR, about 3 times the budget (Sacnilk).",
+   "Theatre gang or sofa gang? 👇",
+   "Sources: Sacnilk, Times of India, NewsBytes."
+  ],
+  "cover": "SURIYA'S SCENE · ₹88 CR NETFLIX",
+  "slot": "",
+  "first_comment": "Theatre gang 🍿 or sofa gang 🛋️? Pick one 👇",
+  "hashtags": [
+   "#SceneMovie",
+   "#Suriya",
+   "#Netflix",
+   "#TamilCinema"
+  ]
+ },
+ "slot_reason": "Reserve: OTT news that stays good until Friday.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 5,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 5,
+  "total_100": 59
+ },
+ "backdrop": "ours",
+ "lab": {
+  "round": 2,
+  "test": "Update: one big star face + star name + money at frame 1 (the Vijay Sethupathi opener, our lowest skip), payoff = the wait-for-OTT friend"
+ },
+ "ig_audio": {
+  "id": "24561201036911060",
+  "song": "Pavazha Malli",
+  "mood": "feel_good"
+ }
+}
