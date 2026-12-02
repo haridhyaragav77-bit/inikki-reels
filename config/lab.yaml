@@ -1,0 +1,23 @@
+# The 10K Reel Lab (AGENT.md 9.5): when each reel is read, the four gates, and the round bars. Read by engine/lab.py.
+# Starting guesses from round 1 (2 Dec 2026); the round report may propose new targets, Harish approves.
+since: "2026-12-02"            # reels posted from this day count toward the rounds
+marks:                          # a reading at each mark: hours after posting, and how late it may still be taken
+  1h:  {at_h: 1,   late_h: 6}
+  24h: {at_h: 24,  late_h: 30}
+  7d:  {at_h: 168, late_h: 72}
+gates:                          # all four must hold for a reel to travel
+  test_size: {say: "Test size", what: "views in the first hour", metric: views, mark: 1h, target: 150, better: higher}
+  stop:      {say: "Stop", what: "left in the first 3 s", metric: skip_rate, target: 0.35, better: lower}
+  stay:      {say: "Stay", what: "average watch against length", metric: watch_through, target: 0.40, better: higher}
+  send:      {say: "Send", what: "shares per 100 viewers", metric: shares_per_100, target: 2.0, better: higher}
+bars: [1000, 2000, 3000, 5000, 10000]   # unpaid views at 7 days
+move_up: {clear: 5, of: 10}              # move to the next bar when 5 of the last 10 judged reels clear it
+round_size: 10                           # judged reels per round
+bands:                                   # the predicted views bands a promise card may name
+  - [0, 500, "under 500"]
+  - [500, 1000, "500-1k"]
+  - [1000, 2000, "1k-2k"]
+  - [2000, 3000, "2k-3k"]
+  - [3000, 5000, "3k-5k"]
+  - [5000, 10000, "5k-10k"]
+  - [10000, null, "10k+"]

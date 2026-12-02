@@ -82,6 +82,10 @@ jobs:
         if: env.JOB == 'nightly'
         continue-on-error: true
         run: python -m engine.measure --nightly
+      - name: Reel Lab readings and round table (engine/lab.py, AGENT.md 9.5)
+        if: env.JOB == 'nightly'
+        continue-on-error: true
+        run: python -m engine.lab
       - name: Dashboard sheet
         if: env.JOB == 'nightly'
         continue-on-error: true

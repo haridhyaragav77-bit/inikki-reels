@@ -15,6 +15,7 @@ One action is one JSON object:
     {"do": "remake", "reel_id": "...", "hook": "..."}        a posted reel made again as a new one; it waits for "post_now"
     {"do": "feedback", "reel_id": "...", "rating": 1-5, "reasons": ["Hook slow"], "text": "..."}
     {"do": "idea", "text": "cover this: ..."}
+    {"do": "boost", "reel_id": "...", "ad_views": 90900, "spend": 2779, "days": 5}   paid views, kept apart ("off": true undoes)
     {"do": "ack", "alert": "<alert id>" | "all"}
     {"do": "undo", "id": "<id of an earlier action>"}        switch, set, series and note can be undone
     {"do": "series", "id": "<series>", "set": {"story_shape": [...], "voice_cfg.provider": "microsoft"}}
@@ -241,6 +242,7 @@ class State:
         self.feedback = drive.read_text("control", "feedback.jsonl") or ""
         self.log = _lines(drive.read_text("control", "log.jsonl") or "")
         self.manual = self._json("manual.json") or {"done": {}}
+        self.boosts = self._json("boosts.json") or {"reels": {}}
         self.dirty = set()
         self.alerts_closed = []
 
@@ -262,6 +264,8 @@ class State:
             d.write_text("control", "feedback.jsonl", self.feedback, "text/plain")
         if "manual" in self.dirty:
             d.write_json("control", "manual.json", self.manual)
+        if "boosts" in self.dirty:
+            d.write_json("control", "boosts.json", self.boosts)
         d.write_text("control", "log.jsonl", "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in self.log[-LOG_KEEP:]), "text/plain")
         if self.alerts_closed:
             try:
@@ -435,6 +439,25 @@ def apply_one(st, a, aid, at):
         st.feedback += json.dumps(f, ensure_ascii=False) + "\n"
         st.dirty.add("feedback")
         return f"Feedback on {f.get('reel_id') or f.get('series') or 'the page'}: " + (", ".join(f.get("reasons") or []) or str(f.get("text", ""))[:80] or f"rated {f.get('rating')}"), None
+    if do == "boost":                                             # paid views, kept apart from unpaid ones (AGENT.md 9.5)
+        rid = str(a.get("reel_id") or "").strip()
+        if not re.fullmatch(r"[\w.:-]{1,80}", rid):
+            raise ValueError("no reel named")
+        reels = st.boosts.setdefault("reels", {})
+        if a.get("off"):
+            reels.pop(rid, None)
+            st.dirty.add("boosts")
+            return f"Not boosted: {rid}", None
+        b = {"at": at}
+        for k in ("ad_views", "spend", "days"):
+            if a.get(k) not in (None, ""):
+                try:
+                    b[k] = int(float(str(a[k]).replace(",", "")))
+                except ValueError:
+                    raise ValueError(f"{k} must be a number")
+        reels[rid] = {**reels.get(rid, {}), **b}
+        st.dirty.add("boosts")
+        return f"Boosted: {rid}" + (f" · {b['ad_views']:,} views from the ad" if "ad_views" in b else " · ad views still needed"), None
     if do == "idea":
         text = str(a.get("text") or "").strip()
         if not text:

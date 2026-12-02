@@ -671,6 +671,28 @@ function vUsage() {
       <div class="sub">This page uses 0 tokens: it reads one small file from your Drive and writes one small note per button.</div></div>`;
   return h;
 }
+/* ---------- the Reel Lab: four gates and the rounds (engine/lab.py, AGENT.md 9.5) ---------- */
+function vLab() {
+  const L = P.lab; if (!L) return "";
+  const T = L.targets || {}, W = L.window || {}, k4 = ["test_size", "stop", "stay", "send"];
+  const show = (g, x) => { if (!x || x.value == null) return "—"; const v = x.value;
+    const t = g === "stop" || g === "stay" ? Math.round(v * 100) + "%" : g === "send" ? String(v) : num(v);
+    return `${t} ${x.ok ? "✓" : "✗"}`; };
+  const aim = g => { const x = T[g]; if (!x) return ""; const pc = g === "stop" || g === "stay";
+    return `${x.better === "lower" ? "under " : ""}${pc ? Math.round(x.target * 100) + "%" : x.target}`; };
+  const f10 = v => v == null ? "—" : Math.round(v * 10) + "/10";
+  let h = `<div class="card"><h3>The four gates · bar ${num(L.bar)} unpaid views at 7 days</h3>
+    <div class="sub">Last ${num(W.of || 0)} judged reels: ${num(W.clear || 0)} cleared; ${num(W.need || 5)} moves the bar up${L.next_bar ? " to " + num(L.next_bar) : ""}. Paid views never count.</div>
+    <div class="tablewrap"><table><tr><th>Reel</th><th>Read</th><th>Views (unpaid)</th><th>Strangers</th>${k4.map(g => `<th>${esc((T[g] || {}).say || g)}<div class="sub">${esc(aim(g))}</div></th>`).join("")}</tr>
+    ${(L.recent || []).map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.read || "—")}</td><td class="num">${r.views == null ? "—" : num(r.views)} (${r.unpaid == null ? esc(r.paid_note || "—") : num(r.unpaid)})</td><td class="num">${r.nonfollower_pct == null ? "—" : r.nonfollower_pct + "%"}</td>${k4.map(g => `<td class="num">${show(g, (r.gates || {})[g])}</td>`).join("")}</tr>`).join("")}
+    </table></div></div>`;
+  if ((L.rounds || []).length) h += `<div class="card"><h3>Rounds: predicted band against unpaid views at 7 days</h3>
+    <div class="tablewrap"><table><tr><th>Round</th><th>Bar</th><th>Cleared</th><th>Precision</th><th>Recall</th></tr>
+    ${L.rounds.map(r => `<tr><td>${r.round}${r.complete ? "" : " (open)"}</td><td class="num">${num(r.bar)}</td><td class="num">${r.cleared} of ${r.reels}</td><td class="num">${f10(r.precision)}</td><td class="num">${f10(r.recall)}</td></tr>`).join("")}
+    </table></div><div class="sub">Precision: of the reels it said would clear, how many did (aim 6/10). Recall: of the reels that cleared, how many it called (aim 7/10).</div></div>`;
+  return h;
+}
+
 /* ---------- insights: what the numbers say, then the numbers ---------- */
 function vInsights() {
   const b = banners(), n = vNumbers(), I = P.insights || {}, pc = x => x == null ? "—" : (x >= 0 ? "+" : "") + Math.round(x * 100) + "%";
@@ -679,6 +701,7 @@ function vInsights() {
   let h = `<div><h2>Insights</h2><div class="sub">Worked out by code from the last ${num(I.days || 14)} days · ${num(I.reels || 0)} measured reels${I.solid ? "" : ` · early signals until ${num(I.need || 10)} reels`}. No tokens.</div></div>
     <div class="card"><h3>${esc(I.headline || "No numbers yet. They arrive the night after a reel posts.")}</h3>
       ${(I.do_next || []).map((d, k) => `<div class="do"><div class="w"><b>${esc(d.do)}</b><div class="sub">${esc(d.why)}</div></div>${d.move || d.more ? `<button type="button" class="go" data-act="do-apply" data-id="${k}">Apply</button>` : `<button type="button" data-act="do-next" data-id="${k}">Send to the agent</button>`}${d.series ? `<a class="btn" href="#s-${esc(d.series)}">Open series</a>` : ""}</div>`).join("")}</div>`;
+  h += vLab();
   if ((I.series || []).length) h += `<div class="tablewrap"><table>${head("Series")}${I.series.map(row).join("")}</table></div>`;
   if ((I.slots || []).length > 1) h += `<div class="tablewrap"><table>${head("Posted around")}${I.slots.map(row).join("")}</table></div>`;
   const sc = P.scouts, rd = P.radar || [];
