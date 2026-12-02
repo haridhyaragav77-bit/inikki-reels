@@ -227,6 +227,18 @@
    "date": "2026-12-31",
    "first_seen": "2026-12-01",
    "history": []
+  },
+  "vrushakarma": {
+   "film": "Vrushakarma",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-03",
+   "history": []
+  },
+  "dayangaram": {
+   "film": "Dayangaram",
+   "date": "2026-12-11",
+   "first_seen": "2026-12-03",
+   "history": []
   }
  },
  "alerted": {
