@@ -20,6 +20,10 @@ You are the Brain of iNiKKi Reels for this one run. Rules: CLAUDE.md and AGENT.m
   (skill `plan-reel`: crazy hook and burst, its own playful scene, an approved song that fits, the stars' faces big on the cover with no poster word cut; the variety rule, 2 sources each); keep a morning plan only if it is still the strongest story.
   Strongest = highest in the brief's "News now" (importance + heat: what people are already liking, Harish 29 Nov); industry news competes for the same slots.
 - Analyst (light): flag rising reels and red metrics from the brief; add one follow-up lead for tomorrow.
+- Music scout (Harish, 2 Dec: "keep finding more, suggest more songs, let me approve, keep a log"): add up to 3 new hit
+  songs to `niches/tamil-cinema/knowledge/song_log.csv` with status `to_hear`, as the brief's song lines say (official
+  uploads of real hits only, never one already in the log, moods no approved song fits first). Never mark one approved:
+  only Harish does, and the panel shows him the list.
 - Script Writer: one breakdown plan for the bank (`plans/bank/`) if the brief says the bank is short. Skill `plan-reel`,
   and it must pass `python -m engine.plancheck`.
 - Feedback: skill `apply-feedback` on "New feedback from Harish" in the brief (AGENT.md 8.3).

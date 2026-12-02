@@ -146,6 +146,12 @@ def plan_bits(plan):
     return {k: v for k, v in out.items() if v}
 
 
+def _songs_to_hear():
+    """Songs suggested for Harish to hear (engine/ig_audio.py to_hear: the song log's suggestions)."""
+    from . import ig_audio
+    return ig_audio.to_hear()
+
+
 def music_card():
     """This month's trending songs (data/music/trending.json) and the library's size, for Setup › Trending songs."""
     try:
@@ -452,6 +458,7 @@ def build(drive, ctl=None):
                                for c in sorted((niche().get("competitors") or []), key=lambda c: c.get("priority", 9)) if isinstance(c, dict)]},
          "fresh_updates": ctl.on("fresh_updates"),
          "music": _safe(music_card, {}),
+         "songs_to_hear": _safe(_songs_to_hear, []),
          "releases": _safe(lambda: __import__("engine.releases", fromlist=["card"]).card(date), {}),
          "digest": (_safe(lambda: drive.read_text("status", "digest.md"), "") or "")[:900],
          "manual": _safe(lambda: __import__("engine.manual", fromlist=["build"]).build(drive, now), {"count": 0, "jobs": []}),
@@ -554,6 +561,10 @@ def text(P):
     if mu.get("trending"):
         L += ["", f"## TRENDING SONGS ({len(mu['trending'])} on the list; music-only reels, organic only)",
               "- " + " · ".join(f"{t.get('title')} [{t.get('key')}]" for t in mu["trending"][:8])]
+    if P.get("songs_to_hear"):                   # Harish, 2 Dec: suggest more songs, let him approve
+        L += ["", f"## SONGS TO APPROVE ({len(P['songs_to_hear'])}; listen, then say yes or no in a Workshop session)"]
+        L += [f"- {s.get('song')} ({s.get('film') or ''}) · fits {', '.join(s.get('moods') or []) or '-'} · "
+              f"https://www.instagram.com/reels/audio/{s.get('id')}/" for s in P["songs_to_hear"][:6]]
     if P.get("alerts"):
         L += ["", f"## ALERTS ({len(P['alerts'])} open)"] + [f"- {a.get('at')} · {a.get('title')} · you: {a.get('what_you_do') or 'nothing'}" for a in P["alerts"]]
     if P.get("actions"):

@@ -1,0 +1,301 @@
+{
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
+  ],
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-02-breakdown-nayakan-real-don",
+  "design": "blueprint",
+  "length_reason": "One point (Velu Naicker was drawn from a real Tamil don Mani Ratnam saw at his peak), told as film vs real, the director's years in Bombay, the making, and the TIME list: about 55 s.",
+  "lead": {
+    "topic": "Nayakan: the don Mani Ratnam saw at his peak",
+    "angle": "behind_the_scenes",
+    "point": "Nayakan's Velu Naicker was drawn from Varadarajan Mudaliar, a real Tamil don of Bombay whom Mani Ratnam saw at his peak while studying there.",
+    "insight": "Varadarajan Mudaliar was a Tamil who held power in Bombay's Matunga-Dharavi area. Mani Ratnam studied in Bombay in 1975-77, when Mudaliar was at his peak; the film neither praises nor condemns its don. It also borrows from The Godfather. Kamal Haasan won the National Award for Best Actor, and TIME put Nayakan in its All-TIME 100 films in 2005, one of four Indian films on the list.",
+    "why_now": "Late-night Wednesday: a classic gangster story before sleep. Tamil film (change #31). Not broken down before.",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nayakan (loosely based on Varadarajan Mudaliar and The Godfather; Kamal National Award Best Actor; TIME All-TIME 100)",
+      "https://cinestaan.com/articles/2017/oct/21/8767/30-years-of-nayakan-kamal-haasan-and-mani-ratnam-s-own-child (Ratnam: 'The two years I studied in Bombay (1975-77), he was at his peak'; four Indian films on TIME's list)",
+      "https://entertainment.time.com/2005/02/12/all-time-100-movies/slide/nayakan-1987/ (TIME All-TIME 100, 2005)"
+    ],
+    "inspired_by": "own idea (facts checked 2 Dec by web search)",
+    "spoilers": "None: the rise of a don is the premise. No ending."
+  },
+  "worth_it": {
+    "learn": "Who Velu Naicker really was, and how Mani Ratnam knew of him.",
+    "stop": "Velu Naicker was a real man.",
+    "why_now": "Late night, before you sleep: a classic.",
+    "send_to": "The friend who says 'Neenga nallavara, kettavara?'",
+    "best_angle": "Yes: a real don, the director's own years in Bombay, and TIME's list."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_inikki_original_night_pulse",
+        "from": 54.8,
+        "screen": 0,
+        "mood": "ours, free to use"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "1S6YkmYvgi8",
+        "frame": "maxresdefault"
+      }
+    },
+    "s1": {
+      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres1.jpg",
+      "fetch": {
+        "youtube": "1S6YkmYvgi8",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres2.jpg",
+      "fetch": {
+        "youtube": "1S6YkmYvgi8",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres3.jpg",
+      "fetch": {
+        "youtube": "1S6YkmYvgi8",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "NAYAKAN",
+      "type": "THE DON WAS REAL",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "நாயகன் படத்தோட வேலு நாயக்கர், கற்பனை கேரக்டர் இல்ல. பம்பாயில நிஜமா வாழ்ந்த ஒரு தமிழர் தான் அவர்.",
+      "voice_tg": "Nayakan padathoda Velu Naicker, karpanai character illa. Bombay-yila nijamaa vaazhndha oru Thamizhar thaan avar.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        0
+      ]
+    },
+    {
+      "kind": "versus",
+      "in": "push",
+      "src": [
+        0,
+        1
+      ],
+      "voice": "படத்துல வேலு நாயக்கர், தாராவியோட தலைவன். நிஜத்துல வரதராஜ முதலியார், மாதுங்கா தாராவி பகுதிய ஆண்ட ஒரு தமிழ் டான். ஊரு ஒண்ணு, பேரு மட்டும் வேற.",
+      "voice_tg": "Padathula Velu Naicker, Dharavi-yoda thalaivan. Nijathula Varadharaja Mudhaliyar, Matunga Dharavi pagudhiya aanda oru Thamizh don. Ooru onnu, peru mattum vera.",
+      "left": {
+        "image": "s1",
+        "label": "VELU NAICKER · FILM",
+        "sub": "DHARAVI'S DON",
+        "cue": {
+          "word": "வேலு"
+        }
+      },
+      "right": {
+        "image": "s2",
+        "label": "VARADARAJAN MUDALIAR · REAL",
+        "sub": "TAMIL DON, MATUNGA–DHARAVI",
+        "cue": {
+          "word": "வரதராஜ"
+        }
+      },
+      "slam_text": "SAME STREETS. NEW NAME.",
+      "slam_cue": {
+        "word": "வேற."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "வரதராஜ"
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "quote",
+      "in": "whip",
+      "src": [
+        1
+      ],
+      "image": "s3",
+      "voice": "1975 முதல் 77 வரை, மணிரத்னம் பம்பாயில படிச்சார். அப்போ தான் முதலியார் உச்சத்துல இருந்தார். அந்த மனுஷன, படம் புகழவும் இல்ல, திட்டவும் இல்ல.",
+      "voice_tg": "1975 mudhal 77 varai, Maniratnam Bombay-yila padichaar. Appo thaan Mudhaliyar uchathula irundhaar. Andha manushana, padam pugazhavum illa, thittavum illa.",
+      "name": "MANI RATNAM",
+      "role": "STUDIED IN BOMBAY, 1975–77",
+      "phrase": "HE WAS AT HIS PEAK",
+      "source": "CINESTAAN · 2017",
+      "cues": {
+        "name": "மணிரத்னம்",
+        "phrase": "உச்சத்துல"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "chain",
+      "in": "push",
+      "src": [
+        0
+      ],
+      "heading": "FROM A REAL DON TO VELU",
+      "voice": "அவர் பார்த்த அந்த வாழ்க்கையோட, தி காட்பாதர் படத்தோட சாயலும் சேர்ந்தது. வேலுவா நடிச்சது கமல்ஹாசன். அந்த நடிப்புக்கு, சிறந்த நடிகருக்கான தேசிய விருது.",
+      "voice_tg": "Avar paartha andha vaazhkkaiyoda, The Godfather padathoda saayalum serndhadhu. Velu-vaa nadichadhu Kamalhaasan. Andha nadippukku, sirandha nadigarukkaana dhesiya virudhu.",
+      "steps": [
+        {
+          "label": "BOMBAY'S REAL DON",
+          "cue": {
+            "word": "வாழ்க்கையோட,"
+          }
+        },
+        {
+          "label": "+ THE GODFATHER",
+          "cue": {
+            "word": "காட்பாதர்"
+          }
+        },
+        {
+          "label": "KAMAL'S NATIONAL AWARD",
+          "cue": {
+            "word": "விருது."
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "at": {
+            "word": "விருது."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "detail",
+      "in": "zoom",
+      "src": [
+        2,
+        1
+      ],
+      "image": "key",
+      "spot": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "zoom": 1.5,
+      "cue": {
+        "word": "டைம்"
+      },
+      "label": "TIME 100 · 2005",
+      "label_cue": {
+        "word": "நாயகன்."
+      },
+      "heading": "ONE OF 4 INDIAN FILMS",
+      "voice": "2005-ல, டைம் பத்திரிகை எல்லா காலத்துக்குமான நூறு சிறந்த படங்கள பட்டியல் போட்டது. அதுல இருந்த நாலு இந்திய படங்கள்ல ஒண்ணு, நாயகன்.",
+      "voice_tg": "2005-la, TIME pathirigai ellaa kaalathukkumaana nooru sirandha padangala pattiyal pottadhu. Adhula irundha naalu Indhiya padangalla onnu, Nayakan.",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s2",
+      "voice": "இப்போ திரும்ப பாருங்க,",
+      "voice_tg": "Ippo thirumba paarunga,",
+      "echo": "WHICH PART SURPRISED YOU?",
+      "question": [
+        {
+          "text": "1 A REAL DON",
+          "size": 110
+        },
+        {
+          "text": "2 RATNAM SAW HIM",
+          "size": 110,
+          "color": "#F8C028"
+        },
+        {
+          "text": "3 TIME'S TOP 100",
+          "size": 110
+        }
+      ],
+      "sub": "Comment 1, 2 or 3",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "Nayakan's Velu Naicker was drawn from a real man: Varadarajan Mudaliar, a Tamil don of Bombay's Matunga-Dharavi area.",
+      "Mani Ratnam studied in Bombay in 1975-77, when Mudaliar was at his peak. The film borrows from The Godfather too, and won Kamal the National Award for Best Actor.",
+      "In 2005 TIME put it in its All-TIME 100 films, one of four from India.",
+      "Which part surprised you: 1, 2 or 3?",
+      "Sources: Wikipedia, Cinestaan, TIME."
+    ],
+    "hashtags": [
+      "#Nayakan",
+      "#KamalHaasan",
+      "#ManiRatnam",
+      "#TamilClassics"
+    ],
+    "cover": "NAYAKAN · THE DON WAS REAL",
+    "slot": "21:30",
+    "first_comment": "Which surprised you? 1 a real don, 2 Ratnam saw him at his peak, 3 TIME's top 100."
+  },
+  "slot_reason": "Late-night evergreen breakdown at 21:30 (before you sleep): a classic Tamil gangster story (change #31).",
+  "virality": {
+    "value": 7,
+    "hook": 8,
+    "send_trigger": 7,
+    "comment_trigger": 7,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 4,
+    "original": 7,
+    "total_100": 67
+  },
+  "ig_audio": {
+    "none": "Raga of Revenge is blocked (Harish, 2 Dec: a bad song); no approved song fits a gangster story."
+  }
+}

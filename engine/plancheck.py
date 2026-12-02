@@ -894,6 +894,14 @@ def check_song(plan, rid):
             elif not a.get("mood") or str(a.get("mood")) not in ok[aid]:
                 E.append(f"Song: say the reel's mood in ig_audio.mood; {a.get('song') or aid} fits {', '.join(ok[aid]) or 'nothing yet'} "
                          "(Harish, 2 Dec: the song must fit the mood). If the reel's mood is not one of these, use another song or none.")
+            else:                                  # Harish, 2 Dec: "keep adding diversity to the songs you pick"
+                mood, me = str(a.get("mood")), plan.get("id") or plan.get("reel_id")
+                used = {str((p.get("ig_audio") or {}).get("id")) for p in day_plans(rid, days=1)
+                        if isinstance(p.get("ig_audio"), dict) and (p.get("id") or p.get("reel_id")) != me}
+                other = [i for i, m in ok.items() if i != aid and mood in m and i not in used]
+                if aid in used and other:
+                    E.append(f"Song: {a.get('song') or aid} already played today or yesterday; for variety take {other[0]}, which also "
+                             f"fits {mood} (Harish, 2 Dec: keep the songs diverse).")
     if not isinstance(a, dict) or not (a.get("id") or a.get("song")):
         return E
     if a.get("id") and str(a["id"]) in {str(v) for v in c.get("blocked") or []}:

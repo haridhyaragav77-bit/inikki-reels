@@ -16,7 +16,7 @@ def main():
     errors, _ = plancheck.check(again)
     check(any("already has a breakdown" in e for e in errors), "the plan check refuses it")
     fresh = copy.deepcopy(again)
-    fresh["screens"][0]["film"] = "NAYAKAN"
+    fresh["screens"][0]["film"] = "IRUVAR"          # Nayakan went to the bank on 2 Dec
     check(H.repeat_of(fresh) is None, "a film not done yet passes")
     check(H.repeat_of(vv) is None, "plans made before 30 Nov stay as they were")
     leo = json.load(open("plans/2026-11-29/2026-11-29-breakdown-leo-comic-book-roots.json", encoding="utf-8"))

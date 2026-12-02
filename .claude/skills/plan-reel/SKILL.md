@@ -52,7 +52,8 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
 - Song, every series (Harish, 2 Dec: never a spoof, only hits that fit): only an approved song from the brief, by id,
   with the reel's mood: "ig_audio": {"id", "song", "mood"}, the mood one the song fits; not twice a day; none fits:
-  {"none": "why"} (our own music plays). Never a song by its title alone. Never a film song in the file.
+  {"none": "why"} (our own music plays). Never a song by its title alone. Never a film song in the file. Among approved
+  songs that fit, take one that did not play today or yesterday (Harish, 2 Dec: keep the songs diverse).
 - Music in the file (what the cuts follow): 1-3 parts that follow the story; the first starts on screen 0.
   Bold, never subtle. Pick a library track (brief: "Fresh music for breakdowns",
   data/music/library.json: "track" = its key, "from" = its hook_at) or engine/music_index.json. A breakdown never reuses a
