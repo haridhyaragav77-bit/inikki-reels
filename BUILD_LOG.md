@@ -1,5 +1,7 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 19:30 — Reel Lab: every render measures its opening (brightness, face size, a 6 s strip); 3 rounds of samples
+
 ## 2 Dec 18:00 — Reel Lab round 2: test openings and reasons to send (samples, never posted)
 - Breakdown title screen can now open as a hook (plan "lines" on a stage title): the star's face bright and big from the
   first frame, two capital lines, emojis popping. Without "lines" the title looks as before.
