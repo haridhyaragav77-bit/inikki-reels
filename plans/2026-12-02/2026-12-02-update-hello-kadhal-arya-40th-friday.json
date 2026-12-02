@@ -57,14 +57,26 @@
       "fetch": {
         "youtube": "w_xelqOAdRk",
         "frame": "maxresdefault"
-      }
+      },
+      "crop": [
+        0.3125,
+        0.0227,
+        0.4261,
+        0.5166
+      ]
     },
     "s1": {
       "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres1.jpg",
       "fetch": {
         "youtube": "w_xelqOAdRk",
         "frame": "maxres1"
-      }
+      },
+      "crop": [
+        0,
+        0.125,
+        1,
+        0.75
+      ]
     },
     "s2": {
       "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres2.jpg",
@@ -91,7 +103,7 @@
   "screens": [
     {
       "kind": "title",
-      "image": "s1",
+      "image": "key",
       "fx": 0.5,
       "fy": 0.4,
       "dur": 3.8,
@@ -134,8 +146,7 @@
           "at": 0.9,
           "type": "pop"
         }
-      ],
-      "still_face": 0.45
+      ]
     },
     {
       "kind": "levelup",
@@ -168,7 +179,7 @@
     {
       "kind": "number",
       "in": "push",
-      "image": "s2",
+      "image": "s1",
       "fx": 0.5,
       "fy": 0.4,
       "dur": 4.2,
