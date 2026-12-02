@@ -1453,6 +1453,12 @@ def check_look(plan, series):
 
 def check(plan):
     """Returns (errors, warnings) as lists of plain sentences."""
+    E, W = _check(plan)
+    from .promise import notes
+    return E, W + notes(plan)                       # the promise card only notes (AGENT.md 5.2, watch-only)
+
+
+def _check(plan):
     series = series_of(plan)
     if (plan.get("template") or series.get("template")) in LOOK_KINDS:
         return check_look(plan, series)

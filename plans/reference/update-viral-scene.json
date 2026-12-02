@@ -247,6 +247,24 @@
     ]
   },
   "slot_reason": "Evening update: the news watch's top story (16.0). Draft: the Refresh run rewrites it with the day's news. 'Releases tomorrow' reel not made: The Proof's 3 Dec date has no 2 sources.",
+  "promise": {
+    "stop": {
+      "see": "TRAILER ROCKET 🚀 with the emoji burst and 8.3 → 15.4 LAKH",
+      "why": "a number that nearly doubled, in a playful scene",
+      "skip_pct": 55
+    },
+    "stay": {
+      "payoff": "the rocket lands on 15.4 LAKH",
+      "at_s": 7,
+      "hold_pct": 25
+    },
+    "send": {
+      "to": "the friend who is a fan of the film",
+      "why": "bragging rights for their star",
+      "share_pct": 0.4
+    },
+    "band": "500-1k"
+  },
   "virality": {
     "value": 6,
     "hook": 6,

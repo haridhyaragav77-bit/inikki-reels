@@ -110,7 +110,7 @@ def nightly(drive, ctl=None):
             print("stats skipped:", p["reel_id"], str(e)[:120], file=sys.stderr)
             continue
         rows.append({"reel_id": p["reel_id"], "media_id": p["media_id"], "series": p.get("series"), "posted_at": p["posted_at"],
-                     "seconds": p.get("seconds"), "hook": p.get("hook"), "virality": p.get("virality"), "trial": p.get("trial"),
+                     "seconds": p.get("seconds"), "hook": p.get("hook"), "virality": p.get("virality"), "promise": p.get("promise"), "trial": p.get("trial"),
                      "permalink": p.get("permalink"), "views": m.get("views"), "reach": m.get("reach"), "raw": m,
                      "rates": rates(m, p.get("seconds")), "measured": status.stamp()})
     base = baselines(rows)
@@ -126,7 +126,7 @@ def nightly(drive, ctl=None):
         old.update({r["media_id"]: r for r in rs})
         mp.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sorted(old.values(), key=lambda x: x["posted_at"])), encoding="utf-8")
     out = {"updated": status.stamp(), "followers": me.get("followers_count"), "baselines": base,
-           "reels": [{k: r[k] for k in ("reel_id", "series", "posted_at", "views", "reach", "rates", "health", "hook", "virality", "permalink")} for r in rows]}
+           "reels": [{k: r[k] for k in ("reel_id", "series", "posted_at", "views", "reach", "rates", "health", "hook", "virality", "promise", "permalink")} for r in rows]}
     drive.write_json("status", "metrics.json", out)
     print(f"stats: {len(rows)} reels measured, followers {me.get('followers_count')}")
     return out
