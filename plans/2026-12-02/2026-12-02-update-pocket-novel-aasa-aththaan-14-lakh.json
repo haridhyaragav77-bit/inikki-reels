@@ -56,7 +56,13 @@
       "fetch": {
         "youtube": "x_gMjS-JiJ0",
         "frame": "maxresdefault"
-      }
+      },
+      "crop": [
+        0.457,
+        0.121,
+        0.418,
+        0.506
+      ]
     },
     "s1": {
       "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres1.jpg",

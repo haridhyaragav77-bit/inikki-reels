@@ -1,5 +1,19 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 12:45 — Covers: the stars' faces big, no poster word cut at the edges
+The remade updates' covers still showed the YouTube thumbnail in a card that keeps only its middle three quarters, so the
+poster's own words were cut at both edges ("RAILE", "Hell Kadh", "KET VEL") and the faces stayed small (Hello Kadhal's
+three stars full length). Now:
+- Today: Pocket Novel and Makkal Kaavalan crop their title picture to the star's face, right of the poster's words; Hello
+  Kadhal's faces sit on its big TRAILER letters, so its title uses the trailer frame with a clear face, zoomed onto it; the
+  Tamil Song War version cuts the film's black bands off the left card.
+- The title card takes `still_face` (0.3-0.7): it zooms 1.1-2.2 times onto the faces the engine found (engine/faces.py)
+  and centres on them.
+- From 3 Dec the plan check refuses a movie update whose title picture has neither a crop nor `still_face`
+  (`check_cover`, `cover_rules`); at Make it is only noted. The planning runs can see YouTube pictures, so the skill,
+  runs/plan.md, runs/refresh.md and the series rules tell them to look at the picture and crop it to the faces.
+Tests: tests/test_viral_scene.py.
+
 ## 2 Dec 12:10 — Every update a viral scene of its own, a crazy hook with an emoji burst, words never out of frame
 Harish (10:36-10:41): none of yesterday's ask reached the reels; every update needs its own viral render like the tennis match, a crazy hook ("TAMIL SONG WAR" with fire emojis popping), bigger actors on the cover, no word ever out of frame, all of it drilled in from the run to publishing. The gap: the plan-reel skill, runs/plan.md, runs/refresh.md and the series reference still said "same build as the reference (26 Nov): number, bars, ladder; not less, not more", and nothing checked the new rules. Now:
 - Six new playful scenes in the bulletin look (fight, tug, race, rocket, speedo, levelup) next to the match; `title.burst` pops emojis around the title.

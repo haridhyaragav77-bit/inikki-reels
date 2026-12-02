@@ -54,7 +54,13 @@
       "fetch": {
         "youtube": "_kmYit57O_4",
         "frame": "maxresdefault"
-      }
+      },
+      "crop": [
+        0.526,
+        0.068,
+        0.349,
+        0.424
+      ]
     },
     "s1": {
       "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres1.jpg",

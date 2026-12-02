@@ -91,7 +91,7 @@
   "screens": [
     {
       "kind": "title",
-      "image": "key",
+      "image": "s1",
       "fx": 0.5,
       "fy": 0.4,
       "dur": 3.8,
@@ -134,7 +134,8 @@
           "at": 0.9,
           "type": "pop"
         }
-      ]
+      ],
+      "still_face": 0.45
     },
     {
       "kind": "levelup",
@@ -167,7 +168,7 @@
     {
       "kind": "number",
       "in": "push",
-      "image": "s1",
+      "image": "s2",
       "fx": 0.5,
       "fy": 0.4,
       "dur": 4.2,

@@ -34,8 +34,21 @@ function evidence(env, ctx, img, lt, o = {}) {
   if (lt > show) return;
   const inn = ep(lt, .08, .45, E.outBack), out = o.stay ? 0 : ep(lt, show - .4, show, E.inCubic);
   const w = o.w ?? 340, h = o.h ?? 210, x = (o.x ?? 780) + out * 520, y = o.y ?? 520;
-  framed(ctx, img, x, y, w, h, { rot: (o.rot ?? .05) + Math.sin(lt * .7) * .01, zoom: 1.1, fx: o.fx ?? .5, fy: o.fy ?? .4, edge: rgba(TEAL, .85), scale: Math.max(.01, inn) });
+  const ff = faceFit(img, w, h, o.face) || {};
+  framed(ctx, img, x, y, w, h, { rot: (o.rot ?? .05) + Math.sin(lt * .7) * .01, zoom: ff.zoom ?? 1.1, fx: ff.fx ?? o.fx ?? .5, fy: ff.fy ?? o.fy ?? .4, edge: rgba(TEAL, .85), scale: Math.max(.01, inn) });
   if (o.label) pill(ctx, o.label, x, y + h / 2 + 34, lt - .3 - out * 9, { size: 24, bg: 'rgba(10,15,24,.85)', color: '#fff', border: rgba(TEAL, .6), ls: .1 });
+}
+
+// The stars' faces big on the cover (Harish, 2 Dec): with o.face (the share of the card's height the faces fill, e.g. .45)
+// and faces found in the picture (engine/faces.py), zoom 1.1-2.2 times (still sharp) and centre the card on them.
+function faceFit(img, w, h, share) {
+  const f = share && img.faces;
+  if (!f || !f.length) return null;
+  const x0 = Math.min(...f.map(a => a[0])), y0 = Math.min(...f.map(a => a[1]));
+  const x1 = Math.max(...f.map(a => a[0] + a[2])), y1 = Math.max(...f.map(a => a[1] + a[3]));
+  const s = Math.max(w / img.width, h / img.height);
+  const z = Math.min(share * h / Math.max(1, (y1 - y0) * img.height * s), .85 * w / Math.max(1, (x1 - x0) * img.width * s));
+  return { zoom: Math.min(2.2, Math.max(1.1, z)), fx: (x0 + x1) / 2, fy: (y0 + y1) / 2 };
 }
 
 // edge-to-edge still with a moving colour wash and diagonal light bands
@@ -177,7 +190,7 @@ const KINDS = {
         flash(ctx, lt, hitT, { alpha: .35, color: '#F8C028' });
       } else if (ours(env)) {
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
-        evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 660, w: s.still_w ?? 760, h: s.still_h ?? 520, rot: -.03, fx: s.fx, fy: s.fy, show: s.still_s ?? 3, label: s.still_label, stay: (T.end - T.start) <= 3.05 });
+        evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 660, w: s.still_w ?? 760, h: s.still_h ?? 520, rot: -.03, fx: s.fx, fy: s.fy, face: s.still_face, show: s.still_s ?? 3, label: s.still_label, stay: (T.end - T.start) <= 3.05 });
       } else if (s.band) {
         const bg = env.memo('blur:' + s.image, () => filtered(img, 'blur(16px) brightness(.55) saturate(1.2)', .5));
         fill(ctx, NAVY); cover(ctx, bg, 0, 0, W, H, { zoom: 1.3 + .05 * Math.sin(lt * .5), fx: s.fx });
