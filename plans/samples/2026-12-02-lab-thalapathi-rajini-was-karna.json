@@ -56,32 +56,56 @@
  },
  "assets": {
   "key": {
-   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxresdefault.jpg",
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_sddefault.jpg",
    "fetch": {
     "youtube": "wA30CKor18A",
-    "frame": "maxresdefault"
-   }
+    "frame": "sddefault"
+   },
+   "crop": [
+    0,
+    0.125,
+    1,
+    0.75
+   ]
   },
   "s1": {
-   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres1.jpg",
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_hqdefault.jpg",
    "fetch": {
     "youtube": "wA30CKor18A",
-    "frame": "maxres1"
-   }
+    "frame": "hqdefault"
+   },
+   "crop": [
+    0,
+    0.125,
+    1,
+    0.75
+   ]
   },
   "s2": {
-   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres2.jpg",
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_sddefault.jpg",
    "fetch": {
     "youtube": "wA30CKor18A",
-    "frame": "maxres2"
-   }
+    "frame": "sddefault"
+   },
+   "crop": [
+    0.1,
+    0.15,
+    0.6,
+    0.7
+   ]
   },
   "s3": {
-   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres3.jpg",
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_sddefault.jpg",
    "fetch": {
     "youtube": "wA30CKor18A",
-    "frame": "maxres3"
-   }
+    "frame": "sddefault"
+   },
+   "crop": [
+    0.35,
+    0.15,
+    0.6,
+    0.7
+   ]
   }
  },
  "screens": [
