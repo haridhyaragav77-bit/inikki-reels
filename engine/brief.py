@@ -547,6 +547,21 @@ def build(drive, run, date):
                 L += ["Today: at least 3 different films, and one update from outside the top films (smaller film, OTT drop, another-language or Hollywood release in Tamil Nadu, industry story). Use the news watch's lower-ranked stories too."]
         except Exception as e:
             print("updates lately left out:", str(e)[:100])
+        try:                                              # Harish, 2 Dec: every update its own viral scene (plancheck.check_fun_scene)
+            from .plancheck import day_plans, FUN_SCENES
+            F = ENGINE.get("fun_scenes") or {}
+            kinds = [str(k) for k in F.get("kinds") or FUN_SCENES]
+            ups = [p for p in day_plans(f"{date}-brief", days=2) if p.get("series") in (F.get("series") or [])]
+            seen = [(str(p.get("id"))[:10], next((x.get("kind") for x in p.get("screens") or [] if x.get("kind") in kinds), "none"))
+                    for p in ups]
+            last = [k for d, k in seen if d < date][-int(F.get("not_in_last", 3)):]
+            today_k = [k for d, k in seen if d == date]
+            if F:
+                L += ["", "## Playful scenes (every update and reserve: ONE of its own; skill plan-reel, templates/README.md)",
+                      f"- Last {len(last)} updates: {', '.join(last) or 'none'} · today so far: {', '.join(today_k) or 'none'}",
+                      f"- Free to use: {', '.join(k for k in kinds if k not in last and k not in today_k) or ', '.join(kinds)}"]
+        except Exception as e:
+            print("scenes lately left out:", str(e)[:100])
     if run in ("plan", "refresh") and ctl.on("unique_designs"):
         try:
             recent = looks_lately()

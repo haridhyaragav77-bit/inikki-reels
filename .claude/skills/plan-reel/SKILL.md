@@ -26,10 +26,13 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
 - Watch This Next: every film screen has rating (Letterboxd), proof (one award, festival or famous fact), watch
   (where to watch in India, checked on JustWatch today) and a reason of 6 words or fewer. Add each film to
   niches/tamil-cinema/knowledge/recommended_log.csv.
-- Movie updates (Harish, 26 Nov: the same as on 20-21 Nov, e.g. the Suriya ₹643 Cr update): title, then 2-3 screens of
-  ONE fact each as a moving graphic (a number or date as a count-up `number`, unit " CR", " NOV", " DAYS"; a comparison
-  as `bars`; a climb as `ladder`), then end. 4-5 screens, about 15-20 s, transitions whip, push, zoom, a whoosh on each
-  arrival (6-9 hits a reel). Only the opening is a plain title card; never type a number on a title card. Not less, not more.
+- Movie updates, reserves too (Harish, 2 Dec; the plan check refuses less): a viral scene each, like the tennis match.
+  Copy plans/reference/update-viral-scene.json. title → ONE playful scene → at most one `number` → end, about 20-24 s.
+  Hook: 2 short lines in capitals with a hype word (TAMIL SONG WAR 🔥, TRAILER ROCKET 🚀, LEVEL 40 UNLOCKED 🎮), one
+  emoji, and "burst" (emojis popping around the title, e.g. "🔥🔥💥"); a versus angle adds title.vs (both stars' stills).
+  Scene (templates/README.md, bulletin) by the story: head to head → match, fight or tug (1-3 rounds, names ≤10,
+  labels ≤16); 3-4 rivals → race; a climb over time → rocket; one big number vs a record → speedo; a milestone →
+  levelup. Never the scene of another update today or of the last 3 (the brief lists them). Views and likes: money: false.
 - Updates and breaking: music-only, no spoilers, 2 trusted sources in lead.sources.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.
@@ -42,10 +45,9 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   "https://www.youtube.com/results?search_query=<film>+official+trailer" | grep -o '"videoId":"[^"]*"' | head -3;
   open https://i.ytimg.com/vi/<id>/maxresdefault.jpg to check it is the film's official trailer.
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
-- Movie updates: a trending Tamil song whose mood fits, as before ("track" = its key from "Trending songs", or
-  "ig_audio": {"song", "film"} from the brief's Instagram list); not the same song twice a day. The Engine attaches the
-  film's own song from Instagram at posting (Trial Reel, no copyright flag) and puts our own music in the file as the
-  fallback (Harish, 30 Nov). Breakdowns and the rest: never a film song.
+- Song, every series (Harish, 2 Dec: never a spoof, only hits that fit): only an approved song from the brief, by id,
+  with the reel's mood: "ig_audio": {"id", "song", "mood"}, the mood one the song fits; not twice a day; none fits:
+  {"none": "why"} (our own music plays). Never a song by its title alone. Never a film song in the file.
 - Music in the file (what the cuts follow): 1-3 parts that follow the story; the first starts on screen 0.
   Bold, never subtle. Pick a library track (brief: "Fresh music for breakdowns",
   data/music/library.json: "track" = its key, "from" = its hook_at) or engine/music_index.json. A breakdown never reuses a

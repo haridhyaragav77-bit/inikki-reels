@@ -100,13 +100,16 @@ def cover_ok(m):
 
 
 # ---------------------------------------------------------------- 1. a cover on every reel
-def pick_cover(mp4, tl, out_jpg, title_has_face=False):
+def pick_cover(mp4, tl, out_jpg, title_has_face=False, prefer=None):
     """The cover moment: late in the title screen, clear of the next transition (as before), unless that frame is blank,
-    dark, blurred or lost the face; then the best other moment of the title screen. Returns (cover_t, report)."""
+    dark, blurred or lost the face; then the best other moment of the title screen. Returns (cover_t, report).
+    prefer: a moment (s) tried first, e.g. while the stars' cards are fully in view (Harish, 2 Dec: big faces on covers)."""
     t0 = tl["screens"][0]
     a, b = float(t0["start"]), float(t0["end"])
     latest = max(a, b - 0.35)
     tries = []
+    if prefer is not None and a <= float(prefer) <= latest:
+        tries.append((round(float(prefer), 2), None))
     for f in CFG.get("cover_moments", [0.86, 0.72, 0.95, 0.6, 0.5]):
         t = round(max(a, min(a + (b - a) * float(f), latest)), 2)
         if t not in [x[0] for x in tries]:

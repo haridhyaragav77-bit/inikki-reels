@@ -168,14 +168,30 @@ hook_rules:                     # Harish, 1 Dec: emoji hook, VS opener for versu
   emoji: true
   versus_needs_vs: true
   song: true
+  reserves: true                # Harish, 2 Dec: reserves too ("include all the updates")
+  crazy_since: "2026-12-02"     # Harish, 2 Dec: a crazy title ("TAMIL SONG WAR") with fire emojis popping all around it
+  burst: true                   # title.burst: emojis pop in around the title (templates/bulletin)
+  hype_words: [WAR, BATTLE, FIGHT, CLASH, SHOWDOWN, KNOCKOUT, KO, RECORD, HISTORY, SMASH, SMASHES, SMASHED, BREAKS, CRUSHES,
+               BEATS, WINS, DOUBLED, TRIPLED, MADNESS, CRAZY, INSANE, MASSIVE, MONSTER, BEAST, KING, QUEEN, BOSS, GOAT, SHOCK,
+               SHOCKING, BOOM, EXPLODES, STORM, TSUNAMI, FIRE, ROCKET, ROCKETS, RACE, SPEED, LEVEL, UNSTOPPABLE, BLOCKBUSTER,
+               TAKEOVER, BIGGEST, FASTEST, HIGHEST, NO.1, MEGA, MAX]
+fun_scenes:                     # Harish, 2 Dec: every update its own viral scene, like the tennis match (engine/plancheck.py check_fun_scene)
+  since: "2026-12-02"
+  series: [movie-updates]
+  kinds: [match, fight, tug, race, rocket, speedo, levelup]   # templates/bulletin: drawn by us, names on tags, never a real face on a drawn body
+  unique_per_day: true          # no two updates of a day share a scene
+  not_in_last: 3                # and not the scene of any of the last 3 updates
 pacing:                         # Harish, 1 Dec: readable but not slow (27 s was too slow, 18 s too fast)
   since: "2026-12-01"
   templates: [bulletin]
   words_per_s: 4.5              # on-screen words a viewer reads per second
   lead_s: 1.0                   # time for the eye to find the text
   min_screen_s: 2.5
-  match_round_s: 2.2            # a short rally, then the numbers hold
+  match_round_s: 2.2            # a short rally, then the numbers hold (match, fight, tug)
   match_tail_s: 2.5             # lead-in + the result line
+  scene_min_s: { race: 6.0, speedo: 5.0, levelup: 5.5 }   # the playful scenes need time to play out and to read (2 Dec)
+  rocket_lead_s: 2.6            # a rocket: lift-off, then each stop holds
+  rocket_stop_s: 1.4
 angles:                         # Harish, 1 Dec: the same kind of angle not over and over (AGENT.md 5.7, engine/plancheck.py)
   since: "2026-12-01"
   series: [movie-updates]

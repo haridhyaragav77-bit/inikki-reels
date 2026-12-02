@@ -32,11 +32,13 @@ def _words(t):
 LOOK_KINDS = {
     "stage": {"title", "pins", "technique", "loop", "cards", "moral", "standoff", "timeline", "meter", "versus", "web",
               "detail", "chain", "quote", "source", "board", "climb", "track", "layers", "scene", "end"},
-    "bulletin": {"title", "number", "bars", "ladder", "match", "end"},
+    "bulletin": {"title", "number", "bars", "ladder", "match", "fight", "tug", "race", "rocket", "speedo", "levelup", "end"},
     "poster-wall": {"title", "film", "recap"},
     "verdict": {"title", "stamp", "scale", "critics", "who", "stars", "end"},
     "flash": {"title", "date", "team", "fact", "end"},
 }
+# the playful scenes of the bulletin look (Harish, 1-2 Dec): every update has one, a different one each time
+FUN_SCENES = ("match", "fight", "tug", "race", "rocket", "speedo", "levelup")
 LAST_KIND = {"poster-wall": "recap"}          # every other look ends on "end"
 SPEAKS = {"stage"}                            # looks that carry a voice: TURN SOUND ON + Tamil and Tanglish subtitles
 TRANSITIONS = {"whip", "push", "zoom", "flash", "glitch", "wipe", "cut"}
@@ -718,6 +720,16 @@ def check_money(plan, tpl, rid):
             if m:
                 E.append(f"Screen {n}: '{m.group(0).strip()}' puts the ₹ sign on something that is not money (a date, a day or a count). "
                          "The ₹ is only for money (AGENT.md 5.3).")
+        if tpl == "bulletin" and s.get("kind") in ("race", "rocket", "speedo") and rid[:10] >= "2026-12-02":
+            parts = [s] + [x for x in (s.get("lanes") or s.get("stops") or []) if isinstance(x, dict)]
+            for x in parts:
+                u = x.get("unit", s.get("unit"))
+                if u is not None and MONEY_UNIT.match(str(u)) and x.get("money", s.get("money")) is None:
+                    E.append(f"Screen {n} ({s['kind']}): the unit '{u}' could be rupees or a count; say money: true for rupees, "
+                             "money: false for views, likes or tickets (otherwise views show a ₹).")
+                    break
+            if any(x.get("money", s.get("money")) is True for x in parts) and not MONEY_WORDS.search(" ".join(_strings(s)) + " " + lead_text):
+                E.append(f"Screen {n} ({s['kind']}): it shows ₹, but nothing on the screen or in the lead says this is money.")
         if tpl != "bulletin" or s.get("kind") not in ("number", "bars", "ladder"):
             continue
         units = [b.get("unit", s.get("unit")) for b in s.get("items") or []] if s.get("kind") == "bars" else [s.get("unit")]
@@ -749,9 +761,9 @@ def check_originality(plan, tpl, screens, rid, voiced):
         if sid in (O.get("own_backdrop_series") or []) and not ours:
             E.append("Original content: this look must draw its own background (\"backdrop\": \"ours\"). A full-screen still or "
                      "poster with our text on top reads as someone else's picture to Instagram (AGENT.md 5.10 #11).")
-        data = sum(1 for s in screens if s.get("kind") in ("number", "bars", "ladder", "match"))
+        data = sum(1 for s in screens if s.get("kind") in ("number", "bars", "ladder") + FUN_SCENES)
         if data < int(O.get("data_screens_min", 2)):
-            E.append(f"Original content: only {data} number, bars or ladder screens; at least {O.get('data_screens_min', 2)} "
+            E.append(f"Original content: only {data} number, bars, ladder or playful-scene screens; at least {O.get('data_screens_min', 2)} "
                      "of our own charts carry the reel (AGENT.md 5.10 #11).")
         if ours:
             mx, shown = float(O.get("still_max_s", 3)), 0
@@ -934,10 +946,14 @@ def check_pacing(plan, tpl, screens, rid):
         dur = s.get("dur")
         if dur is None:
             continue
-        if s.get("kind") == "match":
+        kind, mins = s.get("kind"), P.get("scene_min_s") or {}
+        if kind in ("match", "fight", "tug"):
             need = per * max(1, len(s.get("rounds") or [])) + tail
+        elif kind == "rocket":
+            need = max(floor, float(P.get("rocket_lead_s", 2.6)) + float(P.get("rocket_stop_s", 1.4)) * len(s.get("stops") or []),
+                       lead + _words(s) / wps)
         else:
-            need = max(floor, lead + _words(s) / wps)
+            need = max(floor, float(mins.get(kind, 0)), lead + _words(s) / wps)
         if float(dur) + .05 < need:
             E.append(f"Screen {n} ({s.get('kind')}): {dur} s is too fast to read; give it at least {need:.1f} s (reading pace).")
     return E
@@ -950,14 +966,24 @@ def check_hook(plan, screens, rid):
     """Harish, 1 Dec, for Movie Updates from 2 Dec: the hook carries an emoji (🔥 for the stars, etc.), a versus angle
     opens on the two faces and a huge VS (title.vs), and every update names its Instagram song (ig_audio)."""
     H = ENGINE.get("hook_rules") or {}
-    if not H or plan.get("reserve") or plan.get("dropped") or rid[:10] < str(H.get("since", "2026-12-02")) \
-            or plan.get("series") not in (H.get("series") or []):
+    if not H or plan.get("dropped") or (plan.get("reserve") and not H.get("reserves", True)) \
+            or rid[:10] < str(H.get("since", "2026-12-02")) or plan.get("series") not in (H.get("series") or []):
         return []
     E = []
     t = screens[0] if screens else {}
     text = " ".join(str(l.get("text", "")) for l in (t.get("lines") or []))
     if H.get("emoji") and not _EMOJI.search(text):
         E.append("Hook: put one emoji on the title lines (e.g. 🔥 for a star, 💘 for a romance) (Harish, 1 Dec).")
+    if rid[:10] >= str(H.get("crazy_since", "2026-12-02")):
+        hype = [str(w).upper() for w in H.get("hype_words") or []]
+        up = re.sub(r"\s+", " ", text.upper())
+        if hype and not any(re.search(r"(?<![A-Z0-9])" + re.escape(w) + r"(?![A-Z0-9])", up) for w in hype):
+            E.append("Hook: make the title crazy, like TAMIL SONG WAR 🔥 or BOX OFFICE BEAST: use one of " + ", ".join(hype[:14])
+                     + "... (Harish, 2 Dec).")
+        b = t.get("burst")
+        if H.get("burst") and not (b and (isinstance(b, str) or (isinstance(b, dict) and b.get("emoji")))):
+            E.append("Hook: emojis pop all around the title (title.burst, e.g. \"🔥🔥💥\" or {\"emoji\": [\"🔥\", \"💥\"], \"n\": 7}) "
+                     "(Harish, 2 Dec: multiple fire signs appear).")
     if H.get("versus_needs_vs") and (plan.get("lead") or {}).get("angle_type") == "versus" and not t.get("vs"):
         E.append("Hook: a versus angle opens on the two faces and a huge VS (title.vs with left and right) (Harish, 1 Dec).")
     if H.get("song") and not plan.get("ig_audio"):
@@ -965,16 +991,50 @@ def check_hook(plan, screens, rid):
     return E
 
 
+def check_fun_scene(plan, tpl, screens, rid):
+    """Harish, 2 Dec: every update gets its own viral scene, like the tennis match. One playful scene drawn by us
+    (fun_scenes.kinds: match, fight, tug, race, rocket, speedo, levelup), a different one from the day's other updates and
+    from the last few updates. Reserves need one too. Once planned, a repeat is only noted (never held at Make)."""
+    F = ENGINE.get("fun_scenes") or {}
+    if not F or tpl != "bulletin" or plan.get("dropped") or plan.get("reference") \
+            or rid[:10] < str(F.get("since", "2026-12-02")) or plan.get("series") not in (F.get("series") or []):
+        return [], []
+    E, W = [], []
+    kinds = [str(k) for k in F.get("kinds") or FUN_SCENES]
+    mine = [s.get("kind") for s in screens if s.get("kind") in kinds]
+    if not mine:
+        E.append("Scene: every update turns its numbers into one playful scene people stop for, like the tennis match "
+                 f"(Harish, 2 Dec): one of {', '.join(kinds)}, the one that fits the story (templates/README.md).")
+        return E, W
+    out = W if (AT_MAKE or plan.get("reserve")) else E
+    me = plan.get("id") or plan.get("reel_id")
+    same = [p for p in day_plans(rid, days=2) if p.get("series") == plan.get("series") and (p.get("id") or p.get("reel_id")) != me]
+    today = {s.get("kind"): p.get("id") for p in same if str(p.get("id") or "")[:10] == rid[:10] for s in p.get("screens") or []}
+    for k in mine:
+        if F.get("unique_per_day", True) and k in today:
+            out.append(f"Scene: the {k} is already on {today[k]} today. Each update gets its own scene (Harish, 2 Dec); "
+                       f"take another: {', '.join(x for x in kinds if x not in today)}.")
+            return E, W
+    last = _before(plan, rid, same)[-int(F.get("not_in_last", 3)):]
+    for k in mine:
+        hit = [p.get("id") for p in last if k in {s.get("kind") for s in p.get("screens") or []}]
+        if hit:
+            out.append(f"Scene: the {k} was on {hit[-1]}, one of the last {F.get('not_in_last', 3)} updates. Take another, so no two "
+                       "updates in a row look alike (Harish, 2 Dec).")
+            break
+    return E, W
+
+
 def check_scoreboard(screens, rid="9999"):
     """Harish, 1 Dec: the reel goes by fast, so a scoreboard is big and simple. Short names, short round labels,
     short numbers, at most 3 rounds; the template draws them large (a running tally and one round at a time)."""
     E = []
     for n, s in enumerate(screens, 1):
-        if s.get("kind") != "match":
+        if s.get("kind") not in ("match", "fight", "tug"):
             continue
         rounds = s.get("rounds") or []
         if not 1 <= len(rounds) <= 3:
-            E.append(f"Screen {n}: a match has 1 to 3 rounds, so the scoreboard stays simple.")
+            E.append(f"Screen {n}: a {s.get('kind')} has 1 to 3 rounds, so the scoreboard stays simple.")
         for side in ("left", "right"):
             nm = str((s.get(side) or {}).get("name") or "")
             if not nm or len(nm) > 10:
@@ -1128,6 +1188,10 @@ def check_look(plan, series):
     E += check_pacing(plan, tpl, screens, rid)
     # the hook rules (Harish, 1 Dec): emoji on the hook, VS opener for a versus angle, a credited song
     E += check_hook(plan, screens, rid)
+    # every update its own viral scene (Harish, 2 Dec: like the tennis match, a different one each time)
+    fe, fw = check_fun_scene(plan, tpl, screens, rid)
+    E += fe
+    W += fw
 
     # Instagram's original-content rule (Harish, 1 Dec; AGENT.md 5.10 #11)
     oe, ow = check_originality(plan, tpl, screens, rid, voiced)
@@ -1203,8 +1267,8 @@ def check_look(plan, series):
                                                  "flagged, 1 Dec). Name a free track from the brief, or none and pick an Instagram song "
                                                  "(\"ig_audio\"). At Make it is swapped for a free track or dropped.")
         ia = plan.get("ig_audio")
-        if ia is not None and not (isinstance(ia, str) and ia.strip() or isinstance(ia, dict) and (ia.get("id") or ia.get("search"))):
-            E.append("\"ig_audio\" needs an Instagram song id from the brief, or {\"search\": \"<song> <film>\"} (engine/ig_audio.py).")
+        if ia is not None and not (isinstance(ia, str) and ia.strip() or isinstance(ia, dict) and (ia.get("id") or ia.get("search") or ia.get("none"))):
+            E.append("\"ig_audio\" needs an approved Instagram song id from the brief with the reel's mood, or {\"none\": \"why\"} (engine/ig_audio.py).")
         for sec in secs:
             if sec.get("track") not in keys:
                 E.append(f"Music track '{sec.get('track')}' is not in engine/music_index.json, data/music/library.json or the trending list, so the Engine cannot fetch it.")

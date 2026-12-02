@@ -214,10 +214,31 @@ export function fitSize(env, ctx, text, family, weight, maxW, size, min = 24, ls
   for (; s > min; s -= 2) { setFont(ctx, s, family, weight, ls); if (ctx.measureText(text).width <= maxW) return s; }
   env && env.warnings.push(`text squeezed to minimum: "${text}"`); return min;
 }
+// Words stay inside the frame and clear of Instagram's buttons, at every moment (Harish, 2 Dec): the room a line has
+// around its anchor in the safe zone (SAFE), in the line's own units. Infinity when the anchor itself is outside the
+// safe zone (a word flying in) or the text is decorative (o.free: a big faint word behind everything).
+// Instagram's buttons sit on the right edge from about y 1050 down; above that the right margin matches the left.
+export function safeRoom(ctx, x, align = 'center', y = 0) {
+  const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, ax = m.a * x + m.c * y + m.e, ay = m.b * x + m.d * y + m.f;
+  const right = ay < 1050 ? W - SAFE.left : SAFE.right;
+  if (ax < SAFE.left - 1 || ax > right + 1) return Infinity;
+  const room = align === 'left' || align === 'start' ? right - ax : align === 'right' || align === 'end' ? ax - SAFE.left
+    : 2 * Math.min(ax - SAFE.left, right - ax);
+  return room / sc;
+}
+function fitIn(ctx, str, x, y, o, size) {
+  if (o.free) return size;
+  const room = safeRoom(ctx, x, o.align || 'center', y);
+  if (!isFinite(room) || room <= 0) return size;
+  let s = size;
+  while (s > 18 && ctx.measureText(str).width > room) { s -= 2; setFont(ctx, s, o.family || 'Inter', o.weight ?? 800, o.ls || 0, o.italic); }
+  return s;
+}
 // text with optional glow / stroke; returns width
 export function txt(ctx, str, x, y, o = {}) {
   const size = o.size || 60;
   setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0, o.italic);
+  fitIn(ctx, String(str), x, y, o, size);
   ctx.textAlign = o.align || 'center'; ctx.textBaseline = o.base || 'alphabetic';
   ctx.globalAlpha = (o.alpha ?? 1);
   if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = o.glowBlur || 30; }
@@ -230,7 +251,15 @@ export function txt(ctx, str, x, y, o = {}) {
 export function slam(ctx, str, x, y, lt, o = {}) {
   if (lt < 0) return;
   const d = o.d || .32, p = prog(lt, 0, d);
-  const sc = lerp(o.from || 1.9, 1, E.outExpo(p));
+  // the slam never grows a line past the safe zone, ghosts included (Harish, 2 Dec: no word out of frame, even for a moment)
+  let size = o.size || 60;
+  setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0, o.italic);
+  let wd = ctx.measureText(String(str)).width;
+  const room = o.free ? Infinity : safeRoom(ctx, x, o.align || 'center', y);
+  while (isFinite(room) && wd > room && size > 18) { size -= 2; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0, o.italic); wd = ctx.measureText(String(str)).width; }
+  const from = isFinite(room) && wd > 0 ? Math.max(1, Math.min(o.from || 1.9, room / (wd * 1.25))) : (o.from || 1.9);
+  o = { ...o, size, free: true };
+  const sc = lerp(from, 1, E.outExpo(p));
   const wob = 1 + (o.punch ?? .035) * Math.exp(-lt * 7) * Math.sin(lt * 28);
   if (p < 1) {
     for (let k = 1; k <= 3; k++) {
@@ -245,16 +274,18 @@ export function slam(ctx, str, x, y, lt, o = {}) {
 // words arrive one after another (rise + fade + slight blur feel)
 export function wordsIn(ctx, words, x, y, lt, o = {}) {
   const list = Array.isArray(words) ? words : words.split(' ');
-  const size = o.size || 60; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0);
-  const gap = size * (o.gap ?? .28);
-  const widths = list.map(w => ctx.measureText(w).width);
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (list.length - 1);
+  let size = o.size || 60; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0);
+  const room = o.free ? Infinity : safeRoom(ctx, x, o.align === 'left' ? 'left' : 'center', y);
+  const measure = () => { const g = size * (o.gap ?? .28), ws = list.map(w => ctx.measureText(w).width); return [g, ws, ws.reduce((a, b) => a + b, 0) + g * (list.length - 1)]; };
+  let [gap, widths, total] = measure();
+  while (isFinite(room) && room > 0 && total > room && size > 18) { size -= 2; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0); [gap, widths, total] = measure(); }
+  o = { ...o, size };
   let cx = (o.align === 'left') ? x : x - total / 2;
   list.forEach((w, i) => {
     const st = (o.stagger ?? .08) * i, p = ep(lt, st, st + (o.d || .45), E.outBack);
     if (p <= 0) { cx += widths[i] + gap; return; }
     const yy = y + (1 - p) * (o.rise ?? 50);
-    txt(ctx, w, cx + widths[i] / 2, yy, { ...o, align: 'center', alpha: clamp(p * 1.4) * (o.alpha ?? 1) });
+    txt(ctx, w, cx + widths[i] / 2, yy, { ...o, align: 'center', free: true, alpha: clamp(p * 1.4) * (o.alpha ?? 1) });
     cx += widths[i] + gap;
   });
   return total;
@@ -262,8 +293,11 @@ export function wordsIn(ctx, words, x, y, lt, o = {}) {
 // pill label with pop
 export function pill(ctx, str, x, y, lt, o = {}) {
   if (lt < 0) return;
-  const p = ep(lt, 0, o.d || .35, E.outBack), size = o.size || 34;
+  const p = ep(lt, 0, o.d || .35, E.outBack);
+  let size = o.size || 34;
   setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls ?? .06);
+  const room = o.free ? Infinity : safeRoom(ctx, x, 'center', y);             // the pill stays inside the safe zone
+  while (isFinite(room) && room > 0 && ctx.measureText(str).width + size * 1.4 > room && size > 16) { size -= 2; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls ?? .06); }
   const w = ctx.measureText(str).width + size * 1.4, h = size * 1.75;
   ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.globalAlpha = clamp(p * 2) * (o.alpha ?? 1);
   if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 30; }

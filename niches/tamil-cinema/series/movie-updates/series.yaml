@@ -5,7 +5,7 @@ name: Movie Updates
 promise: "The day's film news with our own insight: what the number means, compared to what."
 status: live
 badge: { text: "MOVIE UPDATE", color: teal }
-title_screen: "{FILM} · {WHAT}"   # e.g. "COOLIE · WEEK 1 BOX OFFICE", "COOLIE CROSSES ₹100 CR", "JAILER 2 · RELEASE DATE"
+title_screen: "{CRAZY HOOK} {EMOJI} / {THE NUMBER}"   # Harish, 2 Dec: e.g. "TAMIL SONG WAR 🔥 / 16 LAKH VS 14 LAKH", "TRAILER ROCKET 🚀 / 15 LAKH IN A DAY"
 per_day: 3
 slots: ["08:30", "18:00", "21:30"]
 template: bulletin      # its own look, with backdrop "ours": our own background, big numbers, bars, bold type (AGENT.md 6.6)
@@ -17,7 +17,7 @@ captions: none_when_music_only
 length_s: [15, 30]
 image_cap_per_reel: 0
 lead_sources: [trusted_news, official_accounts, official_instagram, youtube_trailers, release_calendar, box_office_trackers, trends]
-story_shape: [insight_title, the_number_or_news, our_comparison_chart, what_it_means, light_question]
+story_shape: [crazy_hook, viral_scene, the_number, light_question]   # Harish, 2 Dec: every update one playful scene of its own
 hook_examples:
   - "Alien-aiyum kalaaippaaraa?"
   - "Old team. New chapter."
@@ -32,7 +32,7 @@ rules:
   - "Money reads as money (Harish, 1 Dec): every money figure on screen, scoreboard included, is written with ₹ in front and CR (or L) after, e.g. ₹139 CR, so no one mistakes it for a plain number. A scoreboard money round sets money: true."
   - "Reading pace (Harish, 1 Dec): slow enough to read every word, one idea at a time, few things moving at once. The plan check gives each screen 1 s plus 4.5 words a second, and a match 2.2 s a round plus 2.5 s; a 4-screen update runs about 21-23 s (27 s was too slow, 18 s too fast). On a VS hook the VS leaves with the two faces."
   - "Legible first (Harish, 1 Dec): the reel goes by fast, so every scoreboard, number and line is big, simple and readable at a glance on a phone. A match scoreboard shows only the running score and the round being played; short names, short labels, rounded numbers."
-  - "The title screen says the insight in two short lines, with a number (e.g. '60 LAKH VS 8 LAKH? / IT'S CLOSER THAN IT LOOKS'), not just 'COOLIE · WEEK 1 BOX OFFICE'."
+  - "Crazy hook (Harish, 2 Dec): two short lines in capitals, a crazy framing with a hype word and the number ('TAMIL SONG WAR 🔥' / '16 LAKH VS 14 LAKH'), never a plain 'COOLIE · WEEK 1 BOX OFFICE'; title.burst makes emojis pop all around it (🔥🔥💥). The plan check refuses a title without a hype word or a burst."
   - "No spoilers, ever: no plot, twists, cameos or endings. Report numbers, dates, cast, crew, trailers, songs, OTT dates."
   - "Before writing, answer: why would a fan open this? Report only that."
   - "Variety (Harish, 19 Nov): the same film at most once in 3 days; a second time only for real new news (release-day verdict, a box office milestone), written in lead.new_event. Name the film in lead.film. At least 3 different films a day, and one update a day from outside the week's top films (a smaller film, an OTT drop, another-language or Hollywood film releasing in Tamil Nadu, an industry story)."
@@ -44,17 +44,17 @@ rules:
   - "Original content (Harish, 1 Dec; Instagram's rule, AGENT.md 5.10 #11): never just repeat the news. Each update has OUR ANGLE in lead.analysis: compare it to something (the star's past films, a rival, a record, the time it took, last year) and work the numbers out ourselves. The title screen says the insight, e.g. 'RAJINI WAITED 32 YEARS. / MAMMOOTTY WAITED 55.' At least 2 screens are our own charts (number, bars, ladder). The film still is only a small tile: still_s at most 3, on at most 2 screens, 'still_label' like 'O.M · 2026'; no poster end card. The caption names the sources ('Figures: Koimoi, Sacnilk, 1 Dec'). Reference: plans/samples/2026-12-01-sample-original-mammootty-wait-music.json."
   - "Unconfirmed = say 'reportedly' or skip."
   - "End with a light, no-fan-war question: debate bait that invites a side ('Can O.M catch up?', 'Comment your score 👇'), never an insult to a star or fans."
-  - "Make it fun and new every time (Harish, 1 Dec): turn the comparison into a scene people stop for: the 'match' screen (two players on a court, a broadcast scoreboard, 'SCENE 3 · O.M 0 🔥'), a race, a ladder, a count-up. Cartoon players with name tags only; never a real face on a drawn body. Each update uses a build the last two did not (the plan check refuses a repeat)."
+  - "A viral scene on every update (Harish, 1-2 Dec: like the tennis match; reserves too): one playful scene drawn by us that turns the numbers into a story: match, fight or tug for head to head, race for 3-4 rivals, rocket for a climb, speedo for one big number against a record, levelup for a milestone. Never the scene of another update today or of the last 3 updates (the plan check refuses it). Cartoon players with name tags only; never a real face on a drawn body."
   - "Versus hook (Harish, 1 Dec): when an update compares two films or stars, open on the VS title (title.vs: each star's own trailer still on a card, squaring up, a huge VS in the middle, the insight in two lines below), then play the comparison as a match or race."
-  - "Emoji hooks (Harish, 1 Dec): one emoji on the title or result line where it adds heat: 🔥 for a big number or a win, 🎾 or 🏁 for a match or race, 👇 on the comment call, 😮 for a shock. At most one per line, never on a sad story."
+  - "Emoji hooks (Harish, 1 Dec): one emoji on the title or result line where it adds heat: 🔥 for a big number or a win, 🎾 or 🏁 for a match or race, 👇 on the comment call, 😮 for a shock. At most one per line (the burst carries the rest), never on a sad story."
   - "Angles vary (Harish, 1 Dec): name lead.angle_type (config/engine.yaml angles.types). The same angle type on at most 2 updates a day; topics spread across films and kinds of news."
   - "Hashtags (Harish, 1 Dec): 3 to 5, written for this reel: the film, the star, the director, the topic (#SceneMovie #Dhanush #KollywoodBoxOffice). #fyp, #viral, #reels and the like: at most one, and never on two posts in a row. At most 2 tags the same as the post before. The first caption line carries the keywords people search: film name, star name, 'box office', 'trailer'."
-  - "Songs (Harish, 1 Dec): a hit that fits the mood (triumphant for a win, tense for a race); never a spoof, parody or comedy upload, never one on the blocked list, one song per reel a day; songs marked HARISH LIKES IT in the brief come first."
-  - "Cover (Harish, 1 Dec): the title screen is the cover: the film still as the framed card for the whole title screen (still_s 3, title dur 3), the insight in two big lines with one emoji."
+  - "Songs (Harish, 2 Dec: never a spoof, only hits that fit): only a song Harish approved, by its id from the brief, with the reel's mood (ig_audio.mood) one the song fits; one song per reel a day; none fits: {none: why}. Never a song named by its title alone."
+  - "Cover (Harish, 1-2 Dec): the title screen is the cover, taken while the stars are big and fully in view: the film still as a big card (or both stars' cards on a VS), the crazy hook in two big lines with its emoji burst."
 worth_it_extra:
   - "Why would a fan open this?"
   - "Does this spoil anything? (If yes, cut it.)"
-reference:   # approved 13 Nov 2026; replaces the earlier reference reels
-  plan: plans/reference/update-scene-week1.json
+reference:   # Harish, 2 Dec: the viral-scene build (crazy hook + burst, one playful scene, approved song); was update-scene-week1 (13 Nov)
+  plan: plans/reference/update-viral-scene.json
   reel: "Drive reference-reels/2026-11-13/2026-11-13 · SCENE · WEEK 1 BOX OFFICE.mp4"
 expires_h: 24           # news older than this is not posted (AGENT.md 12.1)
