@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 11:20 — Songs: only the ones Harish approved, each on a reel whose mood it fits
+Harish: the song war reel got a spoof song again, and songs often do not fit. Cause: Instagram has no official Tamil film songs, so the Post run matched user uploads by title, and anyone can upload a spoof under a hit's name; the backup song was picked by reel id, whatever the mood. Now (music.ig_audio.approved_only): a song goes on a reel only by its id from Harish's approved list (Pesamale; God Mode from the Scene vs O.M reel he liked), and only when the plan names the reel's mood and the song fits it (music.ig_audio.moods). No title match, no library search, no backup outside the list; otherwise the reel keeps our own free music. Don'u Don'u Don'u (the spoof) is blocked. New songs wait in music.ig_audio.to_hear until he says yes. The plan check refuses any other song from 2 Dec (tests/test_approved_songs.py).
+
 ## 2 Dec 07:30 — Today's updates brought up to Harish's rules; hook rules in the plan check
 The 05:37 Plan run wrote plain news hooks without emoji, a versus angle (Alaakaa Loova vs Aasa Aththaan) without the VS opener, and Makkal Kaavalan without a song. Fixed by hand: emoji insight hooks on all four, a VS opener with both songs' stills, Bullet Song (The Warrior) for the cop film. New plan check `hook_rules` (movie-updates, from 2 Dec): an emoji on the title lines, title.vs for angle_type versus, ig_audio required.
 

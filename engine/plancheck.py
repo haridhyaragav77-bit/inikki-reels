@@ -853,13 +853,37 @@ def check_hashtags(plan, rid):
     return E
 
 
+def song_moods():
+    """Harish's approved songs and the moods each fits (music.ig_audio.moods), {id: [moods]}."""
+    c = ((ENGINE.get("music") or {}).get("ig_audio") or {})
+    moods = {str(k): [str(m) for m in v or []] for k, v in (c.get("moods") or {}).items()}
+    return {str(i): moods.get(str(i), []) for i in c.get("approved") or []}
+
+
 def check_song(plan, rid):
-    """Instagram's song: never one Harish blocked, and one song on at most one reel a day."""
+    """Instagram's song: never one Harish blocked, and one song on at most one reel a day. From 2 Dec (Harish: a spoof
+    again, and songs that do not fit): only a song he approved (music.ig_audio.approved, by its Instagram id), and the
+    plan names the reel's mood (ig_audio.mood), which must be one the song fits; or no song: {"none": "why"}."""
     a = plan.get("ig_audio")
-    if not isinstance(a, dict) or not (a.get("id") or a.get("song")):
-        return []
     c = ((ENGINE.get("music") or {}).get("ig_audio") or {})
     E = []
+    if c.get("approved_only") and rid[:10] >= str(c.get("approved_since", "2026-12-02")) and not plan.get("dropped") \
+            and (c.get("series") == "all" or plan.get("series") in (c.get("series") or [])):
+        ok = song_moods()
+        names = "; ".join(f"{i} ({', '.join(m) or 'no mood set'})" for i, m in ok.items()) or "none yet"
+        if a is None or (isinstance(a, dict) and not (a.get("id") or a.get("none"))) or not isinstance(a, dict):
+            E.append("Song: name an approved song by its id with the reel's mood, \"ig_audio\": {\"id\": \"<id>\", \"mood\": \"<mood>\"}, "
+                     f"or {{\"none\": \"why\"}} when none fits. Approved: {names} (Harish, 2 Dec: never a spoof, only hits that fit).")
+        elif a.get("id"):
+            aid = str(a["id"])
+            if aid not in ok:
+                E.append(f"Song: {a.get('song') or aid} is not on Harish's approved list (an Instagram upload can be a spoof). "
+                         f"Use one of: {names}, or {{\"none\": \"why\"}}.")
+            elif not a.get("mood") or str(a.get("mood")) not in ok[aid]:
+                E.append(f"Song: say the reel's mood in ig_audio.mood; {a.get('song') or aid} fits {', '.join(ok[aid]) or 'nothing yet'} "
+                         "(Harish, 2 Dec: the song must fit the mood). If the reel's mood is not one of these, use another song or none.")
+    if not isinstance(a, dict) or not (a.get("id") or a.get("song")):
+        return E
     if a.get("id") and str(a["id"]) in {str(v) for v in c.get("blocked") or []}:
         E.append(f"Song: '{a.get('song') or a['id']}' is on Harish's blocked list (a spoof or a song he did not want). Pick another.")
     if c.get("one_per_day", True):
