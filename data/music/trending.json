@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-01 17:37 UTC",
+ "updated": "2026-12-02 17:36 UTC",
  "note": "Trending songs from the laptop run (AGENT.md 5.4). Music-only reels; organic posts only, never boosted.",
  "tracks": [
-  {
-   "key": "song_respectaa",
-   "title": "Respectaa (Scene)",
-   "film": "Scene",
-   "file": "song - song_respectaa - Respectaa (Scene) [4KtLGaNl9VQ].m4a",
-   "seconds": 129.8,
-   "best": [
-    "upbeat_percussive",
-    "confident_mid"
-   ],
-   "hook_at": 65.2,
-   "added": "2026-12-01",
-   "fresh": true,
-   "uses": 0
-  },
   {
    "key": "song_kombendhi",
    "title": "Kombendhi (Scene)",
@@ -28,6 +13,21 @@
     "upbeat_percussive"
    ],
    "hook_at": 62.2,
+   "added": "2026-12-01",
+   "fresh": true,
+   "uses": 0
+  },
+  {
+   "key": "song_respectaa",
+   "title": "Respectaa (Scene)",
+   "film": "Scene",
+   "file": "song - song_respectaa - Respectaa (Scene) [4KtLGaNl9VQ].m4a",
+   "seconds": 129.8,
+   "best": [
+    "upbeat_percussive",
+    "confident_mid"
+   ],
+   "hook_at": 65.2,
    "added": "2026-12-01",
    "fresh": true,
    "uses": 0
