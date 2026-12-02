@@ -116,6 +116,17 @@ function faceFit(img, w, h, share) {
   const z = Math.min(share * h / Math.max(1, (y1 - y0) * img.height * sc), .85 * w / Math.max(1, (x1 - x0) * img.width * sc));
   return { zoom: Math.min(2.2, Math.max(1.1, z)), fx: (x0 + x1) / 2, fy: (y0 + y1) / 2 };
 }
+// how bright a picture is (0-255), measured once on a small copy: a dark trailer frame is lifted toward a mid-tone
+function lift(env, im) {
+  if (!im) return 1;
+  const m = env.memo('lum:' + (im.src || im.width + 'x' + im.height), () => {
+    const c = document.createElement('canvas'); c.width = 48; c.height = 48; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0, 48, 48); const d = x.getImageData(0, 0, 48, 48).data; let sum = 0;
+    for (let k = 0; k < d.length; k += 4) sum += .2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2];
+    return sum / (d.length / 4);
+  });
+  return Math.max(1.1, Math.min(2.4, 105 / Math.max(20, m)));
+}
 function hookTitle(env, s, img, T) {
   const hit = s.slam_at ?? .05, imgH = s.img_h ?? 1180, ff = faceFit(img, W, imgH, s.still_face) || {};
   const b = typeof s.burst === 'string' ? { emoji: s.burst } : (s.burst || null);
@@ -127,8 +138,23 @@ function hookTitle(env, s, img, T) {
     fill(ctx, INK);
     const [sx, sy] = shake(lt, [hit, hit + .35], 12);
     ctx.save(); ctx.translate(sx, sy);
-    if (img) {
-      ctx.save(); if (s.bright !== false) ctx.filter = 'brightness(1.5) contrast(1.1) saturate(1.15)';
+    if (s.vs) {
+      // two stars' faces side by side from the first frame, a huge VS between them (Harish, 1 Dec: VS opener)
+      [['left', 0], ['right', 1]].forEach(([k, m]) => {
+        const c = s.vs[k] || {}, im = env.img[c.image];
+        if (!im) return;
+        const x = m * W / 2, f2 = faceFit(im, W / 2, imgH, c.face ?? s.still_face ?? .5) || {};
+        ctx.save(); ctx.beginPath(); ctx.rect(x + (m ? 6 : 0), 0, W / 2 - 6, imgH); ctx.clip();
+        if (s.bright !== false) ctx.filter = `brightness(${lift(env, im).toFixed(2)}) contrast(1.1) saturate(1.15)`;
+        cover(ctx, im, x, 0, W / 2, imgH, { zoom: (f2.zoom ?? c.zoom ?? 1.2) * (1.06 - .05 * ep(lt, 0, 4, E.outQuad)), fx: f2.fx ?? c.fx ?? .5, fy: f2.fy ?? c.fy ?? .4 });
+        ctx.restore();
+        if (c.name) pill(ctx, c.name, x + W / 4 + (m ? -30 : 30), imgH - 330, lt - .15 - m * .1, { size: 36, bg: c.color || (m ? TEAL : GOLD), color: INK, ls: .06 });
+      });
+      grad(ctx, 0, imgH - 420, 0, imgH, [[0, 'rgba(5,6,8,0)'], [1, 'rgba(5,6,8,1)']], [0, imgH - 420, W, 421]);
+      ring(ctx, W / 2, imgH * .45, lt - .2, { color: GOLD, r1: 600, w: 16 });
+      slam(ctx, 'VS', W / 2, imgH * .45 + 90, lt - .2, { size: s.vs_size || 260, family: 'Anton', weight: 400, color: GOLD, glow: rgba(GOLD, .7), glowBlur: 60, from: 3 });
+    } else if (img) {
+      ctx.save(); if (s.bright !== false) ctx.filter = `brightness(${lift(env, img).toFixed(2)}) contrast(1.1) saturate(1.15)`;
       cover(ctx, img, 0, 0, W, imgH, { zoom: (ff.zoom ?? s.zoom ?? 1.15) * (1.06 - .05 * ep(lt, 0, 4, E.outQuad)), fx: ff.fx ?? s.fx ?? .5, fy: ff.fy ?? s.fy ?? .4 });
       ctx.restore();
       grad(ctx, 0, imgH - 420, 0, imgH, [[0, 'rgba(5,6,8,0)'], [1, 'rgba(5,6,8,1)']], [0, imgH - 420, W, 421]);
@@ -147,10 +173,8 @@ function hookTitle(env, s, img, T) {
       ctx.save(); ctx.translate(x, y + fl); ctx.rotate(rot * (1 - p * .5)); ctx.scale(p, p);
       txt(ctx, list[j % list.length], 0, sz * .35, { size: sz, free: true }); ctx.restore();
     });
-    ring(ctx, CX, (s.lines[0].y ?? 1120) - 80, lt - hit, { color: GOLD, r1: 800, w: 16 });
-    sweep(ctx, lt, .8, 1.1, { alpha: .18 });
+    sweep(ctx, lt, .8, 1.1, { alpha: .14 });
     ctx.restore();
-    if (env.plan.voice && env.plan.voice.on) soundOn(ctx, lt, CX, 380, { until: T.end - T.start + .2, accent: GOLD });
   };
 }
 
