@@ -1,5 +1,11 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 18:00 — Reel Lab round 2: test openings and reasons to send (samples, never posted)
+- Breakdown title screen can now open as a hook (plan "lines" on a stage title): the star's face bright and big from the
+  first frame, two capital lines, emojis popping. Without "lines" the title looks as before.
+- Samples in plans/samples/2026-12-02-lab-*: Se7en with two new openings (Brad Pitt's 1 condition; 1 wrong script), same
+  body; Thalapathi "Rajini was Karna" ending on "Who's your Deva?"; Scene "Theatre vs Sofa war" for the wait-for-OTT friend.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".

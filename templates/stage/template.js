@@ -104,10 +104,61 @@ function icon(ctx, kind, s, col) {
   ctx.restore();
 }
 
+// THE HOOK OPENER (Reel Lab, 2 Dec: 67% skipped Se7en's dark title in 2 s). With "lines" the title screen opens on the
+// star's face, bright and big from the very first frame (no fade-in), two capital lines slam in with emojis popping
+// around them, and a small tag names the film. "still_face" (0.3-0.7) zooms onto the faces found in the picture.
+function faceFit(img, w, h, share) {
+  const f = share && img && img.faces;
+  if (!f || !f.length) return null;
+  const x0 = Math.min(...f.map(a => a[0])), y0 = Math.min(...f.map(a => a[1]));
+  const x1 = Math.max(...f.map(a => a[0] + a[2])), y1 = Math.max(...f.map(a => a[1] + a[3]));
+  const sc = Math.max(w / img.width, h / img.height);
+  const z = Math.min(share * h / Math.max(1, (y1 - y0) * img.height * sc), .85 * w / Math.max(1, (x1 - x0) * img.width * sc));
+  return { zoom: Math.min(2.2, Math.max(1.1, z)), fx: (x0 + x1) / 2, fy: (y0 + y1) / 2 };
+}
+function hookTitle(env, s, img, T) {
+  const hit = s.slam_at ?? .05, imgH = s.img_h ?? 1180, ff = faceFit(img, W, imgH, s.still_face) || {};
+  const b = typeof s.burst === 'string' ? { emoji: s.burst } : (s.burst || null);
+  let h = 7; for (const c of String(env.plan.id || 'x')) h = (h * 31 + c.codePointAt(0)) | 0;
+  const r = rng(h >>> 0), list = b ? (Array.isArray(b.emoji) ? b.emoji : [b.emoji || '🔥']) : [];
+  const spots = [[150, 300], [880, 300], [130, 860], [880, 900], [200, 1330], [780, 1330]].slice(0, b ? Math.max(3, Math.min(6, b.n || 6)) : 0)
+    .map(([x, y]) => [x + (r() - .5) * 40, y + (r() - .5) * 30, .85 + r() * .3, (r() - .5) * .5]);
+  return (ctx, lt, t) => {
+    fill(ctx, INK);
+    const [sx, sy] = shake(lt, [hit, hit + .35], 12);
+    ctx.save(); ctx.translate(sx, sy);
+    if (img) {
+      ctx.save(); if (s.bright !== false) ctx.filter = 'brightness(1.25) contrast(1.08) saturate(1.1)';
+      cover(ctx, img, 0, 0, W, imgH, { zoom: (ff.zoom ?? s.zoom ?? 1.15) * (1.06 - .05 * ep(lt, 0, 4, E.outQuad)), fx: ff.fx ?? s.fx ?? .5, fy: ff.fy ?? s.fy ?? .4 });
+      ctx.restore();
+      grad(ctx, 0, imgH - 420, 0, imgH, [[0, 'rgba(5,6,8,0)'], [1, 'rgba(5,6,8,1)']], [0, imgH - 420, W, 421]);
+      grad(ctx, 0, 0, 0, 260, [[0, 'rgba(5,6,8,.55)'], [1, 'rgba(5,6,8,0)']], [0, 0, W, 260]);
+    }
+    flash(ctx, lt, hit, { alpha: .5 });
+    if (s.tag) pill(ctx, s.tag, CX, 250, lt - .02, { size: 34, bg: GOLD, color: INK, ls: .08 });
+    s.lines.forEach((ln, k) => {
+      const size = fitSize(env, ctx, ln.text, 'Anton', 400, MAXW, ln.size || 120, 60);
+      slam(ctx, ln.text, CX, ln.y ?? (1120 + k * 140), lt - hit - k * .3, { size, family: 'Anton', weight: 400, color: ln.color || '#fff', glow: ln.glow || rgba(GOLD, .45), glowBlur: 45, from: 2.3 });
+    });
+    spots.forEach(([x, y, sc, rot], j) => {
+      const at = hit + .25 + j * .1, p = ep(lt, at, at + .35, E.outBack);
+      if (p <= 0) return;
+      const sz = Math.round((b.size || 96) * sc), fl = Math.sin(lt * 2.2 + j) * 6;
+      ctx.save(); ctx.translate(x, y + fl); ctx.rotate(rot * (1 - p * .5)); ctx.scale(p, p);
+      txt(ctx, list[j % list.length], 0, sz * .35, { size: sz, free: true }); ctx.restore();
+    });
+    ring(ctx, CX, (s.lines[0].y ?? 1120) - 80, lt - hit, { color: GOLD, r1: 800, w: 16 });
+    sweep(ctx, lt, .8, 1.1, { alpha: .18 });
+    ctx.restore();
+    if (env.plan.voice && env.plan.voice.on) soundOn(ctx, lt, CX, 380, { until: T.end - T.start + .2, accent: GOLD });
+  };
+}
+
 const KINDS = {
   // ------------------------------------------------------------ title screen: the film and what the reel is
   title(env, s, i, T) {
     const img = env.img[s.image], hit = s.slam_at ?? .12;
+    if (Array.isArray(s.lines) && s.lines.length) return hookTitle(env, s, img, T);
     return (ctx, lt, t) => {
       stage(env, ctx, t);
       const [sx, sy] = shake(lt, [hit], 9);

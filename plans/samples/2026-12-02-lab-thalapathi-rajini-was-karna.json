@@ -1,0 +1,367 @@
+{
+ "id": "2026-12-02-lab-thalapathi-rajini-was-karna",
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "design": "royal",
+ "length_s": [
+  35,
+  60
+ ],
+ "length_reason": "One point (Thalapathi retells Karna and Duryodhana), five beats: about 40 s.",
+ "lab": {
+  "round": 2,
+  "test": "A breakdown with the reason to send built into the story: a friendship film, ending on 'who is your Deva?'"
+ },
+ "lead": {
+  "topic": "Thalapathi: Rajini was Karna, Mammootty was Duryodhana",
+  "angle": "hidden_story",
+  "insight": "Mani Ratnam's Thalapathi (1991) retells the Karna and Duryodhana friendship from the Mahabharata: Surya (Rajinikanth) is Karna, abandoned at birth by his teenage mother; Deva (Mammootty) is Duryodhana, the friend who gives him a place; Arjun (Arvind Swamy) is Arjuna, his half-brother; Kalyani (Srividya) is Kunti. Mani Ratnam changed the ending: in the epic Karna dies; in the film Deva dies and Surya lives.",
+  "why_now": "Friendship story: the reason to send is the story itself.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Thalapathi",
+   "https://www.thenewsminute.com/features/thalapathi-turns-25-how-mani-ratnam-gave-us-our-favourite-karna-rajinikanth-52555",
+   "https://newsable.asianetnews.com/entertainment/did-you-know-superstars-rajinikanth-and-mammootty-s-roles-were-derived-from-mahabharata-in-this-superhit-film-ycb-qlbf9n"
+  ],
+  "inspired_by": "own idea (facts from Wikipedia, The News Minute, Asianet Newsable; checked 2 Dec)",
+  "point": "Thalapathi is the Mahabharata's great friendship, retold, with one change: the friend dies, Karna lives.",
+  "spoilers": "Light: a 1991 film's ending, told in one line."
+ },
+ "worth_it": {
+  "learn": "Who each Thalapathi character is in the Mahabharata.",
+  "stop": "Rajini was Karna.",
+  "why_now": "Evergreen.",
+  "send_to": "Your Deva: the friend who always stood by you. The reel is about him, so sending it is the gesture.",
+  "best_angle": "Yes."
+ },
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxresdefault.jpg",
+   "fetch": {
+    "youtube": "wA30CKor18A",
+    "frame": "maxresdefault"
+   }
+  },
+  "s1": {
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres1.jpg",
+   "fetch": {
+    "youtube": "wA30CKor18A",
+    "frame": "maxres1"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres2.jpg",
+   "fetch": {
+    "youtube": "wA30CKor18A",
+    "frame": "maxres2"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/thalapathi/wA30CKor18A_maxres3.jpg",
+   "fetch": {
+    "youtube": "wA30CKor18A",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "still_face": 0.5,
+   "tag": "THALAPATHI · 1991",
+   "slam_at": 0.05,
+   "lines": [
+    {
+     "text": "RAJINI WAS KARNA 🏹",
+     "size": 124,
+     "y": 1110
+    },
+    {
+     "text": "1 EPIC · 2 SUPERSTARS 🔥",
+     "size": 100,
+     "y": 1250,
+     "color": "#FFD98A",
+     "glow": "rgba(255,217,138,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🏹",
+     "🔥",
+     "🤝"
+    ],
+    "n": 6
+   },
+   "film": "THALAPATHI",
+   "type": "RAJINI WAS KARNA",
+   "voice": "தளபதில ரஜினி யாரு தெரியுமா? மகாபாரதத்தோட கர்ணன்.",
+   "voice_tg": "Thalapathi-la Rajini yaaru theriyumaa? Mahabharathathoda Karnan.",
+   "sfx": [
+    {
+     "at": 0.05,
+     "type": "impact"
+    },
+    {
+     "at": 0.4,
+     "type": "whoosh"
+    }
+   ],
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "web",
+   "in": "zoom",
+   "src": [
+    0,
+    2
+   ],
+   "heading": "WHO IS WHO",
+   "center": {
+    "label": "THALAPATHI",
+    "image": "s1"
+   },
+   "voice": "சூர்யா தான் கர்ணன். தேவா தான் துரியோதனன். கலெக்டர் அர்ஜுன், அர்ஜுனன். அம்மா கல்யாணி, குந்தி.",
+   "voice_tg": "Surya thaan Karnan. Deva thaan Duryodhanan. Collector Arjun, Arjunan. Amma Kalyani, Kunthi.",
+   "nodes": [
+    {
+     "label": "SURYA",
+     "link": "= KARNA",
+     "cue": {
+      "word": "சூர்யா"
+     }
+    },
+    {
+     "label": "DEVA",
+     "link": "= DURYODHANA",
+     "cue": {
+      "word": "தேவா"
+     }
+    },
+    {
+     "label": "ARJUN",
+     "link": "= ARJUNA",
+     "cue": {
+      "word": "அர்ஜுன்,"
+     }
+    },
+    {
+     "label": "KALYANI",
+     "link": "= KUNTI",
+     "cue": {
+      "word": "கல்யாணி,"
+     }
+    }
+   ],
+   "footer": "MANI RATNAM'S MAHABHARATA",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "versus",
+   "in": "push",
+   "src": [
+    0,
+    1
+   ],
+   "voice": "கர்ணன, குந்தி குழந்தையா ஆத்துல விட்டுட்டாங்க. சூர்யாவ, பதினாலு வயசு கல்யாணி ஒரு சரக்கு ரயில்ல விட்டுட்டாங்க.",
+   "voice_tg": "Karnan-a, Kunthi kuzhandhaiyaa aathula vittuttaanga. Surya-va, padhinaalu vayasu Kalyani oru sarakku rayilla vittuttaanga.",
+   "left": {
+    "image": "s2",
+    "label": "KARNA · EPIC",
+    "sub": "LEFT IN A RIVER",
+    "cue": {
+     "word": "ஆத்துல"
+    }
+   },
+   "right": {
+    "image": "s3",
+    "label": "SURYA · 1991",
+    "sub": "LEFT ON A GOODS TRAIN",
+    "cue": {
+     "word": "ரயில்ல"
+    }
+   },
+   "slam_text": "SAME WOUND. NEW CITY.",
+   "slam_cue": {
+    "word": "விட்டுட்டாங்க."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "ரயில்ல"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "layers",
+   "in": "push",
+   "src": [
+    1
+   ],
+   "heading": "THE FRIEND WHO STOOD BY HIM",
+   "voice": "எல்லாரும் கர்ணன ஒதுக்கினப்போ, துரியோதனன் அவன ராஜா ஆக்கினான். எல்லாரும் சூர்யாவ ஒதுக்கினப்போ, தேவா அவன தன்னோட தளபதி ஆக்கினான்.",
+   "voice_tg": "Ellaarum Karnan-a odhukkinappo, Duryodhanan avana raajaa aakkinaan. Ellaarum Surya-va odhukkinappo, Deva avana thannoda Thalapathi aakkinaan.",
+   "layers": [
+    {
+     "label": "DURYODHANA",
+     "sub": "MADE KARNA A KING",
+     "cue": {
+      "word": "துரியோதனன்"
+     }
+    },
+    {
+     "label": "DEVA",
+     "sub": "MADE SURYA HIS THALAPATHI",
+     "cue": {
+      "word": "தேவா"
+     }
+    }
+   ],
+   "split_cue": {
+    "word": "ஆக்கினான்."
+   },
+   "slam_text": "ONE FRIEND. EVERYTHING.",
+   "slam_cue": {
+    "word": "தளபதி"
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "தளபதி"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "standoff",
+   "in": "flash",
+   "image": "s2",
+   "voice": "ஆனா மணிரத்னம் ஒண்ணு மாத்தினார். மகாபாரதத்துல கர்ணன் சாகுறான். தளபதில தேவா சாகுறான். சூர்யா வாழறான்.",
+   "voice_tg": "Aana Maniratnam onnu maathinaar. Mahabharathathula Karnan saaguraan. Thalapathi-la Deva saaguraan. Surya vaazhraan.",
+   "slam_text": "THIS TIME, KARNA LIVES.",
+   "q_cue": {
+    "word": "மாத்தினார்."
+   },
+   "slam_cue": {
+    "word": "வாழறான்."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "மாத்தினார்."
+     },
+     "type": "riser"
+    },
+    {
+     "at": {
+      "word": "வாழறான்."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.2,
+   "lead": 0.05,
+   "src": [
+    0
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s1",
+   "voice": "உங்க வாழ்க்கையில, தேவா யாரு?",
+   "voice_tg": "Unga vaazhkkaiyila, Deva yaaru?",
+   "echo": "THALAPATHI · RAJINI WAS KARNA",
+   "question": [
+    {
+     "text": "WHO'S YOUR",
+     "size": 130
+    },
+    {
+     "text": "DEVA? 🤝",
+     "size": 160,
+     "color": "#FFD98A"
+    }
+   ],
+   "sub": "உங்களுக்காக எதையும் செய்யற நண்பன்",
+   "subFamily": "Noto Sans Tamil",
+   "tail": 0.5,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Thalapathi is the Mahabharata's greatest friendship, retold in 1991.",
+   "Surya (Rajinikanth) is Karna, left on a goods train as a baby. Deva (Mammootty) is Duryodhana, the friend who gave him a place when no one else would. Arjun is Arjuna, Kalyani is Kunti.",
+   "Mani Ratnam changed one thing: this time, Karna lives.",
+   "Who's your Deva? 🤝",
+   "Sources: Wikipedia, The News Minute, Asianet Newsable."
+  ],
+  "hashtags": [
+   "#Thalapathi",
+   "#Rajinikanth",
+   "#Mammootty",
+   "#ManiRatnam"
+  ],
+  "cover": "RAJINI WAS KARNA · THALAPATHI",
+  "slot": "",
+  "first_comment": "Surya-Deva or Karna-Duryodhana: which friendship hits harder? 👇"
+ },
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 9,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 4,
+  "original": 7,
+  "total_100": 72
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "ig_audio": {
+  "id": "24561201036911060",
+  "song": "Pavazha Malli",
+  "mood": "feel_good"
+ }
+}
