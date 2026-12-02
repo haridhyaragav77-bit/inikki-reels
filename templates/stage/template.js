@@ -121,14 +121,14 @@ function hookTitle(env, s, img, T) {
   const b = typeof s.burst === 'string' ? { emoji: s.burst } : (s.burst || null);
   let h = 7; for (const c of String(env.plan.id || 'x')) h = (h * 31 + c.codePointAt(0)) | 0;
   const r = rng(h >>> 0), list = b ? (Array.isArray(b.emoji) ? b.emoji : [b.emoji || '🔥']) : [];
-  const spots = [[150, 300], [880, 300], [130, 860], [880, 900], [200, 1330], [780, 1330]].slice(0, b ? Math.max(3, Math.min(6, b.n || 6)) : 0)
+  const spots = [[150, 300], [880, 300], [130, 860], [880, 900]].slice(0, b ? Math.max(3, Math.min(4, b.n || 4)) : 0)
     .map(([x, y]) => [x + (r() - .5) * 40, y + (r() - .5) * 30, .85 + r() * .3, (r() - .5) * .5]);
   return (ctx, lt, t) => {
     fill(ctx, INK);
     const [sx, sy] = shake(lt, [hit, hit + .35], 12);
     ctx.save(); ctx.translate(sx, sy);
     if (img) {
-      ctx.save(); if (s.bright !== false) ctx.filter = 'brightness(1.25) contrast(1.08) saturate(1.1)';
+      ctx.save(); if (s.bright !== false) ctx.filter = 'brightness(1.5) contrast(1.1) saturate(1.15)';
       cover(ctx, img, 0, 0, W, imgH, { zoom: (ff.zoom ?? s.zoom ?? 1.15) * (1.06 - .05 * ep(lt, 0, 4, E.outQuad)), fx: ff.fx ?? s.fx ?? .5, fy: ff.fy ?? s.fy ?? .4 });
       ctx.restore();
       grad(ctx, 0, imgH - 420, 0, imgH, [[0, 'rgba(5,6,8,0)'], [1, 'rgba(5,6,8,1)']], [0, imgH - 420, W, 421]);
