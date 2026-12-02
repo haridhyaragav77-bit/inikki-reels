@@ -10,26 +10,28 @@
   "dateline": "MOVIE UPDATE · 2 DEC 2026",
   "lead": {
     "film": "makkal-kaavalan",
-    "new_event": "Makkal Kaavalan's trailer (Think Music India) was at about 15.4 lakh views this morning, nearly double yesterday morning's 8.3 lakh; the film opens Friday, 4 Dec.",
+    "new_event": "Two days before its 4 Dec release, Makkal Kaavalan's censor certificate is still awaited: the board refused one over political dialogues and sent it to the Revising Committee, while the trailer passed 15 lakh views.",
     "first_source": {
       "by": "Think Music India",
       "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
     },
-    "topic": "Makkal Kaavalan: trailer nearly doubled in a day, out Friday",
+    "topic": "Makkal Kaavalan: trailer at 15 lakh, censor certificate still awaited, Friday in the balance",
     "facts": [
-      "Official trailer: 1,536,784 views at 05:13 on 2 Dec; 832,620 at 05:13 on 1 Dec (the official upload)",
-      "In cinemas 4 Dec (the upload's title; releases.yaml confirmed, 2 sources)"
+      "Official trailer: 1,536,784 views at 05:13 on 2 Dec (Think Music India's upload)",
+      "The censor board refused a certificate over political dialogues and referred the film to the Revising Committee (Times of India, 25 Nov; The Statesman; NewsBytes)",
+      "No report of the Revising Committee's decision found by 2 Dec 16:40 IST; the makers still list 4 Dec"
     ],
     "sources": [
       "https://www.youtube.com/watch?v=_kmYit57O_4",
-      "https://www.newsminimalist.com/articles/tamil-film-makkal-kaavalan-trailer-releases-ahead-of-december-4-premiere-afaa5de9"
+      "https://www.thestatesman.com/entertainment/southern_cinema/another-tamil-film-in-censor-trouble-makkal-kaavalan-faces-uncertainty-over-political-scenes-1503666692.html",
+      "https://www.newsbytesapp.com/news/entertainment/censor-boards-objections-hold-up-makkal-kaavalan-december-4-release/tldr"
     ],
-    "note": "DRAFT for 18:00: the Refresh run rewrites it with the day's fresh news, and picks an Instagram song (all 5 on the list are used by today's other reels).",
-    "angle_type": "momentum",
-    "analysis": "Our own: the trailer gained about 7 lakh views in 24 hours, more than in its first 2 days."
+    "note": "Refresh run 2 Dec: rewritten. The morning draft said 'in cinemas this Friday', but 3 reports say the certificate is still awaited; the story now is hype vs the censor wait. If a certificate is announced before 18:00, hold this reel.",
+    "angle_type": "what_next",
+    "analysis": "Our own: the trailer gained about 7 lakh views in a day while the film still waits for its certificate."
   },
   "worth_it": {
-    "fan_opens_because": "Manikandan's cop film trailer nearly doubled in a day, two days before release.",
+    "fan_opens_because": "A hot trailer, two days to release, and no censor certificate yet: will it make Friday?",
     "spoilers": "None.",
     "voice": "Off: updates are music-only."
   },
@@ -104,13 +106,13 @@
       "still_y": 680,
       "lines": [
         {
-          "text": "TRAILER ROCKET 🚀",
-          "size": 120,
+          "text": "CENSOR SHOWDOWN 🔥",
+          "size": 112,
           "y": 1150
         },
         {
-          "text": "8.3 → 15.4 LAKH IN A DAY",
-          "size": 86,
+          "text": "15 LAKH HYPE · NO CERTIFICATE YET",
+          "size": 72,
           "y": 1290,
           "color": "#F8C028",
           "glow": "rgba(248,192,40,.5)"
@@ -118,7 +120,7 @@
       ],
       "burst": {
         "emoji": [
-          "🚀",
+          "⏳",
           "🔥",
           "💥"
         ],
@@ -140,36 +142,45 @@
       ]
     },
     {
-      "kind": "rocket",
+      "kind": "tug",
       "in": "whip",
-      "dur": 6.2,
-      "kicker": "TRAILER VIEWS · 5 AM",
-      "unit": " LAKH",
-      "money": false,
-      "max": 18,
-      "stops": [
+      "dur": 8.0,
+      "heading": "HYPE VS CENSOR WAIT",
+      "bg_word": "PULL",
+      "left": {
+        "name": "HYPE",
+        "color": "#F8C028"
+      },
+      "right": {
+        "name": "CENSOR",
+        "color": "#E05050"
+      },
+      "rounds": [
         {
-          "label": "1 DEC",
-          "value": 8.3
+          "label": "TRAILER VIEWS",
+          "left": "15.4L",
+          "right": "-",
+          "win": "left"
         },
         {
-          "label": "2 DEC",
-          "value": 15.4
+          "label": "CERTIFICATE",
+          "left": "NONE",
+          "right": "HELD",
+          "win": "right"
         }
       ],
-      "result": "NEARLY DOUBLED 🚀",
-      "bg_word": "LIFT OFF",
+      "result": "ROPE STILL TIGHT ⏳",
       "sfx": [
         {
           "at": 0.4,
-          "type": "riser"
+          "type": "whoosh"
         },
         {
-          "at": 2.0,
+          "at": 2.6,
           "type": "impact"
         },
         {
-          "at": 3.4,
+          "at": 5.2,
           "type": "impact"
         }
       ]
@@ -181,13 +192,13 @@
       "fx": 0.5,
       "fy": 0.4,
       "dur": 4.2,
-      "kicker": "IN CINEMAS FROM",
-      "value": 4,
-      "unit": " DEC",
+      "kicker": "PLANNED RELEASE",
+      "value": 2,
+      "unit": " DAYS",
       "land": 1.6,
       "tag": [
-        "THIS FRIDAY",
-        "PA. RANJITH'S NEELAM"
+        "FRIDAY, 4 DEC",
+        "REVISING COMMITTEE NEXT"
       ],
       "sfx": [
         {
@@ -212,57 +223,57 @@
           "type": "pop"
         }
       ],
-      "echo": "MAKKAL KAAVALAN · 4 DEC",
+      "echo": "MAKKAL KAAVALAN · 4 DEC?",
       "question": [
         {
-          "text": "FRIDAY",
-          "size": 150
+          "text": "WILL IT MAKE",
+          "size": 130
         },
         {
-          "text": "FIRST SHOW?",
+          "text": "FRIDAY?",
           "size": 150,
           "color": "#F8C028"
         }
       ],
       "sub": "Manikandan as a cop",
-      "cta": "SEND TO YOUR FRIDAY GANG 👇",
+      "cta": "TAG YOUR FRIDAY GANG 👇",
       "bg_word": "?"
     }
   ],
   "package": {
     "caption": [
-      "Makkal Kaavalan's trailer nearly doubled in a day: about 15 lakh views, up from 8 lakh yesterday morning (Think Music India).",
-      "Manikandan plays a cop; Pa. Ranjith's Neelam produces. In cinemas this Friday, 4 Dec.",
-      "First show on Friday?",
-      "Figures: Think Music India's upload, 1 and 2 Dec 05:13."
+      "Makkal Kaavalan's trailer is past 15 lakh views (Think Music India), but the film still waits for its censor certificate.",
+      "Reports say the board refused one over political dialogues and sent it to the Revising Committee. The makers still list Friday, 4 Dec.",
+      "Will it make Friday?",
+      "Sources: Times of India, The Statesman, NewsBytes; views from the official upload, 2 Dec 05:13."
     ],
-    "cover": "TRAILER ROCKET · MAKKAL KAAVALAN",
+    "cover": "CENSOR SHOWDOWN · MAKKAL KAAVALAN",
     "slot": "18:00",
-    "first_comment": "Friday plan: Makkal Kaavalan, Train or Hello Kadhal? 👇",
+    "first_comment": "If it slips, your Friday pick: Train or Hello Kadhal? 👇",
     "hashtags": [
       "#MakkalKaavalan",
       "#Manikandan",
-      "#PaRanjith",
-      "#NeelamProductions"
+      "#CensorBoard",
+      "#TamilCinema"
     ]
   },
-  "slot_reason": "Evening update: the news watch's top story (16.0). Draft: the Refresh run rewrites it with the day's news. 'Releases tomorrow' reel not made: The Proof's 3 Dec date has no 2 sources.",
+  "slot_reason": "Evening update, rewritten by the Refresh run: still the news watch's top film (16.0), now with the evening's real stake (certificate awaited). 'Releases tomorrow' reel not made: The Proof's 3 Dec date still has no 2 sources.",
   "virality": {
     "value": 6,
-    "hook": 6,
+    "hook": 7,
     "send_trigger": 6,
-    "comment_trigger": 7,
+    "comment_trigger": 8,
     "save_value": 4,
     "pacing": 7,
     "loop": 6,
-    "timely": 7,
-    "original": 5,
-    "total_100": 60
+    "timely": 8,
+    "original": 6,
+    "total_100": 64
   },
   "backdrop": "ours",
   "ig_audio": {
     "id": "27399615783071878",
     "song": "God Mode",
-    "mood": "hype"
+    "mood": "rivalry"
   }
 }

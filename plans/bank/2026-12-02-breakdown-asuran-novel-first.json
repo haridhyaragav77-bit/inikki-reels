@@ -1,0 +1,291 @@
+{
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
+  ],
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-02-breakdown-asuran-novel-first",
+  "design": "spotlight",
+  "length_reason": "One point (Asuran is Poomani's novel Vekkai on screen), told as novel vs film, what the film kept, and the National Award: about 50 s.",
+  "lead": {
+    "topic": "Asuran: it was a novel first",
+    "angle": "screenplay",
+    "point": "Asuran is Vetrimaaran's film of Poomani's Tamil novel Vekkai: the same story of a farmer protecting his son, and it won Dhanush a National Award.",
+    "insight": "Vetrimaaran adapted Asuran (2019) from Poomani's novel Vekkai ('Heat'). Dhanush plays Sivasamy, a farmer who runs with his family to protect the son who killed a landlord. At the 67th National Film Awards it won Best Tamil Feature Film and Best Actor for Dhanush (shared with Manoj Bajpayee), his second after Aadukalam.",
+    "why_now": "Evergreen bank reel; Dhanush is in today's news with O.M. Tamil film (change #31). Not broken down before.",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Asuran_(2019_film) (based on Poomani's novel Vekkai; 67th National Awards: Best Tamil Feature, Best Actor Dhanush)",
+      "https://www.indiaglitz.com/vetrimaaran-national-award-best-director-asuran-dhanush-manju-warrier-tamil--news-282980 (National Awards for Asuran)",
+      "https://www.outlookindia.com/art-entertainment/entertainment-news-to-win-two-best-actor-awards-is-a-blessing-dhanush-on-winning-national-award-for-asuran-news-378038 (Dhanush's second Best Actor, after Aadukalam; shared with Manoj Bajpayee)"
+    ],
+    "inspired_by": "own idea (facts checked 2 Dec by web search)",
+    "spoilers": "None: the son's act and the family's run are the premise, told in the first act and the trailer. No ending."
+  },
+  "worth_it": {
+    "learn": "Asuran came from a Tamil novel, Poomani's Vekkai.",
+    "stop": "Asuran was a book first.",
+    "why_now": "A Dhanush classic while O.M runs in theatres.",
+    "send_to": "The friend who reads Tamil novels.",
+    "best_angle": "Yes: the book behind a modern classic, and its National Award."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_father_son_drama",
+        "from": 17.5,
+        "screen": 0,
+        "mood": "emotional (a father and son)"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "All 4 free tracks played in a breakdown in the last 7 days, so the plan check refuses them; this library track is swapped at Make for a free one (or dropped). Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "vOCM9wztBYQ",
+        "frame": "maxresdefault"
+      }
+    },
+    "s1": {
+      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxres1.jpg",
+      "fetch": {
+        "youtube": "vOCM9wztBYQ",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxres2.jpg",
+      "fetch": {
+        "youtube": "vOCM9wztBYQ",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxres3.jpg",
+      "fetch": {
+        "youtube": "vOCM9wztBYQ",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "ASURAN",
+      "type": "IT WAS A NOVEL FIRST",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "அசுரன் படம், முதல்ல ஒரு தமிழ் நாவல். அந்த நாவலோட பேரு, வெக்கை.",
+      "voice_tg": "Asuran padam, mudhalla oru Thamizh novel. Andha novel-oda peru, Vekkai.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        0
+      ]
+    },
+    {
+      "kind": "source",
+      "in": "push",
+      "src": [
+        0
+      ],
+      "heading": "SAME STORY. NEW NAME.",
+      "voice": "வெக்கை எழுதினது பூமணி. அதை படமா எடுத்தது வெற்றிமாறன். கதை அதே தான், ஒரு விவசாயி, தன் மகனை காப்பாத்த குடும்பத்தோட ஓடுறார்.",
+      "voice_tg": "Vekkai ezhudhinadhu Poomani. Adhai padamaa eduthadhu Vetrimaaran. Kadhai adhe thaan, oru vivasaayi, than maganai kaappaatha kudumbathoda odraar.",
+      "left": {
+        "title": "VEKKAI · NOVEL",
+        "beats": [
+          {
+            "label": "BY POOMANI",
+            "cue": {
+              "word": "பூமணி."
+            }
+          },
+          {
+            "label": "VEKKAI = HEAT",
+            "cue": {
+              "word": "வெக்கை"
+            }
+          }
+        ]
+      },
+      "right": {
+        "title": "ASURAN · FILM",
+        "beats": [
+          {
+            "label": "BY VETRIMAARAN",
+            "cue": {
+              "word": "வெற்றிமாறன்."
+            }
+          },
+          {
+            "label": "A FATHER ON THE RUN",
+            "cue": {
+              "word": "ஓடுறார்."
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "from": 1,
+          "to": 1,
+          "cue": {
+            "word": "அதே"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "at": {
+            "word": "அதே"
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "quote",
+      "in": "whip",
+      "src": [
+        0
+      ],
+      "image": "s2",
+      "voice": "அந்த அப்பா, சிவசாமி. நடிச்சது தனுஷ். மகனுக்காக எதையும் செய்யுற ஒரு அமைதியான மனுஷன்.",
+      "voice_tg": "Andha appa, Sivasaamy. Nadichadhu Dhanush. Maganukkaaga edhaiyum seiyura oru amaidhiyaana manushan.",
+      "name": "SIVASAMY",
+      "role": "PLAYED BY DHANUSH",
+      "phrase": "A FATHER, FIRST",
+      "source": "ASURAN · 2019",
+      "cues": {
+        "name": "சிவசாமி.",
+        "phrase": "மகனுக்காக"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "detail",
+      "in": "zoom",
+      "src": [
+        1,
+        2
+      ],
+      "image": "key",
+      "spot": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "zoom": 1.5,
+      "cue": {
+        "word": "தேசிய"
+      },
+      "label": "NATIONAL AWARD",
+      "label_cue": {
+        "word": "ரெண்டாவது"
+      },
+      "heading": "BEST ACTOR · 67TH AWARDS",
+      "voice": "அந்த நடிப்புக்கு தனுஷுக்கு சிறந்த நடிகருக்கான தேசிய விருது. ஆடுகளத்துக்கு அப்புறம், இது அவரோட ரெண்டாவது.",
+      "voice_tg": "Andha nadippukku Dhanush-ukku sirandha nadigarukkaana dhesiya virudhu. Aadukalathukku appuram, idhu avaroda rendaavadhu.",
+      "sfx": [
+        {
+          "at": {
+            "word": "ரெண்டாவது."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s1",
+      "voice": "இப்போ திரும்ப பாருங்க,",
+      "voice_tg": "Ippo thirumba paarunga,",
+      "echo": "WHICH PART SURPRISED YOU?",
+      "question": [
+        {
+          "text": "1 A NOVEL FIRST",
+          "size": 110
+        },
+        {
+          "text": "2 POOMANI'S VEKKAI",
+          "size": 110,
+          "color": "#F8C028"
+        },
+        {
+          "text": "3 DHANUSH'S 2ND AWARD",
+          "size": 110
+        }
+      ],
+      "sub": "Comment 1, 2 or 3",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "Asuran was a novel first: Poomani's Tamil novel Vekkai ('Heat'), filmed by Vetrimaaran.",
+      "Dhanush plays Sivasamy, a farmer who runs with his family to protect his son. It won him the National Award for Best Actor, his second after Aadukalam.",
+      "Which part surprised you: 1, 2 or 3?",
+      "Sources: Wikipedia, IndiaGlitz, Outlook."
+    ],
+    "hashtags": [
+      "#Asuran",
+      "#Dhanush",
+      "#Vetrimaaran",
+      "#TamilNovels"
+    ],
+    "cover": "ASURAN · IT WAS A NOVEL FIRST",
+    "slot": "20:00",
+    "first_comment": "Which surprised you? 1 a novel first, 2 Poomani's Vekkai, 3 Dhanush's second National Award."
+  },
+  "slot_reason": "Bank breakdown (evergreen): a Tamil classic told from its source novel (change #31).",
+  "virality": {
+    "value": 7,
+    "hook": 7,
+    "send_trigger": 6,
+    "comment_trigger": 6,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 5,
+    "original": 7,
+    "total_100": 64
+  },
+  "ig_audio": {
+    "none": "No approved song fits a rural family drama (approved: romance, feel-good, hype); our own music plays."
+  }
+}
