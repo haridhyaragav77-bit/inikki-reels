@@ -743,7 +743,7 @@ def watch_due(ck, now, drive=None):
 def extras(drive, ctl, ck=None, tick=False):
     now, ck = status.now(), dict(ck if ck is not None else clock_file(drive))
     ck.pop("updated", None)
-    jobs = [("2-hour stats", "engine.measure", "checkpoints")]
+    jobs = [("2-hour stats", "engine.measure", "checkpoints"), ("Lab readings (1 h, 24 h, 7 d)", "engine.lab", "marks")]
     if watch_due(ck, now, drive):
         jobs.insert(0, ("news watch", "engine.watch", "run"))
         ck["watch_at"] = now.isoformat(timespec="seconds")

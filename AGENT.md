@@ -653,6 +653,15 @@ The loop is: **post → measure → insights → decide → change → post**. T
 2. **Insights:** `engine/insights.py` turns them into findings in plain words: which series earn their slot (against the page's middle reel), which hour works, which first frames lose people, what gets sent to friends, and a short **"do next"** list with the number behind each line. With fewer than 10 measured reels every line is called an early signal.
 3. **Decide:** the Control Room's Insights tab shows it. One tap sends a line to the agent; the weekly brief carries the same lines, so the weekly run starts from findings, checks them, and outputs at most 5 numbered changes (9.1 to 9.3 still apply).
 
+### 9.5 The 10K Reel Lab: measuring every reel to 7 days (2 Dec 2026)
+The aim is 10,000 **unpaid** views per reel, climbed in bars (1,000 → 2,000 → 3,000 → 5,000 → 10,000). Settings: `config/lab.yaml`; code: `engine/lab.py`. No AI.
+
+- **Three readings per reel:** 1 hour, 24 hours and 7 days after it posts (the 20-minute news-watch tick takes them, the nightly job catches any it missed). Each keeps views, viewers, skip rate, average watch against length, shares per 100 viewers and the % of non-followers (when Instagram gives the split). Drive `status/marks.json`; the nightly copy is `data/metrics/marks.jsonl`.
+- **Paid apart from unpaid:** Harish's `boost` action records a boost and its ad views. Unpaid = views − ad views. A reel Instagram shows as boosted with no ad views yet waits, and is not judged.
+- **The four gates** (targets in `config/lab.yaml`): test size (views in the first hour), stop (left in 3 s, under 35%), stay (average watch ÷ length), send (shares per 100 viewers, 2 or more). The panel shows each recent reel against them.
+- **Rounds:** judged reels in posting order, 10 to a round. Each row: the promise card's predicted band (`promise` on the posted record, or `lab/predictions.jsonl`: `{"reel_id", "band", "p_clear"}`), the bar, unpaid views at 7 days, cleared or not. Each round: precision (said it would clear → did), recall (cleared → was called) and calibration. The bar moves up when 5 of the last 10 judged reels clear it (8 of 10 at 10,000). Written to `data/metrics/rounds.md` for the round report.
+- Measuring only: nothing here changes how reels are made or posted.
+
 ## 10. Radar: trends, breaking news, competitors
 
 ### 10.1 Trend radar

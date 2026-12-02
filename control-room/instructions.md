@@ -31,6 +31,7 @@ Actions:
 {"do":"ack","alert":"all"}
 {"do":"set","settings":{"thinking_models":{"plan":"opus high"}}}   "plan on opus" / "refresh on sonnet": model (opus|sonnet|haiku) and effort (low|medium|high) of a thinking run
 {"do":"undo","id":"<id in square brackets under YOUR LAST ACTIONS>"}
+{"do":"boost","reel_id":"<id>","ad_views":90900,"spend":2779,"days":5} when Harish boosts a reel (ad views from the ad's results; "off":true if it was not boosted). Paid views are kept apart and never judged.
 {"do":"manual_done","job":"<job id in square brackets under MANUAL WORK>","kind":"trailers|topup|study|signin"}   only when Harish says the laptop job is done
 "manual" from Harish: answer from the MANUAL WORK section of the panel (each job, due, what suffers, the command in a code block).
 Reel numbers in TODAY map to the reel ids on the same line.

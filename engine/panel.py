@@ -440,6 +440,7 @@ def build(drive, ctl=None):
          "schedule": _safe(lambda: schedule(ctl, now), [])[:24],
          "numbers": nums, "series": _safe(lambda: series_cards(ctl, base, drive), []), "money": money_card,
          "usage": _safe(lambda: usage(ctl, drive, money_card), {}), "framework": _safe(lambda: framework_card(ctl), {}),
+         "lab": _safe(lambda: __import__("engine.lab", fromlist=["card"]).card(drive), None),
          "insights": _safe(lambda: __import__("engine.insights", fromlist=["build"]).build(drive.read_json("status", "metrics.json") or {}, now), {}),
          "calendar": _safe(lambda: __import__("engine.almanac", fromlist=["today"]).today(date, ctl.settings.get("slots") or []), {}) if ctl.on("calendar") else None,
          "scouts": _safe(lambda: scouts_card(drive), None), "radar": [{"title": x.get("title"), "rank": x.get("rank"), "sources": len(x.get("publishers") or {}), "fired": bool(x.get("fired_at")),
@@ -570,12 +571,50 @@ def text(P):
     if P.get("actions"):
         L += ["", "## YOUR LAST ACTIONS"] + [f"- [{a.get('id')}] {a.get('what')} → {a.get('outcome') or a.get('result')}" + (f" ({a['why']})" if a.get("why") else "")
                                              for a in P["actions"][:6]]
+    L += lab_text(P.get("lab"))
     ins = P.get("insights") or {}
     if ins.get("headline"):
         L += ["", "## INSIGHTS (worked out by code)", ins["headline"]] + [f"- {d['do']}: {d['why']}" for d in ins.get("do_next", [])[:4]]
     if P.get("digest"):
         L += ["", "## DIGEST", P["digest"].strip()]
     return "\n".join(L) + "\n"
+
+
+def _gate(g, x):
+    v = x.get("value")
+    if v is None:
+        return "—"
+    shown = f"{round(v * 100)}%" if g in ("stop", "stay") else (f"{v:g}" if g == "send" else f"{int(v):,}")
+    return shown + (" ✓" if x.get("ok") else " ✗")
+
+
+def lab_text(lab):
+    """THE FOUR GATES and ROUNDS (Reel Lab, AGENT.md 9.5)."""
+    if not lab:
+        return []
+    t, w = lab.get("targets") or {}, lab.get("window") or {}
+    aim = " · ".join(f"{x['say']} {('under ' if x.get('better') == 'lower' else '')}"
+                     f"{round(x['target'] * 100) if g in ('stop', 'stay') else x['target']}{'%' if g in ('stop', 'stay') else ''}"
+                     for g, x in t.items())
+    L = ["", f"## THE FOUR GATES (Reel Lab) · bar {lab['bar']:,} unpaid views at 7 days · last {w.get('of', 0)}: {w.get('clear', 0)} cleared, "
+             f"{w.get('need', 5)} moves up", f"Targets: {aim}",
+         "Reel · read at · views (unpaid) · strangers · test size · stop (left in 3 s) · stay (watch vs length) · send (per 100)"]
+    for r in (lab.get("recent") or [])[:6]:
+        g = r.get("gates") or {}
+        unp = f"{r['unpaid']:,}" if r.get("unpaid") is not None else (r.get("paid_note") or "—")
+        L.append(f"- {r['id']} · {r.get('read') or '—'} · {r.get('views') if r.get('views') is not None else '—'} ({unp}) · "
+                 f"{'—' if r.get('nonfollower_pct') is None else str(r['nonfollower_pct']) + '%'} · "
+                 + " · ".join(_gate(k, g.get(k) or {}) for k in ("test_size", "stop", "stay", "send")))
+    rs = lab.get("rounds") or []
+    if rs:
+        L += ["", "## ROUNDS (predicted band against unpaid views at 7 days)"]
+        for r in rs:
+            f = lambda v: "—" if v is None else f"{round(v * 10)}/10"
+            L.append(f"- Round {r['round']}{'' if r.get('complete') else ' (open)'} · bar {r['bar']:,} · {r['cleared']} of {r['reels']} cleared · "
+                     f"precision {f(r.get('precision'))} · recall {f(r.get('recall'))} ({r['called']} called)")
+    for x in lab.get("waiting") or []:
+        L.append(f"- Waiting: {x['id']} ({x['why']})")
+    return L
 
 
 def pack(P):

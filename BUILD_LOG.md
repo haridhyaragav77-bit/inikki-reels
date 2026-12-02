@@ -1,5 +1,12 @@
 # Build log (plain words, newest first)
 
+## 2 Dec 18:00 — Reel Lab: every reel measured at 1 h, 24 h and 7 days, paid views apart, the four gates and the rounds
+The metrics only gave a 2-hour look and a nightly total, with boosted views mixed in. Now (engine/lab.py, config/lab.yaml,
+AGENT.md 9.5): every reel gets three readings (1 h, 24 h, 7 d) with skip rate, watch against length, shares per 100 viewers
+and the % of strangers; a "boost" action keeps ad views apart and reels are judged on unpaid views at 7 days; the panel
+and the page's Insights tab show the four gates and a round table with precision and recall. Nothing about making or
+posting reels changed. Tests: tests/test_lab.py.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".
