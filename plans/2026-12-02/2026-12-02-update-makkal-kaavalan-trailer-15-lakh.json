@@ -94,12 +94,12 @@
    "dur": 3.2,
    "lines": [
     {
-     "text": "MAKKAL KAAVALAN",
+     "text": "TRAILER DOUBLED 🔥",
      "size": 140,
      "y": 1310
     },
     {
-     "text": "TRAILER DOUBLED",
+     "text": "8.3 → 15.4 LAKH IN A DAY",
      "size": 86,
      "y": 1470,
      "color": "#F8C028",
@@ -243,5 +243,10 @@
   "original": 5,
   "total_100": 60
  },
- "backdrop": "ours"
+ "backdrop": "ours",
+ "ig_audio": {
+  "song": "Bullet Song",
+  "film": "The Warrior",
+  "search": "Bullet Song The Warrior"
+ }
 }
