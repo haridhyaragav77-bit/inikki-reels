@@ -1,5 +1,19 @@
 # Build log (plain words, newest first)
 
+## 3 Dec 14:00 — Stay green: face badge hook, no asks, no words on words; tonight's reels remade
+Harish (13:16): Instagram stopped recommending the page for "unoriginal content" (the 08:30 Vrushakarma update). Causes found:
+every plan used YouTube's thumbnail (the official poster) as its main picture; every update ended with a tag/send/comment ask
+(Meta never recommends engagement bait); overlapping labels on the rocket. Harish approved the new look on four samples.
+- Movie updates: title `hook: "badge"`: the film's face in a small round badge (a trailer frame, at most 3 s), our own number
+  counting up as the hero, the lines laid out under it; VS openers use two round badges; an optional `source_line` on data screens.
+- Breakdown title: the trailer frame framed, never edge to edge. End cards carry an information chip (`note`), never an ask.
+- Every frame notes its text boxes; two lines on each other for 0.25 s fail the reel check (`no_text_overlap`). Fixed what it
+  found (rocket labels, VS names, dateline over the match heading, the board stamp, cut-off card words). 6.8 no longer shows as 7.
+- Today: 18:00 Friday race, 20:00 Soorarai Pottru (Prime Video mark cropped out), 21:30 Jailer cameo map and both reserves
+  remade in the new look; breakdown voice lines unchanged, so no new voice credits.
+Next: Harish approves a new song list, then the rules go into AGENT.md and the plan check (no thumbnails, no asks, badge size).
+Tests: all 23 pass.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".
