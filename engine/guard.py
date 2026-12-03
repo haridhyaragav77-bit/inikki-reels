@@ -247,7 +247,9 @@ def w_drive(drive):
 
 
 def w_jobs(prev):
-    """Every job in the last two days was started by the owner or by GitHub itself, and none ran for a stranger's request."""
+    """Every job in the last two days was started by the owner or by GitHub itself, and none ran for a stranger's request.
+    A timed (schedule) run is always GitHub's clock, whatever name GitHub prints on it (it prints the account that last
+    touched the schedule, 3 Dec): only a change to a job file on main makes a new timed job, and w_jobfiles reports that."""
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).strftime("%Y-%m-%d")
     j = _gh("/actions/runs", created=f">={since}", per_page=100)
@@ -258,7 +260,7 @@ def w_jobs(prev):
     seen, bad = set(prev.get("jobs_seen") or []), []
     for r in j.get("workflow_runs", []):
         who = ((r.get("triggering_actor") or r.get("actor") or {}).get("login") or "").lower()
-        if r["id"] in seen or (who in ok_people and r.get("event") not in bad_events) or (r.get("event") == "pull_request" and r.get("name") == "guard"):
+        if r["id"] in seen or (who in ok_people and r.get("event") not in bad_events) or r.get("event") == "schedule" or (r.get("event") == "pull_request" and r.get("name") == "guard"):
             continue
         bad.append({"id": r["id"], "who": who or "unknown", "job": r.get("name"), "event": r.get("event")})
     prev["jobs_seen"] = (list(seen) + [b["id"] for b in bad])[-200:]
