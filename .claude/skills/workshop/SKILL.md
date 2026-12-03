@@ -24,4 +24,6 @@ Test before live:
 Ship: commit on your branch, open a pull request, merge when the tests pass. The Engine runs from main.
 "Apply now" from Harish: run the daily workflow with job `control` on main.
 Token habits: one script for many edits, quiet command output, no re-reading files you just wrote.
+One task per chat: once a change is merged, tell Harish to start the next task in a new chat (a long Workshop chat re-reads
+everything at every step and was the biggest single spend on 3 Dec, AGENT.md 15.1).
 End with 5 lines for Harish in plain words, and one line added to BUILD_LOG.md.

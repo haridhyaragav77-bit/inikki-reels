@@ -1,5 +1,9 @@
 # Build log (plain words, newest first)
 
+## 3 Dec 16:30 — Timed jobs never hold posting again; the dispatcher renewed twice a day
+- Security: GitHub prints the account that last touched a schedule on every timed run (`haridhyaragav77-bit`, Harish's account from before the 30 Nov move), and the look-around held a whole day's posting for it. A timed run now always counts as GitHub's clock; anyone starting a job by hand, by a push or a comment still holds posting.
+- Tokens (audit): the dispatcher grows about 38,000 tokens per hourly wake (392,000 by 15:38 IST). A second renewal at 14:47 IST halves that. Workshop chats are the biggest single spend: one task per Workshop chat (AGENT.md 15.1, workshop skill).
+
 ## 3 Dec 16:00 — The 15 bank breakdowns fixed, with no new voice credits
 Harish: "do them, because then we run out of content."
 - Pictures: every YouTube thumbnail (poster art) swapped for a frame from inside an official video: the same trailer, or
@@ -43,9 +47,6 @@ every plan used YouTube's thumbnail (the official poster) as its main picture; e
   remade in the new look; breakdown voice lines unchanged, so no new voice credits.
 Next: Harish approves a new song list, then the rules go into AGENT.md and the plan check (no thumbnails, no asks, badge size).
 Tests: all 23 pass.
-## 3 Dec 09:00 — Security alert: Harish's old GitHub account on timed jobs
-GitHub names every timed job after `haridhyaragav77-bit` (Harish's own old account), so the daily look-around called each one a stranger and held posting. Harish: it is his, but it must not start anything. New setting `guard.clock_actors`: that name is accepted only on timed runs; any other start by it still holds posting and alerts.
-
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".

@@ -61,6 +61,15 @@
       "system_prompt_file": "runs/renew/renewer.md",
       "model": "claude-haiku-5-5",
       "_note": "One standing chat (create_session from a Workshop session: title chat_title, model, append_system_prompt = system_prompt_file), and this task bound to it (persistent_session_id). A chat a scheduled task starts fresh gets no chat tools on this account (30 Nov). Made by a Workshop session, never by the chat manager."
+    },
+    {
+      "name": "iNiKKi · Chat manager (midday 14:47 IST)",
+      "cron": "CRON_TZ=Asia/Kolkata 47 14 * * *",
+      "prompt": "RENEW",
+      "chat_title": "iNiKKi · Chat manager",
+      "system_prompt_file": "runs/renew/renewer.md",
+      "model": "claude-haiku-5-5",
+      "_note": "Second renewal (3 Dec): the dispatcher grows about 38,000 tokens at every hourly catch-up (each wake re-loads the session), so by evening one 'nothing due' check re-reads about 800,000 tokens. A fresh dispatcher at midday halves that. Same chat manager, same RENEW card."
     }
   ],
   "dispatcher": [

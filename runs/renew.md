@@ -1,4 +1,4 @@
-# Run card: RENEW, the chat manager (daily, 03:17 IST; AGENT.md 4.2, "Fresh chats every day")
+# Run card: RENEW, the chat manager (daily, 03:17 and 14:47 IST; AGENT.md 4.2, "Fresh chats every day")
 Read by the standing chat manager each time its task sends "RENEW" (made by a Workshop session; `runs/renew/renewer.md`).
 The dispatcher re-reads its whole chat at every message, and its messages are hours apart, so Claude's cache has
 expired each time and the whole chat is paid for again. A fresh chat every day keeps each message small.
