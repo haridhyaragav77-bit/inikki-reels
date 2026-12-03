@@ -1,0 +1,314 @@
+{
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
+  ],
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-03-breakdown-lubber-pandhu-village-rivals",
+  "design": "forest",
+  "length_reason": "One point (the film is the director's own village cricket), told as the title, where the rivals come from, and which one is him: about 50 s.",
+  "lead": {
+    "topic": "Lubber Pandhu: the director grew up with these rivals",
+    "angle": "origin",
+    "point": "Lubber Pandhu is named after village cricket's rubber ball, and debut director Tamizharasan Pachamuthu drew its rivals from people he grew up with.",
+    "insight": "Lubber Pandhu (2024) was Tamizharasan Pachamuthu's first film as director. The title means the rubber ball of rural gully cricket. He has said the characters come from people he grew up with in his village, and that he connects most with Anbu, because cricket was once his top priority too. Attakathi Dinesh plays Gethu and Harish Kalyan plays Anbu.",
+    "why_now": "Evergreen bank reel; a recent Tamil sleeper hit not broken down before (change #31: Tamil first).",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lubber_Pandhu (debut of Tamizharasan Pachamuthu; Dinesh as Gethu, Harish Kalyan as Anbu; title = the rubber ball of gully cricket; released 20 Sep 2024)",
+      "https://www.dtnext.in/entertainment/cinema/lubber-pandhu-also-has-strong-emotions-beyond-cricket-804241 (director interview: characters from people he grew up with in his village; he connects with Anbu, cricket was once his top priority)",
+      "https://baradwajrangan.wordpress.com/2024/09/18/tamizharasan-pachamuthu-makes-a-sixer-of-a-debut-with-lubber-pandhu-a-beautiful-drama-with-heart-and-craft/ (review of the debut)"
+    ],
+    "inspired_by": "own idea (facts checked 3 Dec by web search)",
+    "spoilers": "None: only the premise (two gully cricket rivals) and the title; no match result, no ending."
+  },
+  "worth_it": {
+    "learn": "The rivals of Lubber Pandhu come from the director's own village.",
+    "stop": "The director grew up with Gethu and Anbu.",
+    "why_now": "A Tamil sleeper hit people still rewatch on Prime Video.",
+    "send_to": "The friend who still plays street cricket on Sundays.",
+    "best_angle": "Yes: a small true origin behind a loved film, in plain words."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_maan_karate_theme",
+        "from": 10.0,
+        "screen": 0,
+        "mood": "confident (a sports rivalry)"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "All 4 free tracks played in a breakdown in the last 7 days, so the plan check refuses them; this library track is swapped at Make for a free one (or dropped). Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/lubber-pandhu/oP88LHBukW8_maxres1.jpg",
+      "fetch": {
+        "youtube": "oP88LHBukW8",
+        "frame": "maxres1"
+      },
+      "crop": [
+        0.2,
+        0.0,
+        0.6,
+        1.0
+      ]
+    },
+    "s1": {
+      "src": "engine/.cache/stills/lubber-pandhu/oP88LHBukW8_maxres1.jpg",
+      "fetch": {
+        "youtube": "oP88LHBukW8",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/lubber-pandhu/oP88LHBukW8_maxres2.jpg",
+      "fetch": {
+        "youtube": "oP88LHBukW8",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/lubber-pandhu/oP88LHBukW8_maxres3.jpg",
+      "fetch": {
+        "youtube": "oP88LHBukW8",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "LUBBER PANDHU",
+      "type": "HE GREW UP WITH THESE RIVALS",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "லப்பர் பந்து படத்தோட ரெண்டு ரைவல்ஸ், கெத்துவும் அன்புவும். இவங்கள டைரக்டர் சின்ன வயசுலயே பார்த்திருக்கார்.",
+      "voice_tg": "Lubber Pandhu padathoda rendu rivals, Gethu-vum Anbu-vum. Ivangala director chinna vayasulaye paarthirukkaar.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        1
+      ]
+    },
+    {
+      "kind": "layers",
+      "in": "push",
+      "src": [
+        0
+      ],
+      "heading": "WHAT THE TITLE MEANS",
+      "voice": "லப்பர் பந்துன்னா ரப்பர் பந்து. கிராமத்து கிரிக்கெட்ல விளையாடுற அதே பந்து. அந்த மைதானத்துல தான் முழு கதையும் நடக்குது.",
+      "voice_tg": "Lubber pandhunnaa rubber pandhu. Kiraamathu cricket-la vilaiyaadura adhe pandhu. Andha maidhaanathula thaan muzhu kadhaiyum nadakkudhu.",
+      "layers": [
+        {
+          "label": "RUBBER BALL",
+          "sub": "LUBBER = RUBBER",
+          "cue": {
+            "word": "ரப்பர்"
+          }
+        },
+        {
+          "label": "VILLAGE CRICKET",
+          "sub": "THE GULLY GAME",
+          "cue": {
+            "word": "கிராமத்து"
+          }
+        },
+        {
+          "label": "THE WHOLE STORY",
+          "sub": "ON ONE GROUND",
+          "cue": {
+            "word": "மைதானத்துல"
+          }
+        }
+      ],
+      "split_cue": {
+        "word": "கதையும்"
+      },
+      "slam_text": "LUBBER PANDHU",
+      "sfx": [
+        {
+          "at": {
+            "word": "மைதானத்துல"
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "quote",
+      "in": "whip",
+      "src": [
+        1
+      ],
+      "image": "s2",
+      "voice": "இது டைரக்டர் தமிழரசன் பச்சமுத்துவோட முதல் படம். அவர் ஊர்ல கூட வளர்ந்த மனுஷங்க தான், இந்த கேரக்டர்ஸ்.",
+      "voice_tg": "Idhu director Thamizharasan Pachamuthu-voda mudhal padam. Avar oorla kooda valarndha manushanga thaan, indha characters.",
+      "name": "TAMIZHARASAN PACHAMUTHU",
+      "role": "DIRECTOR · FIRST FILM",
+      "phrase": "PEOPLE FROM HIS VILLAGE",
+      "source": "DT NEXT · 2024",
+      "cues": {
+        "name": "தமிழரசன்",
+        "phrase": "ஊர்ல"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "source",
+      "in": "push",
+      "src": [
+        0,
+        1
+      ],
+      "heading": "WHICH ONE IS HIM?",
+      "voice": "கெத்துவா தினேஷ், அன்புவா ஹரீஷ் கல்யாண். இதுல அன்பு தான் தனக்கு நெருக்கம்னு டைரக்டர் சொல்றார். ஒரு காலத்துல அவருக்கும் கிரிக்கெட் தான் எல்லாமே.",
+      "voice_tg": "Gethu-vaa Dinesh, Anbu-vaa Harish Kalyan. Idhula Anbu thaan thanakku nerukkamnu director solraar. Oru kaalathula avarukkum cricket thaan ellaame.",
+      "left": {
+        "title": "GETHU",
+        "beats": [
+          {
+            "label": "GULLY CRICKET STAR",
+            "cue": {
+              "word": "கெத்துவா"
+            }
+          },
+          {
+            "label": "ATTAKATHI DINESH",
+            "cue": {
+              "word": "தினேஷ்,"
+            }
+          }
+        ]
+      },
+      "right": {
+        "title": "ANBU",
+        "beats": [
+          {
+            "label": "PLAYED BY HARISH KALYAN",
+            "cue": {
+              "word": "கல்யாண்."
+            }
+          },
+          {
+            "label": "THE DIRECTOR'S OWN",
+            "cue": {
+              "word": "நெருக்கம்னு"
+            }
+          },
+          {
+            "label": "CRICKET WAS EVERYTHING",
+            "cue": {
+              "word": "எல்லாமே."
+            }
+          }
+        ]
+      },
+      "slam_text": "HE IS ANBU",
+      "slam_cue": {
+        "word": "எல்லாமே."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "எல்லாமே."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s3",
+      "voice": "ஒரு ரப்பர் பந்து, ஒரு கிராமம், ரெண்டு ரைவல்ஸ்.",
+      "voice_tg": "Oru rubber pandhu, oru kiraamam, rendu rivals.",
+      "echo": "A BALL, A VILLAGE, TWO RIVALS",
+      "question": [
+        {
+          "text": "RUBBER BALL",
+          "size": 110
+        },
+        {
+          "text": "HIS OWN VILLAGE",
+          "size": 110,
+          "color": "#F8C028"
+        },
+        {
+          "text": "HE IS ANBU",
+          "size": 110
+        }
+      ],
+      "sub": "",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "Lubber Pandhu means rubber ball: the ball of village gully cricket.",
+      "Debut director Tamizharasan Pachamuthu drew Gethu and Anbu from people he grew up with, and he says Anbu is closest to him: cricket was once everything to him too.",
+      "A small true story behind a big-hearted film.",
+      "Sources: Wikipedia, DT Next, Baradwaj Rangan."
+    ],
+    "hashtags": [
+      "#LubberPandhu",
+      "#HarishKalyan",
+      "#AttakathiDinesh",
+      "#GullyCricket"
+    ],
+    "cover": "LUBBER PANDHU · HE GREW UP WITH THESE RIVALS",
+    "slot": "20:00",
+    "first_comment": "Lubber Pandhu was Tamizharasan Pachamuthu's first film as director (2024)."
+  },
+  "slot_reason": "Bank breakdown (evergreen): a recent Tamil sleeper hit, told from the director's own village (change #31).",
+  "virality": {
+    "value": 7,
+    "hook": 7,
+    "send_trigger": 7,
+    "comment_trigger": 5,
+    "save_value": 5,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 4,
+    "original": 7,
+    "total_100": 62
+  },
+  "ig_audio": {
+    "id": "415355463357631",
+    "song": "Vikram theme",
+    "mood": "rivalry"
+  }
+}

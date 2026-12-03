@@ -10,7 +10,7 @@
  "dateline": "MOVIE UPDATE · 3 DEC 2026",
  "lead": {
   "film": "friday-releases",
-  "new_event": "Four Tamil releases are dated for tomorrow, 4 Dec; this morning's trailer race: Makkal Kaavalan 24.6 lakh views (certificate still awaited), Vrushakarma's Tamil trailer 2.0 lakh.",
+  "new_event": "Tomorrow, 4 Dec: four Tamil releases in cinemas plus Scene on Netflix; this morning's trailer race had Makkal Kaavalan at 24.6 lakh views against Vrushakarma's Tamil trailer at 2.0 lakh, and Makkal Kaavalan's censor certificate is still awaited this evening.",
   "first_source": {
    "by": "Think Music India",
    "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
@@ -19,19 +19,23 @@
   "facts": [
    "Makkal Kaavalan trailer: 2,459,253 views at about 05:50 on 3 Dec (official upload, Think Music India)",
    "Vrushakarma Tamil trailer: 2,03,381 views at about 05:50 on 3 Dec (official upload, T-Series Tamil)",
-   "Makkal Kaavalan's censor certificate was still awaited at the Revising Committee in the latest reports (The Statesman, NewsBytes); no decision found at 06:10 IST 3 Dec",
-   "Opening 4 Dec (releases.yaml, checked): Hello Kadhal, Hide And Silk (tentative), Makkal Kaavalan, Train, Vrushakarma; Train's 4 Dec date: Hollywood Reporter India; Hello Kadhal's: ap7am"
+   "Makkal Kaavalan's censor certificate: still not received, Pa Ranjith said (Times of India); Feedzop on 3 Dec: release date uncertain. Rechecked 16:45 IST 3 Dec: no Revising Committee decision reported",
+   "Opening 4 Dec in cinemas (releases.yaml, checked): Hello Kadhal, Makkal Kaavalan, Train, Vrushakarma; Train's 4 Dec date: Hollywood Reporter India + Urdupoint; Hello Kadhal's: ap7am + Filmibeat",
+   "Scene (Suriya, Nazriya, Naslen) streams on Netflix from 4 Dec in 5 languages (Filmibeat + Times of India via the Netflix announcement); Netflix India posted its trailer at 16:00 on 3 Dec"
   ],
   "sources": [
    "https://www.youtube.com/watch?v=_kmYit57O_4",
    "https://www.youtube.com/watch?v=K509sDpjjVk",
    "https://www.youtube.com/watch?v=R6kPYBFOWg8",
    "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release",
-   "https://www.ap7am.com/en/137639/aryas-romantic-entertainer-hello-kaadhal-to-hit-screens-on-december-4"
+   "https://www.ap7am.com/en/137639/aryas-romantic-entertainer-hello-kaadhal-to-hit-screens-on-december-4",
+   "https://kiosknews.app/article/9fffb9a32589059b",
+   "https://www.filmibeat.com/tamil/news/2026/scene-ott-release-date-platform-when-where-to-watch-suriya-naslen-nazriya-nazim-film-online-539959.html",
+   "https://www.youtube.com/watch?v=1Zydh3CSMYA"
   ],
   "angle_type": "what_next",
   "analysis": "Our own: Makkal Kaavalan's trailer has about 12 times the views of Vrushakarma's Tamil trailer.",
-  "note": "DRAFT for 18:00: Refresh, please add lanes for Train's official trailer (Saregama Tamil, RpjvbsqyUUQ) and Hello Kadhal's (Think Music India, w_xelqOAdRk): their view counts could not be read this morning. If Makkal Kaavalan is not certified by then, say so on screen or drop its lane."
+  "refresh_note": "Refresh 3 Dec 16:45: YouTube view counts could not be read this evening (the page refused automated reads), so the race keeps this morning's dated numbers; Train and Hello Kadhal lanes not added."
  },
  "worth_it": {
   "fan_opens_because": "Friday has a crowded release list; the trailer race shows where the buzz is.",
@@ -182,7 +186,7 @@
    "unit": " FILMS",
    "land": 1.6,
    "tag": [
-    "HELLO KADHAL · TRAIN",
+    "+ SCENE ON NETFLIX",
     "MAKKAL K.: CERTIFICATE AWAITED"
    ],
    "sfx": [
@@ -201,7 +205,7 @@
   {
    "kind": "end",
    "in": "zoom",
-   "dur": 5.0,
+   "dur": 5.8,
    "sfx": [
     {
      "at": 0.95,
@@ -220,29 +224,30 @@
      "color": "#F8C028"
     }
    ],
-   "sub": "Makkal Kaavalan · Train · Hello Kadhal · Vrushakarma",
+   "sub": "Makkal K. · Train · Hello Kadhal · Vrushakarma · Scene",
    "bg_word": "?",
-   "note": "4 FILMS · FRIDAY 4 DEC"
+   "note": "4 IN CINEMAS + SCENE ON NETFLIX"
   }
  ],
  "package": {
   "caption": [
-   "Tomorrow is a crowded Friday: Makkal Kaavalan, Train, Hello Kadhal and Vrushakarma are dated for 4 Dec.",
-   "Trailer race this morning: Makkal Kaavalan 24.6 lakh views, Vrushakarma's Tamil trailer 2 lakh. Makkal Kaavalan still waits for its censor certificate (reports, 2 Dec).",
-   "Which is your first show?",
-   "Figures: the official uploads, 3 Dec about 05:50."
+   "Tomorrow is a crowded Friday: Makkal Kaavalan, Train, Hello Kadhal and Vrushakarma are dated for cinemas on 4 Dec, and Suriya's Scene arrives on Netflix.",
+   "This morning's trailer race: Makkal Kaavalan 24.6 lakh views, Vrushakarma's Tamil trailer 2 lakh.",
+   "Makkal Kaavalan was still waiting for its censor certificate this evening (Pa Ranjith, Times of India).",
+   "Figures: the official YouTube uploads, 3 Dec about 05:50."
   ],
   "cover": "FRIDAY TRAILER RACE · 4 DEC",
   "slot": "18:00",
-  "first_comment": "Which of the four is your first show on Friday?",
+  "first_comment": "Makkal Kaavalan's trailer had about 12 times the views of Vrushakarma's Tamil trailer this morning.",
   "hashtags": [
    "#FridayRelease",
    "#MakkalKaavalan",
-   "#Train",
-   "#HelloKadhal"
+   "#TrainMovie",
+   "#HelloKadhal",
+   "#SceneOnNetflix"
   ]
  },
- "slot_reason": "Evening (TONIGHT): today's 'releases tomorrow' reel, made as an update in the Friday race. DRAFT: the Refresh run rewrites it with the evening's numbers and adds Train's and Hello Kadhal's trailers.",
+ "slot_reason": "Evening (TONIGHT): today's 'releases tomorrow' reel. Refresh kept it: still the strongest time-critical story for 18:00 (top of News now); added Scene on Netflix and the evening censor check.",
  "virality": {
   "value": 6,
   "hook": 7,
@@ -257,7 +262,9 @@
  },
  "backdrop": "ours",
  "ig_audio": {
-  "none": "God Mode played yesterday; Pavazha Malli is on the Soorarai Pottru breakdown tonight. The Refresh run may pick one if the list changes."
+  "id": "784135173503683",
+  "song": "Naa Ready (Mega Mix)",
+  "mood": "hype"
  },
  "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 3 DEC, 6 AM"
 }

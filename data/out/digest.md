@@ -1,6 +1,6 @@
-**Wed 2 Dec** · 3 updates and 1 breakdown posted, 4 reels tonight
-**Best:** Scene vs O.M update: 46% watched, best of yesterday
-**Weak:** Shares still near zero on every reel
-**Tomorrow:** Friday's releases: Train, Hello Kadhal, Vrushakarma; Makkal Kaavalan awaits censor
-**Changed:** 18:00 update now: Makkal Kaavalan censor wait. Asuran breakdown banked.
-**Needs you:** 1 trailer to get, command in Drive requests/trailers_to_get.md
+**Thu 3 Dec** · 3 updates posted, 3 reels tonight
+**Best:** Jailer 2 No. 1 update: 325 views in 2 hours
+**Weak:** Shares still 0%; Vrushakarma update skipped by 72%
+**Tomorrow:** Train, Hello Kadhal, Vrushakarma open; Scene on Netflix
+**Changed:** 18:00 adds Scene on Netflix; Lubber Pandhu breakdown banked
+**Needs you:** 2 shorts to study, command in Drive requests/study_to_get.md
