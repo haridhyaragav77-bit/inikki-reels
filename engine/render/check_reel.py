@@ -45,5 +45,10 @@ m = re.findall(r"I:\s+(-?[\d.]+) LUFS", ff("ebur128", audio=True))
 lufs = float(m[-1]) if m else -99
 checks["loudness"] = {"ok": -20 <= lufs <= -9, "lufs": lufs}
 
+# no words on words (Harish, 3 Dec): the renderer notes lines that sit on each other for a quarter second or more
+ov_path = os.path.join(os.path.dirname(tl_path), "overlaps.json")
+if os.path.exists(ov_path):
+    ov = json.load(open(ov_path, encoding="utf-8"))
+    checks["no_text_overlap"] = {"ok": len(ov) == 0, "pairs": ov[:6]}
 ok = all(c["ok"] for c in checks.values())
 print(json.dumps({"pass": ok, "checks": checks}, ensure_ascii=False))

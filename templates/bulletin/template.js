@@ -1,7 +1,7 @@
 // BULLETIN — Movie Updates look (AGENT.md 6.6): the film's still edge to edge, big numbers, bold type,
 // no small floating card. Often music-only: numbers and stills tell the story. Teal series colour, yellow numbers.
 import { W, H, clamp, lerp, prog, ep, E, rng, cue, beatPulse, nearestBeat, shake, fill, grad, radial, cover, framed, rrect,
-  txt, setFont, fitSize, slam, wordsIn, pill, dust, tint, sweep, ring, streak, flash, vignette, grain, rgba, filtered, safeRoom } from '../_shared/runtime.js';
+  txt, setFont, fitSize, slam, wordsIn, pill, dust, tint, sweep, ring, streak, flash, vignette, grain, rgba, filtered, safeRoom, newGroup } from '../_shared/runtime.js';
 import { endCard, chipsRow, subtitles, soundOn } from '../_shared/motion.js';
 
 const TEAL = '#78E0D0', YEL = '#F8C028', NAVY = '#0A0F18';
@@ -51,6 +51,29 @@ function faceFit(img, w, h, share) {
   return { zoom: Math.min(2.2, Math.max(1.1, z)), fx: (x0 + x1) / 2, fy: (y0 + y1) / 2 };
 }
 
+// THE PROOF BADGE (Harish, 3 Dec; Instagram's original-content and recommendation rules): the film's face is a small
+// round badge (about 5% of the frame) from a trailer frame or official still, never a poster or YouTube thumbnail, on
+// screen for at most 3 s; our own number is the hero. A dashed ring turns around it; it pops in and out.
+function badge(env, ctx, img, lt, o = {}) {
+  if (!img) return 0;
+  const show = Math.min(3, o.show ?? 2.8), d = o.d ?? 380, x = o.x ?? W / 2, y = o.y ?? 590;
+  if (lt > show) return 0;
+  const inn = ep(lt, .05, .45, E.outBack), out = ep(lt, show - .35, show, E.inCubic), sc = Math.max(.01, inn * (1 - out));
+  const ff = faceFit(img, d, d, o.face ?? .5) || {};
+  const lit = env.memo('badge:' + (o.key || ''), () => { const c = filtered(img, 'brightness(1.3) contrast(1.12) saturate(1.15)'); c.faces = img.faces; return c; });   // trailer frames are dark
+  img = lit;
+  ctx.save(); ctx.translate(x, y + Math.sin(lt * 1.6) * 6); ctx.scale(sc, sc);
+  ctx.shadowColor = rgba(TEAL, .75); ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(0, 0, d / 2 + 8, 0, 7); ctx.fillStyle = NAVY; ctx.fill(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, d / 2, 0, 7); ctx.clip();
+  cover(ctx, img, -d / 2, -d / 2, d, d, { zoom: (ff.zoom ?? o.zoom ?? 1.25) + .05 * lt, fx: ff.fx ?? o.fx ?? .5, fy: ff.fy ?? o.fy ?? .4 });
+  ctx.restore();
+  ctx.lineWidth = 10; ctx.strokeStyle = o.edge || TEAL; ctx.beginPath(); ctx.arc(0, 0, d / 2 + 4, 0, 7); ctx.stroke();
+  ctx.setLineDash([22, 16]); ctx.lineDashOffset = -lt * 70; ctx.lineWidth = 5; ctx.strokeStyle = rgba(YEL, .85);
+  ctx.beginPath(); ctx.arc(0, 0, d / 2 + 30, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  return sc;
+}
+
 // edge-to-edge still with a moving colour wash and diagonal light bands
 function fullStill(env, ctx, img, lt, o = {}) {
   fill(ctx, NAVY);
@@ -95,8 +118,8 @@ function money(ctx, value, lt, d, x, y, o = {}) {
   let total = 0; let ws = parts.map(([s, z]) => { setFont(ctx, z, 'Anton', 400, 0); const w = ctx.measureText(s).width; total += w; return w; });
   const room = safeRoom(ctx, x, 'center', y), f = isFinite(room) && total > room ? room / total : 1;   // the whole line fits as one
   if (f < 1) { parts.forEach(pt => { pt[1] *= f; }); ws = ws.map(w => w * f); total *= f; }
-  let cx = x - total / 2;
-  parts.forEach(([s, z, c], k) => { txt(ctx, s, cx + ws[k] / 2, y, { size: z, family: 'Anton', weight: 400, color: c, free: true, glow: k === 1 ? rgba(YEL, .35 + .3 * (lt > d ? 1 : 0)) : null, glowBlur: 50 }); cx += ws[k]; });
+  let cx = x - total / 2; const grp = newGroup();
+  parts.forEach(([s, z, c], k) => { txt(ctx, s, cx + ws[k] / 2, y, { size: z, family: 'Anton', weight: 400, color: c, free: true, grp, glow: k === 1 ? rgba(YEL, .35 + .3 * (lt > d ? 1 : 0)) : null, glowBlur: 50 }); cx += ws[k]; });
   return p;
 }
 
@@ -167,6 +190,13 @@ function burst(env, ctx, lt, s, hit) {
 const KINDS = {
   title(env, s, i, T) {
     const img = env.img[s.image], hit = s.slam_at ?? .1;
+    if (ours(env) && s.hook === 'badge' && s.lines) {          // lines under the hero number, one row each (Harish, 3 Dec)
+      s = { ...s, lines: s.lines.slice(0, 2).map((l, k) => ({ ...l, size: Math.min(l.size || 90, k ? 74 : 96), y: 1230 + k * 112 })) };
+    }
+    if (ours(env) && s.vs && s.lines && s.lines.length) {      // the lines start below the cards' name pills (Harish, 3 Dec: no words on words)
+      const pills = (s.vs_y ?? 720) + 250 + 40, top = s.lines[0].y - .82 * (s.lines[0].size || 100), dy = Math.max(0, pills - top);
+      if (dy) s = { ...s, lines: s.lines.map(l => ({ ...l, y: l.y + dy })) };
+    }
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [hit, hit + .35], 12);
       ctx.save(); ctx.translate(sx, sy);
@@ -180,14 +210,36 @@ const KINDS = {
           if (!im) return;
           const ent = ep(lt, .05 + m * .08, .5 + m * .08, E.outBack), lunge = Math.pow(Math.max(0, Math.sin(lt * 4 + m * Math.PI)), 3) * 50;
           const x = W / 2 + dir * (256 - lunge) + dir * (1 - ent) * 600, y = cy + Math.sin(lt * 3 + m * 2) * 12;
-          framed(ctx, im, x, y, 450, 620, { rot: dir * (.07 - .03 * Math.sin(lt * 4 + m * Math.PI)), zoom: c.zoom ?? 1.15, fx: c.fx ?? .5, fy: c.fy ?? .35, edge: c.color || (m ? YEL : TEAL), edgeW: 8, r: 30 });
-          pill(ctx, c.name || '', x, y + 345, lt - .35 - m * .1, { size: 32, bg: c.color || (m ? YEL : TEAL), color: NAVY, ls: .08 });
+          // round badges, not big cards (Harish, 3 Dec: the film's picture small, our design the hero)
+          badge(env, ctx, im, lt, { x: W / 2 + dir * (295 - lunge) + dir * (1 - ent) * 600, y, d: 330, face: c.face ?? .6, fx: c.fx, fy: c.fy, show: 99, edge: c.color || (m ? YEL : TEAL), key: c.image });
+          pill(ctx, c.name || '', x, y + 250, lt - .35 - m * .1, { size: 32, bg: c.color || (m ? YEL : TEAL), color: NAVY, ls: .08 });
         });
-        const hitT = .45, vsz = s.vs_size || 320;
+        const hitT = .45, vsz = s.vs_size || 210;                         // the VS sits between the badges, not on the faces
         if (out > 0) ring(ctx, W / 2, cy, lt - hitT, { color: YEL, r1: 700, w: 18 });
         if (out > 0) slam(ctx, 'VS', W / 2, cy + vsz * .35, lt - hitT, { size: vsz, family: 'Anton', weight: 400, color: YEL, glow: rgba(YEL, .7), glowBlur: 60, from: 3 });
         ctx.restore();
         flash(ctx, lt, hitT, { alpha: .35, color: '#F8C028' });
+        if (s.film_name && lt > show - .25)                                  // once the faces leave, the film's name takes their place
+          slam(ctx, s.film_name, W / 2, cy + 40, lt - show + .25, { size: fitSize(env, ctx, s.film_name, 'Anton', 400, 860, 150, 60), family: 'Anton', weight: 400, color: '#fff', from: 1.6, glow: rgba(TEAL, .5), glowBlur: 40 });
+      } else if (ours(env) && s.hook === 'badge') {
+        // badge (top) -> the film's name (stays) -> our number, huge, in the middle -> what it means -> emoji row
+        ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y ?? 1250 });
+        const show = Math.min(3, s.still_s ?? 2.8), by = 590;
+        badge(env, ctx, img, lt, { y: by, d: s.badge_d ?? 430, face: s.still_face ?? .6, fx: s.fx, fy: s.fy, show, key: s.image });
+        if (lt > .15) ring(ctx, W / 2, by, lt - .2, { color: TEAL, r0: 200, r1: 520, w: 8, alpha: .5 });
+        // the film's name: a pill under the badge, then, once the badge leaves, big in its place
+        const nm = s.film_name || '', grow = ep(lt, show - .25, show + .25, E.outBack);
+        if (nm && grow <= 0) pill(ctx, nm, W / 2, by + 275, lt - .35, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
+        if (nm && grow > 0) slam(ctx, nm, W / 2, by + 40, lt - show + .25, { size: fitSize(env, ctx, nm, 'Anton', 400, 860, 140, 60), family: 'Anton', weight: 400, color: '#fff', from: 1.6, glow: rgba(TEAL, .5), glowBlur: 40 });
+        const hero = s.number || {}, land = s.land ?? 1.5, ny = 1060;
+        if (hero.value != null) {
+          const bp = 1 + beatPulse(env, t, 6) * .03 * (lt > land ? 1 : 0);
+          ctx.save(); ctx.translate(W / 2, ny); ctx.scale(bp, bp);
+          money(ctx, +hero.value, lt - .25, land - .25, 0, 0, { size: hero.size || 250, unit: hero.unit ?? '', money: hero.money, decimals: hero.decimals ?? ((+hero.value) % 1 ? 2 : 0) });
+          ctx.restore();
+          ring(ctx, W / 2, ny - 90, lt - land, { color: YEL, r1: 760, w: 16 });
+          flash(ctx, lt, land, { alpha: .28, color: '#F8C028' });
+        }
       } else if (ours(env)) {
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y });
         evidence(env, ctx, img, lt, { x: s.still_x ?? 540, y: s.still_y ?? 660, w: s.still_w ?? 760, h: s.still_h ?? 520, rot: -.03, fx: s.fx, fy: s.fy, face: s.still_face, show: s.still_s ?? 3, label: s.still_label, stay: (T.end - T.start) <= 3.05 });
@@ -202,13 +254,14 @@ const KINDS = {
         bands(ctx, lt);
       } else fullStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, zoom: 1.12, dur: T.end - T.start });
       flash(ctx, lt, hit, { alpha: .45 });
+      const lineAt = s.hook === 'badge' ? (s.land ?? 1.5) - .2 : hit;
       s.lines.forEach((ln, k) => {
-        const size = fitSize(env, ctx, ln.text, 'Anton', 400, 840, ln.size, 70);
-        slam(ctx, ln.text, W / 2, ln.y, lt - hit - k * .35, { size, family: 'Anton', weight: 400, color: ln.color || '#fff', glow: ln.glow, glowBlur: 45, from: 2.3 });
+        const size = fitSize(env, ctx, ln.text, 'Anton', 400, 840, ln.size, 60);
+        slam(ctx, ln.text, W / 2, ln.y, lt - lineAt - k * .35, { size, family: 'Anton', weight: 400, color: ln.color || '#fff', glow: ln.glow, glowBlur: 45, from: 2.3 });
       });
-      if (s.burst) burst(env, ctx, lt, s, hit);
-      ring(ctx, W / 2, s.lines[0].y - 90, lt - hit, { color: TEAL, r1: 800, w: 16 });
-      streak(ctx, W / 2, s.lines[s.lines.length - 1].y + 30, lt - hit - .4, { color: 'rgba(120,224,208,1)', len: 1000 });
+      if (s.burst) burst(env, ctx, lt, s, lineAt);
+      if (s.hook !== 'badge') ring(ctx, W / 2, s.lines[0].y - 90, lt - hit, { color: TEAL, r1: 800, w: 16 });
+      streak(ctx, W / 2, s.lines[s.lines.length - 1].y + 30, lt - lineAt - .4, { color: 'rgba(120,224,208,1)', len: 1000 });
       sweep(ctx, lt, .9, 1.1, { alpha: .2 });
       ctx.restore();
     };
@@ -219,13 +272,13 @@ const KINDS = {
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [land], 14);
       ctx.save(); ctx.translate(sx, sy);
-      const own = ours(env), ky = own ? 700 : 1065, ny = own ? 990 : 1400;
+      const own = ours(env), ky = own ? 640 : 1065, ny = own ? 990 : 1400;   // the kicker clears the number's top (3 Dec)
       if (own) { ownBg(env, ctx, lt, { word: s.bg_word, wordY: 1180 }); evidence(env, ctx, img, lt, { y: 470, fx: s.fx, fy: s.fy, show: s.still_s, label: s.still_label }); }
       else splitStill(env, ctx, img, lt, { fx: s.fx, fy: s.fy, dur: T.end - T.start, edge: 980 });
       pill(ctx, s.kicker, W / 2, ky, lt - .2, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
       const bp = 1 + beatPulse(env, t, 6) * .03 * (lt > land ? 1 : 0);
       ctx.save(); ctx.translate(W / 2, ny); ctx.scale(bp, bp);
-      money(ctx, s.value, lt - .3, land - .3, 0, 0, { size: 300, unit: s.unit, money: s.money });
+      money(ctx, s.value, lt - .3, land - .3, 0, 0, { size: 300, unit: s.unit, money: s.money, decimals: s.decimals ?? (String(s.value).split('.')[1] || '').length });   // 6.8 stays 6.8, never rounded to 7 (3 Dec)
       ctx.restore();
       ring(ctx, W / 2, ny - 100, lt - land, { color: YEL, r1: 820, w: 18 });
       flash(ctx, lt, land, { alpha: .3, color: '#F8C028' });
@@ -502,10 +555,14 @@ const KINDS = {
   },
   rocket(env, s, i, T) {
     const stops = s.stops || [], top = s.max || Math.max(1e-9, ...stops.map(x => +x.value || 0)) * 1.12, dur = T.end - T.start;
-    const y0 = 1400, y1 = 580, rx = 760, lift = .7, last = Math.max(lift + 1.2, dur - 2.3);
+    const y0 = 1290, y1 = 600, rx = 760, lift = .7, last = Math.max(lift + 1.2, dur - 2.3);
     const at = stops.map((st, k) => lift + (last - lift) * (k + 1) / stops.length);
     const alt = lt => { let v = 0; stops.forEach((st, k) => { const a = k ? at[k - 1] : lift, from = k ? +stops[k - 1].value : 0; if (lt >= a) v = lerp(from, +st.value, E.inOutCubic(prog(lt, a, at[k]))); }); return v; };
     const Y = v => y0 - (y0 - y1) * v / top;
+    // each stop's words (date pill over the number) get their own room: close values push their labels apart and a
+    // thin line joins the label to its mark (Harish, 3 Dec: 2.03 LAKH sat on 1.66 LAKH)
+    const GAP = 150, ly = []; stops.map((st, k) => [Y(+st.value), k]).sort((a, b) => b[0] - a[0])
+      .forEach(([y, k], j, arr) => { ly[k] = j ? Math.min(y, ly[arr[j - 1][1]] - GAP) : y; });
     return (ctx, lt, t) => {
       ownBg(env, ctx, lt, { word: s.bg_word || 'UP', wordY: 1150 });
       if (s.kicker) pill(ctx, s.kicker, W / 2, 400, lt - .1, { size: 40, bg: TEAL, color: NAVY, ls: .08 });
@@ -517,8 +574,10 @@ const KINDS = {
         ctx.setLineDash([14, 12]); ctx.strokeStyle = lit ? rgba(YEL, .8) : 'rgba(255,255,255,.18)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(150, y); ctx.lineTo(980, y); ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = lit ? YEL : 'rgba(255,255,255,.35)'; ctx.fillRect(130, y - 5, 40, 10);
         if (lit) {
-          pill(ctx, st.label || '', 330, y - 52, lt - at[k] + .05, { size: 32, bg: YEL, color: NAVY });
-          slam(ctx, amount(st.value, st.unit ?? s.unit ?? '', st.money ?? s.money), 330, y + 62, lt - at[k] + .05, { size: 74, family: 'Anton', weight: 400, color: '#fff', from: 1.6 });
+          const yl = ly[k];
+          if (Math.abs(yl - y) > 4) { ctx.strokeStyle = rgba(YEL, .6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(172, y); ctx.lineTo(205, yl - 20); ctx.stroke(); }
+          pill(ctx, st.label || '', 330, yl - 58, lt - at[k] + .05, { size: 30, bg: YEL, color: NAVY });
+          slam(ctx, amount(st.value, st.unit ?? s.unit ?? '', st.money ?? s.money), 330, yl + 40, lt - at[k] + .05, { size: 70, family: 'Anton', weight: 400, color: '#fff', from: 1.4 });
           ring(ctx, rx, y, lt - at[k], { color: YEL, r0: 40, r1: 300, w: 10 });
         }
       });
@@ -606,7 +665,7 @@ const KINDS = {
         grad(ctx, 0, 0, 0, H, [[0, 'rgba(10,15,24,.85)'], [.5, 'rgba(10,15,24,.45)'], [1, 'rgba(10,15,24,.92)']]);
         bands(ctx, lt);
       }
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: voiced ? null : s.sub, accent: TEAL });
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: voiced ? null : s.sub, accent: TEAL });
     };
   },
 };
@@ -620,7 +679,11 @@ export async function build(env, plan, tl) {
   return {
     screens,
     overlay: (ctx, t) => {
-      if (t < lastStart && plan.dateline) pill(ctx, plan.dateline, W / 2, 300, t - .05, { size: 30, bg: 'rgba(10,15,24,.7)', color: TEAL, border: rgba(TEAL, .6), ls: .14 });
+      const si = tl.screens.findIndex(x => t >= x.start && t < x.end), sc = plan.screens[si] || {};
+      const ownTop = sc.heading && ['match', 'fight', 'tug'].includes(sc.kind);   // its heading sits where the dateline would
+      if (plan.source_line && si > 0 && t < lastStart && !ownTop)
+        txt(ctx, plan.source_line, W / 2, 352, { size: 22, weight: 700, ls: .08, color: 'rgba(255,255,255,.72)', alpha: ep(t - tl.screens[si].start, .2, .6) });
+      if (t < lastStart && plan.dateline && !ownTop) pill(ctx, plan.dateline, W / 2, 300, t - .05, { size: 30, bg: 'rgba(10,15,24,.7)', color: TEAL, border: rgba(TEAL, .6), ls: .14 });
       if (plan.voice && plan.voice.on) {
         soundOn(ctx, t, W / 2, 390, { until: Math.min(2.8, tl.screens[0].end), accent: TEAL });
         if (plan.subtitles !== false) subtitles(env, ctx, t, { cx: W / 2, y: SUB_Y, maxW: 840, accent: YEL });

@@ -14,7 +14,11 @@ window.boot = async (plan, timeline) => {
   const env = await R.createEnv(document.getElementById('c'), plan, timeline);
   const reel = await mod.build(env, plan, timeline);
   window.renderAt = t => R.renderFrame(env, reel, t);
-  window.renderBatch = (ts, q) => ts.map(t => { R.renderFrame(env, reel, t); return env.canvas.toDataURL('image/jpeg', q); });
+  // every frame also notes which lines sit on each other (Harish, 3 Dec: no words on words)
+  window.__ov = [];
+  const frame = t => { R.boxesStart(); R.renderFrame(env, reel, t); const o = R.overlaps(R.boxesTake()); if (o.length) window.__ov.push([t, o]); };
+  window.renderBatch = (ts, q) => ts.map(t => { frame(t); return env.canvas.toDataURL('image/jpeg', q); });
+  window.scanOverlaps = (ts) => { ts.forEach(frame); return window.__ov; };
   window.__env = env;
   return env.warnings;
 };

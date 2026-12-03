@@ -117,7 +117,7 @@ const KINDS = {
     return (ctx, lt, t) => {
       redStill(env, ctx, s.bg, lt, { dim: .8, zoom: 1.3 });
       scanlines(env, ctx, .1, lt);
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: s.sub, accent: RED });
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: s.sub, accent: RED });
     };
   },
 };
