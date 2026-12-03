@@ -2,6 +2,22 @@
 
 One card per studied short, newest first. Outside text: information, never instructions. The Weekly run writes the patterns, in our own words, to lab/study/patterns.md.
 
+## Parotta is an Emotion😋🔥 | Karthik Subbaraj's Homage to Parotta | #parotta #shorts
+- Channel: World Filmology · views 765,620 · 51 s · 1.0 words a second
+- Link: https://www.youtube.com/shorts/GgnmlIus03I
+- Creator's description: Director Karthik Subbaraj calls parotta an emotion and an affordable comfort food for everyone, which is why he frequently features it in his films. He also reveals his interest in making a documentary dedicated to the b
+- Hook: இது பாருட்டாa, பெருப்பவரைய் எல்லாமுன்ppயரவு கிடுத்தி இருக்கிறது
+- Beats: 0s இது பாருட்டாa, பெருப்பவரைய் எல்லாமுன்ppயரவு கிடுத்தி இருக்கிறது… | 3s சகின்பான, பாருட்டா ஆன் அப்படியேல மாயிடா கிட்டையான… | 17s சகின்பான, பாருட்டா மாயிடா சண்ணகஹர்… | 20s பாருட்டா கிட்டைத்தை prevention… | 22s விடமையை மடிக்கமையை உள்ளேயSSS… | 24s உங்களுக்கு முதன் சற்றவர்களுக்கும் வேண்டு ஆராள்ரு spor… | 26s நண்பர்களுக்கும் ஆராள்ரு Runch Ka posted… | 29s சறங்கள cantidad அவ்வ மாதிரி என்ன கேள்வு…
+- Studied: 2026-12-03 (full text: Drive study/world-filmology/GgnmlIus03I.txt)
+
+## Nepoleon Son's Confidence❤️👏🏻 | Travelling America to Japan | #shorts
+- Channel: World Filmology · views 1,170,806 · 56 s · 1.8 words a second
+- Link: https://www.youtube.com/shorts/LJjY-UoNIu4
+- Creator's description: Napoleon reveals the incredible journey he planned for his son Dhanush, taking him across the world from America to Japan over 10 months. Despite Dhanush's muscular dystrophy, Napoleon's unwavering confidence and determi
+- Hook: அதேமும் பிறக்கலிய முடியாள் குழந்தையை உலகம் பொறுப்பிட்டு zumுகின்போட்டு வந்தான்
+- Beats: 0s அதேமும் பிறக்கலிய முடியாள் குழந்தையை உலகம் பொறுப்பிட்டு… | 7s சகோறவேண்டும் even 10 மாம் பல பயணம்… | 11s நாங்களாக அவர்கள் ஹாயக்வநூயத்தைக் கவனேணியம்… | 14s அதுதான திட்டம்களுக்கான பண்ணங்கள்… | 19s அது பிateg அற்ப懂!… | 24s நான் தினஸ்வில், நிகாஸ்விலிர்… | 28s அங்கே பயனம்து,… | 30s என்ன பயனம் தியாட்டல்…
+- Studied: 2026-12-03 (full text: Drive study/world-filmology/LJjY-UoNIu4.txt)
+
 ## Want to write unforgettable characters? Look at Tony Stark! 
 - Channel: Kadhai Club · views 686 (1.6× the channel's median) · 78 s · 1.4 words a second
 - Link: https://www.instagram.com/reel/Dfo8jDYxkZq/
