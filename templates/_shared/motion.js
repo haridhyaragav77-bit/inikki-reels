@@ -45,9 +45,13 @@ export function endCard(env, ctx, lt, t, o) {
     wordsIn(ctx, line.text, cx, qy + k * 132, lt - .25 - k * .22, { size: line.size || 112, family: 'Anton', weight: 400, color: line.color || '#fff', stagger: .07, rise: 70, glow: line.glow });
   });
   const pt = .95 + (o.question || []).length * .2, bp = beatPulse(env, t, 5);
-  if (lt > pt) {
+  // No ask (Harish, 3 Dec; Meta's recommendation rules: asking for tags, shares, comments or votes keeps a reel from
+  // non-followers). The pill carries information (o.note: "IN CINEMAS 4 DEC"); an old plan's o.cta still draws, and
+  // the plan check refuses one with an ask in it.
+  const chip = o.note || o.cta;
+  if (lt > pt && chip) {
     ctx.save(); ctx.translate(cx, cy); const s = 1 + bp * .06; ctx.scale(s, s);
-    pill(ctx, o.cta || 'SEND TO THAT FRIEND', 0, 0, lt - pt, { size: 44, bg: acc, color: '#0A0F18', glow: rgba(acc, .8), ls: .08 });
+    pill(ctx, chip, 0, 0, lt - pt, { size: 44, bg: acc, color: '#0A0F18', glow: rgba(acc, .8), ls: .08 });
     ctx.restore();
     ring(ctx, cx, cy, lt - pt - .05, { color: acc, r0: 60, r1: 460, w: 10, alpha: .6 });
   }
@@ -116,13 +120,25 @@ function chunks(words, ta, tg) {
   const clean = x => (x || '').replace(/[.,]+$/, '');
   return out.map(c => ({ ...c, ta: c.idx.map(k => clean(ta[k] || words[k].w)), tg: c.idx.map(k => clean(tg[k] || '')) }));
 }
+// Harish, 3 Dec: an ask said in an older take is cut out of the sound (engine/render/audio.py drop_words, "voice_drop");
+// the subtitles drop the same words, from the Tamil and the Tanglish line alike (they run word for word).
+function heard(ps) {
+  const ta = (ps.voice || '').split(/\s+/), tg = (ps.voice_tg || '').split(/\s+/), gone = new Set();
+  for (const d of ps.voice_drop || []) {
+    const P = String(d.ta || '').split(/\s+/).filter(Boolean);
+    for (let a = 0; P.length && a + P.length <= ta.length; a++)
+      if (P.every((w, k) => ta[a + k] === w)) { for (let k = 0; k < P.length; k++) gone.add(a + k); break; }
+  }
+  const keep = (arr) => arr.filter((_, k) => !gone.has(k));
+  return [keep(ta), keep(tg)];
+}
 export function subtitles(env, ctx, t, o) {
   const S = env.tl.screens;
   for (let si = 0; si < S.length; si++) {
     const sc = S[si], words = sc.words || [];
     if (!words.length || t < words[0].t - .1 || t > (sc.voice_end ?? sc.end) + .3) continue;
     const ps = env.plan.screens[si];
-    const list = env.memo('subs:' + si, () => chunks(words, (ps.voice || '').split(/\s+/), (ps.voice_tg || '').split(/\s+/)));
+    const list = env.memo('subs:' + si, () => { const [ta, tg] = heard(ps); return chunks(words, ta, tg); });
     let c = null; for (const ch of list) if (t >= ch.start - .08) c = ch;
     if (!c) return;
     const cx = o.cx ?? W / 2, y = o.y ?? 1415, maxW = o.maxW ?? 840;

@@ -3,7 +3,10 @@
   "series": "film-breakdown",
   "template": "stage",
   "fps": 30,
-  "length_s": [40, 62],
+  "length_s": [
+    40,
+    62
+  ],
   "design": "royal",
   "length_reason": "Set up the director and the gangster, name the technique, show the research web and the rising danger: about a minute.",
   "lead": {
@@ -25,12 +28,29 @@
     "send_to": "The friend who wants to be a director.",
     "best_angle": "Yes: the director-studies-gangster set-up is the film's engine; nothing past the first act is told."
   },
-  "voice": {"on": true},
+  "voice": {
+    "on": true
+  },
   "music": {
     "sections": [
-      {"track": "lone_wolf", "from": 0.0, "screen": 0, "mood": "cool, moody"},
-      {"track": "suspects", "from": 0.0, "screen": 3, "mood": "investigation"},
-      {"track": "hunt_begins", "from": 0.0, "screen": 4, "mood": "danger closes in"}
+      {
+        "track": "lone_wolf",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "cool, moody"
+      },
+      {
+        "track": "suspects",
+        "from": 0.0,
+        "screen": 3,
+        "mood": "investigation"
+      },
+      {
+        "track": "hunt_begins",
+        "from": 0.0,
+        "screen": 4,
+        "mood": "danger closes in"
+      }
     ],
     "duck": 0.32,
     "level_db": -20,
@@ -39,10 +59,50 @@
     "note": "Harish 13 Nov: music under the voice, never over it; softer between lines but still present. Voice natural, paced, loud and clear."
   },
   "assets": {
-    "title": {"src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxresdefault.jpg", "crop": [0.28, 0.0, 0.62, 0.74]},
-    "sethu": {"src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxresdefault.jpg", "crop": [0.52, 0.42, 0.34, 0.33]},
-    "karthik": {"src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxres3.jpg", "crop": [0.0, 0.1, 1.0, 0.82]},
-    "karthik_smile": {"src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxres2.jpg", "crop": [0.0, 0.1, 1.0, 0.82]}
+    "title": {
+      "src": "engine/.cache/stills/jigarthanda/-9sqM9zMKPQ_maxres2.jpg",
+      "fetch": {
+        "youtube": "-9sqM9zMKPQ",
+        "frame": "maxres2"
+      },
+      "crop": [
+        0.2,
+        0.15,
+        0.6,
+        0.73
+      ]
+    },
+    "sethu": {
+      "src": "engine/.cache/stills/jigarthanda/-9sqM9zMKPQ_maxres1.jpg",
+      "fetch": {
+        "youtube": "-9sqM9zMKPQ",
+        "frame": "maxres1"
+      },
+      "crop": [
+        0.28,
+        0.16,
+        0.44,
+        0.7
+      ]
+    },
+    "karthik": {
+      "src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxres3.jpg",
+      "crop": [
+        0.0,
+        0.1,
+        1.0,
+        0.82
+      ]
+    },
+    "karthik_smile": {
+      "src": "engine/.cache/stills/jigarthanda/_T8n-EHr4ZE_maxres2.jpg",
+      "crop": [
+        0.0,
+        0.1,
+        1.0,
+        0.82
+      ]
+    }
   },
   "screens": [
     {
@@ -55,23 +115,61 @@
       "min": 3.2,
       "voice": "ஜிகர்தண்டா. கேங்ஸ்டர் படம் எடுக்கணும். அதுக்கு ஒரு நிஜ கேங்ஸ்டரையே பின்தொடர்றான்.",
       "voice_tg": "Jigarthanda. Gangster padam edukkanum. Adhukku oru nija gangsteraiye pinthodaraan.",
-      "sfx": [{"at": 0.12, "type": "impact"}]
+      "sfx": [
+        {
+          "at": 0.12,
+          "type": "impact"
+        }
+      ]
     },
     {
       "kind": "versus",
       "in": "zoom",
-      "left": {"image": "karthik", "label": "THE DIRECTOR", "sub": "KARTHIK", "cue": {"word": "கார்த்திக்"}},
-      "right": {"image": "sethu", "label": "THE GANGSTER", "sub": "ASSAULT SETHU", "cue": {"word": "சேது."}},
+      "left": {
+        "image": "karthik",
+        "label": "THE DIRECTOR",
+        "sub": "KARTHIK",
+        "cue": {
+          "word": "கார்த்திக்"
+        }
+      },
+      "right": {
+        "image": "sethu",
+        "label": "THE GANGSTER",
+        "sub": "ASSAULT SETHU",
+        "cue": {
+          "word": "சேது."
+        }
+      },
       "tilt": 1,
-      "tilt_cue": {"word": "மதுரைக்கு"},
+      "tilt_cue": {
+        "word": "மதுரைக்கு"
+      },
       "slam_text": "WHO IS WATCHING WHOM?",
-      "slam_cue": {"word": "நோட்ஸ்"},
+      "slam_cue": {
+        "word": "நோட்ஸ்"
+      },
       "voice": "ஒரு பக்கம், முதல் படம் எடுக்கத் துடிக்கிற கார்த்திக். இன்னொரு பக்கம், மதுரை அசால்ட் சேது. கார்த்திக் மதுரைக்கு போய், சேதுவை நோட்ஸ் எடுக்கிறான்.",
       "voice_tg": "Oru pakkam, mudhal padam edukka thudikkira Karthik. Innoru pakkam, Madurai Assault Sethu. Karthik Maduraikku poi, Sethuvai notes edukkiraan.",
       "sfx": [
-        {"at": {"word": "கார்த்திக்"}, "type": "whoosh"},
-        {"at": {"word": "சேது."}, "type": "whoosh"},
-        {"at": {"word": "நோட்ஸ்"}, "type": "impact"}
+        {
+          "at": {
+            "word": "கார்த்திக்"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "சேது."
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "நோட்ஸ்"
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -81,21 +179,58 @@
       "name": "FILM WITHIN A FILM",
       "definition": "A STORY ABOUT MAKING A STORY",
       "outer_label": "JIGARTHANDA",
-      "inner": ["KARTHIK'S SCRIPT", "SETHU'S LIFE", "YOU, WATCHING"],
+      "inner": [
+        "KARTHIK'S SCRIPT",
+        "SETHU'S LIFE",
+        "YOU, WATCHING"
+      ],
       "voice": "இந்த டெக்னிக் பேரு, ஃபிலிம் விதின் எ ஃபிலிம். படத்துக்குள்ள ஒரு படம் உருவாகுது. நாம அதை உருவாகும் போதே பாக்குறோம்.",
       "voice_tg": "Indha technique peru, film within a film. Padaththukulla oru padam uruvaagudhu. Naama adhai uruvaagum podhe paakkurom.",
       "cues": {
-        "name": {"word": "ஃபிலிம்"},
-        "outer": {"word": "படத்துக்குள்ள"},
-        "inner": {"word": "பாக்குறோம்."}
+        "name": {
+          "word": "ஃபிலிம்"
+        },
+        "outer": {
+          "word": "படத்துக்குள்ள"
+        },
+        "inner": {
+          "word": "பாக்குறோம்."
+        }
       },
       "tail": 0.6,
       "sfx": [
-        {"at": {"word": "ஃபிலிம்"}, "type": "impact"},
-        {"at": {"word": "படத்துக்குள்ள"}, "type": "whoosh"},
-        {"at": {"word": "பாக்குறோம்."}, "type": "pop"},
-        {"at": {"word": "பாக்குறோம்.", "off": 0.3}, "type": "pop"},
-        {"at": {"word": "பாக்குறோம்.", "off": 0.6}, "type": "pop"}
+        {
+          "at": {
+            "word": "ஃபிலிம்"
+          },
+          "type": "impact"
+        },
+        {
+          "at": {
+            "word": "படத்துக்குள்ள"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "பாக்குறோம்."
+          },
+          "type": "pop"
+        },
+        {
+          "at": {
+            "word": "பாக்குறோம்.",
+            "off": 0.3
+          },
+          "type": "pop"
+        },
+        {
+          "at": {
+            "word": "பாக்குறோம்.",
+            "off": 0.6
+          },
+          "type": "pop"
+        }
       ]
     },
     {
@@ -104,21 +239,75 @@
       "heading": "HIS RESEARCH",
       "voice": "நண்பன் ஊரணி. சேதுவோட ஆளுங்க. சமையல்காரம்மா பொண்ணு கயல். ஒவ்வொருத்தரும் கார்த்திக்கோட ஸ்கிரிப்டுக்கு ஒரு வழி.",
       "voice_tg": "Nanban Oorani. Sethuvoda aalunga. Samaiyalkaaramma ponnu Kayal. Ovvoruththarum Karthikkoda scriptukku oru vazhi.",
-      "center": {"label": "KARTHIK", "image": "karthik_smile"},
+      "center": {
+        "label": "KARTHIK",
+        "image": "karthik_smile"
+      },
       "nodes": [
-        {"label": "OORANI", "link": "HELPS", "cue": {"word": "ஊரணி."}},
-        {"label": "SETHU'S MEN", "link": "WATCHES", "cue": {"word": "ஆளுங்க."}},
-        {"label": "KAYAL", "link": "GETS CLOSE", "cue": {"word": "கயல்."}},
-        {"label": "THE SCRIPT", "link": "WRITES", "cue": {"word": "ஸ்கிரிப்டுக்கு"}}
+        {
+          "label": "OORANI",
+          "link": "HELPS",
+          "cue": {
+            "word": "ஊரணி."
+          }
+        },
+        {
+          "label": "SETHU'S MEN",
+          "link": "WATCHES",
+          "cue": {
+            "word": "ஆளுங்க."
+          }
+        },
+        {
+          "label": "KAYAL",
+          "link": "GETS CLOSE",
+          "cue": {
+            "word": "கயல்."
+          }
+        },
+        {
+          "label": "THE SCRIPT",
+          "link": "WRITES",
+          "cue": {
+            "word": "ஸ்கிரிப்டுக்கு"
+          }
+        }
       ],
       "footer": "EVERY LINK IS A RISK",
-      "footer_cue": {"word": "வழி."},
+      "footer_cue": {
+        "word": "வழி."
+      },
       "sfx": [
-        {"at": {"word": "ஊரணி."}, "type": "tick"},
-        {"at": {"word": "ஆளுங்க."}, "type": "tick"},
-        {"at": {"word": "கயல்."}, "type": "tick"},
-        {"at": {"word": "ஸ்கிரிப்டுக்கு"}, "type": "tick"},
-        {"at": {"word": "வழி."}, "type": "impact"}
+        {
+          "at": {
+            "word": "ஊரணி."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "ஆளுங்க."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "கயல்."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "ஸ்கிரிப்டுக்கு"
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "வழி."
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -129,14 +318,47 @@
       "voice": "தூரத்துல இருந்து பாக்குறான். அப்புறம் பக்கத்துல போறான். ஒவ்வொரு அடியும், கதையை நல்லா ஆக்குது, ஆபத்தையும் கூட்டுது.",
       "voice_tg": "Thoorathula irundhu paakkuraan. Appuram pakkaththula poraan. Ovvoru adiyum, kadhaiyai nallaa aakkudhu, aabaththaiyum koottudhu.",
       "levels": [
-        {"label": "FROM A DISTANCE", "value": 30, "cue": {"word": "தூரத்துல"}},
-        {"label": "UP CLOSE", "value": 70, "cue": {"word": "பக்கத்துல"}},
-        {"label": "TOO CLOSE", "value": 100, "cue": {"word": "கூட்டுது."}}
+        {
+          "label": "FROM A DISTANCE",
+          "value": 30,
+          "cue": {
+            "word": "தூரத்துல"
+          }
+        },
+        {
+          "label": "UP CLOSE",
+          "value": 70,
+          "cue": {
+            "word": "பக்கத்துல"
+          }
+        },
+        {
+          "label": "TOO CLOSE",
+          "value": 100,
+          "cue": {
+            "word": "கூட்டுது."
+          }
+        }
       ],
       "sfx": [
-        {"at": {"word": "தூரத்துல"}, "type": "tick"},
-        {"at": {"word": "பக்கத்துல"}, "type": "tick"},
-        {"at": {"word": "கூட்டுது."}, "type": "impact"}
+        {
+          "at": {
+            "word": "தூரத்துல"
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "பக்கத்துல"
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "கூட்டுது."
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -148,11 +370,26 @@
       "slam_text": "WHAT IF HE FINDS OUT?",
       "voice": "சேதுவுக்கு இது தெரிஞ்சா என்ன ஆகும்? அதை நாங்க சொல்ல மாட்டோம். மழை ராத்திரியில நீங்களே பாருங்க.",
       "voice_tg": "Sethuvukku idhu therinjaa enna aagum? Adhai naanga solla maattom. Mazhai raaththiriyila neengale paarunga.",
-      "q_cue": {"word": "ஆகும்?"},
-      "slam_cue": {"word": "மாட்டோம்."},
+      "q_cue": {
+        "word": "ஆகும்?"
+      },
+      "slam_cue": {
+        "word": "மாட்டோம்."
+      },
       "sfx": [
-        {"at": {"word": "ஆகும்?"}, "type": "riser"},
-        {"at": {"word": "மாட்டோம்.", "off": 0.35}, "type": "impact"}
+        {
+          "at": {
+            "word": "ஆகும்?"
+          },
+          "type": "riser"
+        },
+        {
+          "at": {
+            "word": "மாட்டோம்.",
+            "off": 0.35
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -161,27 +398,51 @@
       "bg": "title",
       "echo": "JIGARTHANDA · SCREENPLAY BREAKDOWN",
       "question": [
-        {"text": "KARTHIK SUBBARAJ'S", "size": 110},
-        {"text": "BEST FILM?", "size": 130, "color": "#F5C66B"}
+        {
+          "text": "KARTHIK SUBBARAJ'S",
+          "size": 110
+        },
+        {
+          "text": "BEST FILM?",
+          "size": 130,
+          "color": "#F5C66B"
+        }
       ],
       "sub": "கார்த்திக் சுப்புராஜோட பெஸ்ட் படம் இதுவா?",
       "subFamily": "Noto Sans Tamil",
       "voice": "இது தான் ஃபிலிம் விதின் எ ஃபிலிம். கார்த்திக் சுப்புராஜோட பெஸ்ட் படம் இதுவா? கமெண்ட்ல சொல்லுங்க.",
       "voice_tg": "Idhu thaan film within a film. Karthik Subbarajoda best padam idhuvaa? Comment-la sollunga.",
       "tail": 1.6,
-      "sfx": [{"at": 1.0, "type": "pop"}],
-      "recap": "TECHNIQUE: FILM WITHIN A FILM"
+      "sfx": [
+        {
+          "at": 1.0,
+          "type": "pop"
+        }
+      ],
+      "recap": "TECHNIQUE: FILM WITHIN A FILM",
+      "voice_drop": [
+        {
+          "ta": "கமெண்ட்ல சொல்லுங்க.",
+          "tg": "Comment-la sollunga.",
+          "why": "Harish, 3 Dec: no asks; cut out of the kept take, no new voice credits"
+        }
+      ]
     }
   ],
   "package": {
     "caption": [
       "Jigarthanda: he wanted to make a gangster film, so he started following a real gangster.",
       "The technique is called a film within a film: a story about making a story. Karthik studies Assault Sethu for his first script, and every note he takes pulls him closer to danger.",
-      "Is this Karthik Subbaraj's best film? Tell us.",
-      "Send this to the friend who wants to be a director.",
+      "Is this Karthik Subbaraj's best film?",
       "படத்துக்குள்ள ஒரு படம்."
     ],
-    "hashtags": ["#fyp", "#trending", "#viral", "#explorepage", "#reels"],
+    "hashtags": [
+      "#Jigarthanda",
+      "#KarthikSubbaraj",
+      "#BobbySimha",
+      "#Siddharth",
+      "#iNiKKiBreakdown"
+    ],
     "cover": "JIGARTHANDA · SCREENPLAY BREAKDOWN",
     "slot": "bank",
     "first_comment": "Would you follow a gangster for your first film? No spoilers past the first half, please."
@@ -203,5 +464,10 @@
       "timely_original": "ties to the Monday rain in the last line",
       "loop": "end card returns to the title poster"
     }
+  },
+  "ig_audio": {
+    "id": "25848987354705173",
+    "song": "Rolex theme",
+    "mood": "villain"
   }
 }

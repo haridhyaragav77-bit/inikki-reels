@@ -1,0 +1,13 @@
+# Songs for Harish to hear, round 2 (3 Dec). Round 1 choices are in the song log. His rules: no voiceover at the start,
+# not too short, good sound; DJ remixes and instrumental versions are fine. The ig-music job writes the top 3 Instagram
+# audios of each to data/music/song_candidates.json with a link to every one.
+songs:
+  - { song: "Hukum", film: "Jailer", moods: [mass, hype], versions: true, min_seconds: 20, queries: ["Hukum remix", "Hukum instrumental", "Hukum bgm"] }
+  - { song: "Badass", film: "Leo", moods: [villain, tension], versions: true, min_seconds: 20, queries: ["Badass Leo remix", "Badass Leo instrumental"] }
+  - { song: "Rolex", film: "Vikram", moods: [villain, tension], versions: true, min_seconds: 20, queries: ["Rolex theme", "Rolex bgm Vikram"] }
+  - { song: "Vikram", film: "Vikram", moods: [tension, action], versions: true, min_seconds: 20, queries: ["Vikram title track Anirudh", "Once Upon A Time Vikram", "Vikram bgm"] }
+  - { song: "Ratsasan", film: "Ratsasan", moods: [suspense, tension], versions: true, min_seconds: 20, queries: ["Ratsasan bgm", "Ratsasan theme Ghibran"] }
+  - { song: "Kannaana Kanney", film: "Viswasam", moods: [emotional], versions: true, min_seconds: 20, queries: ["Kannaana Kanney instrumental", "Kannaana Kanney flute"] }
+  - { song: "Kanimaa", film: "Retro", moods: [celebration, dance], versions: true, min_seconds: 20 }
+  - { song: "Naa Ready", film: "Leo", moods: [mass, hype], versions: true, min_seconds: 20, queries: ["Naa Ready remix"] }
+  - { song: "Rowdy Baby", film: "Maari 2", moods: [fun, dance], versions: true, min_seconds: 20, queries: ["Rowdy Baby remix"] }

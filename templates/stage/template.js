@@ -112,11 +112,10 @@ const KINDS = {
       stage(env, ctx, t);
       const [sx, sy] = shake(lt, [hit], 9);
       ctx.save(); ctx.translate(sx, sy);
-      const bandY = 170, bandH = 830;
-      ctx.globalAlpha = ep(lt, 0, .35);
-      cover(ctx, img, 0, bandY, W, bandH, { zoom: 1.08 - .06 * ep(lt, 0, 5, E.outQuad), fx: s.fx ?? .5, fy: s.fy ?? .5, px: Math.sin(lt * .4) * .015 });
-      ctx.globalAlpha = 1;
-      fadeBand(ctx, bandY, bandH, 200);
+      // the film's picture framed inside our design, never edge to edge (Harish, 3 Dec; Instagram's original-content rule):
+      // a trailer frame, never the YouTube thumbnail or a poster, about a quarter of the screen
+      const ent = ep(lt, 0, .6, E.outBack);
+      framed(ctx, img, CX, 650 + (1 - ent) * 120, 860, 520, { scale: .9 + .1 * ent, rot: -.02 + Math.sin(lt * .6) * .01, zoom: 1.1 - .05 * ep(lt, 0, 5, E.outQuad), fx: s.fx ?? .5, fy: s.fy ?? .45, edge: rgba(GOLD, .7), edgeW: 6 });
       sweep(ctx, lt, .25, 1.3, { alpha: .16 });
       const size = fitSize(env, ctx, s.film, 'Anton', 400, MAXW, s.size || 180, 90, .01);
       slam(ctx, s.film, CX, 1140, lt - hit, { size, family: 'Anton', weight: 400, color: GOLD, glow: rgba(GOLD, .6), glowBlur: 55, ls: .01 });
@@ -691,7 +690,7 @@ const KINDS = {
       if (img) { ctx.save(); ctx.beginPath(); ctx.rect(-w / 2 + 12, -h / 2 + 12, w - 24, ih - 12); ctx.clip(); cover(ctx, img, -w / 2 + 12, -h / 2 + 12, w - 24, ih - 12, { zoom: 1.1, fx: o.fx ?? .5, fy: o.fy ?? .35 }); ctx.restore(); }
       const ls = fitSize(env, ctx, label, 'Anton', 400, w - 30, img ? 40 : 52, 22);
       txt(ctx, label, 0, img ? h / 2 - 26 - (sub ? 12 : 0) : (sub ? -4 : ls * .36), { size: ls, family: 'Anton', weight: 400, color: '#1B1B1B' });
-      if (sub) txt(ctx, sub, 0, img ? h / 2 - 12 : 34, { size: 22, weight: 800, color: '#7A2B22', ls: .1 });
+      if (sub) txt(ctx, sub, 0, img ? h / 2 - 12 : 34, { size: fitSize(env, ctx, sub, 'Inter', 800, w - 28, 22, 13, .1), weight: 800, color: '#7A2B22', ls: .1 });   // fits its card (3 Dec: words were cut at the edge)
       ctx.beginPath(); ctx.arc(0, -h / 2 + 4, 11, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.beginPath(); ctx.arc(-3, -h / 2, 4, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill();
       ctx.restore();
     };
@@ -725,8 +724,9 @@ const KINDS = {
       ctx.restore();
       if (s.slam_text && lt > cs) {                          // a red stamp across the face in the middle
         const p = ep(lt, cs, cs + .3, E.outBack);
-        ctx.save(); ctx.translate(cx, cy + 150); ctx.rotate(-.12); ctx.scale(lerp(2.2, 1, p), lerp(2.2, 1, p)); ctx.globalAlpha = clamp(p * 2);
-        const ss = fitSize(env, ctx, s.slam_text, 'Anton', 400, 620, 96, 44); setFont(ctx, ss, 'Anton', 400, .04);
+        // under the cards, in the board's own free strip, never over a card's words (Harish, 3 Dec)
+        ctx.save(); ctx.translate(cx - 50, Y0 + BH + 25); ctx.rotate(-.04); ctx.scale(lerp(2.2, 1, p), lerp(2.2, 1, p)); ctx.globalAlpha = clamp(p * 2);
+        const ss = fitSize(env, ctx, s.slam_text, 'Anton', 400, 620, 84, 44); setFont(ctx, ss, 'Anton', 400, .04);
         const w = ctx.measureText(s.slam_text).width + 60; ctx.lineWidth = 8; ctx.strokeStyle = '#E0281E'; rrect(ctx, -w / 2, -ss * .85, w, ss * 1.3, 12); ctx.stroke();
         txt(ctx, s.slam_text, 0, ss * .2, { size: ss, family: 'Anton', weight: 400, color: '#E0281E', ls: .04 });
         ctx.restore(); ctx.globalAlpha = 1;
@@ -1162,7 +1162,7 @@ const KINDS = {
       if (bg) { ctx.save(); ctx.globalAlpha = .38 * ep(lt, 0, .8); cover(ctx, bg, 0, 0, W, H, { zoom: 1.15 + .05 * Math.sin(lt * .5), fy: .4 }); ctx.restore(); ctx.globalAlpha = 1; grad(ctx, 0, 0, 0, H, [[0, 'rgba(5,6,8,.75)'], [.5, 'rgba(5,6,8,.35)'], [1, 'rgba(5,6,8,.85)']]); }
       if (s.recap) pill(ctx, s.recap, CX, 505, lt - .15, { size: 38, bg: GOLD, color: INK, ls: .1, glow: rgba(GOLD, .6) });
       partBadge(env, ctx, lt - .3, 425);
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: env.plan.subtitles === false ? s.sub : null, subFamily: s.subFamily, accent: GOLD,
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: env.plan.subtitles === false ? s.sub : null, subFamily: s.subFamily, accent: GOLD,
         cx: CX, echoY: 330, qy: 690, ctaY: 990, handleY: 1100, mascot: [170, 1235, .7], echoSize: 30 });
       // the loop (Harish, 19 Nov): the last moments fade back to the opening frame, so the end flows into the start
       const dur = T.end - T.start, lp = env.plan.loop === false ? 0 : ep(lt, dur - .75, dur, E.inOutCubic), first = env.plan.screens[0] || {};

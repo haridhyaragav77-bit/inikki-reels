@@ -115,6 +115,10 @@ def refresh():
                 hit, s = [], dict(s, error=str(e)[:120])
             res["songs"].append({"song": s.get("song"), "film": s.get("film"), "why": s.get("why"), "search": words,
                                  **({"id": hit[0]["id"], "title": hit[0]["title"], "artist": hit[0]["artist"] or hit[0].get("user")} if hit else {"found": False})})
+        try:
+            candidates(ig)
+        except Exception as e:
+            print("song candidates not read:", str(e)[:160], file=sys.stderr)
         res["ok"] = True
     except Exception as e:
         res["error"] = str(e)[:300]
@@ -124,6 +128,44 @@ def refresh():
     print(f"Instagram music: ok={res['ok']}, {len(res['trending'])} trending, "
           f"{sum(1 for s in res['songs'] if s.get('id'))}/{len(res['songs'])} listed songs found")
     return res
+
+
+def candidates(ig, top=3):
+    """Songs for Harish to hear (Workshop, 3 Dec: "I need to hear exactly what you would attach, a cover can be bad"):
+    for every song in knowledge/song_candidates.yaml, the top Instagram audios by match score, each with its link.
+    Written to data/music/song_candidates.json; nothing is attached or approved here."""
+    try:
+        listed = (load_yaml(niche_dir() / "knowledge" / "song_candidates.yaml") or {}).get("songs") or []
+    except Exception:
+        listed = []
+    if not listed:
+        return []
+    out = []
+    for s in listed:
+        song, film = str(s.get("song") or ""), str(s.get("film") or "")
+        min_s, versions = int(s.get("min_seconds") or 0), bool(s.get("versions"))
+        try:
+            rows = find_tamil(ig, song, film)
+            for q in s.get("queries") or []:             # extra searches (Harish, 3 Dec: DJ remixes, instrumentals are fine)
+                for kind in ("original_sound", "music"):
+                    for t in search(ig, q, audio_type=kind, limit=8):
+                        if t["id"] not in {r["id"] for r in rows}:
+                            rows.append(dict(t, query=q))
+        except Exception as e:
+            rows = []
+            print(f"  {song}: error {str(e)[:120]}")
+        sc = lambda t: score(t, song, film) + (4 if versions and any(w in str(t.get("title") or "").lower() for w in VERSION_OK)
+                                                and not any(w in str(t.get("title") or "").lower() for w in NEVER_OK) else 0)
+        rows = sorted([t for t in rows if (t.get("ms") or 0) >= min_s * 1000], key=lambda t: (-sc(t), -(t.get("ms") or 0)))
+        out.append({"song": song, "film": film, "moods": s.get("moods") or [], "options": [
+            {"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "type": t.get("type"),
+             "seconds": (t.get("ms") or 0) // 1000, "score": sc(t),
+             "link": f"https://www.instagram.com/reels/audio/{t['id']}/"} for t in rows[:top]]})
+        print(f"  {song} ({film}): {len(rows)} found, top: " + " | ".join(f"{o['title']} @{o['by']}" for o in out[-1]["options"]))
+    p = ROOT / "data" / "music" / "song_candidates.json"
+    p.write_text(json.dumps({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "songs": out},
+                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
 
 
 def brief_lines(limit=15):
@@ -140,9 +182,12 @@ def brief_lines(limit=15):
     liked = {str(v) for v in cfg().get("approved") or []}
     if only():                                    # Harish, 2 Dec: only the songs he approved, each for the moods it fits
         moods = moods_of()
-        names = {str(s.get("id")): s for s in d.get("songs", []) if s.get("id")}
+        names = {str(r.get("id")): r for r in log_rows() if r.get("id")}
+        names.update({str(s.get("id")): s for s in d.get("songs", []) if s.get("id")})
+        secs = {str(k): v for k, v in (cfg().get("seconds") or {}).items()}
         L = [f"- id {i} · {(names.get(i) or {}).get('song') or 'approved song'} ({(names.get(i) or {}).get('film') or ''}) · fits: "
-             f"{', '.join(moods.get(i) or []) or 'no mood set: do not use'}" for i in sorted(liked)]
+             f"{', '.join(moods.get(i) or []) or 'no mood set: do not use'}"
+             + (f" · {secs[i]} s (a music-only reel no longer than this)" if i in secs else "") for i in sorted(liked)]
         L.append("- Write \"ig_audio\": {\"id\": \"<id>\", \"song\": \"<name>\", \"mood\": \"<the reel's mood>\"}; the mood must be one the song fits. "
                  "No approved song fits the reel, or it already plays today: {\"none\": \"why\"} (the reel keeps our own music). "
                  "Never any other song, not even a famous one: Instagram's uploads of film songs are often spoofs.")
@@ -221,7 +266,8 @@ def blocked():
     return {str(v) for v in cfg().get("blocked") or []}
 
 
-MOODS = ["mass", "hype", "rivalry", "celebration", "romance", "feel_good", "soft", "tense", "sad", "emotional", "comedy", "nostalgia"]
+MOODS = ["mass", "hype", "rivalry", "celebration", "romance", "feel_good", "soft", "tense", "sad", "emotional", "comedy", "nostalgia",
+         "fun", "dance", "villain", "action"]   # 3 Dec: the moods of Harish's new songs
 
 
 def log_rows():
@@ -370,6 +416,12 @@ def find_tamil(ig, song, film, limit=8):
 NOT_THE_SONG = ("spoof", "parody", "comedy", "funny", "meme", "troll", "fun version", "cover", "remix", "mix", "version", "reimagined", "re-imagined", "harmonium", "piano", "flute", "violin", "guitar",
                 "template", "karaoke", "instrumental", "slowed", "reverb", "lofi", "phonk", "mashup", "sings", "singing", "by ", " x ",
                 "ft.", "feat", "telugu", "hindi", "malayalam", "kannada", "dj ")
+
+
+# a remix or an instrumental is fine when Harish says so (3 Dec); a spoof, karaoke or another language never is
+VERSION_OK = ("remix", "instrumental", "bgm", "dj", "mix", "flute", "piano", "violin", "guitar", "version", "theme", "beat")
+NEVER_OK = ("spoof", "parody", "comedy", "funny", "meme", "troll", "karaoke", "telugu", "hindi", "malayalam", "kannada",
+            "slowed", "reverb", "mashup", " x ", "cover")
 
 
 def score(t, song, film):

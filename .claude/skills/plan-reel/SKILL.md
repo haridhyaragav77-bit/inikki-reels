@@ -27,32 +27,39 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   (where to watch in India, checked on JustWatch today) and a reason of 6 words or fewer. Add each film to
   niches/tamil-cinema/knowledge/recommended_log.csv.
 - Movie updates, reserves too (Harish, 2 Dec; the plan check refuses less): a viral scene each, like the tennis match.
-  Copy plans/reference/update-viral-scene.json. title → ONE playful scene → at most one `number` → end, about 20-24 s.
-  Hook: 2 short lines in capitals with a hype word (TAMIL SONG WAR 🔥, TRAILER ROCKET 🚀, LEVEL 40 UNLOCKED 🎮), one
-  emoji, and "burst" (emojis popping around the title, e.g. "🔥🔥💥"); a versus angle adds title.vs (both stars' stills).
+  Copy plans/reference/update-badge.json (Harish, 3 Dec: stay green). title (hook: "badge") → ONE playful scene →
+  at most one `number` → end, about 20-24 s. The title: the film's face in a small round badge for under 3 s ("image",
+  "still_face" 0.5-0.7), "film_name" typed by us, 2 short lines in capitals with a hype word and one emoji, "burst",
+  and "number" {value, unit, money, decimals}: our own number is the hero. A versus angle: title.vs (two badges).
   Scene (templates/README.md, bulletin) by the story: head to head → match, fight or tug (1-3 rounds, names ≤10,
   labels ≤16); 3-4 rivals → race; a climb over time → rocket; one big number vs a record → speedo; a milestone →
   levelup. Never the scene of another update today or of the last 3 (the brief lists them). Views and likes: money: false.
-  Cover (Harish, 2 Dec: actors too small, poster words cut): the title still card shows only the middle of the picture,
-  so download the title picture (i.ytimg.com) and look at it. Give its asset "crop": [x, y, w, h] (0-1, at least 0.3
-  a side) around the stars' faces with no poster word inside, about the card's shape (w/h = 0.83 for a YouTube picture).
-  If the faces sit on the poster's words, use a trailer frame (maxres1-3) with a clear face and "still_face": 0.45 on
-  the title instead (it zooms onto the faces). The plan check refuses a title picture with neither.
+  Numbers exact (6.8 stays 6.8: "decimals"), each with its unit; "source_line": "SOURCE: <WHO> · <DATE>".
+  End: a question that asks nothing back, "note" a fact ("IN CINEMAS TOMORROW · 4 DEC"), no "cta".
+  The badge picture: a trailer frame (maxres1-3) or an official still with a clear face; download and look at it.
+  Never maxresdefault/hqdefault (YouTube's designed thumbnail = poster art), never a poster. The plan check refuses it.
+- No asks, every series (Harish, 3 Dec: Meta never recommends engagement bait): on screen, in the caption, the first
+  comment and the voice, never tag / send / share / comment / follow / vote / save / "1 or 2" / 👇. Caption line 4 is the
+  source ("Figures: ..."). The first comment is a plain question or a fact.
+  Fixing an older voiced plan: never change its voice lines (one take: the whole reel is bought again); add
+  "voice_drop": [{"ta": "<the Tamil words, exactly>", "tg": "<the Tanglish words>"}] to the screen to cut an ask out.
 - Updates and breaking: music-only, no spoilers, 2 trusted sources in lead.sources.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.
   List every review in "rating" (stars as the critic gave them, else a verbal word), run the plan check: it prints the
   score and the answer (GO / WAIT / SKIP) to put in "rating" and on the stars screen. Never guess a score.
-- Pictures: the film's own official stills, posters or trailer frames (AGENT.md 5.11). An official YouTube frame is
-  {"src": "engine/.cache/stills/<film>/<youtube id>_maxres2.jpg"} (maxresdefault, maxres1, maxres2, maxres3);
+- Pictures: the film's own official stills or trailer frames (AGENT.md 5.11), never a poster or a YouTube thumbnail.
+  An official YouTube frame is {"src": "engine/.cache/stills/<film>/<youtube id>_maxres2.jpg"} (maxres1, maxres2, maxres3);
+  breakdown pictures stay inside our frame; crop out any streaming service's logo.
   anything else gives "fetch": {"url": "..."}. Add "crop": [x, y, w, h] (0-1) to cut baked-in text.
   A trailer's YouTube id: the brief's library list, or curl -s -A Mozilla/5.0
   "https://www.youtube.com/results?search_query=<film>+official+trailer" | grep -o '"videoId":"[^"]*"' | head -3;
-  open https://i.ytimg.com/vi/<id>/maxresdefault.jpg to check it is the film's official trailer.
+  open https://i.ytimg.com/vi/<id>/maxres2.jpg to check it is the film's official trailer (look, never use maxresdefault).
 - Graphics land on a word the voice says: {"cue": {"word": "<a word from that screen's Tamil line>"}}.
 - Song, every series (Harish, 2 Dec: never a spoof, only hits that fit): only an approved song from the brief, by id,
   with the reel's mood: "ig_audio": {"id", "song", "mood"}, the mood one the song fits; not twice a day; none fits:
-  {"none": "why"} (our own music plays). Never a song by its title alone. Never a film song in the file. Among approved
+  {"none": "why"} (our own music plays). On a music-only reel the song must be at least as long as the reel (its
+  seconds are in the brief; Naa Ready 13 s and Rowdy Baby 11 s only on reels that short). Never a song by its title alone. Never a film song in the file. Among approved
   songs that fit, take one that did not play today or yesterday (Harish, 2 Dec: keep the songs diverse).
 - Music in the file (what the cuts follow): 1-3 parts that follow the story; the first starts on screen 0.
   Bold, never subtle. Pick a library track (brief: "Fresh music for breakdowns",

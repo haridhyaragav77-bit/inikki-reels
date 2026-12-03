@@ -170,7 +170,7 @@ const KINDS = {
   end(env, s, i, T) {
     return (ctx, lt, t) => {
       violetBg(env, ctx, s.bg, lt, { dim: .82 });
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, sub: s.sub, accent: TICKET });
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: s.sub, accent: TICKET });
     };
   },
 };

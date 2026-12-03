@@ -1,137 +1,315 @@
 {
- "id": "2026-12-01-breakdown-super-deluxe-four-writers",
- "series": "film-breakdown",
- "template": "stage",
- "fps": 30,
- "design": "neon",
- "length_s": [50, 90],
- "length_reason": "One point (Super Deluxe was written by four writers, layered like a sandwich on Kumararaja's base), told as the hook, the four names, his sandwich line, the layers, the award it led to: about 55 s.",
- "lead": {
-  "topic": "Super Deluxe: one film, four writers",
-  "angle": "screenplay",
-  "insight": "Thiagarajan Kumararaja wrote Super Deluxe with three other writers: Nalan Kumarasamy (director of Soodhu Kavvum), Mysskin and Neelan K. Sekar. He told Scroll the script is like a sandwich: the base was his, the others added layers, yet it reads as one voice. It came eight years after his first film, Aaranya Kaandam. Vijay Sethupathi's Shilpa, a trans woman, won him the National Award for Best Supporting Actor (67th National Film Awards).",
-  "why_now": "Back-up for the bank: an evergreen Tamil film (change #33), a verified making story, no spoilers. Not broken down before.",
-  "technique": "",
-  "sources": [
-   "https://en.wikipedia.org/wiki/Super_Deluxe_(film) (2019; directed and co-written by Thiagarajan Kumararaja; additional screenplay by Nalan Kumarasamy, Neelan K. Sekar, Mysskin; Vijay Sethupathi as Shilpa)",
-   "https://gulfnews.com/entertainment/south-indian/super-deluxe-marks-return-of-thiagarajan-kumararaja-1.62940999 (after eight years; co-writers Nalan Kumarasamy, Mysskin and Neelan K Sekar)",
-   "https://scroll.in/reel/908268/the-film-behaves-like-its-title-the-weird-and-wacky-world-of-super-deluxe (Kumararaja: the script is like a sandwich, the base his, the others added layers; four writers, one uniform script)",
-   "https://www.thenewsminute.com/tamil-nadu/safe-roles-bore-me-death-vijay-sethupathi-national-award-145765 (Vijay Sethupathi, National Award, Best Supporting Actor for Super Deluxe)"
+  "id": "2026-12-01-breakdown-super-deluxe-four-writers",
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "design": "neon",
+  "length_s": [
+    50,
+    90
   ],
-  "inspired_by": "own idea (facts from interviews and Wikipedia; checked 1 Dec by web search)",
-  "point": "Super Deluxe was written by four writers: Kumararaja laid the base and three other writers, two of them directors, added layers, like a sandwich.",
-  "spoilers": "None: no plot turns, only how it was written and one award."
- },
- "worth_it": {
-  "learn": "Who wrote Super Deluxe, and how four writers made one script.",
-  "stop": "Four writers, three of them known names, wrote one Tamil film.",
-  "why_now": "Evergreen: a film people still argue about, told with one fresh making fact.",
-  "send_to": "The friend who says Super Deluxe is the weirdest Tamil film.",
-  "best_angle": "Yes: the director's own sandwich line, four named writers, a National Award."
- },
- "voice": {"on": true, "voice": "ta-IN-ValluvarNeural", "rate": "+40%", "pitch": "-2Hz"},
- "music": {
-  "sections": [{"track": "inikki_rise", "from": 0.0, "screen": 0, "mood": "ours, free to use, builds"}],
-  "duck": 0.32, "level_db": -20, "xfade": 0.8, "fade_out": 1.2,
-  "note": "Harish 13 Nov: music under the voice, never over it. Free track only (1 Dec); inikki_night_pulse played in the last 7 days."
- },
- "ig_audio": {"song": "Don'u Don'u Don'u", "film": "Maari", "search": "Don'u Don'u Don'u Maari"},
- "assets": {
-  "key": {"src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxresdefault.jpg", "fetch": {"youtube": "3-Xq_Zz3nPA", "frame": "maxresdefault"}},
-  "s1": {"src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres1.jpg", "fetch": {"youtube": "3-Xq_Zz3nPA", "frame": "maxres1"}},
-  "s2": {"src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres2.jpg", "fetch": {"youtube": "3-Xq_Zz3nPA", "frame": "maxres2"}},
-  "s3": {"src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres3.jpg", "fetch": {"youtube": "3-Xq_Zz3nPA", "frame": "maxres3"}}
- },
- "screens": [
-  {
-   "kind": "title", "image": "key", "film": "SUPER DELUXE", "type": "FOUR WRITERS, ONE FILM",
-   "fy": 0.4, "slam_at": 0.1,
-   "voice": "சூப்பர் டீலக்ஸ் படத்த ஒருத்தர் மட்டும் எழுதல. நாலு பேர் சேர்ந்து எழுதினாங்க.",
-   "voice_tg": "Super Deluxe padatha oruthar mattum ezhudhala. Naalu per serndhu ezhudhinaanga.",
-   "sfx": [{"at": 0.1, "type": "impact"}],
-   "src": [1]
+  "length_reason": "One point (Super Deluxe was written by four writers, layered like a sandwich on Kumararaja's base), told as the hook, the four names, his sandwich line, the layers, the award it led to: about 55 s.",
+  "lead": {
+    "topic": "Super Deluxe: one film, four writers",
+    "angle": "screenplay",
+    "insight": "Thiagarajan Kumararaja wrote Super Deluxe with three other writers: Nalan Kumarasamy (director of Soodhu Kavvum), Mysskin and Neelan K. Sekar. He told Scroll the script is like a sandwich: the base was his, the others added layers, yet it reads as one voice. It came eight years after his first film, Aaranya Kaandam. Vijay Sethupathi's Shilpa, a trans woman, won him the National Award for Best Supporting Actor (67th National Film Awards).",
+    "why_now": "Back-up for the bank: an evergreen Tamil film (change #33), a verified making story, no spoilers. Not broken down before.",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Super_Deluxe_(film) (2019; directed and co-written by Thiagarajan Kumararaja; additional screenplay by Nalan Kumarasamy, Neelan K. Sekar, Mysskin; Vijay Sethupathi as Shilpa)",
+      "https://gulfnews.com/entertainment/south-indian/super-deluxe-marks-return-of-thiagarajan-kumararaja-1.62940999 (after eight years; co-writers Nalan Kumarasamy, Mysskin and Neelan K Sekar)",
+      "https://scroll.in/reel/908268/the-film-behaves-like-its-title-the-weird-and-wacky-world-of-super-deluxe (Kumararaja: the script is like a sandwich, the base his, the others added layers; four writers, one uniform script)",
+      "https://www.thenewsminute.com/tamil-nadu/safe-roles-bore-me-death-vijay-sethupathi-national-award-145765 (Vijay Sethupathi, National Award, Best Supporting Actor for Super Deluxe)"
+    ],
+    "inspired_by": "own idea (facts from interviews and Wikipedia; checked 1 Dec by web search)",
+    "point": "Super Deluxe was written by four writers: Kumararaja laid the base and three other writers, two of them directors, added layers, like a sandwich.",
+    "spoilers": "None: no plot turns, only how it was written and one award."
   },
-  {
-   "kind": "web", "in": "push", "src": [0, 1],
-   "heading": "WHO WROTE IT",
-   "voice": "இயக்குநர் தியாகராஜன் குமாரராஜா. கூட, சூது கவ்வும் இயக்குநர் நலன் குமாரசாமி. அப்புறம் மிஷ்கின், நீலன் கே. சேகர்.",
-   "voice_tg": "Iyakkunar Thiagarajan Kumararaja. Kooda, Soodhu Kavvum iyakkunar Nalan Kumarasamy. Appuram Mysskin, Neelan K. Sekar.",
-   "center": {"label": "SUPER DELUXE", "image": "s1"},
-   "nodes": [
-    {"label": "KUMARARAJA", "link": "DIRECTOR", "cue": {"word": "குமாரராஜா."}},
-    {"label": "NALAN KUMARASAMY", "link": "SOODHU KAVVUM", "cue": {"word": "நலன்"}},
-    {"label": "MYSSKIN", "link": "DIRECTOR", "cue": {"word": "மிஷ்கின்,"}},
-    {"label": "NEELAN K. SEKAR", "link": "WRITER", "cue": {"word": "நீலன்"}}
-   ],
-   "footer": "4 WRITERS · 2019",
-   "tail": 0.12, "lead": 0.05
+  "worth_it": {
+    "learn": "Who wrote Super Deluxe, and how four writers made one script.",
+    "stop": "Four writers, three of them known names, wrote one Tamil film.",
+    "why_now": "Evergreen: a film people still argue about, told with one fresh making fact.",
+    "send_to": "The friend who says Super Deluxe is the weirdest Tamil film.",
+    "best_angle": "Yes: the director's own sandwich line, four named writers, a National Award."
   },
-  {
-   "kind": "quote", "in": "whip", "src": [2], "image": "s2",
-   "voice": "எப்படி நாலு பேர் ஒரே கதை எழுதுறது? குமாரராஜா சொன்னது, இது ஒரு சாண்ட்விச் மாதிரி. அடித்தளம் என்னோடது, மேல அவங்க சேர்த்தது.",
-   "voice_tg": "Eppadi naalu per ore kadhai ezhudhuradhu? Kumararaja sonnadhu, idhu oru sandwich maadhiri. Adithalam ennodadhu, mela avanga serthadhu.",
-   "name": "THIAGARAJAN KUMARARAJA",
-   "role": "DIRECTOR, CO-WRITER",
-   "phrase": "LIKE A SANDWICH",
-   "source": "SCROLL · 2019 (IN OUR WORDS)",
-   "cues": {"name": "குமாரராஜா", "phrase": "சாண்ட்விச்"},
-   "tail": 0.12, "lead": 0.05
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
   },
-  {
-   "kind": "layers", "in": "push", "src": [2, 0],
-   "heading": "HOW THE SANDWICH STACKS",
-   "voice": "கீழ, குமாரராஜாவோட அடித்தளம். அதுக்கு மேல, மூணு எழுத்தாளர்களோட லேயர்ஸ். ஆனா படம் பார்க்கும்போது, ஒரே குரல் தான் கேட்கும்.",
-   "voice_tg": "Keezha, Kumararaja-voda adithalam. Adhukku mela, moonu ezhuthaalargaloda layers. Aanaa padam paarkkumbodhu, ore kural thaan ketkum.",
-   "layers": [
-    {"label": "KUMARARAJA'S BASE", "sub": "THE STORY", "cue": {"word": "அடித்தளம்."}},
-    {"label": "3 WRITERS' LAYERS", "sub": "NALAN · MYSSKIN · NEELAN", "cue": {"word": "லேயர்ஸ்."}},
-    {"label": "ONE VOICE", "sub": "ON SCREEN", "cue": {"word": "குரல்"}}
-   ],
-   "split_cue": {"word": "கேட்கும்."},
-   "slam_text": "ONE VOICE",
-   "tail": 0.12, "lead": 0.05
+  "music": {
+    "sections": [
+      {
+        "track": "inikki_rise",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "ours, free to use, builds"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Harish 13 Nov: music under the voice, never over it. Free track only (1 Dec); inikki_night_pulse played in the last 7 days."
   },
-  {
-   "kind": "detail", "in": "zoom", "src": [3, 0], "image": "s3",
-   "spot": {"x": 0.5, "y": 0.5}, "zoom": 1.5,
-   "cue": {"word": "ஷில்பா"},
-   "label": "NATIONAL AWARD",
-   "label_cue": {"word": "விருது"},
-   "heading": "WHAT THE LAYERS GAVE",
-   "voice": "முதல் படம் ஆரண்ய காண்டம் வந்து எட்டு வருஷம் கழிச்சு வந்த படம். அதுல விஜய் சேதுபதியோட ஷில்பா, சிறந்த துணை நடிகருக்கான தேசிய விருது வாங்கிச்சு.",
-   "voice_tg": "Mudhal padam Aaranya Kaandam vandhu ettu varusham kazhichu vandha padam. Adhula Vijay Sethupathi-yoda Shilpa, sirandha thunai nadigarukkaana dhesiya virudhu vaangichu.",
-   "tail": 0.12, "lead": 0.05
+  "ig_audio": {
+    "none": "The song first named here is a blocked spoof upload (Harish, 2 Dec); the breakdown keeps its own free music under the voice."
   },
-  {
-   "kind": "end", "in": "zoom", "bg": "key",
-   "voice": "இவ்ளோ லேயர் ஏன்னு கேட்டா,",
-   "voice_tg": "Ivlo layer yennu kettaa,",
-   "echo": "WHICH LAYER SURPRISED YOU?",
-   "question": [
-    {"text": "1 FOUR WRITERS", "size": 110},
-    {"text": "2 THE SANDWICH", "size": 110, "color": "#5CF2FF"},
-    {"text": "3 SHILPA'S AWARD", "size": 110}
-   ],
-   "sub": "Comment 1, 2 or 3",
-   "tail": 0.35, "lead": 0.05,
-   "sfx": [{"at": 0.8, "type": "pop"}]
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres2.jpg",
+      "fetch": {
+        "youtube": "3-Xq_Zz3nPA",
+        "frame": "maxres2"
+      },
+      "crop": [
+        0.25,
+        0.0,
+        0.5,
+        1.0
+      ]
+    },
+    "s1": {
+      "src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres1.jpg",
+      "fetch": {
+        "youtube": "3-Xq_Zz3nPA",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres2.jpg",
+      "fetch": {
+        "youtube": "3-Xq_Zz3nPA",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/super-deluxe/3-Xq_Zz3nPA_maxres3.jpg",
+      "fetch": {
+        "youtube": "3-Xq_Zz3nPA",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "SUPER DELUXE",
+      "type": "FOUR WRITERS, ONE FILM",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "சூப்பர் டீலக்ஸ் படத்த ஒருத்தர் மட்டும் எழுதல. நாலு பேர் சேர்ந்து எழுதினாங்க.",
+      "voice_tg": "Super Deluxe padatha oruthar mattum ezhudhala. Naalu per serndhu ezhudhinaanga.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        1
+      ]
+    },
+    {
+      "kind": "web",
+      "in": "push",
+      "src": [
+        0,
+        1
+      ],
+      "heading": "WHO WROTE IT",
+      "voice": "இயக்குநர் தியாகராஜன் குமாரராஜா. கூட, சூது கவ்வும் இயக்குநர் நலன் குமாரசாமி. அப்புறம் மிஷ்கின், நீலன் கே. சேகர்.",
+      "voice_tg": "Iyakkunar Thiagarajan Kumararaja. Kooda, Soodhu Kavvum iyakkunar Nalan Kumarasamy. Appuram Mysskin, Neelan K. Sekar.",
+      "center": {
+        "label": "SUPER DELUXE",
+        "image": "s1"
+      },
+      "nodes": [
+        {
+          "label": "KUMARARAJA",
+          "link": "DIRECTOR",
+          "cue": {
+            "word": "குமாரராஜா."
+          }
+        },
+        {
+          "label": "NALAN KUMARASAMY",
+          "link": "SOODHU KAVVUM",
+          "cue": {
+            "word": "நலன்"
+          }
+        },
+        {
+          "label": "MYSSKIN",
+          "link": "DIRECTOR",
+          "cue": {
+            "word": "மிஷ்கின்,"
+          }
+        },
+        {
+          "label": "NEELAN K. SEKAR",
+          "link": "WRITER",
+          "cue": {
+            "word": "நீலன்"
+          }
+        }
+      ],
+      "footer": "4 WRITERS · 2019",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "quote",
+      "in": "whip",
+      "src": [
+        2
+      ],
+      "image": "s2",
+      "voice": "எப்படி நாலு பேர் ஒரே கதை எழுதுறது? குமாரராஜா சொன்னது, இது ஒரு சாண்ட்விச் மாதிரி. அடித்தளம் என்னோடது, மேல அவங்க சேர்த்தது.",
+      "voice_tg": "Eppadi naalu per ore kadhai ezhudhuradhu? Kumararaja sonnadhu, idhu oru sandwich maadhiri. Adithalam ennodadhu, mela avanga serthadhu.",
+      "name": "THIAGARAJAN KUMARARAJA",
+      "role": "DIRECTOR, CO-WRITER",
+      "phrase": "LIKE A SANDWICH",
+      "source": "SCROLL · 2019 (IN OUR WORDS)",
+      "cues": {
+        "name": "குமாரராஜா",
+        "phrase": "சாண்ட்விச்"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "layers",
+      "in": "push",
+      "src": [
+        2,
+        0
+      ],
+      "heading": "HOW THE SANDWICH STACKS",
+      "voice": "கீழ, குமாரராஜாவோட அடித்தளம். அதுக்கு மேல, மூணு எழுத்தாளர்களோட லேயர்ஸ். ஆனா படம் பார்க்கும்போது, ஒரே குரல் தான் கேட்கும்.",
+      "voice_tg": "Keezha, Kumararaja-voda adithalam. Adhukku mela, moonu ezhuthaalargaloda layers. Aanaa padam paarkkumbodhu, ore kural thaan ketkum.",
+      "layers": [
+        {
+          "label": "KUMARARAJA'S BASE",
+          "sub": "THE STORY",
+          "cue": {
+            "word": "அடித்தளம்."
+          }
+        },
+        {
+          "label": "3 WRITERS' LAYERS",
+          "sub": "NALAN · MYSSKIN · NEELAN",
+          "cue": {
+            "word": "லேயர்ஸ்."
+          }
+        },
+        {
+          "label": "ONE VOICE",
+          "sub": "ON SCREEN",
+          "cue": {
+            "word": "குரல்"
+          }
+        }
+      ],
+      "split_cue": {
+        "word": "கேட்கும்."
+      },
+      "slam_text": "ONE VOICE",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "detail",
+      "in": "zoom",
+      "src": [
+        3,
+        0
+      ],
+      "image": "s3",
+      "spot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "zoom": 1.5,
+      "cue": {
+        "word": "ஷில்பா"
+      },
+      "label": "NATIONAL AWARD",
+      "label_cue": {
+        "word": "விருது"
+      },
+      "heading": "WHAT THE LAYERS GAVE",
+      "voice": "முதல் படம் ஆரண்ய காண்டம் வந்து எட்டு வருஷம் கழிச்சு வந்த படம். அதுல விஜய் சேதுபதியோட ஷில்பா, சிறந்த துணை நடிகருக்கான தேசிய விருது வாங்கிச்சு.",
+      "voice_tg": "Mudhal padam Aaranya Kaandam vandhu ettu varusham kazhichu vandha padam. Adhula Vijay Sethupathi-yoda Shilpa, sirandha thunai nadigarukkaana dhesiya virudhu vaangichu.",
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "key",
+      "voice": "இவ்ளோ லேயர் ஏன்னு கேட்டா,",
+      "voice_tg": "Ivlo layer yennu kettaa,",
+      "echo": "WHICH LAYER SURPRISED YOU?",
+      "question": [
+        {
+          "text": "FOUR WRITERS",
+          "size": 110
+        },
+        {
+          "text": "THE SANDWICH",
+          "size": 110,
+          "color": "#5CF2FF"
+        },
+        {
+          "text": "SHILPA'S AWARD",
+          "size": 110
+        }
+      ],
+      "sub": "",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "Super Deluxe was not written by one person. Four writers made it.",
+      "Thiagarajan Kumararaja wrote it with Nalan Kumarasamy (Soodhu Kavvum), Mysskin and Neelan K. Sekar. He called the script a sandwich: his base, their layers. Vijay Sethupathi won the National Award for Best Supporting Actor as Shilpa. Sources: Wikipedia, Gulf News, Scroll, The News Minute. No spoilers here.",
+      "Which part surprised you most?"
+    ],
+    "hashtags": [
+      "#SuperDeluxe",
+      "#ThiagarajanKumararaja",
+      "#VijaySethupathi",
+      "#Mysskin",
+      "#iNiKKiBreakdown"
+    ],
+    "cover": "SUPER DELUXE · FOUR WRITERS, ONE FILM",
+    "slot": "21:30",
+    "first_comment": "Which surprised you most: four writers, the sandwich, or Shilpa's National Award?"
+  },
+  "slot_reason": "Back-up breakdown for the bank: evergreen Tamil film, no spoilers, a verified making story.",
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "virality": {
+    "value": 7,
+    "hook": 8,
+    "send_trigger": 7,
+    "comment_trigger": 7,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 3,
+    "original": 7,
+    "total_100": 66
   }
- ],
- "package": {
-  "caption": [
-   "Super Deluxe was not written by one person. Four writers made it.",
-   "Thiagarajan Kumararaja wrote it with Nalan Kumarasamy (Soodhu Kavvum), Mysskin and Neelan K. Sekar. He called the script a sandwich: his base, their layers. Vijay Sethupathi won the National Award for Best Supporting Actor as Shilpa. Sources: Wikipedia, Gulf News, Scroll, The News Minute. No spoilers here.",
-   "Which part surprised you: 1, 2 or 3?",
-   "Send this to the friend who calls Super Deluxe the weirdest Tamil film."
-  ],
-  "hashtags": ["#fyp", "#trending", "#viral", "#explorepage", "#reels"],
-  "cover": "SUPER DELUXE · FOUR WRITERS, ONE FILM",
-  "slot": "21:30",
-  "first_comment": "1 four writers · 2 the sandwich · 3 Shilpa's National Award. Which one surprised you?"
- },
- "slot_reason": "Back-up breakdown for the bank: evergreen Tamil film, no spoilers, a verified making story.",
- "subtitles": true,
- "captions": "tamil_tanglish_subtitles",
- "drive_folder": "finished",
- "virality": {"value": 7, "hook": 8, "send_trigger": 7, "comment_trigger": 7, "save_value": 6, "pacing": 7, "loop": 7, "timely": 3, "original": 7, "total_100": 66}
 }

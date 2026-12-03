@@ -1,256 +1,236 @@
 {
-  "id": "2026-12-03-update-makkal-kaavalan-25-lakh-reserve",
-  "series": "movie-updates",
-  "template": "bulletin",
-  "fps": 30,
-  "length_s": [
-    15,
-    30
+ "id": "2026-12-03-update-makkal-kaavalan-25-lakh-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 3 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan's trailer kept climbing: 8.3 lakh (1 Dec), 15.4 lakh (2 Dec), 24.6 lakh (3 Dec, about 05:50), a day before its 4 Dec release.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
+  },
+  "topic": "Makkal Kaavalan: trailer triples in two days",
+  "facts": [
+   "Official trailer: 832,620 views on 1 Dec 05:13; 1,536,784 on 2 Dec 05:13; 2,459,253 on 3 Dec about 05:50 (the official upload, our logs)",
+   "In cinemas 4 Dec (releases.yaml, 2 sources); the censor wait was reported on 2 Dec (The Statesman, NewsBytes): check before posting"
   ],
-  "dateline": "MOVIE UPDATE · 3 DEC 2026",
-  "lead": {
-    "film": "makkal-kaavalan",
-    "new_event": "Makkal Kaavalan's trailer kept climbing: 8.3 lakh (1 Dec), 15.4 lakh (2 Dec), 24.6 lakh (3 Dec, about 05:50), a day before its 4 Dec release.",
-    "first_source": {
-      "by": "Think Music India",
-      "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
-    },
-    "topic": "Makkal Kaavalan: trailer triples in two days",
-    "facts": [
-      "Official trailer: 832,620 views on 1 Dec 05:13; 1,536,784 on 2 Dec 05:13; 2,459,253 on 3 Dec about 05:50 (the official upload, our logs)",
-      "In cinemas 4 Dec (releases.yaml, 2 sources); the censor wait was reported on 2 Dec (The Statesman, NewsBytes): check before posting"
-    ],
-    "sources": [
-      "https://www.youtube.com/watch?v=_kmYit57O_4",
-      "https://www.newsbytesapp.com/news/entertainment/censor-boards-objections-hold-up-makkal-kaavalan-december-4-release/tldr"
-    ],
-    "angle_type": "momentum",
-    "analysis": "Our own: about 9 lakh new views in the last day, faster than the day before."
-  },
-  "worth_it": {
-    "fan_opens_because": "Manikandan's cop film trailer nearly tripled in two days.",
-    "spoilers": "None.",
-    "voice": "Off: updates are music-only."
-  },
-  "voice": {
-    "on": false
-  },
-  "music": {
-    "sections": [
-      {
-        "track": "lib_inikki_original_rise",
-        "from": 0.0,
-        "screen": 0,
-        "mood": "ours, free to use"
-      }
-    ],
-    "level_db": -10.0,
-    "fade_out": 1.0
-  },
-  "assets": {
-    "key": {
-      "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxresdefault.jpg",
-      "fetch": {
-        "youtube": "_kmYit57O_4",
-        "frame": "maxresdefault"
-      },
-      "crop": [
-        0.62,
-        0.05,
-        0.3,
-        0.62
-      ]
-    },
-    "s1": {
-      "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres1.jpg",
-      "fetch": {
-        "youtube": "_kmYit57O_4",
-        "frame": "maxres1"
-      }
-    },
-    "s2": {
-      "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres2.jpg",
-      "fetch": {
-        "youtube": "_kmYit57O_4",
-        "frame": "maxres2"
-      }
-    }
-  },
-  "screens": [
-    {
-      "kind": "title",
-      "image": "key",
-      "fx": 0.5,
-      "fy": 0.4,
-      "dur": 4.2,
-      "still_s": 3,
-      "still_w": 880,
-      "still_h": 600,
-      "still_y": 680,
-      "lines": [
-        {
-          "text": "TRAILER ROCKET 🚀",
-          "size": 116,
-          "y": 1150
-        },
-        {
-          "text": "8 → 25 LAKH IN 2 DAYS",
-          "size": 80,
-          "y": 1290,
-          "color": "#F8C028",
-          "glow": "rgba(248,192,40,.5)"
-        }
-      ],
-      "burst": {
-        "emoji": [
-          "🚀",
-          "🔥",
-          "💥"
-        ],
-        "n": 7
-      },
-      "sfx": [
-        {
-          "at": 0.1,
-          "type": "impact"
-        },
-        {
-          "at": 0.45,
-          "type": "whoosh"
-        },
-        {
-          "at": 0.9,
-          "type": "pop"
-        }
-      ]
-    },
-    {
-      "kind": "rocket",
-      "in": "whip",
-      "dur": 7.0,
-      "kicker": "TRAILER VIEWS · MORNING",
-      "unit": " LAKH",
-      "money": false,
-      "max": 30,
-      "stops": [
-        {
-          "label": "1 DEC",
-          "value": 8.3
-        },
-        {
-          "label": "2 DEC",
-          "value": 15.4
-        },
-        {
-          "label": "3 DEC",
-          "value": 24.6
-        }
-      ],
-      "result": "NEARLY TRIPLED 🚀",
-      "bg_word": "LIFT OFF",
-      "sfx": [
-        {
-          "at": 0.4,
-          "type": "riser"
-        },
-        {
-          "at": 2.0,
-          "type": "impact"
-        },
-        {
-          "at": 3.6,
-          "type": "impact"
-        }
-      ]
-    },
-    {
-      "kind": "number",
-      "in": "push",
-      "image": "s2",
-      "fx": 0.5,
-      "fy": 0.4,
-      "dur": 4.2,
-      "kicker": "PLANNED RELEASE",
-      "value": 4,
-      "unit": " DEC",
-      "land": 1.6,
-      "tag": [
-        "TOMORROW",
-        "MANIKANDAN AS A COP"
-      ],
-      "sfx": [
-        {
-          "at": 0.3,
-          "type": "whoosh"
-        },
-        {
-          "at": 1.6,
-          "type": "impact"
-        }
-      ],
-      "money": false,
-      "still_s": 0
-    },
-    {
-      "kind": "end",
-      "in": "zoom",
-      "dur": 5.0,
-      "sfx": [
-        {
-          "at": 0.95,
-          "type": "pop"
-        }
-      ],
-      "echo": "MAKKAL KAAVALAN · 4 DEC",
-      "question": [
-        {
-          "text": "FRIDAY",
-          "size": 130
-        },
-        {
-          "text": "FIRST SHOW?",
-          "size": 150,
-          "color": "#F8C028"
-        }
-      ],
-      "sub": "Manikandan as a cop",
-      "cta": "SEND TO YOUR FRIDAY GANG 👇",
-      "bg_word": "?"
-    }
+  "sources": [
+   "https://www.youtube.com/watch?v=_kmYit57O_4",
+   "https://www.newsbytesapp.com/news/entertainment/censor-boards-objections-hold-up-makkal-kaavalan-december-4-release/tldr"
   ],
-  "package": {
-    "caption": [
-      "Makkal Kaavalan's trailer has nearly tripled in two days: 8.3 lakh, then 15.4 lakh, now about 24.6 lakh views (Think Music India).",
-      "Manikandan plays a cop; the film is planned for tomorrow, 4 Dec.",
-      "Friday first show?",
-      "Figures: the official upload, 1 to 3 Dec, mornings."
+  "angle_type": "momentum",
+  "analysis": "Our own: about 9 lakh new views in the last day, faster than the day before."
+ },
+ "worth_it": {
+  "fan_opens_because": "Manikandan's cop film trailer nearly tripled in two days.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s2": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres2.jpg",
+   "fetch": {
+    "youtube": "_kmYit57O_4",
+    "frame": "maxres2"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "TRAILER ROCKETS 🚀",
+     "size": 96
+    },
+    {
+     "text": "8.3 → 24.6 LAKH IN 2 DAYS",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🚀",
+     "🔥",
+     "💥"
     ],
-    "cover": "TRAILER ROCKET · MAKKAL KAAVALAN",
-    "slot": "",
-    "first_comment": "Friday: Makkal Kaavalan or Train? 👇",
-    "hashtags": [
-      "#MakkalKaavalan",
-      "#Manikandan",
-      "#PaRanjith",
-      "#FridayRelease"
-    ]
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s2",
+   "film_name": "MAKKAL KAAVALAN",
+   "number": {
+    "value": 24.6,
+    "unit": " LAKH",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
   },
-  "slot_reason": "Reserve: posts in any update slot that loses its reel today; check the censor news first (held if the film is not certified).",
-  "virality": {
-    "value": 6,
-    "hook": 6,
-    "send_trigger": 5,
-    "comment_trigger": 6,
-    "save_value": 3,
-    "pacing": 7,
-    "loop": 6,
-    "timely": 7,
-    "original": 5,
-    "total_100": 57
+  {
+   "kind": "rocket",
+   "in": "whip",
+   "dur": 7.0,
+   "kicker": "TRAILER VIEWS · MORNING",
+   "unit": " LAKH",
+   "money": false,
+   "max": 30,
+   "stops": [
+    {
+     "label": "1 DEC",
+     "value": 8.3
+    },
+    {
+     "label": "2 DEC",
+     "value": 15.4
+    },
+    {
+     "label": "3 DEC",
+     "value": 24.6
+    }
+   ],
+   "result": "NEARLY TRIPLED 🚀",
+   "bg_word": "LIFT OFF",
+   "sfx": [
+    {
+     "at": 0.4,
+     "type": "riser"
+    },
+    {
+     "at": 2.0,
+     "type": "impact"
+    },
+    {
+     "at": 3.6,
+     "type": "impact"
+    }
+   ]
   },
-  "backdrop": "ours",
-  "ig_audio": {
-    "none": "Approved songs are taken or played yesterday; our own music plays."
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.0,
+   "kicker": "NEW VIEWS IN THE LAST DAY",
+   "value": 9.2,
+   "unit": " LAKH",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "FASTER THAN THE DAY BEFORE"
+   ],
+   "bg_word": "FASTER",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ]
   },
-  "reserve": true
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "MAKKAL KAAVALAN · 4 DEC",
+   "question": [
+    {
+     "text": "FRIDAY",
+     "size": 130
+    },
+    {
+     "text": "FIRST SHOW?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Manikandan as a cop",
+   "bg_word": "?",
+   "note": "PLANNED RELEASE · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan's trailer has nearly tripled in two days: 8.3 lakh, then 15.4 lakh, now about 24.6 lakh views (Think Music India).",
+   "Manikandan plays a cop; the film is planned for tomorrow, 4 Dec.",
+   "Friday first show?",
+   "Figures: the official upload, 1 to 3 Dec, mornings."
+  ],
+  "cover": "TRAILER ROCKET · MAKKAL KAAVALAN",
+  "slot": "",
+  "first_comment": "Is Makkal Kaavalan on your Friday list?",
+  "hashtags": [
+   "#MakkalKaavalan",
+   "#Manikandan",
+   "#PaRanjith",
+   "#FridayRelease"
+  ]
+ },
+ "slot_reason": "Reserve: posts in any update slot that loses its reel today; check the censor news first (held if the film is not certified).",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 5,
+  "comment_trigger": 6,
+  "save_value": 3,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 5,
+  "total_100": 57
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "none": "Approved songs are taken or played yesterday; our own music plays."
+ },
+ "reserve": true,
+ "source_line": "SOURCE: THINK MUSIC INDIA · YOUTUBE · 1-3 DEC"
 }

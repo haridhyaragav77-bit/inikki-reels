@@ -1,484 +1,490 @@
 {
- "id": "2026-11-29-breakdown-taxi-driver-unwritten-line",
- "series": "film-breakdown",
- "template": "stage",
- "fps": 30,
- "design": "neon",
- "length_s": [
-  50,
-  90
- ],
- "length_reason": "One point (the most famous line of Taxi Driver was never written): hook, the line, the script, the shoot, the legacy, end: about 50 s.",
- "lead": {
-  "topic": "Taxi Driver: 'You talkin' to me?' was not in the script",
-  "angle": "making",
-  "insight": "In Paul Schrader's script the mirror scene had no dialogue, only a direction for Travis at the mirror. Martin Scorsese asked Robert De Niro to say something to himself, crouched below the camera and kept him going; De Niro made up the words. AFI later ranked the line number 10 of its 100 movie quotes.",
-  "why_now": "Bank breakdown for a back-up day: evergreen, no spoilers, the Taxi Driver trailer is in our library.",
-  "technique": "",
-  "sources": [
-   "https://ca.news.yahoo.com/robert-niro-improvised-taxi-driver-230359332.html (Scorsese: there was no dialogue in the scene; he asked De Niro to say something to himself in the mirror and crouched below the camera)",
-   "https://www.mentalfloss.com/entertainment/movies/robert-de-niro-improvised-taxi-driver-line (De Niro improvised the line; the script only described Travis at the mirror)",
-   "https://sites.utexas.edu/ransomcentermagazine/2016/10/13/you-talkin-to-me/ (the script page in the archive: only a note, 'Mirror thing here?')",
-   "https://www.afi.com/afis-100-years-100-movie-quotes/ (AFI's 100 Years...100 Movie Quotes: 'You talkin' to me?' at number 10)"
+  "id": "2026-11-29-breakdown-taxi-driver-unwritten-line",
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "design": "neon",
+  "length_s": [
+    50,
+    90
   ],
-  "inspired_by": "own idea (facts from Scorsese's interview, Mental Floss, the Harry Ransom Center and AFI)",
-  "point": "Taxi Driver's most famous line, 'You talkin' to me?', was never written: the script had no words there, and De Niro made them up.",
-  "spoilers": "None: only the mirror scene from the trailer, no ending."
- },
- "worth_it": {
-  "learn": "The most quoted line of Taxi Driver was made up on the spot.",
-  "stop": "Cinema's famous line was not in the script.",
-  "why_now": "A true making story; every film fan knows the line.",
-  "send_to": "The friend who does the mirror dialogue.",
-  "best_angle": "Yes: the empty script page is the story."
- },
- "voice": {
-  "on": true,
-  "voice": "ta-IN-ValluvarNeural",
-  "rate": "+40%",
-  "pitch": "-2Hz"
- },
- "music": {
-  "sections": [
-   {
-    "track": "the_story",
-    "from": 0.0,
-    "screen": 0,
-    "mood": "intrigue, builds"
-   },
-   {
-    "track": "lone_wolf",
-    "from": 0.0,
-    "screen": 3,
-    "mood": "cool, moody"
-   }
-  ],
-  "duck": 0.32,
-  "level_db": -20,
-  "xfade": 0.8,
-  "fade_out": 1.2,
-  "note": "Harish 13 Nov: music under the voice, never over it."
- },
- "assets": {
-  "key": {
-   "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres2.jpg",
-   "fetch": {
-    "youtube": "T5IligQP7Fo",
-    "frame": "maxres2"
-   }
+  "length_reason": "One point (the most famous line of Taxi Driver was never written): hook, the line, the script, the shoot, the legacy, end: about 50 s.",
+  "lead": {
+    "topic": "Taxi Driver: 'You talkin' to me?' was not in the script",
+    "angle": "making",
+    "insight": "In Paul Schrader's script the mirror scene had no dialogue, only a direction for Travis at the mirror. Martin Scorsese asked Robert De Niro to say something to himself, crouched below the camera and kept him going; De Niro made up the words. AFI later ranked the line number 10 of its 100 movie quotes.",
+    "why_now": "Bank breakdown for a back-up day: evergreen, no spoilers, the Taxi Driver trailer is in our library.",
+    "technique": "",
+    "sources": [
+      "https://ca.news.yahoo.com/robert-niro-improvised-taxi-driver-230359332.html (Scorsese: there was no dialogue in the scene; he asked De Niro to say something to himself in the mirror and crouched below the camera)",
+      "https://www.mentalfloss.com/entertainment/movies/robert-de-niro-improvised-taxi-driver-line (De Niro improvised the line; the script only described Travis at the mirror)",
+      "https://sites.utexas.edu/ransomcentermagazine/2016/10/13/you-talkin-to-me/ (the script page in the archive: only a note, 'Mirror thing here?')",
+      "https://www.afi.com/afis-100-years-100-movie-quotes/ (AFI's 100 Years...100 Movie Quotes: 'You talkin' to me?' at number 10)"
+    ],
+    "inspired_by": "own idea (facts from Scorsese's interview, Mental Floss, the Harry Ransom Center and AFI)",
+    "point": "Taxi Driver's most famous line, 'You talkin' to me?', was never written: the script had no words there, and De Niro made them up.",
+    "spoilers": "None: only the mirror scene from the trailer, no ending."
   },
-  "s1": {
-   "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres1.jpg",
-   "fetch": {
-    "youtube": "T5IligQP7Fo",
-    "frame": "maxres1"
-   }
+  "worth_it": {
+    "learn": "The most quoted line of Taxi Driver was made up on the spot.",
+    "stop": "Cinema's famous line was not in the script.",
+    "why_now": "A true making story; every film fan knows the line.",
+    "send_to": "The friend who does the mirror dialogue.",
+    "best_angle": "Yes: the empty script page is the story."
   },
-  "s3": {
-   "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres3.jpg",
-   "fetch": {
-    "youtube": "T5IligQP7Fo",
-    "frame": "maxres3"
-   }
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
   },
-  "poster": {
-   "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxresdefault.jpg",
-   "fetch": {
-    "youtube": "T5IligQP7Fo",
-    "frame": "maxresdefault"
-   }
-  }
- },
- "screens": [
-  {
-   "kind": "title",
-   "voice": "டாக்ஸி டிரைவர் படத்தோட ஃபேமஸ் வசனம், ஸ்கிரிப்ட்லயே இல்ல.",
-   "voice_tg": "Taxi Driver padatthoda famous vasanam, script-laye illa.",
-   "image": "key",
-   "film": "TAXI DRIVER",
-   "type": "THE LINE NOBODY WROTE",
-   "fy": 0.4,
-   "slam_at": 0.1,
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "impact"
-    }
-   ],
-   "src": 1
-  },
-  {
-   "kind": "scene",
-   "in": "zoom",
-   "src": [
-    0,
-    1
-   ],
-   "voice": "1976-ல வந்த படம். டிராவிஸ், கண்ணாடி முன்னாடி நின்னு கேக்குறான்: யூ டாக்கின் டு மீ? சினிமா வரலாற்றுலயே, ரொம்ப பேர் சொல்லிப் பார்த்த வரி இது.",
-   "voice_tg": "1976-la vandha padam. Travis, kannaadi munnaadi ninnu kekkuraan: You talkin' to me? Cinema varalaatrulaye, romba per solli paartha vari idhu.",
-   "heading": "A MAN AND A MIRROR",
-   "ground": "floor",
-   "props": [
-    {
-     "id": "tr",
-     "icon": "person",
-     "x": 0.3,
-     "y": 0.6,
-     "size": 1.3,
-     "cue": {
-      "word": "டிராவிஸ்,"
-     },
-     "label": "TRAVIS",
-     "label_at": "below",
-     "enter": "rise"
-    },
-    {
-     "id": "mir",
-     "icon": "screen",
-     "x": 0.7,
-     "y": 0.55,
-     "size": 1.3,
-     "cue": {
-      "word": "கண்ணாடி"
-     },
-     "label": "THE MIRROR",
-     "label_at": "below",
-     "enter": "fade"
-    },
-    {
-     "id": "ref",
-     "icon": "person",
-     "x": 0.7,
-     "y": 0.55,
-     "size": 0.8,
-     "flip": true,
-     "color": "accent",
-     "cue": {
-      "word": "கேக்குறான்:"
-     },
-     "enter": "fade"
-    },
-    {
-     "id": "q",
-     "icon": "question",
-     "x": 0.5,
-     "y": 0.25,
-     "size": 0.9,
-     "color": "accent",
-     "cue": {
-      "word": "மீ?"
-     },
-     "label": "TALKIN' TO ME?",
-     "label_at": "above",
-     "enter": "pop"
-    }
-   ],
-   "links": [
-    {
-     "from": "tr",
-     "to": "ref",
-     "cue": {
-      "word": "கேக்குறான்:"
-     },
-     "style": "beam"
-    }
-   ],
-   "slam_text": "CINEMA'S MOST COPIED LINE",
-   "slam_cue": {
-    "word": "இது."
-   },
-   "sfx": [
-    {
-     "at": {
-      "word": "டிராவிஸ்,"
-     },
-     "type": "whoosh"
-    },
-    {
-     "at": {
-      "word": "இது."
-     },
-     "type": "impact"
-    }
-   ],
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "source",
-   "in": "push",
-   "src": [
-    1,
-    2
-   ],
-   "voice": "ஆனா பால் ஷ்ரேடர் எழுதின ஸ்கிரிப்ட்ல, அந்த சீன்ல வசனமே இல்ல. கண்ணாடி முன்னாடி டிராவிஸ், அவ்வளவு தான். படத்துல வந்ததோ, உலகமே பேசுற ஒரு பேச்சு.",
-   "voice_tg": "Aanaa Paul Schrader ezhudhina script-la, andha scene-la vasaname illa. Kannaadi munnaadi Travis, avvalavu thaan. Padatthula vandhadho, ulagame pesura oru pechu.",
-   "heading": "SCRIPT VS FILM",
-   "left": {
-    "title": "SCHRADER'S SCRIPT",
-    "beats": [
-     {
-      "label": "NO DIALOGUE",
-      "cue": {
-       "word": "வசனமே"
-      }
-     },
-     {
-      "label": "JUST A MIRROR",
-      "cue": {
-       "word": "கண்ணாடி"
-      }
-     }
-    ]
-   },
-   "right": {
-    "title": "THE FILM",
-    "beats": [
-     {
-      "label": "A WHOLE SPEECH",
-      "cue": {
-       "word": "பேச்சு."
-      }
-     },
-     {
-      "label": "WORLD QUOTES IT",
-      "cue": {
-       "word": "உலகமே"
-      }
-     }
-    ]
-   },
-   "links": [
-    {
-     "from": 0,
-     "to": 0,
-     "cue": {
-      "word": "பேச்சு."
-     }
-    }
-   ],
-   "slam_text": "THE PAGE WAS EMPTY",
-   "slam_cue": {
-    "word": "பேச்சு."
-   },
-   "sfx": [
-    {
-     "at": {
-      "word": "வசனமே"
-     },
-     "type": "impact"
-    }
-   ],
-   "tail": 0.12,
-   "lead": 0.05
-  },
-  {
-   "kind": "scene",
-   "in": "whip",
-   "src": [
-    0,
-    1
-   ],
-   "voice": "ஸ்கோர்செசி, டி நீரோகிட்ட சொன்னார்: கண்ணாடியைப் பார்த்து, உனக்கு நீயே ஏதாவது பேசு. கேமராவுக்கு கீழ உட்கார்ந்து, அவரை பேச வெச்சுக்கிட்டே இருந்தார். அந்த வார்த்தைகள், டி நீரோ அப்போவே சொன்னது.",
-   "voice_tg": "Scorsese, De Niro-kitta sonnaar: kannaadiyai paarthu, unakku neeye edhaavadhu pesu. Camera-vukku keezha utkaarndhu, avarai pesa vecchukitte irundhaar. Andha vaarthaigal, De Niro appove sonnadhu.",
-   "heading": "SAY SOMETHING TO YOURSELF",
-   "ground": "floor",
-   "props": [
-    {
-     "id": "sc",
-     "icon": "person",
-     "x": 0.22,
-     "y": 0.68,
-     "size": 0.9,
-     "cue": {
-      "word": "ஸ்கோர்செசி,"
-     },
-     "label": "SCORSESE",
-     "label_at": "below",
-     "enter": "rise"
-    },
-    {
-     "id": "cam",
-     "icon": "camera",
-     "x": 0.25,
-     "y": 0.4,
-     "size": 1.0,
-     "cue": {
-      "word": "கேமராவுக்கு"
-     },
-     "label": "CAMERA",
-     "label_at": "above",
-     "enter": "drop"
-    },
-    {
-     "id": "dn",
-     "icon": "person",
-     "x": 0.72,
-     "y": 0.6,
-     "size": 1.3,
-     "color": "accent",
-     "cue": {
-      "word": "நீரோகிட்ட"
-     },
-     "label": "DE NIRO",
-     "label_at": "below",
-     "enter": "rise"
-    },
-    {
-     "id": "mic",
-     "icon": "exclaim",
-     "x": 0.72,
-     "y": 0.25,
-     "size": 0.9,
-     "cue": {
-      "word": "வார்த்தைகள்,"
-     },
-     "label": "MADE UP",
-     "label_at": "above",
-     "enter": "pop",
-     "acts": [
+  "music": {
+    "sections": [
       {
-       "do": "light",
-       "cue": {
-        "word": "சொன்னது."
-       }
+        "track": "the_story",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "intrigue, builds"
+      },
+      {
+        "track": "lone_wolf",
+        "from": 0.0,
+        "screen": 3,
+        "mood": "cool, moody"
       }
-     ]
-    }
-   ],
-   "links": [
-    {
-     "from": "cam",
-     "to": "dn",
-     "cue": {
-      "word": "கேமராவுக்கு"
-     },
-     "style": "beam"
-    }
-   ],
-   "slam_text": "DE NIRO MADE IT UP",
-   "slam_cue": {
-    "word": "சொன்னது."
-   },
-   "sfx": [
-    {
-     "at": {
-      "word": "ஸ்கோர்செசி,"
-     },
-     "type": "whoosh"
-    },
-    {
-     "at": {
-      "word": "சொன்னது."
-     },
-     "type": "impact"
-    }
-   ],
-   "tail": 0.12,
-   "lead": 0.05
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Harish 13 Nov: music under the voice, never over it."
   },
-  {
-   "kind": "chain",
-   "in": "push",
-   "src": [
-    3
-   ],
-   "voice": "பின்னாடி, அமெரிக்க ஃபிலிம் இன்ஸ்டிட்யூட், சினிமாவோட நூறு சிறந்த வசனங்கள்ல, இதுக்கு பத்தாவது இடம் கொடுத்துச்சு.",
-   "voice_tg": "Pinnaadi, American Film Institute, cinema-voda nooru sirandha vasanangalla, idhukku patthaavadhu idam kodutthuchu.",
-   "heading": "AFI'S 100 GREATEST LINES",
-   "steps": [
-    {
-     "label": "AFI LIST",
-     "cue": {
-      "word": "இன்ஸ்டிட்யூட்,"
-     }
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres2.jpg",
+      "fetch": {
+        "youtube": "T5IligQP7Fo",
+        "frame": "maxres2"
+      }
     },
-    {
-     "label": "100 GREAT LINES",
-     "cue": {
-      "word": "நூறு"
-     }
+    "s1": {
+      "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres1.jpg",
+      "fetch": {
+        "youtube": "T5IligQP7Fo",
+        "frame": "maxres1"
+      }
     },
-    {
-     "label": "NUMBER 10",
-     "cue": {
-      "word": "பத்தாவது"
-     }
+    "s3": {
+      "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres3.jpg",
+      "fetch": {
+        "youtube": "T5IligQP7Fo",
+        "frame": "maxres3"
+      }
+    },
+    "poster": {
+      "src": "engine/.cache/stills/taxi-driver/T5IligQP7Fo_maxres1.jpg",
+      "fetch": {
+        "youtube": "T5IligQP7Fo",
+        "frame": "maxres1"
+      }
     }
-   ],
-   "sfx": [
-    {
-     "at": {
-      "word": "பத்தாவது"
-     },
-     "type": "impact"
-    }
-   ],
-   "tail": 0.12,
-   "lead": 0.05
   },
-  {
-   "kind": "end",
-   "in": "zoom",
-   "bg": "poster",
-   "voice": "யாருமே எழுதாத அந்த வரியை, இன்னைக்கும் எல்லாரும் சொல்றாங்க. கண்ணாடி முன்னாடி நீங்க சொல்ற டயலாக் என்ன? கமெண்ட்ல சொல்லுங்க.",
-   "voice_tg": "Yaarume ezhudhaadha andha variyai, innaikkum ellaarum sollraanga. Kannaadi munnaadi neenga solra dialogue enna? Comment-la sollunga.",
-   "echo": "TAXI DRIVER · THE LINE NOBODY WROTE",
-   "question": [
+  "screens": [
     {
-     "text": "YOUR MIRROR LINE:",
-     "size": 110
+      "kind": "title",
+      "voice": "டாக்ஸி டிரைவர் படத்தோட ஃபேமஸ் வசனம், ஸ்கிரிப்ட்லயே இல்ல.",
+      "voice_tg": "Taxi Driver padatthoda famous vasanam, script-laye illa.",
+      "image": "key",
+      "film": "TAXI DRIVER",
+      "type": "THE LINE NOBODY WROTE",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": 1
     },
     {
-     "text": "WHAT IS IT?",
-     "size": 140,
-     "color": "#F8C868"
-    }
-   ],
-   "sub": "உங்க டயலாக் என்ன?",
-   "subFamily": "Noto Sans Tamil",
-   "tail": 0.35,
-   "lead": 0.05,
-   "sfx": [
+      "kind": "scene",
+      "in": "zoom",
+      "src": [
+        0,
+        1
+      ],
+      "voice": "1976-ல வந்த படம். டிராவிஸ், கண்ணாடி முன்னாடி நின்னு கேக்குறான்: யூ டாக்கின் டு மீ? சினிமா வரலாற்றுலயே, ரொம்ப பேர் சொல்லிப் பார்த்த வரி இது.",
+      "voice_tg": "1976-la vandha padam. Travis, kannaadi munnaadi ninnu kekkuraan: You talkin' to me? Cinema varalaatrulaye, romba per solli paartha vari idhu.",
+      "heading": "A MAN AND A MIRROR",
+      "ground": "floor",
+      "props": [
+        {
+          "id": "tr",
+          "icon": "person",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 1.3,
+          "cue": {
+            "word": "டிராவிஸ்,"
+          },
+          "label": "TRAVIS",
+          "label_at": "below",
+          "enter": "rise"
+        },
+        {
+          "id": "mir",
+          "icon": "screen",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 1.3,
+          "cue": {
+            "word": "கண்ணாடி"
+          },
+          "label": "THE MIRROR",
+          "label_at": "below",
+          "enter": "fade"
+        },
+        {
+          "id": "ref",
+          "icon": "person",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.8,
+          "flip": true,
+          "color": "accent",
+          "cue": {
+            "word": "கேக்குறான்:"
+          },
+          "enter": "fade"
+        },
+        {
+          "id": "q",
+          "icon": "question",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.9,
+          "color": "accent",
+          "cue": {
+            "word": "மீ?"
+          },
+          "label": "TALKIN' TO ME?",
+          "label_at": "above",
+          "enter": "pop"
+        }
+      ],
+      "links": [
+        {
+          "from": "tr",
+          "to": "ref",
+          "cue": {
+            "word": "கேக்குறான்:"
+          },
+          "style": "beam"
+        }
+      ],
+      "slam_text": "CINEMA'S MOST COPIED LINE",
+      "slam_cue": {
+        "word": "இது."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "டிராவிஸ்,"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "இது."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
     {
-     "at": 0.8,
-     "type": "pop"
+      "kind": "source",
+      "in": "push",
+      "src": [
+        1,
+        2
+      ],
+      "voice": "ஆனா பால் ஷ்ரேடர் எழுதின ஸ்கிரிப்ட்ல, அந்த சீன்ல வசனமே இல்ல. கண்ணாடி முன்னாடி டிராவிஸ், அவ்வளவு தான். படத்துல வந்ததோ, உலகமே பேசுற ஒரு பேச்சு.",
+      "voice_tg": "Aanaa Paul Schrader ezhudhina script-la, andha scene-la vasaname illa. Kannaadi munnaadi Travis, avvalavu thaan. Padatthula vandhadho, ulagame pesura oru pechu.",
+      "heading": "SCRIPT VS FILM",
+      "left": {
+        "title": "SCHRADER'S SCRIPT",
+        "beats": [
+          {
+            "label": "NO DIALOGUE",
+            "cue": {
+              "word": "வசனமே"
+            }
+          },
+          {
+            "label": "JUST A MIRROR",
+            "cue": {
+              "word": "கண்ணாடி"
+            }
+          }
+        ]
+      },
+      "right": {
+        "title": "THE FILM",
+        "beats": [
+          {
+            "label": "A WHOLE SPEECH",
+            "cue": {
+              "word": "பேச்சு."
+            }
+          },
+          {
+            "label": "WORLD QUOTES IT",
+            "cue": {
+              "word": "உலகமே"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "from": 0,
+          "to": 0,
+          "cue": {
+            "word": "பேச்சு."
+          }
+        }
+      ],
+      "slam_text": "THE PAGE WAS EMPTY",
+      "slam_cue": {
+        "word": "பேச்சு."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "வசனமே"
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "scene",
+      "in": "whip",
+      "src": [
+        0,
+        1
+      ],
+      "voice": "ஸ்கோர்செசி, டி நீரோகிட்ட சொன்னார்: கண்ணாடியைப் பார்த்து, உனக்கு நீயே ஏதாவது பேசு. கேமராவுக்கு கீழ உட்கார்ந்து, அவரை பேச வெச்சுக்கிட்டே இருந்தார். அந்த வார்த்தைகள், டி நீரோ அப்போவே சொன்னது.",
+      "voice_tg": "Scorsese, De Niro-kitta sonnaar: kannaadiyai paarthu, unakku neeye edhaavadhu pesu. Camera-vukku keezha utkaarndhu, avarai pesa vecchukitte irundhaar. Andha vaarthaigal, De Niro appove sonnadhu.",
+      "heading": "SAY SOMETHING TO YOURSELF",
+      "ground": "floor",
+      "props": [
+        {
+          "id": "sc",
+          "icon": "person",
+          "x": 0.22,
+          "y": 0.68,
+          "size": 0.9,
+          "cue": {
+            "word": "ஸ்கோர்செசி,"
+          },
+          "label": "SCORSESE",
+          "label_at": "below",
+          "enter": "rise"
+        },
+        {
+          "id": "cam",
+          "icon": "camera",
+          "x": 0.25,
+          "y": 0.4,
+          "size": 1.0,
+          "cue": {
+            "word": "கேமராவுக்கு"
+          },
+          "label": "CAMERA",
+          "label_at": "above",
+          "enter": "drop"
+        },
+        {
+          "id": "dn",
+          "icon": "person",
+          "x": 0.72,
+          "y": 0.6,
+          "size": 1.3,
+          "color": "accent",
+          "cue": {
+            "word": "நீரோகிட்ட"
+          },
+          "label": "DE NIRO",
+          "label_at": "below",
+          "enter": "rise"
+        },
+        {
+          "id": "mic",
+          "icon": "exclaim",
+          "x": 0.72,
+          "y": 0.25,
+          "size": 0.9,
+          "cue": {
+            "word": "வார்த்தைகள்,"
+          },
+          "label": "MADE UP",
+          "label_at": "above",
+          "enter": "pop",
+          "acts": [
+            {
+              "do": "light",
+              "cue": {
+                "word": "சொன்னது."
+              }
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "cam",
+          "to": "dn",
+          "cue": {
+            "word": "கேமராவுக்கு"
+          },
+          "style": "beam"
+        }
+      ],
+      "slam_text": "DE NIRO MADE IT UP",
+      "slam_cue": {
+        "word": "சொன்னது."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "ஸ்கோர்செசி,"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "சொன்னது."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "chain",
+      "in": "push",
+      "src": [
+        3
+      ],
+      "voice": "பின்னாடி, அமெரிக்க ஃபிலிம் இன்ஸ்டிட்யூட், சினிமாவோட நூறு சிறந்த வசனங்கள்ல, இதுக்கு பத்தாவது இடம் கொடுத்துச்சு.",
+      "voice_tg": "Pinnaadi, American Film Institute, cinema-voda nooru sirandha vasanangalla, idhukku patthaavadhu idam kodutthuchu.",
+      "heading": "AFI'S 100 GREATEST LINES",
+      "steps": [
+        {
+          "label": "AFI LIST",
+          "cue": {
+            "word": "இன்ஸ்டிட்யூட்,"
+          }
+        },
+        {
+          "label": "100 GREAT LINES",
+          "cue": {
+            "word": "நூறு"
+          }
+        },
+        {
+          "label": "NUMBER 10",
+          "cue": {
+            "word": "பத்தாவது"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "at": {
+            "word": "பத்தாவது"
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "poster",
+      "voice": "யாருமே எழுதாத அந்த வரியை, இன்னைக்கும் எல்லாரும் சொல்றாங்க. கண்ணாடி முன்னாடி நீங்க சொல்ற டயலாக் என்ன? கமெண்ட்ல சொல்லுங்க.",
+      "voice_tg": "Yaarume ezhudhaadha andha variyai, innaikkum ellaarum sollraanga. Kannaadi munnaadi neenga solra dialogue enna? Comment-la sollunga.",
+      "echo": "TAXI DRIVER · THE LINE NOBODY WROTE",
+      "question": [
+        {
+          "text": "YOUR MIRROR LINE:",
+          "size": 110
+        },
+        {
+          "text": "WHAT IS IT?",
+          "size": 140,
+          "color": "#F8C868"
+        }
+      ],
+      "sub": "உங்க டயலாக் என்ன?",
+      "subFamily": "Noto Sans Tamil",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ],
+      "voice_drop": [
+        {
+          "ta": "கமெண்ட்ல சொல்லுங்க.",
+          "tg": "Comment-la sollunga.",
+          "why": "Harish, 3 Dec: no asks; cut out of the kept take, no new voice credits"
+        }
+      ]
     }
-   ]
-  }
- ],
- "package": {
-  "caption": [
-   "Taxi Driver's most famous line was never written.",
-   "In Paul Schrader's script the mirror scene had no dialogue. Scorsese asked De Niro to say something to himself and kept him going from below the camera; De Niro made up 'You talkin' to me?'. AFI later ranked it number 10 of 100 movie quotes (Scorsese interview, Mental Floss, Ransom Center, AFI). No spoilers here.",
-   "What line do you say to the mirror?",
-   "Send this to the friend who does the mirror dialogue."
   ],
-  "hashtags": [
-   "#fyp",
-   "#trending",
-   "#viral",
-   "#explorepage",
-   "#reels"
-  ],
-  "cover": "TAXI DRIVER · THE LINE NOBODY WROTE",
-  "slot": "21:30",
-  "first_comment": "Which film line do you say in the mirror? Tamil or English."
- },
- "slot_reason": "Back-up breakdown for the bank: evergreen, no spoilers, a verified making story.",
- "virality": {
-  "value": 7,
-  "hook": 8,
-  "send_trigger": 7,
-  "comment_trigger": 8,
-  "save_value": 6,
-  "pacing": 7,
-  "loop": 7,
-  "timely": 4,
-  "original": 7,
-  "total_100": 69
- },
- "subtitles": true,
- "captions": "tamil_tanglish_subtitles",
- "drive_folder": "finished"
+  "package": {
+    "caption": [
+      "Taxi Driver's most famous line was never written.",
+      "In Paul Schrader's script the mirror scene had no dialogue. Scorsese asked De Niro to say something to himself and kept him going from below the camera; De Niro made up 'You talkin' to me?'. AFI later ranked it number 10 of 100 movie quotes (Scorsese interview, Mental Floss, Ransom Center, AFI). No spoilers here.",
+      "What line do you say to the mirror?"
+    ],
+    "hashtags": [
+      "#TaxiDriver",
+      "#RobertDeNiro",
+      "#MartinScorsese",
+      "#Improvisation",
+      "#iNiKKiBreakdown"
+    ],
+    "cover": "TAXI DRIVER · THE LINE NOBODY WROTE",
+    "slot": "21:30",
+    "first_comment": "Which film line do you say in the mirror? Tamil or English."
+  },
+  "slot_reason": "Back-up breakdown for the bank: evergreen, no spoilers, a verified making story.",
+  "virality": {
+    "value": 7,
+    "hook": 8,
+    "send_trigger": 7,
+    "comment_trigger": 8,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 4,
+    "original": 7,
+    "total_100": 69
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished"
 }

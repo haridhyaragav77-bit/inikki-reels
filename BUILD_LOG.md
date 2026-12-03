@@ -1,5 +1,48 @@
 # Build log (plain words, newest first)
 
+## 3 Dec 16:00 — The 15 bank breakdowns fixed, with no new voice credits
+Harish: "do them, because then we run out of content."
+- Pictures: every YouTube thumbnail (poster art) swapped for a frame from inside an official video: the same trailer, or
+  Think Music's Pandi Naatu Kodi video for Assault Sethu (Jigarthanda) and Raaj Kamal Films' and Sony Music South's Vikram
+  teasers for Kamal. Nayakan's frames are cropped clear of the re-release channel's mark and text.
+- No asks: "Send this to…" lines and "Tell us" dropped from captions; "Comment 1, 2 or 3" and the 1/2/3 numbers off the end
+  cards; numbered first comments became plain questions. 11 reels said "Comment-la sollunga" (Kaithi also "anuppunga"):
+  `voice_drop` cuts those words out of the kept take and the subtitles (`engine/render/audio.py drop_words`), so the reels
+  are remade with 0 ElevenLabs credits. The plan check now reads the spoken line for asks too (Tanglish and Tamil words).
+- 11 bank reels had only generic tags (#fyp #trending #viral #explorepage #reels): each now has its own film, people and
+  #iNiKKiBreakdown. Super Deluxe's spoof song is gone. Seven Tamil thrillers carry an approved song that fits (Vikram
+  theme, Rolex theme, Badass) under the voice; the rest keep our free music.
+- A bank reel made from an older version of its plan never posts before its remake (`post.stale_bank` compares the hash).
+- Checked here: all 15 pass the stay-green check and the plan check at Make; Kaithi's audio made with the cut (the ask
+  gone from the sound and subtitles); stills of 5 reels looked at; text-overlap check run on all 15.
+
+## 3 Dec 15:20 — Stay green, for the whole agent: 14 approved songs, the rules in the plan check
+Harish approved the rules and, after hearing each song as Instagram plays it, 11 more songs. Now code, not memory:
+- The plan check (`check_stay_green`, from 4 Dec, every series): refuses a YouTube thumbnail (`maxresdefault` = the poster),
+  any ask on screen, in the caption or the first comment (tag, send, comment, follow, vote, "1 or 2", 👇), a movie update
+  without the face badge, and an Instagram song shorter than a music-only reel. Test `tests/test_stay_green.py`.
+- Songs: 14 approved, each with its moods and length (`music.ig_audio.seconds`); 13 uploads blocked (voice-over intros:
+  Instagram cannot start a song later, so Vaathi Coming and Aalaporan cannot be trimmed; Hukum, Kaavaalaa, weak Badass uploads).
+  All in the song log. The brief lists each song with its name and length. Still no song for sad, emotional, comedy, nostalgia.
+- The 15 breakdowns in the bank were all made before the rules (thumbnails, "Send this to...", "Comment 1, 2 or 3"):
+  none of them fills a slot now (`post.stale_bank`), and the brief counts only bank reels that pass.
+- Rules written down: AGENT.md 5.2, 5.3, 5.4, 5.5, 5.10 #13, 5.11; templates/README; playbook #34 (no asks; #30 retired);
+  the movie-updates, breaking and breakdown series cards; skills plan-reel and score-reel; the Plan and Refresh run cards.
+  The brand sign-off "SEND TO THAT FRIEND" is retired. Reference plan: `plans/reference/update-badge.json`.
+
+## 3 Dec 14:00 — Stay green: face badge hook, no asks, no words on words; tonight's reels remade
+Harish (13:16): Instagram stopped recommending the page for "unoriginal content" (the 08:30 Vrushakarma update). Causes found:
+every plan used YouTube's thumbnail (the official poster) as its main picture; every update ended with a tag/send/comment ask
+(Meta never recommends engagement bait); overlapping labels on the rocket. Harish approved the new look on four samples.
+- Movie updates: title `hook: "badge"`: the film's face in a small round badge (a trailer frame, at most 3 s), our own number
+  counting up as the hero, the lines laid out under it; VS openers use two round badges; an optional `source_line` on data screens.
+- Breakdown title: the trailer frame framed, never edge to edge. End cards carry an information chip (`note`), never an ask.
+- Every frame notes its text boxes; two lines on each other for 0.25 s fail the reel check (`no_text_overlap`). Fixed what it
+  found (rocket labels, VS names, dateline over the match heading, the board stamp, cut-off card words). 6.8 no longer shows as 7.
+- Today: 18:00 Friday race, 20:00 Soorarai Pottru (Prime Video mark cropped out), 21:30 Jailer cameo map and both reserves
+  remade in the new look; breakdown voice lines unchanged, so no new voice credits.
+Next: Harish approves a new song list, then the rules go into AGENT.md and the plan check (no thumbnails, no asks, badge size).
+Tests: all 23 pass.
 ## 3 Dec 09:00 — Security alert: Harish's old GitHub account on timed jobs
 GitHub names every timed job after `haridhyaragav77-bit` (Harish's own old account), so the daily look-around called each one a stranger and held posting. Harish: it is his, but it must not start anything. New setting `guard.clock_actors`: that name is accepted only on timed runs; any other start by it still holds posting and alerts.
 
