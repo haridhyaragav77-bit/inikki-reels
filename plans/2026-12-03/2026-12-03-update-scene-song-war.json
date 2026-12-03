@@ -1,0 +1,283 @@
+{
+  "id": "2026-12-03-update-scene-song-war",
+  "series": "movie-updates",
+  "template": "bulletin",
+  "fps": 30,
+  "length_s": [
+    15,
+    30
+  ],
+  "dateline": "MOVIE UPDATE · 3 DEC 2026",
+  "lead": {
+    "film": "scene",
+    "new_event": "Sony Music South posted two Scene video songs at the same hour (2 Dec, 17:00): by 05:13 today Respectaa had 4.4 lakh views and Maayangal Saathiyam 2.7 lakh, while Netflix India's Scene trailer passed 6.8 lakh.",
+    "first_source": {
+      "by": "Sony Music South",
+      "link": "https://www.youtube.com/watch?v=DdyGfq0-2uo"
+    },
+    "topic": "Scene: two songs out at the same hour, Respectaa leads; Netflix trailer at 6.8 lakh",
+    "facts": [
+      "Respectaa video song: 440,011 views at 05:13 on 3 Dec (official upload, Sony Music South, posted 2 Dec 17:00)",
+      "Maayangal Saathiyam video song: 273,624 views at 05:13 on 3 Dec (official upload, posted 2 Dec 17:00)",
+      "Netflix India's official Scene trailer: 686,784 views at about 05:50 on 3 Dec (official upload); Netflix holds the post-theatrical rights; reports expect streaming in early December, not yet announced (Esquire India, Sacnilk)"
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=DdyGfq0-2uo",
+      "https://www.youtube.com/watch?v=lgqlPWcLYCM",
+      "https://www.youtube.com/watch?v=1Zydh3CSMYA",
+      "https://www.esquireindia.co.in/entertainment/what-to-stream/scene-ott-release-date-when-and-where-to-watch-suriya-nazriya-and-naslen-tamil-film-online-netflix",
+      "https://www.sacnilk.com/news/scene-ott-release-date-suriyas-film-set-for-netflix-debut-as-four-week-theatrical-window-sparks-discussion"
+    ],
+    "angle_type": "versus",
+    "analysis": "Our own: same film, same hour, and Respectaa has about 1.6 times the views of Maayangal Saathiyam."
+  },
+  "worth_it": {
+    "fan_opens_because": "Two Scene songs dropped together; fans pick a side, and Netflix's trailer hints the stream is near.",
+    "spoilers": "None.",
+    "voice": "Off: updates are music-only."
+  },
+  "voice": {
+    "on": false
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_inikki_original_rise",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "ours, free to use"
+      }
+    ],
+    "level_db": -10.0,
+    "fade_out": 1.0
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/scene/DdyGfq0-2uo_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "DdyGfq0-2uo",
+        "frame": "maxresdefault"
+      },
+      "crop": [
+        0.55,
+        0.0,
+        0.3,
+        0.64
+      ]
+    },
+    "left": {
+      "src": "engine/.cache/stills/scene/DdyGfq0-2uo_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "DdyGfq0-2uo",
+        "frame": "maxresdefault"
+      }
+    },
+    "right": {
+      "src": "engine/.cache/stills/scene/lgqlPWcLYCM_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "lgqlPWcLYCM",
+        "frame": "maxresdefault"
+      }
+    },
+    "s1": {
+      "src": "engine/.cache/stills/scene/1Zydh3CSMYA_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "1Zydh3CSMYA",
+        "frame": "maxresdefault"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "still_s": 3,
+      "still_w": 880,
+      "still_h": 600,
+      "still_y": 680,
+      "lines": [
+        {
+          "text": "SCENE SONG WAR 🔥",
+          "size": 116,
+          "y": 1150
+        },
+        {
+          "text": "SAME FILM · SAME HOUR",
+          "size": 80,
+          "y": 1290,
+          "color": "#F8C028",
+          "glow": "rgba(248,192,40,.5)"
+        }
+      ],
+      "burst": {
+        "emoji": [
+          "🔥",
+          "🎵",
+          "💥"
+        ],
+        "n": 7
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        },
+        {
+          "at": 0.45,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.9,
+          "type": "pop"
+        }
+      ],
+      "vs": {
+        "left": {
+          "image": "left",
+          "name": "RESPECTAA",
+          "color": "#F8C028",
+          "fx": 0.8,
+          "fy": 0.35,
+          "zoom": 1.6
+        },
+        "right": {
+          "image": "right",
+          "name": "MAAYANGAL",
+          "color": "#40B0F0",
+          "fx": 0.62,
+          "fy": 0.4,
+          "zoom": 1.4
+        }
+      }
+    },
+    {
+      "kind": "match",
+      "in": "whip",
+      "dur": 7.0,
+      "heading": "VIEWS BY 5 AM",
+      "bg_word": "SONG WAR",
+      "left": {
+        "name": "RESPECTAA",
+        "color": "#F8C028"
+      },
+      "right": {
+        "name": "MAAYANGAL",
+        "color": "#40B0F0"
+      },
+      "rounds": [
+        {
+          "label": "VIDEO VIEWS",
+          "left": "4.4L",
+          "right": "2.7L",
+          "win": "left"
+        }
+      ],
+      "result": "RESPECTAA WINS 🏆",
+      "sfx": [
+        {
+          "at": 0.4,
+          "type": "whoosh"
+        },
+        {
+          "at": 2.6,
+          "type": "impact"
+        },
+        {
+          "at": 5.0,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "kind": "number",
+      "in": "push",
+      "image": "s1",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "kicker": "NETFLIX TRAILER VIEWS",
+      "value": 6.8,
+      "unit": " LAKH",
+      "land": 1.6,
+      "tag": [
+        "NETFLIX INDIA",
+        "STREAMING DATE: NOT YET"
+      ],
+      "sfx": [
+        {
+          "at": 0.3,
+          "type": "whoosh"
+        },
+        {
+          "at": 1.6,
+          "type": "impact"
+        }
+      ],
+      "money": false,
+      "still_s": 0
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "dur": 5.0,
+      "sfx": [
+        {
+          "at": 0.95,
+          "type": "pop"
+        }
+      ],
+      "echo": "SCENE · SONG WAR",
+      "question": [
+        {
+          "text": "WHICH ONE",
+          "size": 130
+        },
+        {
+          "text": "ON REPEAT?",
+          "size": 150,
+          "color": "#F8C028"
+        }
+      ],
+      "sub": "1 Respectaa · 2 Maayangal Saathiyam",
+      "cta": "COMMENT 1 OR 2 👇",
+      "bg_word": "?"
+    }
+  ],
+  "package": {
+    "caption": [
+      "Scene's two video songs came out at the same hour, and Respectaa is ahead: 4.4 lakh views to Maayangal Saathiyam's 2.7 lakh (Sony Music South).",
+      "Netflix India's Scene trailer is at 6.8 lakh; the streaming date is not announced yet.",
+      "Which one is on repeat: 1 or 2?",
+      "Figures: the official uploads, 3 Dec 05:13 to 05:50."
+    ],
+    "cover": "SCENE SONG WAR · RESPECTAA VS MAAYANGAL",
+    "slot": "11:00",
+    "first_comment": "1 Respectaa or 2 Maayangal Saathiyam? 👇",
+    "hashtags": [
+      "#Scene",
+      "#Suriya",
+      "#SushinShyam",
+      "#Respectaa"
+    ]
+  },
+  "slot_reason": "Late-morning update (TODAY): two Scene songs from last evening are the hottest fresh items on the news watch (13.0, breaking asked). Real new news since yesterday's Netflix-deal update.",
+  "virality": {
+    "value": 6,
+    "hook": 7,
+    "send_trigger": 6,
+    "comment_trigger": 8,
+    "save_value": 3,
+    "pacing": 7,
+    "loop": 6,
+    "timely": 8,
+    "original": 6,
+    "total_100": 63
+  },
+  "backdrop": "ours",
+  "ig_audio": {
+    "none": "God Mode and Pesamale played yesterday, and Pavazha Malli goes on tonight's Soorarai Pottru breakdown (one song a reel a day)."
+  }
+}

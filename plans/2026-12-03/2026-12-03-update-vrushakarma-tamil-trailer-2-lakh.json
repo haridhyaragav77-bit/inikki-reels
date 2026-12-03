@@ -1,0 +1,255 @@
+{
+  "id": "2026-12-03-update-vrushakarma-tamil-trailer-2-lakh",
+  "series": "movie-updates",
+  "template": "bulletin",
+  "fps": 30,
+  "length_s": [
+    15,
+    30
+  ],
+  "dateline": "MOVIE UPDATE · 3 DEC 2026",
+  "lead": {
+    "film": "vrushakarma",
+    "new_event": "Vrushakarma's Tamil trailer (T-Series Tamil, posted 2 Dec 13:50) went from 0 to about 2 lakh views in 16 hours; the film opens tomorrow, 4 Dec.",
+    "first_source": {
+      "by": "T-Series Tamil",
+      "link": "https://www.youtube.com/watch?v=K509sDpjjVk"
+    },
+    "topic": "Vrushakarma: the Tamil trailer climbs to 2 lakh overnight, out tomorrow",
+    "facts": [
+      "Official Tamil trailer: 1,65,702 views at 05:13 on 3 Dec (news watch), 2,03,381 at about 05:50 (the official upload)",
+      "In cinemas worldwide 4 Dec 2026 (Pinkvilla; the trailer's own title card says 04 DEC 2026)"
+    ],
+    "sources": [
+      "https://www.youtube.com/watch?v=K509sDpjjVk",
+      "https://www.pinkvilla.com/entertainment/south/vrushakarma-release-date-naga-chaitanyas-supernatural-adventure-thriller-to-hit-big-screens-on-december-4-2026-1405388"
+    ],
+    "angle_type": "momentum",
+    "analysis": "Our own: about 37,000 views in the 40 minutes before 6 AM, while most people slept."
+  },
+  "worth_it": {
+    "fan_opens_because": "A Telugu star's mythic thriller is getting a big Tamil push a day before release.",
+    "spoilers": "None.",
+    "voice": "Off: updates are music-only."
+  },
+  "voice": {
+    "on": false
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_inikki_original_rise",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "ours, free to use"
+      }
+    ],
+    "level_db": -10.0,
+    "fade_out": 1.0
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "K509sDpjjVk",
+        "frame": "maxresdefault"
+      },
+      "crop": [
+        0.2,
+        0.05,
+        0.3,
+        0.64
+      ]
+    },
+    "s1": {
+      "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxres1.jpg",
+      "fetch": {
+        "youtube": "K509sDpjjVk",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxres2.jpg",
+      "fetch": {
+        "youtube": "K509sDpjjVk",
+        "frame": "maxres2"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "still_s": 3,
+      "still_w": 880,
+      "still_h": 600,
+      "still_y": 680,
+      "lines": [
+        {
+          "text": "TAMIL TRAILER ROCKETS 🚀",
+          "size": 116,
+          "y": 1150
+        },
+        {
+          "text": "0 → 2 LAKH OVERNIGHT",
+          "size": 80,
+          "y": 1290,
+          "color": "#F8C028",
+          "glow": "rgba(248,192,40,.5)"
+        }
+      ],
+      "burst": {
+        "emoji": [
+          "🚀",
+          "🔥",
+          "💥"
+        ],
+        "n": 7
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        },
+        {
+          "at": 0.45,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.9,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "kind": "rocket",
+      "in": "whip",
+      "dur": 7.0,
+      "kicker": "TAMIL TRAILER VIEWS",
+      "unit": " LAKH",
+      "money": false,
+      "max": 3,
+      "stops": [
+        {
+          "label": "2 DEC 2 PM",
+          "value": 0
+        },
+        {
+          "label": "3 DEC 5 AM",
+          "value": 1.66
+        },
+        {
+          "label": "3 DEC 6 AM",
+          "value": 2.03
+        }
+      ],
+      "result": "2 LAKH IN 16 HOURS 🚀",
+      "bg_word": "LIFT OFF",
+      "sfx": [
+        {
+          "at": 0.4,
+          "type": "riser"
+        },
+        {
+          "at": 2.0,
+          "type": "impact"
+        },
+        {
+          "at": 3.4,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "kind": "number",
+      "in": "push",
+      "image": "s2",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "kicker": "IN CINEMAS FROM",
+      "value": 4,
+      "unit": " DEC",
+      "land": 1.6,
+      "tag": [
+        "TOMORROW",
+        "NAGA CHAITANYA"
+      ],
+      "sfx": [
+        {
+          "at": 0.3,
+          "type": "whoosh"
+        },
+        {
+          "at": 1.6,
+          "type": "impact"
+        }
+      ],
+      "money": false,
+      "still_s": 0
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "dur": 5.0,
+      "sfx": [
+        {
+          "at": 0.95,
+          "type": "pop"
+        }
+      ],
+      "echo": "VRUSHAKARMA · 4 DEC",
+      "question": [
+        {
+          "text": "WATCHING IT",
+          "size": 130
+        },
+        {
+          "text": "IN TAMIL?",
+          "size": 150,
+          "color": "#F8C028"
+        }
+      ],
+      "sub": "Naga Chaitanya's mythic thriller",
+      "cta": "TAG YOUR FRIDAY GANG 👇",
+      "bg_word": "?"
+    }
+  ],
+  "package": {
+    "caption": [
+      "Vrushakarma's Tamil trailer (T-Series Tamil) climbed from zero to about 2 lakh views in 16 hours.",
+      "Naga Chaitanya's mythic thriller opens tomorrow, 4 Dec.",
+      "Watching it in Tamil?",
+      "Figures: the official upload, 3 Dec 05:13 and about 05:50."
+    ],
+    "cover": "TAMIL TRAILER ROCKETS · VRUSHAKARMA",
+    "slot": "08:30",
+    "first_comment": "Friday: Vrushakarma in Tamil, or a Tamil film first? 👇",
+    "hashtags": [
+      "#Vrushakarma",
+      "#NagaChaitanya",
+      "#MeenakshiChaudhary",
+      "#TamilTrailer"
+    ]
+  },
+  "slot_reason": "First morning slot (TODAY): no film is confirmed out today (The Proof's 3 Dec date has no 2 sources), so the freshest same-day story goes first: a Tamil trailer that jumped overnight, a day before release. Also today's update from outside the top films (a Telugu star's film in Tamil).",
+  "virality": {
+    "value": 6,
+    "hook": 7,
+    "send_trigger": 5,
+    "comment_trigger": 6,
+    "save_value": 3,
+    "pacing": 7,
+    "loop": 6,
+    "timely": 8,
+    "original": 6,
+    "total_100": 60
+  },
+  "backdrop": "ours",
+  "ig_audio": {
+    "none": "Only Pavazha Malli is fresh today (God Mode and Pesamale played yesterday), and a soft romance song does not fit a trailer take-off."
+  }
+}

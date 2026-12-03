@@ -1,0 +1,403 @@
+{
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
+  ],
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-03-breakdown-soorarai-pottru-real-maara",
+  "design": "neon",
+  "length_reason": "One point (Maara is Gopinath's story bent for cinema, but the ₹1 ticket was real), told as the real man, what the film changed, and what it kept: about 50 s.",
+  "lead": {
+    "topic": "Soorarai Pottru: what was real about Maara",
+    "angle": "real_story",
+    "point": "Maara is Air Force but the real Gopinath was Army; the film bent his story, yet Air Deccan's ₹1 ticket was real.",
+    "insight": "In the film, Nedumaaran 'Maara' Rajangam is a former Indian Air Force officer. The real man behind him, Capt. G.R. Gopinath, spent eight years in the Indian Army and fought in the 1971 war. The film is based on his 2011 book Simply Fly and moves the story from Karnataka to Tamil Nadu; Bommi is drawn from his wife Bhargavi. Gopinath called it a dramatised version that keeps the book's essence. The wildest part is true: Air Deccan began in 2003 with one flight a day, Hubli to Bengaluru, and in 2005 sold ₹1 tickets.",
+    "why_now": "Suriya's Scene is heading to Netflix, its trailer passing 6.8 lakh views: a night to remember his National Award role. Tamil film (change #31). Not broken down before.",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Soorarai_Pottru (Maara, a former Indian Air Force officer; based on Simply Fly)",
+      "https://thebetterindia.com/291634/suriya-best-actor-soorarai-pottru-national-film-award-true-story-captain-gr-gopinath (Gopinath: 8 years in the Army, 1971 war)",
+      "https://www.deccanherald.com/entertainment/captain-gopinath-feels-soorarai-pottru-captured-the-true-essence-914984.html ('a dramatised version of my book', Bhargavi's portrayal)",
+      "https://www.thenewsminute.com/flix/air-deccan-founder-capt-gopinath-speaks-tnm-about-suriya-s-soorarai-pottru-135041 (not a biopic; setting moved to Tamil Nadu)",
+      "https://globalindian.com/story/indian-brands/captain-gr-gopinath-the-air-deccan-founder (Air Deccan, Aug 2003, one flight a day Hubli-Bangalore)",
+      "https://www.business-standard.com/article/companies/re-1-tickets-on-air-deccan-105050501002_1.html (Re 1 tickets, 2005)"
+    ],
+    "inspired_by": "Harish's own example (20 Nov rule): 'In the film, Maara is an Air Force officer. In real life, Captain G.R. Gopinath was an Army officer.' Facts checked 3 Dec by web search.",
+    "spoilers": "None: the airline dream is the premise. No ending."
+  },
+  "worth_it": {
+    "learn": "Maara's Air Force past is the film's; the real Gopinath was Army. The ₹1 ticket really happened.",
+    "stop": "Maara wasn't really Air Force.",
+    "why_now": "Suriya's Scene is heading to Netflix.",
+    "send_to": "The friend who says Soorarai Pottru is a true story.",
+    "best_angle": "Yes: what changed, what stayed, in plain words."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_will_do_anything_for_you",
+        "from": 17.9,
+        "screen": 0,
+        "mood": "emotional (brief: fresh); every free track played in the last 7 days, so Make swaps it for a free one or drops it"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/soorarai-pottru/fa_DIwRsa9o_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "fa_DIwRsa9o",
+        "frame": "maxresdefault"
+      }
+    },
+    "s1": {
+      "src": "engine/.cache/stills/soorarai-pottru/fa_DIwRsa9o_maxres1.jpg",
+      "fetch": {
+        "youtube": "fa_DIwRsa9o",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/soorarai-pottru/fa_DIwRsa9o_maxres2.jpg",
+      "fetch": {
+        "youtube": "fa_DIwRsa9o",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/soorarai-pottru/fa_DIwRsa9o_maxres3.jpg",
+      "fetch": {
+        "youtube": "fa_DIwRsa9o",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "SOORARAI POTTRU",
+      "type": "THE REAL MAARA",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "சூரரைப் போற்று மாறா, ஏர்ஃபோர்ஸ் ஆபீசர். ஆனா நிஜ மாறா, ஆர்மியில இருந்தவர்.",
+      "voice_tg": "Soorarai Pottru Maara, Airforce officer. Aana nija Maara, Army-yila irundhavar.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "quote",
+      "in": "push",
+      "src": [
+        1
+      ],
+      "image": "s1",
+      "voice": "அவர் பேரு கேப்டன் ஜி.ஆர். கோபிநாத். இந்திய ராணுவத்துல எட்டு வருஷம் இருந்தார். 1971 போர்லயும் சண்டை போட்டார்.",
+      "voice_tg": "Avar peru Captain G.R. Gopinath. Indhiya raanuvathula ettu varusham irundhaar. 1971 porlayum sandai pottaar.",
+      "name": "CAPT. G.R. GOPINATH",
+      "role": "ARMY CAPTAIN · AIR DECCAN FOUNDER",
+      "phrase": "EIGHT YEARS IN THE ARMY",
+      "source": "THE BETTER INDIA",
+      "cues": {
+        "name": "கோபிநாத்.",
+        "phrase": "எட்டு"
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "layers",
+      "in": "push",
+      "src": [
+        0,
+        3,
+        2
+      ],
+      "heading": "WHAT THE FILM CHANGED",
+      "voice": "படம், அவரோட புத்தகம் சிம்ப்ளி ஃப்ளை-ய வெச்சு எடுத்தது. கர்நாடகா கதை, தமிழ்நாட்டுக்கு வந்துச்சு. பொம்மி, கோபிநாத்தோட மனைவி பார்கவி-ய வெச்சு எழுதின கேரக்டர். கோபிநாத்தே சொன்னார், இது நாடக வடிவம், ஆனா உயிர் அதே.",
+      "voice_tg": "Padam, avaroda puthagam Simply Fly-ya vechu eduthadhu. Karnataka kadhai, Thamizhnaattukku vandhuchu. Bommi, Gopinath-oda manaivi Bhargavi-ya vechu ezhudhina character. Gopinath-e sonnaar, idhu naadaga vadivam, aana uyir adhe.",
+      "layers": [
+        {
+          "label": "THE BOOK",
+          "sub": "SIMPLY FLY · 2011",
+          "cue": {
+            "word": "சிம்ப்ளி"
+          }
+        },
+        {
+          "label": "NEW HOME STATE",
+          "sub": "KARNATAKA → TAMIL NADU",
+          "cue": {
+            "word": "தமிழ்நாட்டுக்கு"
+          }
+        },
+        {
+          "label": "BOMMI = BHARGAVI",
+          "sub": "GOPINATH'S WIFE",
+          "cue": {
+            "word": "பொம்மி,"
+          }
+        }
+      ],
+      "split_cue": {
+        "word": "வடிவம்,"
+      },
+      "slam_text": "NEW MAP. SAME SOUL.",
+      "sfx": [
+        {
+          "at": {
+            "word": "அதே."
+          },
+          "type": "stamp"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "scene",
+      "in": "whip",
+      "src": [
+        4,
+        5
+      ],
+      "voice": "ஆனா ஒரு விஷயம் சினிமா இல்ல. 2003-ல ஏர் டெக்கான், ஹுப்ளி டு பெங்களூரு, ஒரு நாளைக்கு ஒரே ஃப்ளைட். 2005-ல, ஒரு ரூபாய் டிக்கெட்.",
+      "voice_tg": "Aana oru vishayam cinema illa. 2003-la Air Deccan, Hubli to Bengaluru, oru naalaikku ore flight. 2005-la, oru roobaai ticket.",
+      "heading": "THIS PART WAS REAL",
+      "ground": "sky",
+      "props": [
+        {
+          "id": "clap",
+          "icon": "clapper",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.8,
+          "color": "white",
+          "cue": {
+            "at": 0.2
+          },
+          "label": "NOT CINEMA",
+          "acts": [
+            {
+              "do": "fade",
+              "cue": {
+                "word": "2003-ல"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hubli",
+          "icon": "pin",
+          "x": 0.14,
+          "y": 0.66,
+          "size": 0.8,
+          "color": "accent",
+          "cue": {
+            "word": "ஹுப்ளி"
+          },
+          "label": "HUBLI"
+        },
+        {
+          "id": "blr",
+          "icon": "pin",
+          "x": 0.86,
+          "y": 0.66,
+          "size": 0.8,
+          "color": "accent",
+          "cue": {
+            "word": "பெங்களூரு,"
+          },
+          "label": "BENGALURU"
+        },
+        {
+          "id": "plane",
+          "icon": "plane",
+          "x": 0.14,
+          "y": 0.5,
+          "size": 1.0,
+          "color": "second",
+          "cue": {
+            "word": "டெக்கான்,"
+          },
+          "label": "AIR DECCAN",
+          "label_at": "above",
+          "path": [
+            [
+              0.14,
+              0.5
+            ],
+            [
+              0.5,
+              0.3
+            ],
+            [
+              0.86,
+              0.5
+            ]
+          ],
+          "move": 2.4,
+          "move_cue": {
+            "word": "ஒரே"
+          },
+          "face": true
+        },
+        {
+          "id": "ticket",
+          "icon": "ticket",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 1.3,
+          "color": "accent",
+          "cue": {
+            "word": "ரூபாய்"
+          },
+          "enter": "pop",
+          "label": "₹1 TICKET",
+          "acts": [
+            {
+              "do": "grow",
+              "to": 1.5,
+              "cue": {
+                "word": "டிக்கெட்."
+              }
+            },
+            {
+              "do": "light",
+              "cue": {
+                "word": "டிக்கெட்."
+              }
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "hubli",
+          "to": "blr",
+          "cue": {
+            "word": "நாளைக்கு"
+          },
+          "style": "line",
+          "label": "1 FLIGHT/DAY"
+        }
+      ],
+      "focus": {
+        "on": "ticket",
+        "to": 1.3,
+        "cue": {
+          "word": "டிக்கெட்."
+        },
+        "d": 0.8
+      },
+      "slam_text": "₹1. NOT A FILM TRICK.",
+      "slam_cue": {
+        "word": "டிக்கெட்."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "ஃப்ளைட்."
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "டிக்கெட்."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s2",
+      "voice": "இப்போ தெரியும், படத்துல எது நிஜம்னு.",
+      "voice_tg": "Ippo theriyum, padathula edhu nijamnu.",
+      "echo": "SOORARAI POTTRU · THE REAL MAARA",
+      "question": [
+        {
+          "text": "WOULD YOU FLY",
+          "size": 120
+        },
+        {
+          "text": "FOR ₹1?",
+          "size": 150,
+          "color": "#F8C028"
+        }
+      ],
+      "sub": "Comment YES or NO",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "In Soorarai Pottru, Maara is a former Air Force officer. The real man behind him, Capt. G.R. Gopinath, was an Army captain who fought in the 1971 war.",
+      "The film is based on his book Simply Fly and moves the story to Tamil Nadu; Bommi is drawn from his wife Bhargavi.",
+      "But Air Deccan's ₹1 ticket was real: the airline sold them in 2005.",
+      "Would you fly for ₹1?",
+      "Sources: Wikipedia, The Better India, Deccan Herald, The News Minute, Business Standard."
+    ],
+    "hashtags": [
+      "#SooraraiPottru",
+      "#Suriya",
+      "#CaptainGopinath",
+      "#AirDeccan"
+    ],
+    "cover": "SOORARAI POTTRU · THE REAL MAARA",
+    "slot": "20:00",
+    "first_comment": "Did you know Gopinath was Army, not Air Force? Yes or no 👇"
+  },
+  "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT): Suriya's best-loved role while his Scene heads to Netflix. Tamil film (change #31).",
+  "virality": {
+    "value": 8,
+    "hook": 8,
+    "send_trigger": 7,
+    "comment_trigger": 7,
+    "save_value": 6,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 6,
+    "original": 7,
+    "total_100": 70
+  },
+  "ig_audio": {
+    "id": "24561201036911060",
+    "song": "Pavazha Malli",
+    "mood": "feel_good"
+  }
+}

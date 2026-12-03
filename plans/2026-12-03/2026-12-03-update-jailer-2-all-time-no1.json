@@ -1,0 +1,238 @@
+{
+  "id": "2026-12-03-update-jailer-2-all-time-no1",
+  "series": "movie-updates",
+  "template": "bulletin",
+  "fps": 30,
+  "length_s": [
+    15,
+    30
+  ],
+  "dateline": "MOVIE UPDATE · 3 DEC 2026",
+  "lead": {
+    "film": "jailer-2",
+    "new_event": "Jailer 2 has closed its theatrical run after 43 days at about ₹836 crore gross worldwide, now Kollywood's highest-grossing film, past 2.0's ₹691 crore (Koimoi closing report; Wikipedia lists ₹835 crore).",
+    "topic": "Jailer 2 closes at ₹836 crore: Tamil cinema's new No. 1",
+    "facts": [
+      "Closing total ₹835.92 crore gross worldwide after 43 days; overseas ₹275.1 crore (Koimoi closing report)",
+      "Kollywood's highest-grossing film, past 2.0 (₹691 crore) (Koimoi)",
+      "Wikipedia's box-office figure: ₹835 crore; Cinetalk: about ₹836 crore"
+    ],
+    "sources": [
+      "https://www.koimoi.com/box-office/jailer-2-box-office-closing-collection-kollywoods-highest-grossing-film-concludes-its-glorious-run-after-6-weeks/",
+      "https://en.wikipedia.org/wiki/Jailer_2",
+      "https://cinetalkmedia.com/jailer-2-box-office-collection/"
+    ],
+    "angle_type": "record",
+    "analysis": "Our own: Jailer 2 beat the old record by about ₹145 crore."
+  },
+  "worth_it": {
+    "fan_opens_because": "Rajinikanth now holds Tamil cinema's all-time box-office record again.",
+    "spoilers": "None.",
+    "voice": "Off: updates are music-only."
+  },
+  "voice": {
+    "on": false
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_inikki_original_rise",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "ours, free to use"
+      }
+    ],
+    "level_db": -10.0,
+    "fade_out": 1.0
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxresdefault.jpg",
+      "fetch": {
+        "youtube": "FW_PPcr1sPE",
+        "frame": "maxresdefault"
+      },
+      "crop": [
+        0.4,
+        0.0,
+        0.3,
+        0.62
+      ]
+    },
+    "s1": {
+      "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxres1.jpg",
+      "fetch": {
+        "youtube": "FW_PPcr1sPE",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/jailer-2/FW_PPcr1sPE_maxres2.jpg",
+      "fetch": {
+        "youtube": "FW_PPcr1sPE",
+        "frame": "maxres2"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "still_s": 3,
+      "still_w": 880,
+      "still_h": 600,
+      "still_y": 680,
+      "lines": [
+        {
+          "text": "ALL-TIME NO.1 👑",
+          "size": 116,
+          "y": 1150
+        },
+        {
+          "text": "JAILER 2 · ₹836 CR CLOSE",
+          "size": 80,
+          "y": 1290,
+          "color": "#F8C028",
+          "glow": "rgba(248,192,40,.5)"
+        }
+      ],
+      "burst": {
+        "emoji": [
+          "👑",
+          "🔥",
+          "💥"
+        ],
+        "n": 7
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        },
+        {
+          "at": 0.45,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.9,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "kind": "speedo",
+      "in": "whip",
+      "dur": 6.0,
+      "kicker": "WORLDWIDE GROSS · FINAL",
+      "value": 836,
+      "max": 900,
+      "unit": " CR",
+      "money": true,
+      "label": "JAILER 2 · 43 DAYS",
+      "note": "OLD RECORD: 2.0 · ₹691 CR",
+      "redline": 691,
+      "bg_word": "RECORD",
+      "sfx": [
+        {
+          "at": 0.4,
+          "type": "riser"
+        },
+        {
+          "at": 2.4,
+          "type": "impact"
+        }
+      ]
+    },
+    {
+      "kind": "number",
+      "in": "push",
+      "image": "s2",
+      "fx": 0.5,
+      "fy": 0.4,
+      "dur": 4.2,
+      "kicker": "FROM OVERSEAS",
+      "value": 275,
+      "unit": " CR",
+      "land": 1.6,
+      "tag": [
+        "OUTSIDE INDIA",
+        "KOIMOI CLOSING REPORT"
+      ],
+      "sfx": [
+        {
+          "at": 0.3,
+          "type": "whoosh"
+        },
+        {
+          "at": 1.6,
+          "type": "impact"
+        }
+      ],
+      "money": true,
+      "still_s": 0
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "dur": 5.0,
+      "sfx": [
+        {
+          "at": 0.95,
+          "type": "pop"
+        }
+      ],
+      "echo": "JAILER 2 · ₹836 CR",
+      "question": [
+        {
+          "text": "JAILER 3",
+          "size": 130
+        },
+        {
+          "text": "NEXT?",
+          "size": 150,
+          "color": "#F8C028"
+        }
+      ],
+      "sub": "Tamil cinema's new No. 1",
+      "cta": "TAG A THALAIVAR FAN 👇",
+      "bg_word": "?"
+    }
+  ],
+  "package": {
+    "caption": [
+      "Jailer 2 has closed its run at about ₹836 crore gross worldwide after 43 days (Koimoi).",
+      "That makes it Tamil cinema's highest-grossing film, past 2.0's ₹691 crore. About ₹275 crore came from overseas.",
+      "Jailer 3 next?",
+      "Sources: Koimoi closing report, Wikipedia, Cinetalk."
+    ],
+    "cover": "ALL-TIME NO.1 · JAILER 2",
+    "slot": "12:30",
+    "first_comment": "Can any Tamil film cross ₹836 crore next? Name it 👇",
+    "hashtags": [
+      "#Jailer2",
+      "#Rajinikanth",
+      "#Nelson",
+      "#BoxOffice"
+    ]
+  },
+  "slot_reason": "Afternoon update (AFTER WORK): a lower-ranked but big industry story (the record closing figure), as no fresher news fits: the other hot items are today's other updates. Pairs with tonight's Jailer breakdown at 21:30.",
+  "virality": {
+    "value": 7,
+    "hook": 8,
+    "send_trigger": 6,
+    "comment_trigger": 7,
+    "save_value": 5,
+    "pacing": 7,
+    "loop": 6,
+    "timely": 6,
+    "original": 6,
+    "total_100": 64
+  },
+  "backdrop": "ours",
+  "ig_audio": {
+    "none": "God Mode played yesterday (Harish, 2 Dec: no song today that played yesterday) and the other fresh song is a soft romance."
+  }
+}
