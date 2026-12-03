@@ -3,7 +3,10 @@
   "series": "film-breakdown",
   "template": "stage",
   "fps": 30,
-  "length_s": [40, 62],
+  "length_s": [
+    40,
+    62
+  ],
   "design": "blueprint",
   "length_reason": "Lay out the hunt on a line, name the technique, show the wait climbing, then the hunter against the star he never sees: about a minute.",
   "lead": {
@@ -26,12 +29,29 @@
     "send_to": "The friend who still plays the Vikram theme on loop.",
     "best_angle": "Yes: the delay is the spine of the first half."
   },
-  "voice": {"on": true},
+  "voice": {
+    "on": true
+  },
   "music": {
     "sections": [
-      {"track": "suspects", "from": 0.0, "screen": 0, "mood": "investigation"},
-      {"track": "giant_emerges", "from": 6.0, "screen": 3, "mood": "epic build (skip the quiet first 6 s)"},
-      {"track": "climax_theme", "from": 0.0, "screen": 5, "mood": "big release"}
+      {
+        "track": "suspects",
+        "from": 0.0,
+        "screen": 0,
+        "mood": "investigation"
+      },
+      {
+        "track": "giant_emerges",
+        "from": 6.0,
+        "screen": 3,
+        "mood": "epic build (skip the quiet first 6 s)"
+      },
+      {
+        "track": "climax_theme",
+        "from": 0.0,
+        "screen": 5,
+        "mood": "big release"
+      }
     ],
     "duck": 0.32,
     "level_db": -20,
@@ -41,16 +61,39 @@
   },
   "assets": {
     "poster": {
-      "src": "engine/.cache/stills/vikram/OKBMCL-frPU_maxresdefault.jpg",
-      "crop": [0.04, 0.1, 0.44, 0.9]
+      "src": "engine/.cache/stills/vikram/NXSigiaZ0W0_maxres2.jpg",
+      "fetch": {
+        "youtube": "NXSigiaZ0W0",
+        "frame": "maxres2"
+      },
+      "crop": [
+        0.0,
+        0.0,
+        0.8,
+        1.0
+      ]
     },
     "kamal": {
-      "src": "engine/.cache/stills/vikram/OKBMCL-frPU_maxresdefault.jpg",
-      "crop": [0.1, 0.12, 0.36, 0.7]
+      "src": "engine/.cache/stills/vikram/Uw17HJkrGR0_maxres2.jpg",
+      "fetch": {
+        "youtube": "Uw17HJkrGR0",
+        "frame": "maxres2"
+      },
+      "crop": [
+        0.2,
+        0.0,
+        0.6,
+        1.0
+      ]
     },
     "amar": {
       "src": "engine/.cache/stills/vikram/OKBMCL-frPU_maxres1.jpg",
-      "crop": [0.18, 0.13, 0.64, 0.74]
+      "crop": [
+        0.18,
+        0.13,
+        0.64,
+        0.74
+      ]
     }
   },
   "screens": [
@@ -65,7 +108,12 @@
       "min": 3.2,
       "voice": "விக்ரம். கமல் படம். ஆனா பாதி படம் வரைக்கும் கமல் எங்கே? அது தான் ரகசியம்.",
       "voice_tg": "Vikram. Kamal padam. Aanaa paadhi padam varaikkum Kamal engey? Adhu thaan ragasiyam.",
-      "sfx": [{"at": 0.12, "type": "impact"}]
+      "sfx": [
+        {
+          "at": 0.12,
+          "type": "impact"
+        }
+      ]
     },
     {
       "kind": "timeline",
@@ -74,19 +122,69 @@
       "voice": "முகமூடி கொலைகாரர்கள். அமர் விசாரணையை ஆரம்பிக்கிறான். நாம காத்திருக்கோம். அப்புறம் இடைவேளை.",
       "voice_tg": "Mugamoodi kolaikaarargal. Amar visaaranaiyai aarambikkiraan. Naama kaaththirukkom. Appuram idaivelai.",
       "events": [
-        {"label": "MASKED KILLERS", "sub": "SETUP", "cue": {"word": "கொலைகாரர்கள்."}},
-        {"label": "AMAR'S HUNT", "cue": {"word": "ஆரம்பிக்கிறான்."}},
-        {"label": "THE WAIT", "cue": {"word": "காத்திருக்கோம்."}},
-        {"label": "INTERVAL", "sub": "PAYOFF", "cue": {"word": "இடைவேளை."}}
+        {
+          "label": "MASKED KILLERS",
+          "sub": "SETUP",
+          "cue": {
+            "word": "கொலைகாரர்கள்."
+          }
+        },
+        {
+          "label": "AMAR'S HUNT",
+          "cue": {
+            "word": "ஆரம்பிக்கிறான்."
+          }
+        },
+        {
+          "label": "THE WAIT",
+          "cue": {
+            "word": "காத்திருக்கோம்."
+          }
+        },
+        {
+          "label": "INTERVAL",
+          "sub": "PAYOFF",
+          "cue": {
+            "word": "இடைவேளை."
+          }
+        }
       ],
-      "links": [[0, 3]],
+      "links": [
+        [
+          0,
+          3
+        ]
+      ],
       "footer": "WHERE IS THE STAR?",
-      "footer_cue": {"word": "இடைவேளை.", "off": 0.4},
+      "footer_cue": {
+        "word": "இடைவேளை.",
+        "off": 0.4
+      },
       "sfx": [
-        {"at": {"word": "கொலைகாரர்கள்."}, "type": "tick"},
-        {"at": {"word": "ஆரம்பிக்கிறான்."}, "type": "whoosh"},
-        {"at": {"word": "காத்திருக்கோம்."}, "type": "tick"},
-        {"at": {"word": "இடைவேளை."}, "type": "impact"}
+        {
+          "at": {
+            "word": "கொலைகாரர்கள்."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "ஆரம்பிக்கிறான்."
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "காத்திருக்கோம்."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "இடைவேளை."
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -96,21 +194,58 @@
       "name": "THE DELAYED HERO",
       "definition": "HOLD THE STAR BACK",
       "outer_label": "THE WAIT",
-      "inner": ["THE HUNT", "THE CLUES", "THE HUNGER"],
+      "inner": [
+        "THE HUNT",
+        "THE CLUES",
+        "THE HUNGER"
+      ],
       "voice": "இந்த டெக்னிக் பேரு, டிலேய்டு ஹீரோ. ஹீரோவை பிடிச்சு வைக்கிறாங்க. காத்திருப்பு தான் பசியை கூட்டுது.",
       "voice_tg": "Indha technique peru, delayed hero. Herovai pidichu vaikkiraanga. Kaaththiruppu thaan pasiyai koottudhu.",
       "cues": {
-        "name": {"word": "டிலேய்டு"},
-        "outer": {"word": "காத்திருப்பு"},
-        "inner": {"word": "கூட்டுது."}
+        "name": {
+          "word": "டிலேய்டு"
+        },
+        "outer": {
+          "word": "காத்திருப்பு"
+        },
+        "inner": {
+          "word": "கூட்டுது."
+        }
       },
       "tail": 0.6,
       "sfx": [
-        {"at": {"word": "டிலேய்டு"}, "type": "glitch"},
-        {"at": {"word": "காத்திருப்பு"}, "type": "whoosh"},
-        {"at": {"word": "கூட்டுது."}, "type": "pop"},
-        {"at": {"word": "கூட்டுது.", "off": 0.3}, "type": "pop"},
-        {"at": {"word": "கூட்டுது.", "off": 0.6}, "type": "pop"}
+        {
+          "at": {
+            "word": "டிலேய்டு"
+          },
+          "type": "glitch"
+        },
+        {
+          "at": {
+            "word": "காத்திருப்பு"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "கூட்டுது."
+          },
+          "type": "pop"
+        },
+        {
+          "at": {
+            "word": "கூட்டுது.",
+            "off": 0.3
+          },
+          "type": "pop"
+        },
+        {
+          "at": {
+            "word": "கூட்டுது.",
+            "off": 0.6
+          },
+          "type": "pop"
+        }
       ]
     },
     {
@@ -121,31 +256,98 @@
       "voice": "ஒவ்வொரு சீனும் ஒரு க்ளூ. ஒவ்வொரு க்ளூவும் ஆசையை ஏத்துது. கடைசியில, தியேட்டரே வெடிக்குது.",
       "voice_tg": "Ovvoru seenum oru clue. Ovvoru clue-vum aasaiyai eththudhu. Kadaisiyila, theatre-e vedikkudhu.",
       "levels": [
-        {"label": "A CLUE", "value": 40, "cue": {"word": "க்ளூ."}},
-        {"label": "WE WANT HIM", "value": 75, "cue": {"word": "ஏத்துது."}},
-        {"label": "THEATRE EXPLODES", "value": 100, "cue": {"word": "வெடிக்குது."}}
+        {
+          "label": "A CLUE",
+          "value": 40,
+          "cue": {
+            "word": "க்ளூ."
+          }
+        },
+        {
+          "label": "WE WANT HIM",
+          "value": 75,
+          "cue": {
+            "word": "ஏத்துது."
+          }
+        },
+        {
+          "label": "THEATRE EXPLODES",
+          "value": 100,
+          "cue": {
+            "word": "வெடிக்குது."
+          }
+        }
       ],
       "sfx": [
-        {"at": {"word": "க்ளூ."}, "type": "tick"},
-        {"at": {"word": "ஏத்துது."}, "type": "tick"},
-        {"at": {"word": "வெடிக்குது."}, "type": "impact"}
+        {
+          "at": {
+            "word": "க்ளூ."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "ஏத்துது."
+          },
+          "type": "tick"
+        },
+        {
+          "at": {
+            "word": "வெடிக்குது."
+          },
+          "type": "impact"
+        }
       ]
     },
     {
       "kind": "versus",
       "in": "zoom",
-      "left": {"image": "amar", "label": "AMAR", "sub": "ON SCREEN. HUNTING.", "cue": {"word": "அமர்"}},
-      "right": {"image": "kamal", "label": "THE STAR", "sub": "OFF SCREEN. WAITING.", "cue": {"word": "கமல்"}},
+      "left": {
+        "image": "amar",
+        "label": "AMAR",
+        "sub": "ON SCREEN. HUNTING.",
+        "cue": {
+          "word": "அமர்"
+        }
+      },
+      "right": {
+        "image": "kamal",
+        "label": "THE STAR",
+        "sub": "OFF SCREEN. WAITING.",
+        "cue": {
+          "word": "கமல்"
+        }
+      },
       "tilt": 1,
-      "tilt_cue": {"word": "ஆனா"},
+      "tilt_cue": {
+        "word": "ஆனா"
+      },
       "slam_text": "HE'S WAITING.",
-      "slam_cue": {"word": "காத்திருக்கார்."},
+      "slam_cue": {
+        "word": "காத்திருக்கார்."
+      },
       "voice": "திரையில அமர் தேடுறான். கமல் பின்னாடி நிக்கிறார். ஆனா அவர் எப்பவும் காத்திருக்கார்.",
       "voice_tg": "Thiraiyila Amar thedraan. Kamal pinnaadi nikkiraar. Aanaa avar eppavum kaaththirukkaar.",
       "sfx": [
-        {"at": {"word": "அமர்"}, "type": "whoosh"},
-        {"at": {"word": "கமல்"}, "type": "whoosh"},
-        {"at": {"word": "காத்திருக்கார்.", "off": 0.3}, "type": "impact"}
+        {
+          "at": {
+            "word": "அமர்"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "கமல்"
+          },
+          "type": "whoosh"
+        },
+        {
+          "at": {
+            "word": "காத்திருக்கார்.",
+            "off": 0.3
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -157,11 +359,26 @@
       "slam_text": "WHEN DOES HE COME?",
       "voice": "அப்போ அவர் எப்போ வருவார்? எப்படி வருவார்? நாங்க சொல்ல மாட்டோம். இன்னிக்கு ராத்திரி, விக்ரம் பாருங்க.",
       "voice_tg": "Appo avar eppo varuvaar? Eppadi varuvaar? Naanga solla maattom. Innikku raathiri, Vikram paarunga.",
-      "q_cue": {"word": "வருவார்?"},
-      "slam_cue": {"word": "மாட்டோம்."},
+      "q_cue": {
+        "word": "வருவார்?"
+      },
+      "slam_cue": {
+        "word": "மாட்டோம்."
+      },
       "sfx": [
-        {"at": {"word": "வருவார்?"}, "type": "riser"},
-        {"at": {"word": "மாட்டோம்.", "off": 0.35}, "type": "impact"}
+        {
+          "at": {
+            "word": "வருவார்?"
+          },
+          "type": "riser"
+        },
+        {
+          "at": {
+            "word": "மாட்டோம்.",
+            "off": 0.35
+          },
+          "type": "impact"
+        }
       ]
     },
     {
@@ -170,16 +387,35 @@
       "bg": "poster",
       "echo": "VIKRAM · SCREENPLAY BREAKDOWN",
       "question": [
-        {"text": "BEST HERO", "size": 130},
-        {"text": "ENTRY EVER?", "size": 135, "color": "#E04848"}
+        {
+          "text": "BEST HERO",
+          "size": 130
+        },
+        {
+          "text": "ENTRY EVER?",
+          "size": 135,
+          "color": "#E04848"
+        }
       ],
       "sub": "உங்களுக்கு பிடிச்ச ஹீரோ என்ட்ரி எது?",
       "subFamily": "Noto Sans Tamil",
       "voice": "இது தான் டிலேய்டு ஹீரோ. உங்களுக்கு பிடிச்ச ஹீரோ என்ட்ரி எது? கமெண்ட்ல சொல்லுங்க.",
       "voice_tg": "Idhu thaan delayed hero. Ungalukku pidicha hero entry edhu? Comment-la sollunga.",
       "tail": 1.6,
-      "sfx": [{"at": 1.0, "type": "pop"}],
-      "recap": "TECHNIQUE: THE DELAYED HERO"
+      "sfx": [
+        {
+          "at": 1.0,
+          "type": "pop"
+        }
+      ],
+      "recap": "TECHNIQUE: THE DELAYED HERO",
+      "voice_drop": [
+        {
+          "ta": "கமெண்ட்ல சொல்லுங்க.",
+          "tg": "Comment-la sollunga.",
+          "why": "Harish, 3 Dec: no asks; cut out of the kept take, no new voice credits"
+        }
+      ]
     }
   ],
   "package": {
@@ -187,10 +423,15 @@
       "A Kamal film that keeps Kamal off the screen.",
       "The technique is the delayed hero: hold the star back so his entry lands harder. Vikram gives its first half to Amar's hunt for the masked killers, and every scene makes us want the star more. No spoilers here.",
       "Best hero entry ever?",
-      "Send this to the friend who still plays the Vikram theme on loop.",
       "காத்திருப்பு தான் மாஸ்."
     ],
-    "hashtags": ["#fyp", "#trending", "#viral", "#explorepage", "#reels"],
+    "hashtags": [
+      "#Vikram",
+      "#KamalHaasan",
+      "#LokeshKanagaraj",
+      "#FahadhFaasil",
+      "#iNiKKiBreakdown"
+    ],
     "cover": "VIKRAM · SCREENPLAY BREAKDOWN",
     "slot": "bank",
     "first_comment": "Best Lokesh Kanagaraj first half: Kaithi, Master or Vikram?"
@@ -212,5 +453,10 @@
       "save_value": "end card names the technique as a keeper",
       "loop": "standoff and end return to Kamal and the poster from frame 1"
     }
+  },
+  "ig_audio": {
+    "id": "25848987354705173",
+    "song": "Rolex theme",
+    "mood": "action"
   }
 }

@@ -1,6 +1,22 @@
 # Build log (plain words, newest first)
 
-## 3 Dec 17:00 — Stay green, for the whole agent: 14 approved songs, the rules in the plan check
+## 3 Dec 16:00 — The 15 bank breakdowns fixed, with no new voice credits
+Harish: "do them, because then we run out of content."
+- Pictures: every YouTube thumbnail (poster art) swapped for a frame from inside an official video: the same trailer, or
+  Think Music's Pandi Naatu Kodi video for Assault Sethu (Jigarthanda) and Raaj Kamal Films' and Sony Music South's Vikram
+  teasers for Kamal. Nayakan's frames are cropped clear of the re-release channel's mark and text.
+- No asks: "Send this to…" lines and "Tell us" dropped from captions; "Comment 1, 2 or 3" and the 1/2/3 numbers off the end
+  cards; numbered first comments became plain questions. 11 reels said "Comment-la sollunga" (Kaithi also "anuppunga"):
+  `voice_drop` cuts those words out of the kept take and the subtitles (`engine/render/audio.py drop_words`), so the reels
+  are remade with 0 ElevenLabs credits. The plan check now reads the spoken line for asks too (Tanglish and Tamil words).
+- 11 bank reels had only generic tags (#fyp #trending #viral #explorepage #reels): each now has its own film, people and
+  #iNiKKiBreakdown. Super Deluxe's spoof song is gone. Seven Tamil thrillers carry an approved song that fits (Vikram
+  theme, Rolex theme, Badass) under the voice; the rest keep our free music.
+- A bank reel made from an older version of its plan never posts before its remake (`post.stale_bank` compares the hash).
+- Checked here: all 15 pass the stay-green check and the plan check at Make; Kaithi's audio made with the cut (the ask
+  gone from the sound and subtitles); stills of 5 reels looked at; text-overlap check run on all 15.
+
+## 3 Dec 15:20 — Stay green, for the whole agent: 14 approved songs, the rules in the plan check
 Harish approved the rules and, after hearing each song as Instagram plays it, 11 more songs. Now code, not memory:
 - The plan check (`check_stay_green`, from 4 Dec, every series): refuses a YouTube thumbnail (`maxresdefault` = the poster),
   any ask on screen, in the caption or the first comment (tag, send, comment, follow, vote, "1 or 2", 👇), a movie update

@@ -1048,6 +1048,19 @@ def _texts(x, key=None):
     return []
 
 
+def heard_lines(s):
+    """A screen's spoken line as it is heard: the Tamil and Tanglish words minus "voice_drop" (an ask cut out of an older
+    take, engine/render/audio.py drop_words; Harish, 3 Dec)."""
+    ta, tg = str(s.get("voice") or "").split(), str(s.get("voice_tg") or "").split()
+    gone = set()
+    for d in s.get("voice_drop") or []:
+        P = str((d or {}).get("ta") or "").split()
+        a = next((a for a in range(len(ta) - len(P) + 1) if P and ta[a:a + len(P)] == P), None)
+        if a is not None:
+            gone |= set(range(a, a + len(P)))
+    return [" ".join(w for k, w in enumerate(x) if k not in gone) for x in (ta, tg)]
+
+
 def check_stay_green(plan, tpl, screens, rid):
     """Harish, 3 Dec: Instagram stopped recommending the page for unoriginal content (the 08:30 update: YouTube's thumbnail,
     which is the official poster, and "TAG YOUR FRIDAY GANG"). From config stay_green.since, for every series:
@@ -1068,7 +1081,8 @@ def check_stay_green(plan, tpl, screens, rid):
     pats = [re.compile(x, re.I) for x in G.get("asks") or []]
     pk = plan.get("package") or {}
     for where, texts in (("on screen", _texts(screens)), ("in the caption", _texts(pk.get("caption"))),
-                         ("in the first comment", _texts(pk.get("first_comment")))):
+                         ("in the first comment", _texts(pk.get("first_comment"))),
+                         ("in the voice", [t for x in screens if isinstance(x, dict) for t in heard_lines(x) if t])):
         for t in texts:
             hit = next((m.group(0) for p in pats for m in [p.search(t)] if m), None)
             if hit:
@@ -1076,6 +1090,11 @@ def check_stay_green(plan, tpl, screens, rid):
                          "comments, follows or votes to non-followers (Harish, 3 Dec). Ask a plain question, or state a fact "
                          "(the end card's \"note\", e.g. \"IN CINEMAS 4 DEC\").")
                 break
+    for n, x in enumerate(screens):
+        for d in (x.get("voice_drop") or []) if isinstance(x, dict) else []:
+            P, W = str((d or {}).get("ta") or "").split(), str(x.get("voice") or "").split()
+            if not P or not any(W[a:a + len(P)] == P for a in range(len(W) - len(P) + 1)):
+                E.append(f"Screen {n}: voice_drop '{(d or {}).get('ta')}' is not word for word in its Tamil voice line, so it cannot be cut out.")
     if plan.get("series") in (G.get("badge_series") or []) and screens:
         t = screens[0]
         if t.get("kind") == "title" and not t.get("vs") and t.get("hook") != "badge":

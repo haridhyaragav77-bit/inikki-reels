@@ -57,11 +57,17 @@
   },
   "assets": {
     "key": {
-      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxresdefault.jpg",
+      "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxres1.jpg",
       "fetch": {
         "youtube": "vOCM9wztBYQ",
-        "frame": "maxresdefault"
-      }
+        "frame": "maxres1"
+      },
+      "crop": [
+        0.2,
+        0.0,
+        0.6,
+        1.0
+      ]
     },
     "s1": {
       "src": "engine/.cache/stills/asuran/vOCM9wztBYQ_maxres1.jpg",
@@ -231,20 +237,20 @@
       "echo": "WHICH PART SURPRISED YOU?",
       "question": [
         {
-          "text": "1 A NOVEL FIRST",
+          "text": "A NOVEL FIRST",
           "size": 110
         },
         {
-          "text": "2 POOMANI'S VEKKAI",
+          "text": "POOMANI'S VEKKAI",
           "size": 110,
           "color": "#F8C028"
         },
         {
-          "text": "3 DHANUSH'S 2ND AWARD",
+          "text": "DHANUSH'S 2ND AWARD",
           "size": 110
         }
       ],
-      "sub": "Comment 1, 2 or 3",
+      "sub": "",
       "tail": 0.35,
       "lead": 0.05,
       "sfx": [
@@ -259,7 +265,7 @@
     "caption": [
       "Asuran was a novel first: Poomani's Tamil novel Vekkai ('Heat'), filmed by Vetrimaaran.",
       "Dhanush plays Sivasamy, a farmer who runs with his family to protect his son. It won him the National Award for Best Actor, his second after Aadukalam.",
-      "Which part surprised you: 1, 2 or 3?",
+      "Which part surprised you most?",
       "Sources: Wikipedia, IndiaGlitz, Outlook."
     ],
     "hashtags": [
@@ -270,7 +276,7 @@
     ],
     "cover": "ASURAN · IT WAS A NOVEL FIRST",
     "slot": "20:00",
-    "first_comment": "Which surprised you? 1 a novel first, 2 Poomani's Vekkai, 3 Dhanush's second National Award."
+    "first_comment": "Which surprised you most: a novel first, Poomani's Vekkai, or Dhanush's second National Award?"
   },
   "slot_reason": "Bank breakdown (evergreen): a Tamil classic told from its source novel (change #31).",
   "virality": {
