@@ -143,14 +143,23 @@ def candidates(ig, top=3):
     out = []
     for s in listed:
         song, film = str(s.get("song") or ""), str(s.get("film") or "")
+        min_s, versions = int(s.get("min_seconds") or 0), bool(s.get("versions"))
         try:
             rows = find_tamil(ig, song, film)
+            for q in s.get("queries") or []:             # extra searches (Harish, 3 Dec: DJ remixes, instrumentals are fine)
+                for kind in ("original_sound", "music"):
+                    for t in search(ig, q, audio_type=kind, limit=8):
+                        if t["id"] not in {r["id"] for r in rows}:
+                            rows.append(dict(t, query=q))
         except Exception as e:
             rows = []
             print(f"  {song}: error {str(e)[:120]}")
+        sc = lambda t: score(t, song, film) + (4 if versions and any(w in str(t.get("title") or "").lower() for w in VERSION_OK)
+                                                and not any(w in str(t.get("title") or "").lower() for w in NEVER_OK) else 0)
+        rows = sorted([t for t in rows if (t.get("ms") or 0) >= min_s * 1000], key=lambda t: (-sc(t), -(t.get("ms") or 0)))
         out.append({"song": song, "film": film, "moods": s.get("moods") or [], "options": [
             {"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "type": t.get("type"),
-             "seconds": (t.get("ms") or 0) // 1000, "score": score(t, song, film),
+             "seconds": (t.get("ms") or 0) // 1000, "score": sc(t),
              "link": f"https://www.instagram.com/reels/audio/{t['id']}/"} for t in rows[:top]]})
         print(f"  {song} ({film}): {len(rows)} found, top: " + " | ".join(f"{o['title']} @{o['by']}" for o in out[-1]["options"]))
     p = ROOT / "data" / "music" / "song_candidates.json"
@@ -403,6 +412,12 @@ def find_tamil(ig, song, film, limit=8):
 NOT_THE_SONG = ("spoof", "parody", "comedy", "funny", "meme", "troll", "fun version", "cover", "remix", "mix", "version", "reimagined", "re-imagined", "harmonium", "piano", "flute", "violin", "guitar",
                 "template", "karaoke", "instrumental", "slowed", "reverb", "lofi", "phonk", "mashup", "sings", "singing", "by ", " x ",
                 "ft.", "feat", "telugu", "hindi", "malayalam", "kannada", "dj ")
+
+
+# a remix or an instrumental is fine when Harish says so (3 Dec); a spoof, karaoke or another language never is
+VERSION_OK = ("remix", "instrumental", "bgm", "dj", "mix", "flute", "piano", "violin", "guitar", "version", "theme", "beat")
+NEVER_OK = ("spoof", "parody", "comedy", "funny", "meme", "troll", "karaoke", "telugu", "hindi", "malayalam", "kannada",
+            "slowed", "reverb", "mashup", " x ", "cover")
 
 
 def score(t, song, film):
