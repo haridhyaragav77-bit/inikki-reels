@@ -254,11 +254,12 @@ def w_jobs(prev):
     if j is None:
         return True, "not checked (runs only on GitHub)", None
     ok_people = {repo.split("/")[0].lower(), "github-actions[bot]"} | {str(a).lower() for a in CFG.get("trusted_actors") or []}
+    clock_people = {str(a).lower() for a in CFG.get("clock_actors") or []}
     bad_events = set(CFG.get("stranger_events") or ["pull_request_target", "issue_comment", "issues", "fork", "watch", "discussion", "discussion_comment"])
     seen, bad = set(prev.get("jobs_seen") or []), []
     for r in j.get("workflow_runs", []):
         who = ((r.get("triggering_actor") or r.get("actor") or {}).get("login") or "").lower()
-        if r["id"] in seen or (who in ok_people and r.get("event") not in bad_events) or (r.get("event") == "pull_request" and r.get("name") == "guard"):
+        if r["id"] in seen or (who in ok_people and r.get("event") not in bad_events) or (who in clock_people and r.get("event") == "schedule") or (r.get("event") == "pull_request" and r.get("name") == "guard"):
             continue
         bad.append({"id": r["id"], "who": who or "unknown", "job": r.get("name"), "event": r.get("event")})
     prev["jobs_seen"] = (list(seen) + [b["id"] for b in bad])[-200:]

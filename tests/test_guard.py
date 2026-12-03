@@ -100,6 +100,27 @@ def main():
     found = guard.scan_repo()
     check(found == [], "the repository's own files hold no key" + ("" if not found else ": " + guard.plain(found)))
 
+    # 2b. who started jobs: a clock-only name passes for timed runs, never for any other start
+    runs = {"workflow_runs": [
+        {"id": 1, "name": "daily", "event": "schedule", "triggering_actor": {"login": "Clock-Name"}},
+        {"id": 2, "name": "render", "event": "workflow_dispatch", "triggering_actor": {"login": "clock-name"}},
+        {"id": 3, "name": "guard", "event": "push", "triggering_actor": {"login": "clock-name"}}]}
+    old_gh, old_cfg, old_repo = guard._gh, dict(guard.CFG), os.environ.get("GITHUB_REPOSITORY")
+    guard._gh = lambda *a, **k: runs
+    guard.CFG["clock_actors"] = ["clock-name"]
+    os.environ["GITHUB_REPOSITORY"] = "owner/repo"
+    try:
+        ok, said, _ = guard.w_jobs({})
+        check(not ok and "daily" not in said and "render" in said and "guard" in said,
+              "a clock-only name is trusted for timed runs only: " + said)
+    finally:
+        guard._gh = old_gh
+        guard.CFG.clear(); guard.CFG.update(old_cfg)
+        if old_repo is None:
+            os.environ.pop("GITHUB_REPOSITORY", None)
+        else:
+            os.environ["GITHUB_REPOSITORY"] = old_repo
+
     # 3. whose commands count
     d = OwnedDrive()
     d.write_json("control", "switch.json", {"mode": "run"})

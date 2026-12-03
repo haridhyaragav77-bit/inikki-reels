@@ -28,6 +28,7 @@ runner:
 # The Guard (AGENT.md 21, engine/guard.py): what keeps a public repository safe. The daily health job runs the look-around.
 guard:
   trusted_actors: ["dependabot[bot]", "github-pages[bot]"]   # GitHub names (besides the owner and GitHub's own clock) allowed to start jobs; dependabot = GitHub's own package checker
+  clock_actors: ["haridhyaragav77-bit"]   # names GitHub shows on timed (schedule) runs only: trusted for those, never for any other start
   extra_people: []            # Google accounts (besides the folder's owner and the Engine) allowed in the Drive folder
   drive_folders: [control, control/inbox, status]   # checked every day for "anyone with the link" (the main folder always is)
   preview_branches: [peek, review, "review-*"]      # build previews: deleted a day after their last change

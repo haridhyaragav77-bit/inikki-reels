@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 3 Dec 09:00 — Security alert: Harish's old GitHub account on timed jobs
+GitHub names every timed job after `haridhyaragav77-bit` (Harish's own old account), so the daily look-around called each one a stranger and held posting. Harish: it is his, but it must not start anything. New setting `guard.clock_actors`: that name is accepted only on timed runs; any other start by it still holds posting and alerts.
+
 ## 2 Dec 13:30 — Songs: Harish's answers, a song log, daily suggestions, more variety
 Harish (13:18): Pavazha Malli is fine, Raga of Revenge is a bad song, Pesamale (on the Scene reel) is fine; "keep finding
 more, suggest more songs, let me approve, keep a log, keep adding diversity".
