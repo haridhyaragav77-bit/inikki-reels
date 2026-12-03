@@ -236,9 +236,15 @@
   },
   "dayangaram": {
    "film": "Dayangaram",
-   "date": "2026-12-11",
+   "date": "2027-01-14",
    "first_seen": "2026-12-03",
-   "history": []
+   "history": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-01-14",
+     "on": "2026-12-04"
+    }
+   ]
   }
  },
  "alerted": {

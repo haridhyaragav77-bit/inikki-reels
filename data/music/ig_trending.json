@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 10:42 UTC",
+ "updated": "2026-12-03 23:42 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -74,180 +74,180 @@
    "page": "https://www.instagram.com/reels/audio/1465004332404958/"
   },
   {
-   "id": "1593177371903928",
-   "title": "Having My Way (Instrumental)",
-   "artist": "Lady Jazmon",
-   "ms": 137750,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "837438845488432",
-   "title": "Memphis Guitars",
-   "artist": "Ecklectic Music",
-   "ms": 189167,
-   "trending": null,
-   "type": "music",
-   "user": "duffrey",
-   "page": null
-  },
-  {
-   "id": "745450399862038",
-   "title": "Smudge",
-   "artist": "Golden Braid Productions",
-   "ms": 195912,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "1307637673551895",
-   "title": "Snaptacular (feat. Plum Soul)",
-   "artist": "Jumbo",
-   "ms": 69870,
-   "trending": null,
-   "type": "music",
-   "user": "jumboisdr.ama",
-   "page": null
-  },
-  {
-   "id": "1367487581578605",
-   "title": "Breathe Again",
-   "artist": "Magnetic Sirens",
-   "ms": 60591,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "694557996012117",
-   "title": "Sad Birthday",
-   "artist": "Alex Blue",
-   "ms": 130520,
-   "trending": null,
-   "type": "music",
-   "user": "imalexbluenow",
-   "page": null
-  },
-  {
-   "id": "1520741906772312",
-   "title": "You Know Me (Instrumental)",
-   "artist": "Ross Lara",
-   "ms": 130013,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "884706219275708",
-   "title": "Dime Bebe",
-   "artist": "Kolektivo",
-   "ms": 189615,
-   "trending": null,
-   "type": "music",
-   "user": "kolektivo_music",
-   "page": null
-  },
-  {
-   "id": "1322448698322475",
-   "title": "Sticky Feelings",
-   "artist": "Jazmine",
-   "ms": 145129,
-   "trending": null,
-   "type": "music",
-   "user": "jazmine",
-   "page": null
-  },
-  {
-   "id": "1700926814543903",
-   "title": "Breaking News",
-   "artist": "Afterlight",
-   "ms": 63005,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "534574619222258",
-   "title": "In My Heart",
+   "id": "1713861923212264",
+   "title": "Lovely Day",
    "artist": "Giulio Cercato",
-   "ms": 125760,
-   "trending": null,
-   "type": "music",
-   "user": "giuliocercato",
-   "page": null
-  },
-  {
-   "id": "1592556688209118",
-   "title": "Siento Tanto",
-   "artist": "Damian Ferrari",
-   "ms": 137940,
-   "trending": null,
-   "type": "music",
-   "user": "damianferrari_",
-   "page": null
-  },
-  {
-   "id": "575026598081583",
-   "title": "Unity",
-   "artist": "Afro Sound Machine",
-   "ms": 192501,
+   "ms": 50230,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1771613234192414",
-   "title": "Stories Never Told",
-   "artist": "Auralux",
-   "ms": 62917,
+   "id": "1159616156174158",
+   "title": "Heart & Soul",
+   "artist": "Company Money",
+   "ms": 153380,
+   "trending": null,
+   "type": "music",
+   "user": "companymoneymusic",
+   "page": null
+  },
+  {
+   "id": "1290574262063180",
+   "title": "Stackin’ (Instrumental)",
+   "artist": "Company Money",
+   "ms": 190500,
+   "trending": null,
+   "type": "music",
+   "user": "companymoneymusic",
+   "page": null
+  },
+  {
+   "id": "1064572281245333",
+   "title": "Juntos Podemos",
+   "artist": "Susan",
+   "ms": 185571,
+   "trending": null,
+   "type": "music",
+   "user": "susanasdf",
+   "page": null
+  },
+  {
+   "id": "1345996010581309",
+   "title": "Grizzly Island",
+   "artist": "Mark Rudin",
+   "ms": 74090,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "922526152797697",
-   "title": "Faraway Land",
-   "artist": "Lyle Workman",
-   "ms": 243860,
-   "trending": null,
-   "type": "music",
-   "user": "lyle.workman",
-   "page": null
-  },
-  {
-   "id": "447646037424623",
-   "title": "Give It To Me",
-   "artist": "MontLee",
-   "ms": 129009,
-   "trending": null,
-   "type": "music",
-   "user": "itsmontlee",
-   "page": null
-  },
-  {
-   "id": "742201984513857",
-   "title": "Rumba Nueva",
+   "id": "477201481683271",
+   "title": "Les Digo Bye",
    "artist": "Kolektivo",
-   "ms": 204843,
+   "ms": 123190,
    "trending": null,
    "type": "music",
-   "user": "kolektivo_music",
+   "user": null,
    "page": null
   },
   {
-   "id": "996424951780370",
-   "title": "Colors Of The Rainbow (Instrumental)",
-   "artist": "Brent Bourgeois",
-   "ms": 184021,
+   "id": "710145168263566",
+   "title": "Time To Play",
+   "artist": "Charlie Peacock",
+   "ms": 234156,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "851284252634366",
+   "title": "Ahchoo",
+   "artist": "Zayvo",
+   "ms": 182500,
+   "trending": null,
+   "type": "music",
+   "user": "viking_zayvo",
+   "page": null
+  },
+  {
+   "id": "1025946739517023",
+   "title": "Only You",
+   "artist": "Bryan Todd",
+   "ms": 168050,
+   "trending": null,
+   "type": "music",
+   "user": "btmusic",
+   "page": null
+  },
+  {
+   "id": "1065638242061514",
+   "title": "Float In The Waves (feat. Nawas)",
+   "artist": "Company Money",
+   "ms": 161620,
+   "trending": null,
+   "type": "music",
+   "user": "companymoneymusic",
+   "page": null
+  },
+  {
+   "id": "419284073889154",
+   "title": "Cartagena",
+   "artist": "Symphonic Planet",
+   "ms": 227960,
+   "trending": null,
+   "type": "music",
+   "user": "symphonicplanet",
+   "page": null
+  },
+  {
+   "id": "778032423548763",
+   "title": "Tree Pose",
+   "artist": "Dr. Pheel",
+   "ms": 233210,
+   "trending": null,
+   "type": "music",
+   "user": "thebrentbourgeois",
+   "page": null
+  },
+  {
+   "id": "386916323729486",
+   "title": "Psychedelic Party",
+   "artist": "TrackTribe",
+   "ms": 185365,
+   "trending": null,
+   "type": "music",
+   "user": "tracktribemusic",
+   "page": null
+  },
+  {
+   "id": "537994015078426",
+   "title": "Finding Your Way Home",
+   "artist": "Ross Lara",
+   "ms": 177419,
+   "trending": null,
+   "type": "music",
+   "user": "rosslara",
+   "page": null
+  },
+  {
+   "id": "938299727289582",
+   "title": "Citrus Symmetry 30s",
+   "artist": "Global Genius",
+   "ms": 30714,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "296611643349149",
+   "title": "Exuma Blues (Reels Sound - Photo Dump)",
+   "artist": "The K Club",
+   "ms": 15000,
+   "trending": null,
+   "type": "music",
+   "user": "the.k.club",
+   "page": null
+  },
+  {
+   "id": "941658947548420",
+   "title": "Bender (Reels Sound - Reveal)",
+   "artist": "Sam Marshall",
+   "ms": 26200,
+   "trending": null,
+   "type": "music",
+   "user": "sammarshallmusic",
+   "page": null
+  },
+  {
+   "id": "584788730210983",
+   "title": "First Galaxy On The Right",
+   "artist": "Dr. Pheel",
+   "ms": 143979,
    "trending": null,
    "type": "music",
    "user": "thebrentbourgeois",
@@ -386,9 +386,9 @@
     "Milale Akela Me",
     "म्हारा सरस्यू का सा फूल मत जाज्यो मोंन्ह",
     "Thok Dele Bani",
-    "Having My Way (Instrumental)",
-    "Memphis Guitars",
-    "Smudge"
+    "Lovely Day",
+    "Heart & Soul",
+    "Stackin’ (Instrumental)"
    ]
   },
   "music 'Monica'": {
@@ -396,7 +396,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwFYK_Cw&_nc_oc=Adp2NAJjvrCYIEZHA4Cn9k1i5RytYlENfkl4Mu2nodWWlGQ6REx9xdJdmdanDaHwGCc&_nc_zt=24&_nc_ht=scontent-iad3-1.xx&edm=AOP_XFkEAAAA&_nc_gid=fL2yNMDci759iKTGOBKKLw&oh=00_AQUWmAHA5oAqc5HjHf6gZ5JZXhP",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sea5-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwELrG7Y&_nc_oc=AdqiJ7F-l5DllnibZiex1V2sQu2Ne1dLkoVFpnW7MjZVcVnKx-NgzZFgd8B_VSmB6aw&_nc_zt=24&_nc_ht=scontent-sea5-1.xx&edm=AOP_XFkEAAAA&_nc_gid=mQkH1Q6bgJtvrOC5lLE2XQ&oh=00_AQUoCe_06KdNbU-rwiTzYunmqp2",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
