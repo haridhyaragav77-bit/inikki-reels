@@ -569,6 +569,8 @@ def stale_bank(x, date=None):
     f = ROOT / "plans" / "bank" / f"{x['reel_id']}.json"
     if not f.exists():
         return False
+    if x.get("hash") and x["hash"] != hashlib.md5(f.read_bytes()).hexdigest()[:12]:
+        return True                           # made from an older plan (make.plan_hash): wait for the remake
     try:
         from . import plancheck
         p = json.loads(f.read_text(encoding="utf-8"))

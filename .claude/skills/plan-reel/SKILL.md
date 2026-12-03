@@ -41,6 +41,8 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
 - No asks, every series (Harish, 3 Dec: Meta never recommends engagement bait): on screen, in the caption, the first
   comment and the voice, never tag / send / share / comment / follow / vote / save / "1 or 2" / 👇. Caption line 4 is the
   source ("Figures: ..."). The first comment is a plain question or a fact.
+  Fixing an older voiced plan: never change its voice lines (one take: the whole reel is bought again); add
+  "voice_drop": [{"ta": "<the Tamil words, exactly>", "tg": "<the Tanglish words>"}] to the screen to cut an ask out.
 - Updates and breaking: music-only, no spoilers, 2 trusted sources in lead.sources.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.

@@ -64,11 +64,15 @@
   },
   "assets": {
     "title": {
-      "src": "engine/.cache/stills/maharaja/Otcr-vRuaQs_maxresdefault.jpg",
+      "src": "engine/.cache/stills/maharaja/Otcr-vRuaQs_maxres3.jpg",
+      "fetch": {
+        "youtube": "Otcr-vRuaQs",
+        "frame": "maxres3"
+      },
       "crop": [
-        0.46,
+        0.15,
         0.2,
-        0.32,
+        0.7,
         0.8
       ]
     },
@@ -360,27 +364,33 @@
           "type": "pop"
         }
       ],
-      "recap": "TECHNIQUE: NON-LINEAR SCREENPLAY"
+      "recap": "TECHNIQUE: NON-LINEAR SCREENPLAY",
+      "voice_drop": [
+        {
+          "ta": "கமெண்ட்ல சொல்லுங்க.",
+          "tg": "Comment-la sollunga.",
+          "why": "Harish, 3 Dec: no asks; cut out of the kept take, no new voice credits"
+        }
+      ]
     }
   ],
   "package": {
     "caption": [
       "Maharaja: a barber reports a stolen dustbin. Why does it feel so big?",
       "The technique is called a non-linear screenplay: the film shows its scenes out of time order, so every odd detail is a clue in plain sight. When the real order clicks, the twist hits as a feeling, not just a fact.",
-      "Which clue did you miss the first time? Tell us.",
-      "Send this to the friend who says they guessed the twist.",
+      "Which clue did you miss the first time?",
       "காட்சிகளின் வரிசையே ரகசியம்."
     ],
     "hashtags": [
-      "#fyp",
-      "#trending",
-      "#viral",
-      "#explorepage",
-      "#reels"
+      "#Maharaja",
+      "#VijaySethupathi",
+      "#NithilanSaminathan",
+      "#TamilCinema",
+      "#iNiKKiBreakdown"
     ],
     "cover": "MAHARAJA · SCREENPLAY BREAKDOWN",
     "slot": "bank",
-    "first_comment": "No spoilers in the comments: name the clue, not the twist."
+    "first_comment": "Which clue did you miss the first time?"
   },
   "subtitles": true,
   "captions": "tamil_tanglish_subtitles",
@@ -399,5 +409,10 @@
       "timely_original": "bank reel, not tied to today's news",
       "loop": "end card returns to the title still"
     }
+  },
+  "ig_audio": {
+    "id": "32619968294317839",
+    "song": "Badass",
+    "mood": "tense"
   }
 }

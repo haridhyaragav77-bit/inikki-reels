@@ -57,32 +57,56 @@
   },
   "assets": {
     "key": {
-      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxresdefault.jpg",
+      "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres3.jpg",
       "fetch": {
         "youtube": "1S6YkmYvgi8",
-        "frame": "maxresdefault"
-      }
+        "frame": "maxres3"
+      },
+      "crop": [
+        0.3,
+        0.12,
+        0.6,
+        0.75
+      ]
     },
     "s1": {
       "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres1.jpg",
       "fetch": {
         "youtube": "1S6YkmYvgi8",
         "frame": "maxres1"
-      }
+      },
+      "crop": [
+        0.27,
+        0.0,
+        0.62,
+        1.0
+      ]
     },
     "s2": {
       "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres2.jpg",
       "fetch": {
         "youtube": "1S6YkmYvgi8",
         "frame": "maxres2"
-      }
+      },
+      "crop": [
+        0.08,
+        0.0,
+        0.8,
+        0.58
+      ]
     },
     "s3": {
       "src": "engine/.cache/stills/nayakan/1S6YkmYvgi8_maxres3.jpg",
       "fetch": {
         "youtube": "1S6YkmYvgi8",
         "frame": "maxres3"
-      }
+      },
+      "crop": [
+        0.3,
+        0.12,
+        0.6,
+        0.75
+      ]
     }
   },
   "screens": [
@@ -240,20 +264,20 @@
       "echo": "WHICH PART SURPRISED YOU?",
       "question": [
         {
-          "text": "1 A REAL DON",
+          "text": "A REAL DON",
           "size": 110
         },
         {
-          "text": "2 RATNAM SAW HIM",
+          "text": "RATNAM SAW HIM",
           "size": 110,
           "color": "#F8C028"
         },
         {
-          "text": "3 TIME'S TOP 100",
+          "text": "TIME'S TOP 100",
           "size": 110
         }
       ],
-      "sub": "Comment 1, 2 or 3",
+      "sub": "",
       "tail": 0.35,
       "lead": 0.05,
       "sfx": [
@@ -269,7 +293,7 @@
       "Nayakan's Velu Naicker was drawn from a real man: Varadarajan Mudaliar, a Tamil don of Bombay's Matunga-Dharavi area.",
       "Mani Ratnam studied in Bombay in 1975-77, when Mudaliar was at his peak. The film borrows from The Godfather too, and won Kamal the National Award for Best Actor.",
       "In 2005 TIME put it in its All-TIME 100 films, one of four from India.",
-      "Which part surprised you: 1, 2 or 3?",
+      "Which part surprised you most?",
       "Sources: Wikipedia, Cinestaan, TIME."
     ],
     "hashtags": [
@@ -280,7 +304,7 @@
     ],
     "cover": "NAYAKAN · THE DON WAS REAL",
     "slot": "21:30",
-    "first_comment": "Which surprised you? 1 a real don, 2 Ratnam saw him at his peak, 3 TIME's top 100."
+    "first_comment": "Which surprised you most: a real don, Ratnam seeing him at his peak, or TIME's top 100?"
   },
   "slot_reason": "Late-night evergreen breakdown at 21:30 (before you sleep): a classic Tamil gangster story (change #31).",
   "virality": {
@@ -296,6 +320,8 @@
     "total_100": 67
   },
   "ig_audio": {
-    "none": "Raga of Revenge is blocked (Harish, 2 Dec: a bad song); no approved song fits a gangster story."
+    "id": "25848987354705173",
+    "song": "Rolex theme",
+    "mood": "villain"
   }
 }

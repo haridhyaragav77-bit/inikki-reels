@@ -160,7 +160,9 @@ stay_green:                     # Harish, 3 Dec: Instagram stopped recommending 
   # Meta never recommends a reel that asks for tags, shares, comments, follows or votes. A plain question is fine.
   asks: ['\btag(ging)?\s+(your|a|an|that|the|them|him|her|someone|us|me|friends?)\b', '\b(send|share|forward)\s+(this|it|to|with|your)\b',
          '\bcomment(s|ing)?\b', '\bfollow\s+(for|us|me|@)', '\bvote\b', '\btype\s+\w+\s+(below|if|in)\b', '\bdrop\s+(a|your|an)\b',
-         '\b\d\s+or\s+\d\b', '\byes\s+or\s+no\b', '\bname\s+it\b', '👇', '\blink in bio\b', '\bsave\s+(this|it|for)\b']
+         '\b\d\s+or\s+\d\b', '\byes\s+or\s+no\b', '\bname\s+it\b', '👇', '\blink in bio\b', '\bsave\s+(this|it|for)\b',
+         '\btell\s+us\b', '\banupp(unga|idunga)\b', '\b(share|tag|follow|like|save|subscribe)\s+pann(unga|idunga)\b',
+         'கமெண்ட்', 'ஷேர்', 'அனுப்புங்க', 'ஃபாலோ']   # 3 Dec: the spoken line too (Tanglish and Tamil), minus voice_drop
 
 hashtags:                       # Harish, 1 Dec: different, topic-specific tags on every post (AGENT.md 5.5, engine/plancheck.py)
   since: "2026-12-01"

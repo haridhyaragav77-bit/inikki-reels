@@ -58,11 +58,15 @@
   },
   "assets": {
     "title": {
-      "src": "engine/.cache/stills/kaithi/g79CvhHaj5I_maxresdefault.jpg",
+      "src": "engine/.cache/stills/kaithi/g79CvhHaj5I_maxres3.jpg",
+      "fetch": {
+        "youtube": "g79CvhHaj5I",
+        "frame": "maxres3"
+      },
       "crop": [
+        0.2,
         0.0,
-        0.0,
-        0.42,
+        0.6,
         1.0
       ]
     },
@@ -94,12 +98,16 @@
       ]
     },
     "gun": {
-      "src": "engine/.cache/stills/kaithi/g79CvhHaj5I_maxresdefault.jpg",
+      "src": "engine/.cache/stills/kaithi/g79CvhHaj5I_maxres3.jpg",
+      "fetch": {
+        "youtube": "g79CvhHaj5I",
+        "frame": "maxres3"
+      },
       "crop": [
-        0.0,
-        0.0,
-        0.42,
-        1.0
+        0.3,
+        0.08,
+        0.45,
+        0.8
       ]
     }
   },
@@ -437,15 +445,21 @@
       ],
       "bg": "title",
       "voice_tg": "Idhu thaan ticking clock. Ungalukku endha scene-la padhattam? Comment-la sollunga. Cinema nanbanukku anuppunga.",
-      "recap": "TECHNIQUE: TICKING CLOCK"
+      "recap": "TECHNIQUE: TICKING CLOCK",
+      "voice_drop": [
+        {
+          "ta": "கமெண்ட்ல சொல்லுங்க. சினிமா நண்பனுக்கு அனுப்புங்க.",
+          "tg": "Comment-la sollunga. Cinema nanbanukku anuppunga.",
+          "why": "Harish, 3 Dec: no asks; cut out of the kept take, no new voice credits"
+        }
+      ]
     }
   ],
   "package": {
     "caption": [
       "The real villain of Kaithi is a clock.",
       "The technique is called a ticking clock: a deadline you can feel. Kaithi runs three at once: the lorry, the station, and a father who has never met his daughter. No songs, no romance, so the clock never stops.",
-      "Which clock scared you most? Tell us.",
-      "Send this to the friend who says Kaithi is the best LCU film.",
+      "Which clock scared you most?",
       "கைதி — ஒரு ராத்திரி, மூணு கடிகாரம்."
     ],
     "hashtags": [
@@ -476,5 +490,10 @@
       "loop": "end card cuts back to the title frame (Karthi with the gun) so the replay feels seamless",
       "timely_original": "post it near a LCU news day (Kaithi 2 or Coolie news)"
     }
+  },
+  "ig_audio": {
+    "id": "415355463357631",
+    "song": "Vikram theme",
+    "mood": "tense"
   }
 }

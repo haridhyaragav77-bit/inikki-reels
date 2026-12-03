@@ -41,6 +41,64 @@ def decode(path, ch=2, start=0.0, dur=None):
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, ch).copy()
 
 
+def drop_spans(text, phrases):
+    """The word ranges [a, b) of text.split() that each phrase covers, word for word. A phrase not in the line raises."""
+    W, out = text.split(), []
+    for ph in phrases:
+        P = str(ph).split()
+        hit = next((a for a in range(len(W) - len(P) + 1) if P and W[a:a + len(P)] == P), None)
+        if hit is None:
+            raise ValueError(f"voice_drop: '{ph}' is not in the line '{text}'")
+        out.append((hit, hit + len(P)))
+    return sorted(out)
+
+
+def drop_words(mp3, words, text, phrases, out_path):
+    """Harish, 3 Dec: no asks, and no new voice credits. The line stays recorded as written (so the kept take is reused);
+    the phrases in the screen's "voice_drop" are cut out of the sound at the middle of the pauses around them, and out
+    of the word timings, so the subtitles skip them too. Returns (clip, words)."""
+    if len(words) != len(text.split()):
+        raise ValueError(f"voice_drop: {len(words)} timed words for {len(text.split())} written words")
+    v = decode(mp3, ch=1)[:, 0]
+    n = len(v)
+    end = lambda w: w["t"] + w["d"]
+    cuts = []
+    for a, b in drop_spans(text, phrases):
+        t0 = (end(words[a - 1]) + words[a]["t"]) / 2 if a > 0 else 0.0
+        t1 = (end(words[b - 1]) + words[b]["t"]) / 2 if b < len(words) else n / SR
+        cuts.append((t0, t1, a, b))
+    keep_s, pos = [], 0
+    fade = int(0.012 * SR)
+    for t0, t1, _, _ in cuts:
+        seg = v[pos:int(t0 * SR)].copy()
+        if len(seg) > 2 * fade:
+            seg[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+        keep_s.append(seg)
+        pos = int(t1 * SR)
+    last = v[pos:].copy()
+    if len(last) > 2 * fade and cuts and cuts[-1][1] * SR < n:
+        last[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+    keep_s.append(last)
+    audio = np.concatenate(keep_s).astype(np.float32)
+    gone = set(k for _, _, a, b in cuts for k in range(a, b))
+    kept = []
+    for k, w in enumerate(words):
+        if k in gone:
+            continue
+        shift = sum(t1 - t0 for t0, t1, _, _ in cuts if t1 <= w["t"] + 1e-6)
+        kept.append({**w, "t": round(w["t"] - shift, 3)})
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", out_path],
+                   input=audio.tobytes(), check=True)
+    return out_path, kept
+
+
+def kept_text(text, phrases):
+    """The line as it is heard after voice_drop (for the subtitles' Tamil and Tanglish words)."""
+    W = text.split()
+    gone = set(k for a, b in drop_spans(text, phrases) for k in range(a, b))
+    return " ".join(w for k, w in enumerate(W) if k not in gone)
+
+
 def rms(x):
     return float(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-12)
 
@@ -282,6 +340,13 @@ def main(plan_path, work):
             provider = "microsoft"
             if V is not None:
                 voice_note = V.backup_note(drive, plan.get("reel_id") or plan.get("id"), why)
+        # Harish, 3 Dec: an ask said in an older take is cut out (voice_drop), never re-recorded (no credits). A cut that
+        # cannot be made holds the reel: an ask never goes out.
+        for i, s in enumerate(screens):
+            if i in voice_clips and s.get("voice_drop"):
+                mp3, words = voice_clips[i]
+                voice_clips[i] = drop_words(mp3, words, s["voice"], [d["ta"] for d in s["voice_drop"]],
+                                            os.path.join(work, f"voice_{i}_cut.wav"))
         # A reel that would run past its series' longest length is spoken a little faster (never above 1.15x), not held.
         longest = (plan.get("length_s") or [0, 0])[-1]
         said = sum(len(decode(mp3, ch=1)) / SR for mp3, _ in voice_clips.values())
