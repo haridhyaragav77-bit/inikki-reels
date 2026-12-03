@@ -45,9 +45,13 @@ export function endCard(env, ctx, lt, t, o) {
     wordsIn(ctx, line.text, cx, qy + k * 132, lt - .25 - k * .22, { size: line.size || 112, family: 'Anton', weight: 400, color: line.color || '#fff', stagger: .07, rise: 70, glow: line.glow });
   });
   const pt = .95 + (o.question || []).length * .2, bp = beatPulse(env, t, 5);
-  if (lt > pt) {
+  // No ask (Harish, 3 Dec; Meta's recommendation rules: asking for tags, shares, comments or votes keeps a reel from
+  // non-followers). The pill carries information (o.note: "IN CINEMAS 4 DEC"); an old plan's o.cta still draws, and
+  // the plan check refuses one with an ask in it.
+  const chip = o.note || o.cta;
+  if (lt > pt && chip) {
     ctx.save(); ctx.translate(cx, cy); const s = 1 + bp * .06; ctx.scale(s, s);
-    pill(ctx, o.cta || 'SEND TO THAT FRIEND', 0, 0, lt - pt, { size: 44, bg: acc, color: '#0A0F18', glow: rgba(acc, .8), ls: .08 });
+    pill(ctx, chip, 0, 0, lt - pt, { size: 44, bg: acc, color: '#0A0F18', glow: rgba(acc, .8), ls: .08 });
     ctx.restore();
     ring(ctx, cx, cy, lt - pt - .05, { color: acc, r0: 60, r1: 460, w: 10, alpha: .6 });
   }

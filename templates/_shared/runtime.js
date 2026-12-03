@@ -206,6 +206,36 @@ export function framed(ctx, img, cx, cy, w, h, o = {}) {
   ctx.restore();
 }
 
+// ---------------------------------------------------------------- words never on words (Harish, 3 Dec)
+// Every word drawn records its box on the frame (device pixels). The renderer compares the boxes of each frame: two
+// different lines sitting on each other for more than a moment hold the reel (engine/render/check_reel.py). Faint words
+// (alpha under .5: the big background word, ghost trails) and frames inside a transition are not counted.
+let BOXES = null, GRP = 0, IN_TRANSITION = false;
+export function boxesStart() { BOXES = []; }
+export function boxesTake() { const b = IN_TRANSITION ? [] : (BOXES || []); BOXES = null; return b; }
+export const newGroup = () => ++GRP;
+function boxOf(ctx, x0, y0, x1, y1, label, alpha, grp) {
+  if (!BOXES || (alpha ?? 1) < .5) return;
+  const m = ctx.getTransform(), xs = [], ys = [];
+  for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); }
+  const b = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys), label: String(label).slice(0, 40), grp: grp || newGroup() };
+  if (b.x1 - b.x0 < 4 || b.y1 - b.y0 < 4) return;
+  BOXES.push(b);
+}
+// pairs of boxes from different lines that overlap by more than a touch (10% of the smaller box, at least 8 px each way)
+export function overlaps(boxes) {
+  const out = [];
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.grp === b.grp) continue;
+    const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+    if (w < 8 || h < 8) continue;
+    const small = Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
+    if (w * h > .1 * small) out.push([a.label, b.label, Math.round((a.y0 + a.y1) / 2)]);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- text
 export function font(size, family = 'Inter', weight = 800, italic = false) { return `${italic ? 'italic ' : ''}${weight} ${size}px "${family}"`; }
 export function setFont(ctx, size, family, weight, ls = 0, italic = false) { ctx.font = font(size, family, weight, italic); ctx.letterSpacing = `${Math.round(ls * size)}px`; }
@@ -245,7 +275,10 @@ export function txt(ctx, str, x, y, o = {}) {
   if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.strokeW || 8; ctx.strokeStyle = o.stroke; ctx.strokeText(str, x, y); }
   ctx.fillStyle = o.color || '#fff'; ctx.fillText(str, x, y);
   ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-  return ctx.measureText(str).width;
+  const mt = ctx.measureText(str);
+  const ca = /rgba\([^)]*,\s*([\d.]+)\)/.exec(o.color || ''), faint = ca ? +ca[1] : 1;        // a faint colour is a background word
+  if (BOXES && !o.noBox) boxOf(ctx, x - mt.actualBoundingBoxLeft, y - mt.actualBoundingBoxAscent, x + mt.actualBoundingBoxRight, y + mt.actualBoundingBoxDescent, str, (o.alpha ?? 1) * faint, o.grp);
+  return mt.width;
 }
 // slam in: big -> settle with overshoot, ghost trails, flash
 export function slam(ctx, str, x, y, lt, o = {}) {
@@ -258,7 +291,7 @@ export function slam(ctx, str, x, y, lt, o = {}) {
   const room = o.free ? Infinity : safeRoom(ctx, x, o.align || 'center', y);
   while (isFinite(room) && wd > room && size > 18) { size -= 2; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0, o.italic); wd = ctx.measureText(String(str)).width; }
   const from = isFinite(room) && wd > 0 ? Math.max(1, Math.min(o.from || 1.9, room / (wd * 1.25))) : (o.from || 1.9);
-  o = { ...o, size, free: true };
+  o = { ...o, size, free: true, grp: o.grp || newGroup() };
   const sc = lerp(from, 1, E.outExpo(p));
   const wob = 1 + (o.punch ?? .035) * Math.exp(-lt * 7) * Math.sin(lt * 28);
   if (p < 1) {
@@ -279,7 +312,7 @@ export function wordsIn(ctx, words, x, y, lt, o = {}) {
   const measure = () => { const g = size * (o.gap ?? .28), ws = list.map(w => ctx.measureText(w).width); return [g, ws, ws.reduce((a, b) => a + b, 0) + g * (list.length - 1)]; };
   let [gap, widths, total] = measure();
   while (isFinite(room) && room > 0 && total > room && size > 18) { size -= 2; setFont(ctx, size, o.family || 'Inter', o.weight ?? 800, o.ls || 0); [gap, widths, total] = measure(); }
-  o = { ...o, size };
+  o = { ...o, size, grp: o.grp || newGroup() };
   let cx = (o.align === 'left') ? x : x - total / 2;
   list.forEach((w, i) => {
     const st = (o.stagger ?? .08) * i, p = ep(lt, st, st + (o.d || .45), E.outBack);
@@ -305,6 +338,7 @@ export function pill(ctx, str, x, y, lt, o = {}) {
   ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   if (o.border) { ctx.lineWidth = 3; ctx.strokeStyle = o.border; ctx.stroke(); }
   ctx.fillStyle = o.color || '#0A0F18'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(str, 0, size * .05);
+  if (BOXES && !o.noBox) boxOf(ctx, -w / 2, -h / 2, w / 2, h / 2, str, clamp(p * 2) * (o.alpha ?? 1), o.grp);
   ctx.restore(); ctx.globalAlpha = 1;
 }
 
@@ -429,6 +463,7 @@ export function renderFrame(env, reel, t) {
   if (i > 0 && t - cur.start < half(cur) && cur.tin && cur.tin.type !== 'cut') { A = S[i - 1]; B = cur; const h = half(cur); p = (t - (cur.start - h)) / (2 * h); type = cur.tin.type; }
   else if (nxt && nxt.start - t < half(nxt) && nxt.tin && nxt.tin.type !== 'cut') { A = cur; B = nxt; const h = half(nxt); p = (t - (nxt.start - h)) / (2 * h); type = nxt.tin.type; }
   const draw = (s, c) => { c.save(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; s.draw(c, t - s.start, t); c.restore(); };
+  IN_TRANSITION = !!A;
   if (A) transition(env, type, p, c => draw(A, c), c => draw(B, c));
   else draw(cur, ctx);
   if (reel.overlay) { ctx.save(); reel.overlay(ctx, t); ctx.restore(); }

@@ -62,8 +62,29 @@ await page.waitForFunction(() => window.__ready === true);
 const warnings = await page.evaluate(([p, t]) => window.boot(p, t), [plan, timeline]);
 if (warnings.length) log('warnings:', warnings.join(' | '));
 
+
+// lines that sit on each other (Harish, 3 Dec): pairs seen in consecutive frames for at least MIN_S seconds
+const MIN_S = 0.25;
+function overlapReport(ov, step) {
+  const runs = new Map();
+  for (const [t, pairs] of ov) for (const [a, b, y] of pairs) {
+    const k = [a, b].sort().join(' | '), r = runs.get(k);
+    if (r && t - r.last <= step * 1.5) { r.last = t; } else { if (r && r.last - r.first >= MIN_S) (r.done = r.done || []).push([r.first, r.last]); runs.set(k, { first: t, last: t, y, done: r ? r.done : undefined }); }
+  }
+  const out = [];
+  for (const [k, r] of runs) { const all = [...(r.done || []), [r.first, r.last]].filter(([f, l]) => l - f >= MIN_S); if (all.length) out.push({ lines: k, y: r.y, at: all.map(([f, l]) => [+f.toFixed(2), +l.toFixed(2)]) }); }
+  return out;
+}
 const toBuf = d => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
 
+if (flag('--overlaps')) {
+  const step = 1 / 15, ts = []; for (let t = 0; t < timeline.duration; t += step) ts.push(+t.toFixed(4));
+  const ov = await page.evaluate(([ts]) => window.scanOverlaps(ts), [ts]);
+  const rep = overlapReport(ov, step);
+  fs.writeFileSync(path.join(work, 'overlaps.json'), JSON.stringify(rep, null, 1));
+  console.log(JSON.stringify({ reel: plan.id, overlaps: rep }));
+  await browser.close(); server.close(); process.exit(0);
+}
 if (opt('--stills')) {
   // quick look at chosen moments
   for (const f of fs.readdirSync(work)) if (f.startsWith('still_')) fs.unlinkSync(path.join(work, f));
@@ -90,6 +111,7 @@ for (let f = 0; f < total; f += BATCH) {
 }
 ff.stdin.end();
 await new Promise(r => ff.on('close', r));
+fs.writeFileSync(path.join(work, 'overlaps.json'), JSON.stringify(overlapReport(await page.evaluate(() => window.__ov), 1 / fps), null, 1));
 await browser.close(); server.close();
 log('video', out, `${((Date.now() - t0) / 1000).toFixed(0)} s`);
 

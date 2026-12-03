@@ -1,245 +1,225 @@
 {
-  "id": "2026-12-03-update-train-mysskin-vjs-first-reserve",
-  "series": "movie-updates",
-  "template": "bulletin",
-  "fps": 30,
-  "length_s": [
-    15,
-    30
+ "id": "2026-12-03-update-train-mysskin-vjs-first-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 3 DEC 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train, Mysskin's first film with Vijay Sethupathi, opens tomorrow, 4 Dec; Kalaippuli S Thanu posted a second release promo last night.",
+  "first_source": {
+   "by": "Kalaippuli S Thanu",
+   "link": "https://www.youtube.com/watch?v=R6kPYBFOWg8"
+  },
+  "topic": "Train: Mysskin and Vijay Sethupathi's first film together opens tomorrow",
+  "facts": [
+   "First collaboration of Mysskin and Vijay Sethupathi (NewsBytes)",
+   "Worldwide release 4 Dec 2026, announced by producer Kalaippuli S Thanu (Hollywood Reporter India); the promo's title card says DEC 4",
+   "Mysskin also composed the music; Shruti Haasan and Nasser co-star"
   ],
-  "dateline": "MOVIE UPDATE · 3 DEC 2026",
-  "lead": {
-    "film": "train",
-    "new_event": "Train, Mysskin's first film with Vijay Sethupathi, opens tomorrow, 4 Dec; Kalaippuli S Thanu posted a second release promo last night.",
-    "first_source": {
-      "by": "Kalaippuli S Thanu",
-      "link": "https://www.youtube.com/watch?v=R6kPYBFOWg8"
-    },
-    "topic": "Train: Mysskin and Vijay Sethupathi's first film together opens tomorrow",
-    "facts": [
-      "First collaboration of Mysskin and Vijay Sethupathi (NewsBytes)",
-      "Worldwide release 4 Dec 2026, announced by producer Kalaippuli S Thanu (Hollywood Reporter India); the promo's title card says DEC 4",
-      "Mysskin also composed the music; Shruti Haasan and Nasser co-star"
-    ],
-    "sources": [
-      "https://www.youtube.com/watch?v=R6kPYBFOWg8",
-      "https://www.newsbytesapp.com/news/entertainment/train-teaser-out-as-mysskin-returns-1st-collaboration-with-sethupathi/tldr",
-      "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release"
-    ],
-    "angle_type": "first_time",
-    "analysis": "Our own: a first pairing of one of Tamil cinema's most distinct directors and its busiest star."
-  },
-  "worth_it": {
-    "fan_opens_because": "Mysskin directing Vijay Sethupathi for the first time, out tomorrow.",
-    "spoilers": "None.",
-    "voice": "Off: updates are music-only."
-  },
-  "voice": {
-    "on": false
-  },
-  "music": {
-    "sections": [
-      {
-        "track": "lib_inikki_original_rise",
-        "from": 0.0,
-        "screen": 0,
-        "mood": "ours, free to use"
-      }
-    ],
-    "level_db": -10.0,
-    "fade_out": 1.0
-  },
-  "assets": {
-    "key": {
-      "src": "engine/.cache/stills/train/R6kPYBFOWg8_maxresdefault.jpg",
-      "fetch": {
-        "youtube": "R6kPYBFOWg8",
-        "frame": "maxresdefault"
-      },
-      "crop": [
-        0.18,
-        0.04,
-        0.3,
-        0.62
-      ]
-    },
-    "s1": {
-      "src": "engine/.cache/stills/train/R6kPYBFOWg8_maxres1.jpg",
-      "fetch": {
-        "youtube": "R6kPYBFOWg8",
-        "frame": "maxres1"
-      }
-    },
-    "s2": {
-      "src": "engine/.cache/stills/train/R6kPYBFOWg8_maxres2.jpg",
-      "fetch": {
-        "youtube": "R6kPYBFOWg8",
-        "frame": "maxres2"
-      }
-    }
-  },
-  "screens": [
-    {
-      "kind": "title",
-      "image": "key",
-      "fx": 0.5,
-      "fy": 0.4,
-      "dur": 4.2,
-      "still_s": 3,
-      "still_w": 880,
-      "still_h": 600,
-      "still_y": 680,
-      "lines": [
-        {
-          "text": "LEVEL 1 UNLOCKED 🎮",
-          "size": 116,
-          "y": 1150
-        },
-        {
-          "text": "MYSSKIN × VIJAY SETHUPATHI",
-          "size": 72,
-          "y": 1290,
-          "color": "#F8C028",
-          "glow": "rgba(248,192,40,.5)"
-        }
-      ],
-      "burst": {
-        "emoji": [
-          "🎮",
-          "🚆",
-          "💥"
-        ],
-        "n": 7
-      },
-      "sfx": [
-        {
-          "at": 0.1,
-          "type": "impact"
-        },
-        {
-          "at": 0.45,
-          "type": "whoosh"
-        },
-        {
-          "at": 0.9,
-          "type": "pop"
-        }
-      ]
-    },
-    {
-      "kind": "levelup",
-      "in": "whip",
-      "dur": 6.0,
-      "kicker": "NEW PAIR",
-      "name": "MYSSKIN × VJS",
-      "level": 1,
-      "label": "FIRST FILM TOGETHER",
-      "unlocks": [
-        "OUT 4 DEC",
-        "MYSSKIN'S MUSIC",
-        "SHRUTI HAASAN"
-      ],
-      "shout": "UNLOCKED",
-      "color": "#E05050",
-      "sfx": [
-        {
-          "at": 0.4,
-          "type": "riser"
-        },
-        {
-          "at": 2.6,
-          "type": "impact"
-        }
-      ]
-    },
-    {
-      "kind": "number",
-      "in": "push",
-      "image": "s2",
-      "fx": 0.5,
-      "fy": 0.4,
-      "dur": 4.2,
-      "kicker": "IN CINEMAS FROM",
-      "value": 4,
-      "unit": " DEC",
-      "land": 1.6,
-      "tag": [
-        "TOMORROW",
-        "WORLDWIDE"
-      ],
-      "sfx": [
-        {
-          "at": 0.3,
-          "type": "whoosh"
-        },
-        {
-          "at": 1.6,
-          "type": "impact"
-        }
-      ],
-      "money": false,
-      "still_s": 0
-    },
-    {
-      "kind": "end",
-      "in": "zoom",
-      "dur": 5.0,
-      "sfx": [
-        {
-          "at": 0.95,
-          "type": "pop"
-        }
-      ],
-      "echo": "TRAIN · 4 DEC",
-      "question": [
-        {
-          "text": "FIRST DAY",
-          "size": 130
-        },
-        {
-          "text": "FIRST SHOW?",
-          "size": 150,
-          "color": "#F8C028"
-        }
-      ],
-      "sub": "Mysskin directs Vijay Sethupathi",
-      "cta": "TAG YOUR MYSSKIN FAN 👇",
-      "bg_word": "?"
-    }
+  "sources": [
+   "https://www.youtube.com/watch?v=R6kPYBFOWg8",
+   "https://www.newsbytesapp.com/news/entertainment/train-teaser-out-as-mysskin-returns-1st-collaboration-with-sethupathi/tldr",
+   "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release"
   ],
-  "package": {
-    "caption": [
-      "Train is Mysskin's first film with Vijay Sethupathi, and it opens tomorrow, 4 Dec.",
-      "Mysskin also did the music; Shruti Haasan and Nasser co-star.",
-      "First day, first show?",
-      "Sources: Kalaippuli S Thanu's promo, NewsBytes, Hollywood Reporter India."
+  "angle_type": "first_time",
+  "analysis": "Our own: a first pairing of one of Tamil cinema's most distinct directors and its busiest star."
+ },
+ "worth_it": {
+  "fan_opens_because": "Mysskin directing Vijay Sethupathi for the first time, out tomorrow.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s2": {
+   "src": "engine/.cache/stills/train/R6kPYBFOWg8_maxres2.jpg",
+   "fetch": {
+    "youtube": "R6kPYBFOWg8",
+    "frame": "maxres2"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "LEVEL 1 UNLOCKED 🎮",
+     "size": 96
+    },
+    {
+     "text": "MYSSKIN × VJS · FIRST TIME",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🎮",
+     "🚆",
+     "💥"
     ],
-    "cover": "LEVEL 1 UNLOCKED · TRAIN",
-    "slot": "",
-    "first_comment": "Mysskin's best so far? Name it 👇",
-    "hashtags": [
-      "#Train",
-      "#Mysskin",
-      "#VijaySethupathi",
-      "#ShrutiHaasan"
-    ]
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s2",
+   "film_name": "TRAIN",
+   "number": {
+    "value": 4,
+    "unit": " DEC",
+    "money": false
+   },
+   "land": 1.5,
+   "still_face": 0.6
   },
-  "slot_reason": "Reserve: posts in any update slot that loses its reel today (time-bound: tomorrow's release).",
-  "virality": {
-    "value": 6,
-    "hook": 6,
-    "send_trigger": 5,
-    "comment_trigger": 6,
-    "save_value": 3,
-    "pacing": 7,
-    "loop": 6,
-    "timely": 8,
-    "original": 5,
-    "total_100": 58
+  {
+   "kind": "levelup",
+   "in": "whip",
+   "dur": 6.0,
+   "kicker": "NEW PAIR",
+   "name": "MYSSKIN × VJS",
+   "level": 1,
+   "label": "FIRST FILM TOGETHER",
+   "unlocks": [
+    "OUT 4 DEC",
+    "MYSSKIN'S MUSIC",
+    "SHRUTI HAASAN"
+   ],
+   "shout": "UNLOCKED",
+   "color": "#E05050",
+   "sfx": [
+    {
+     "at": 0.4,
+     "type": "riser"
+    },
+    {
+     "at": 2.6,
+     "type": "impact"
+    }
+   ]
   },
-  "backdrop": "ours",
-  "ig_audio": {
-    "none": "Approved songs are taken or played yesterday; our own music plays."
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "IN CINEMAS FROM",
+   "value": 4,
+   "unit": " DEC",
+   "land": 1.6,
+   "tag": [
+    "TOMORROW",
+    "WORLDWIDE"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.6,
+     "type": "impact"
+    }
+   ],
+   "money": false,
+   "still_s": 0
   },
-  "reserve": true
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN · 4 DEC",
+   "question": [
+    {
+     "text": "FIRST DAY",
+     "size": 130
+    },
+    {
+     "text": "FIRST SHOW?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Mysskin directs Vijay Sethupathi",
+   "bg_word": "?",
+   "note": "IN CINEMAS TOMORROW"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Train is Mysskin's first film with Vijay Sethupathi, and it opens tomorrow, 4 Dec.",
+   "Mysskin also did the music; Shruti Haasan and Nasser co-star.",
+   "First day, first show?",
+   "Sources: Kalaippuli S Thanu's promo, NewsBytes, Hollywood Reporter India."
+  ],
+  "cover": "LEVEL 1 UNLOCKED · TRAIN",
+  "slot": "",
+  "first_comment": "Which Mysskin film is your favourite so far?",
+  "hashtags": [
+   "#Train",
+   "#Mysskin",
+   "#VijaySethupathi",
+   "#ShrutiHaasan"
+  ]
+ },
+ "slot_reason": "Reserve: posts in any update slot that loses its reel today (time-bound: tomorrow's release).",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 5,
+  "comment_trigger": 6,
+  "save_value": 3,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 58
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "none": "Approved songs are taken or played yesterday; our own music plays."
+ },
+ "reserve": true,
+ "source_line": "SOURCE: KALAIPPULI S THANU · NEWSBYTES · 3 DEC"
 }

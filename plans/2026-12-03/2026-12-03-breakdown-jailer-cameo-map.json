@@ -1,382 +1,376 @@
 {
-  "series": "film-breakdown",
-  "template": "stage",
-  "fps": 30,
-  "length_s": [
-    50,
-    90
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "length_s": [
+  50,
+  90
+ ],
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "id": "2026-12-03-breakdown-jailer-cameo-map",
+ "design": "royal",
+ "length_reason": "One point (Jailer's cameos were a plan, one star for each state), told as the map, the cameo that was dropped, whether it worked, and where it led: about 55 s.",
+ "lead": {
+  "topic": "Jailer: the cameos were a map",
+  "angle": "behind_the_scenes",
+  "point": "Jailer's cameos were a plan: Nelson cast Mohanlal for Kerala and Shiva Rajkumar for Karnataka, and that cameo later made Shiva Rajkumar Ajith's villain.",
+  "insight": "Nelson has said he chose Mohanlal and Shiva Rajkumar to stand for Kerala and Karnataka. He also thought of a Balakrishna cameo for the Telugu audience, then dropped it: 'I felt it not powerful'. A Kerala theatre owner credited Mohanlal's cameo for Jailer's run there. Shiva Rajkumar's Narasimha came back in Jailer 2, and he is now the villain in Ajith's Dare Devil; reports link the offer to the Jailer cameo.",
+  "why_now": "Jailer 2 has just closed as Tamil cinema's highest-grossing film (today's 12:30 update). Tamil film (change #31). Not broken down before.",
+  "technique": "",
+  "sources": [
+   "https://thesouthfirst.com/entertainment/jailer-director-nelson-all-praise-for-mohanlal-shiva-rajkumar/ (Nelson: chose them to represent Kerala and Karnataka)",
+   "https://filmibeat.com/telugu/news/2023/jailer-nelson-opens-about-nandamuri-balakrishnas-cameo-in-rajinikanths-film-says-i-felt-it-not-360663.html (Balakrishna cameo dropped: 'I felt it not powerful')",
+   "https://filmcompanion.in/features/tamil-features/jailer-the-business-logic-and-magic-of-cameos-shiva-rajkumar-mohanlal-nelson-rajinikanth-tamil-movie-vinayakan (Kerala theatre owner on Mohanlal's cameo)",
+   "https://www.thenewsminute.com/article/rajinikanth-s-jailer-and-box-office-strategy-superstar-cameos-181154 (the cameos as a box-office strategy)",
+   "https://www.sacnilk.com/news/shivarajkumar-to-play-villain-opposite-ajith-kumar-in-daredevil-after-winning-hearts-with-jailer-cameo (villain in Dare Devil after the Jailer cameo)",
+   "https://www.deccanchronicle.com/amp/entertainment/kollywood/shiva-rajkumar-joins-ajiths-dare-devil-as-an-unconventional-villain-2005189 (Shiva Rajkumar joins Dare Devil as villain)",
+   "https://en.wikipedia.org/wiki/Jailer_2 (Jailer 2 cast)"
   ],
-  "voice": {
-    "on": true,
-    "voice": "ta-IN-ValluvarNeural",
-    "rate": "+40%",
-    "pitch": "-2Hz"
-  },
-  "subtitles": true,
-  "captions": "tamil_tanglish_subtitles",
-  "drive_folder": "finished",
-  "id": "2026-12-03-breakdown-jailer-cameo-map",
-  "design": "royal",
-  "length_reason": "One point (Jailer's cameos were a plan, one star for each state), told as the map, the cameo that was dropped, whether it worked, and where it led: about 55 s.",
-  "lead": {
-    "topic": "Jailer: the cameos were a map",
-    "angle": "behind_the_scenes",
-    "point": "Jailer's cameos were a plan: Nelson cast Mohanlal for Kerala and Shiva Rajkumar for Karnataka, and that cameo later made Shiva Rajkumar Ajith's villain.",
-    "insight": "Nelson has said he chose Mohanlal and Shiva Rajkumar to stand for Kerala and Karnataka. He also thought of a Balakrishna cameo for the Telugu audience, then dropped it: 'I felt it not powerful'. A Kerala theatre owner credited Mohanlal's cameo for Jailer's run there. Shiva Rajkumar's Narasimha came back in Jailer 2, and he is now the villain in Ajith's Dare Devil; reports link the offer to the Jailer cameo.",
-    "why_now": "Jailer 2 has just closed as Tamil cinema's highest-grossing film (today's 12:30 update). Tamil film (change #31). Not broken down before.",
-    "technique": "",
-    "sources": [
-      "https://thesouthfirst.com/entertainment/jailer-director-nelson-all-praise-for-mohanlal-shiva-rajkumar/ (Nelson: chose them to represent Kerala and Karnataka)",
-      "https://filmibeat.com/telugu/news/2023/jailer-nelson-opens-about-nandamuri-balakrishnas-cameo-in-rajinikanths-film-says-i-felt-it-not-360663.html (Balakrishna cameo dropped: 'I felt it not powerful')",
-      "https://filmcompanion.in/features/tamil-features/jailer-the-business-logic-and-magic-of-cameos-shiva-rajkumar-mohanlal-nelson-rajinikanth-tamil-movie-vinayakan (Kerala theatre owner on Mohanlal's cameo)",
-      "https://www.thenewsminute.com/article/rajinikanth-s-jailer-and-box-office-strategy-superstar-cameos-181154 (the cameos as a box-office strategy)",
-      "https://www.sacnilk.com/news/shivarajkumar-to-play-villain-opposite-ajith-kumar-in-daredevil-after-winning-hearts-with-jailer-cameo (villain in Dare Devil after the Jailer cameo)",
-      "https://www.deccanchronicle.com/amp/entertainment/kollywood/shiva-rajkumar-joins-ajiths-dare-devil-as-an-unconventional-villain-2005189 (Shiva Rajkumar joins Dare Devil as villain)",
-      "https://en.wikipedia.org/wiki/Jailer_2 (Jailer 2 cast)"
-    ],
-    "inspired_by": "own idea (facts checked 3 Dec by web search)",
-    "spoilers": "None: the cameos were in the trailer-era news; no plot turns."
-  },
-  "worth_it": {
-    "learn": "Jailer's cameos were chosen state by state, and one of them changed an actor's Tamil career.",
-    "stop": "The cameos were a map.",
-    "why_now": "Jailer 2 just became Tamil cinema's No. 1.",
-    "send_to": "The friend who still replays the Narasimha entry.",
-    "best_angle": "Yes: Nelson's own words, a dropped cameo, and where it led."
-  },
-  "music": {
-    "sections": [
-      {
-        "track": "lib_the_chase_anxious",
-        "from": 64.9,
-        "screen": 0,
-        "mood": "tension (brief: fresh); every free track played in the last 7 days, so Make swaps it for a free one or drops it"
-      }
-    ],
-    "duck": 0.32,
-    "level_db": -20,
-    "xfade": 0.8,
-    "fade_out": 1.2,
-    "note": "Harish 13 Nov: music under the voice, never over it."
-  },
-  "assets": {
-    "key": {
-      "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxresdefault.jpg",
-      "fetch": {
-        "youtube": "Y5BeWdODPqo",
-        "frame": "maxresdefault"
-      }
-    },
-    "s1": {
-      "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres1.jpg",
-      "fetch": {
-        "youtube": "Y5BeWdODPqo",
-        "frame": "maxres1"
-      }
-    },
-    "s2": {
-      "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres2.jpg",
-      "fetch": {
-        "youtube": "Y5BeWdODPqo",
-        "frame": "maxres2"
-      }
-    },
-    "s3": {
-      "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres3.jpg",
-      "fetch": {
-        "youtube": "Y5BeWdODPqo",
-        "frame": "maxres3"
-      }
-    }
-  },
-  "screens": [
-    {
-      "kind": "title",
-      "image": "key",
-      "film": "JAILER",
-      "type": "THE CAMEOS WERE A MAP",
-      "fy": 0.4,
-      "slam_at": 0.1,
-      "voice": "ஜெயிலர்ல மோகன்லாலும் சிவராஜ்குமாரும் வந்தது, சும்மா கேமியோ இல்ல. அது ஒரு மேப்.",
-      "voice_tg": "Jailer-la Mohanlal-um Shivarajkumar-um vandhadhu, summa cameo illa. Adhu oru map.",
-      "sfx": [
-        {
-          "at": 0.1,
-          "type": "impact"
-        }
-      ],
-      "src": [
-        0,
-        3
-      ]
-    },
-    {
-      "kind": "scene",
-      "in": "zoom",
-      "src": [
-        0
-      ],
-      "voice": "நெல்சனே சொன்னார். மோகன்லால், கேரளாவுக்காக. சிவராஜ்குமார், கர்நாடகாவுக்காக. நடுவுல ரஜினி, தமிழ்நாடு.",
-      "voice_tg": "Nelson-e sonnaar. Mohanlal, Kerala-vukkaaga. Shivarajkumar, Karnataka-vukkaaga. Naduvula Rajini, Thamizhnaadu.",
-      "heading": "ONE STAR PER STATE",
-      "ground": "map",
-      "props": [
-        {
-          "id": "tn",
-          "icon": "crown",
-          "x": 0.6,
-          "y": 0.62,
-          "size": 1.2,
-          "color": "accent",
-          "cue": {
-            "word": "ரஜினி,"
-          },
-          "label": "RAJINI · TN",
-          "enter": "drop"
-        },
-        {
-          "id": "kl",
-          "icon": "star",
-          "x": 0.3,
-          "y": 0.72,
-          "size": 0.9,
-          "color": "second",
-          "cue": {
-            "word": "மோகன்லால்,"
-          },
-          "label": "MOHANLAL · KERALA",
-          "enter": "pop"
-        },
-        {
-          "id": "ka",
-          "icon": "star",
-          "x": 0.42,
-          "y": 0.3,
-          "size": 0.9,
-          "color": "white",
-          "cue": {
-            "word": "சிவராஜ்குமார்,"
-          },
-          "label": "SHIVANNA · KARNATAKA",
-          "enter": "pop"
-        },
-        {
-          "id": "mic",
-          "icon": "mic",
-          "x": 0.85,
-          "y": 0.22,
-          "size": 0.7,
-          "color": "white",
-          "cue": {
-            "word": "நெல்சனே"
-          },
-          "label": "NELSON SAID"
-        }
-      ],
-      "links": [
-        {
-          "from": "kl",
-          "to": "tn",
-          "cue": {
-            "word": "கேரளாவுக்காக."
-          },
-          "style": "arrow"
-        },
-        {
-          "from": "ka",
-          "to": "tn",
-          "cue": {
-            "word": "கர்நாடகாவுக்காக."
-          },
-          "style": "arrow"
-        }
-      ],
-      "focus": {
-        "on": "tn",
-        "to": 1.3,
-        "cue": {
-          "word": "தமிழ்நாடு."
-        },
-        "d": 0.8
-      },
-      "slam_text": "THREE STATES. ONE FILM.",
-      "slam_cue": {
-        "word": "தமிழ்நாடு."
-      },
-      "sfx": [
-        {
-          "at": {
-            "word": "கேரளாவுக்காக."
-          },
-          "type": "whoosh"
-        },
-        {
-          "at": {
-            "word": "கர்நாடகாவுக்காக."
-          },
-          "type": "whoosh"
-        },
-        {
-          "at": {
-            "word": "தமிழ்நாடு."
-          },
-          "type": "impact"
-        }
-      ],
-      "tail": 0.12,
-      "lead": 0.05
-    },
-    {
-      "kind": "quote",
-      "in": "push",
-      "src": [
-        1
-      ],
-      "image": "s1",
-      "voice": "தெலுங்குக்கு, பாலகிருஷ்ணா கேமியோவும் யோசிச்சார் நெல்சன். ஆனா அந்த சீன் பவர்ஃபுல்லா இல்லன்னு, விட்டுட்டார்.",
-      "voice_tg": "Telungukku, Balakrishna cameo-vum yosichaar Nelson. Aana andha scene powerful-aa illannu, vittuttaar.",
-      "name": "NELSON",
-      "role": "DIRECTOR, JAILER",
-      "phrase": "I FELT IT NOT POWERFUL",
-      "source": "FILMIBEAT · 2023",
-      "cues": {
-        "name": "நெல்சன்.",
-        "phrase": "பவர்ஃபுல்லா"
-      },
-      "tail": 0.12,
-      "lead": 0.05
-    },
-    {
-      "kind": "detail",
-      "in": "whip",
-      "src": [
-        2,
-        3
-      ],
-      "image": "s2",
-      "spot": {
-        "x": 0.5,
-        "y": 0.42
-      },
-      "zoom": 1.5,
-      "cue": {
-        "word": "வேலை"
-      },
-      "label": "KERALA FILLED UP",
-      "label_cue": {
-        "word": "மோகன்லால்"
-      },
-      "heading": "DID IT WORK?",
-      "voice": "இது வேலை செஞ்சுதா? கேரளாவுல ஒரு தியேட்டர் ஓனர் சொன்னார், அங்க ஜெயிலர் ஓடினதுக்கு பெரிய காரணம் மோகன்லால் கேமியோ.",
-      "voice_tg": "Idhu velai senjudhaa? Kerala-vula oru theatre owner sonnaar, anga Jailer odinadhukku periya kaaranam Mohanlal cameo.",
-      "tail": 0.12,
-      "lead": 0.05
-    },
-    {
-      "kind": "timeline",
-      "in": "push",
-      "src": [
-        4,
-        5,
-        6
-      ],
-      "heading": "WHERE THE CAMEO LED",
-      "voice": "அந்த சின்ன ரோல், சிவராஜ்குமாருக்கு தமிழ்ல புது கதவு திறந்துச்சு. ஜெயிலர் 2-லயும் வந்தார். இப்போ அஜித்தோட டேர் டெவில்ல, அவர் தான் வில்லன்.",
-      "voice_tg": "Andha chinna role, Shivarajkumar-ukku Thamizhla pudhu kadhavu thirandhuchu. Jailer 2-layum vandhaar. Ippo Ajith-oda Dare Devil-la, avar thaan villain.",
-      "events": [
-        {
-          "label": "2023 · JAILER",
-          "sub": "THE CAMEO",
-          "cue": {
-            "word": "ரோல்,"
-          }
-        },
-        {
-          "label": "2026 · JAILER 2",
-          "sub": "NARASIMHA RETURNS",
-          "cue": {
-            "word": "2-லயும்"
-          }
-        },
-        {
-          "label": "DARE DEVIL",
-          "sub": "AJITH'S VILLAIN",
-          "cue": {
-            "word": "வில்லன்."
-          }
-        }
-      ],
-      "links": [
-        [
-          0,
-          2
-        ]
-      ],
-      "footer": "A CAMEO OPENED A DOOR",
-      "tail": 0.12,
-      "lead": 0.05
-    },
-    {
-      "kind": "end",
-      "in": "zoom",
-      "bg": "s3",
-      "voice": "அடுத்த தடவை கேமியோ பார்த்தா, மேப்பையும் பாருங்க.",
-      "voice_tg": "Adutha thadavai cameo paarthaa, map-aiyum paarunga.",
-      "echo": "JAILER · THE CAMEOS WERE A MAP",
-      "question": [
-        {
-          "text": "WHICH CAMEO",
-          "size": 120
-        },
-        {
-          "text": "HIT HARDER?",
-          "size": 140,
-          "color": "#F8C028"
-        }
-      ],
-      "sub": "1 Mathew · 2 Narasimha",
-      "tail": 0.35,
-      "lead": 0.05,
-      "sfx": [
-        {
-          "at": 0.8,
-          "type": "pop"
-        }
-      ]
-    }
+  "inspired_by": "own idea (facts checked 3 Dec by web search)",
+  "spoilers": "None: the cameos were in the trailer-era news; no plot turns."
+ },
+ "worth_it": {
+  "learn": "Jailer's cameos were chosen state by state, and one of them changed an actor's Tamil career.",
+  "stop": "The cameos were a map.",
+  "why_now": "Jailer 2 just became Tamil cinema's No. 1.",
+  "send_to": "The friend who still replays the Narasimha entry.",
+  "best_angle": "Yes: Nelson's own words, a dropped cameo, and where it led."
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_the_chase_anxious",
+    "from": 64.9,
+    "screen": 0,
+    "mood": "tension (brief: fresh); every free track played in the last 7 days, so Make swaps it for a free one or drops it"
+   }
   ],
-  "package": {
-    "caption": [
-      "Jailer's cameos were a plan. Nelson has said Mohanlal stood for Kerala and Shiva Rajkumar for Karnataka, with Rajinikanth in the middle.",
-      "He even thought of a Balakrishna cameo for Telugu audiences, then dropped it: 'I felt it not powerful.'",
-      "Shiva Rajkumar's Narasimha came back in Jailer 2, and now he is the villain in Ajith's Dare Devil.",
-      "Which cameo hit harder: 1 Mathew or 2 Narasimha?",
-      "Sources: The South First, FilmiBeat, Film Companion, The News Minute, Sacnilk, Deccan Chronicle."
-    ],
-    "hashtags": [
-      "#Jailer",
-      "#ShivaRajkumar",
-      "#Mohanlal",
-      "#Nelson"
-    ],
-    "cover": "JAILER · THE CAMEOS WERE A MAP",
-    "slot": "21:30",
-    "first_comment": "1 Mathew or 2 Narasimha? 👇"
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres1.jpg",
+   "fetch": {
+    "youtube": "Y5BeWdODPqo",
+    "frame": "maxres1"
+   }
   },
-  "slot_reason": "Late-night evergreen breakdown at 21:30 (BEFORE YOU SLEEP): ties to today's Jailer 2 record update. Tamil film (change #31).",
-  "virality": {
-    "value": 7,
-    "hook": 8,
-    "send_trigger": 7,
-    "comment_trigger": 8,
-    "save_value": 5,
-    "pacing": 7,
-    "loop": 7,
-    "timely": 7,
-    "original": 7,
-    "total_100": 70
+  "s2": {
+   "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres2.jpg",
+   "fetch": {
+    "youtube": "Y5BeWdODPqo",
+    "frame": "maxres2"
+   }
   },
-  "ig_audio": {
-    "none": "Pavazha Malli plays on Soorarai Pottru tonight; God Mode and Pesamale played yesterday."
+  "s3": {
+   "src": "engine/.cache/stills/jailer/Y5BeWdODPqo_maxres3.jpg",
+   "fetch": {
+    "youtube": "Y5BeWdODPqo",
+    "frame": "maxres3"
+   }
   }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s2",
+   "film": "JAILER",
+   "type": "THE CAMEOS WERE A MAP",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "ஜெயிலர்ல மோகன்லாலும் சிவராஜ்குமாரும் வந்தது, சும்மா கேமியோ இல்ல. அது ஒரு மேப்.",
+   "voice_tg": "Jailer-la Mohanlal-um Shivarajkumar-um vandhadhu, summa cameo illa. Adhu oru map.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    0
+   ],
+   "voice": "நெல்சனே சொன்னார். மோகன்லால், கேரளாவுக்காக. சிவராஜ்குமார், கர்நாடகாவுக்காக. நடுவுல ரஜினி, தமிழ்நாடு.",
+   "voice_tg": "Nelson-e sonnaar. Mohanlal, Kerala-vukkaaga. Shivarajkumar, Karnataka-vukkaaga. Naduvula Rajini, Thamizhnaadu.",
+   "heading": "ONE STAR PER STATE",
+   "ground": "map",
+   "props": [
+    {
+     "id": "tn",
+     "icon": "crown",
+     "x": 0.6,
+     "y": 0.62,
+     "size": 1.2,
+     "color": "accent",
+     "cue": {
+      "word": "ரஜினி,"
+     },
+     "label": "RAJINI · TN",
+     "enter": "drop"
+    },
+    {
+     "id": "kl",
+     "icon": "star",
+     "x": 0.3,
+     "y": 0.72,
+     "size": 0.9,
+     "color": "second",
+     "cue": {
+      "word": "மோகன்லால்,"
+     },
+     "label": "MOHANLAL · KERALA",
+     "enter": "pop"
+    },
+    {
+     "id": "ka",
+     "icon": "star",
+     "x": 0.42,
+     "y": 0.3,
+     "size": 0.9,
+     "color": "white",
+     "cue": {
+      "word": "சிவராஜ்குமார்,"
+     },
+     "label": "SHIVANNA · KARNATAKA",
+     "enter": "pop"
+    },
+    {
+     "id": "mic",
+     "icon": "mic",
+     "x": 0.85,
+     "y": 0.22,
+     "size": 0.7,
+     "color": "white",
+     "cue": {
+      "word": "நெல்சனே"
+     },
+     "label": "NELSON SAID"
+    }
+   ],
+   "links": [
+    {
+     "from": "kl",
+     "to": "tn",
+     "cue": {
+      "word": "கேரளாவுக்காக."
+     },
+     "style": "arrow"
+    },
+    {
+     "from": "ka",
+     "to": "tn",
+     "cue": {
+      "word": "கர்நாடகாவுக்காக."
+     },
+     "style": "arrow"
+    }
+   ],
+   "focus": {
+    "on": "tn",
+    "to": 1.3,
+    "cue": {
+     "word": "தமிழ்நாடு."
+    },
+    "d": 0.8
+   },
+   "slam_text": "THREE STATES. ONE FILM.",
+   "slam_cue": {
+    "word": "தமிழ்நாடு."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "கேரளாவுக்காக."
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "கர்நாடகாவுக்காக."
+     },
+     "type": "whoosh"
+    },
+    {
+     "at": {
+      "word": "தமிழ்நாடு."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "quote",
+   "in": "push",
+   "src": [
+    1
+   ],
+   "image": "s1",
+   "voice": "தெலுங்குக்கு, பாலகிருஷ்ணா கேமியோவும் யோசிச்சார் நெல்சன். ஆனா அந்த சீன் பவர்ஃபுல்லா இல்லன்னு, விட்டுட்டார்.",
+   "voice_tg": "Telungukku, Balakrishna cameo-vum yosichaar Nelson. Aana andha scene powerful-aa illannu, vittuttaar.",
+   "name": "NELSON",
+   "role": "DIRECTOR, JAILER",
+   "phrase": "I FELT IT NOT POWERFUL",
+   "source": "FILMIBEAT · 2023",
+   "cues": {
+    "name": "நெல்சன்.",
+    "phrase": "பவர்ஃபுல்லா"
+   },
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "whip",
+   "src": [
+    2,
+    3
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.42
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "வேலை"
+   },
+   "label": "KERALA FILLED UP",
+   "label_cue": {
+    "word": "மோகன்லால்"
+   },
+   "heading": "DID IT WORK?",
+   "voice": "இது வேலை செஞ்சுதா? கேரளாவுல ஒரு தியேட்டர் ஓனர் சொன்னார், அங்க ஜெயிலர் ஓடினதுக்கு பெரிய காரணம் மோகன்லால் கேமியோ.",
+   "voice_tg": "Idhu velai senjudhaa? Kerala-vula oru theatre owner sonnaar, anga Jailer odinadhukku periya kaaranam Mohanlal cameo.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "timeline",
+   "in": "push",
+   "src": [
+    4,
+    5,
+    6
+   ],
+   "heading": "WHERE THE CAMEO LED",
+   "voice": "அந்த சின்ன ரோல், சிவராஜ்குமாருக்கு தமிழ்ல புது கதவு திறந்துச்சு. ஜெயிலர் 2-லயும் வந்தார். இப்போ அஜித்தோட டேர் டெவில்ல, அவர் தான் வில்லன்.",
+   "voice_tg": "Andha chinna role, Shivarajkumar-ukku Thamizhla pudhu kadhavu thirandhuchu. Jailer 2-layum vandhaar. Ippo Ajith-oda Dare Devil-la, avar thaan villain.",
+   "events": [
+    {
+     "label": "2023 · JAILER",
+     "sub": "THE CAMEO",
+     "cue": {
+      "word": "ரோல்,"
+     }
+    },
+    {
+     "label": "2026 · JAILER 2",
+     "sub": "NARASIMHA RETURNS",
+     "cue": {
+      "word": "2-லயும்"
+     }
+    },
+    {
+     "label": "DARE DEVIL",
+     "sub": "AJITH'S VILLAIN",
+     "cue": {
+      "word": "வில்லன்."
+     }
+    }
+   ],
+   "links": [
+    [
+     0,
+     2
+    ]
+   ],
+   "footer": "A CAMEO OPENED A DOOR",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "அடுத்த தடவை கேமியோ பார்த்தா, மேப்பையும் பாருங்க.",
+   "voice_tg": "Adutha thadavai cameo paarthaa, map-aiyum paarunga.",
+   "echo": "JAILER · THE CAMEOS WERE A MAP",
+   "question": [
+    {
+     "text": "WHICH CAMEO",
+     "size": 120
+    },
+    {
+     "text": "HIT HARDER?",
+     "size": 140,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Mathew vs Narasimha",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ],
+   "note": "ONE STAR PER STATE"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Jailer's cameos were a plan. Nelson has said Mohanlal stood for Kerala and Shiva Rajkumar for Karnataka, with Rajinikanth in the middle.",
+   "He even thought of a Balakrishna cameo for Telugu audiences, then dropped it: 'I felt it not powerful.'",
+   "Shiva Rajkumar's Narasimha came back in Jailer 2, and now he is the villain in Ajith's Dare Devil.",
+   "Which cameo hit harder for you, Mathew or Narasimha?",
+   "Sources: The South First, FilmiBeat, Film Companion, The News Minute, Sacnilk, Deccan Chronicle."
+  ],
+  "hashtags": [
+   "#Jailer",
+   "#ShivaRajkumar",
+   "#Mohanlal",
+   "#Nelson"
+  ],
+  "cover": "JAILER · THE CAMEOS WERE A MAP",
+  "slot": "21:30",
+  "first_comment": "Mathew or Narasimha: which cameo stayed with you longer?"
+ },
+ "slot_reason": "Late-night evergreen breakdown at 21:30 (BEFORE YOU SLEEP): ties to today's Jailer 2 record update. Tamil film (change #31).",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 8,
+  "save_value": 5,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 7,
+  "original": 7,
+  "total_100": 70
+ },
+ "ig_audio": {
+  "none": "Pavazha Malli plays on Soorarai Pottru tonight; God Mode and Pesamale played yesterday."
+ }
 }
