@@ -233,7 +233,7 @@
             "word": "வாய்ப்பு"
           },
           "label": "NOLAN ASKS AGAIN",
-          "label_at": "below",
+          "label_at": "above",
           "acts": [
             {
               "do": "shake",
