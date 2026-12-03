@@ -115,6 +115,10 @@ def refresh():
                 hit, s = [], dict(s, error=str(e)[:120])
             res["songs"].append({"song": s.get("song"), "film": s.get("film"), "why": s.get("why"), "search": words,
                                  **({"id": hit[0]["id"], "title": hit[0]["title"], "artist": hit[0]["artist"] or hit[0].get("user")} if hit else {"found": False})})
+        try:
+            candidates(ig)
+        except Exception as e:
+            print("song candidates not read:", str(e)[:160], file=sys.stderr)
         res["ok"] = True
     except Exception as e:
         res["error"] = str(e)[:300]
@@ -124,6 +128,35 @@ def refresh():
     print(f"Instagram music: ok={res['ok']}, {len(res['trending'])} trending, "
           f"{sum(1 for s in res['songs'] if s.get('id'))}/{len(res['songs'])} listed songs found")
     return res
+
+
+def candidates(ig, top=3):
+    """Songs for Harish to hear (Workshop, 3 Dec: "I need to hear exactly what you would attach, a cover can be bad"):
+    for every song in knowledge/song_candidates.yaml, the top Instagram audios by match score, each with its link.
+    Written to data/music/song_candidates.json; nothing is attached or approved here."""
+    try:
+        listed = (load_yaml(niche_dir() / "knowledge" / "song_candidates.yaml") or {}).get("songs") or []
+    except Exception:
+        listed = []
+    if not listed:
+        return []
+    out = []
+    for s in listed:
+        song, film = str(s.get("song") or ""), str(s.get("film") or "")
+        try:
+            rows = find_tamil(ig, song, film)
+        except Exception as e:
+            rows = []
+            print(f"  {song}: error {str(e)[:120]}")
+        out.append({"song": song, "film": film, "moods": s.get("moods") or [], "options": [
+            {"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "type": t.get("type"),
+             "seconds": (t.get("ms") or 0) // 1000, "score": score(t, song, film),
+             "link": f"https://www.instagram.com/reels/audio/{t['id']}/"} for t in rows[:top]]})
+        print(f"  {song} ({film}): {len(rows)} found, top: " + " | ".join(f"{o['title']} @{o['by']}" for o in out[-1]["options"]))
+    p = ROOT / "data" / "music" / "song_candidates.json"
+    p.write_text(json.dumps({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "songs": out},
+                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
 
 
 def brief_lines(limit=15):

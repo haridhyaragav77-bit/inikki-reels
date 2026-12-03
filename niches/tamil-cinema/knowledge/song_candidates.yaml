@@ -1,0 +1,18 @@
+# Songs for Harish to hear (Workshop, 3 Dec). The ig-music job finds the top 3 Instagram audios for each and writes
+# data/music/song_candidates.json with a link to every one; Harish listens and picks the real upload (never a cover).
+songs:
+  - { song: "Hukum", film: "Jailer", moods: [mass, hype] }
+  - { song: "Naa Ready", film: "Leo", moods: [mass, hype] }
+  - { song: "Vaathi Coming", film: "Master", moods: [mass, celebration] }
+  - { song: "Arabic Kuthu", film: "Beast", moods: [celebration, dance] }
+  - { song: "Kaavaalaa", film: "Jailer", moods: [celebration, glam] }
+  - { song: "Rowdy Baby", film: "Maari 2", moods: [fun, dance] }
+  - { song: "Golden Sparrow", film: "NEEK", moods: [fun, feel_good] }
+  - { song: "Katchi Sera", film: "Sai Abhyankkar", moods: [romance, feel_good] }
+  - { song: "Megham Karukatha", film: "Thiruchitrambalam", moods: [soft, feel_good] }
+  - { song: "Kannaana Kanney", film: "Viswasam", moods: [emotional] }
+  - { song: "Aalaporan Thamizhan", film: "Mersal", moods: [pride, celebration] }
+  - { song: "Vikram", film: "Vikram", moods: [tension, action] }
+  - { song: "Ratsasan theme", film: "Ratsasan", moods: [suspense, tension] }
+  - { song: "Badass", film: "Leo", moods: [villain, tension] }
+  - { song: "Monica", film: "Coolie", moods: [fun, dance] }
