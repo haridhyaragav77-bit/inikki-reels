@@ -274,7 +274,7 @@
             "word": "மறுத்துடுச்சு."
           },
           "label": "NO CERTIFICATE",
-          "label_at": "below",
+          "label_at": "above",
           "enter": "pop",
           "acts": [
             {

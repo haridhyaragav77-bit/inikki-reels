@@ -13,6 +13,11 @@ Harish: "do them, because then we run out of content."
   #iNiKKiBreakdown. Super Deluxe's spoof song is gone. Seven Tamil thrillers carry an approved song that fits (Vikram
   theme, Rolex theme, Badass) under the voice; the rest keep our free music.
 - A bank reel made from an older version of its plan never posts before its remake (`post.stale_bank` compares the hash).
+- What the Engine did: only 3 of the 15 were still waiting in the bank (Whiplash, Asuran, Nayakan); the other 12 had
+  already filled slots and never post twice (no repeats). The 3 were remade the same afternoon, passed inspection, and
+  are ready (bank target 4: the Refresh run adds one new breakdown under the new rules).
+- The text-overlap check found labels on labels in 5 of the 12 used plans (scene labels side by side, a chain step
+  number, ACOUSMÊTRE's accent reaching the kicker): fixed in the plans, and the technique kicker now moves up for an accent.
 - Checked here: all 15 pass the stay-green check and the plan check at Make; Kaithi's audio made with the cut (the ask
   gone from the sound and subtitles); stills of 5 reels looked at; text-overlap check run on all 15.
 

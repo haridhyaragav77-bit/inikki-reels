@@ -165,8 +165,10 @@ const KINDS = {
       stage(env, ctx, t);
       const [sx, sy] = shake(lt, [cn], 12);
       ctx.save(); ctx.translate(sx, sy);
-      wordsIn(ctx, s.kicker || 'THE TECHNIQUE', CX, 330, lt - .05, { size: 40, weight: 900, ls: .22, color: GOLD, stagger: .1 });
       const nsz = fitSize(env, ctx, s.name, 'Anton', 400, MAXW, 170, 80);
+      // 3 Dec: an accent above a capital (ACOUSMÊTRE) reached the kicker; the kicker moves up only then
+      const asc = ctx.measureText(s.name).actualBoundingBoxAscent || nsz * .75;
+      wordsIn(ctx, s.kicker || 'THE TECHNIQUE', CX, Math.min(330, 500 - asc - 34), lt - .05, { size: 40, weight: 900, ls: .22, color: GOLD, stagger: .1 });
       if (lt < cn) {
         // before the word: the name scrambles, building up to the reveal
         const r = rng(env.frame * 7 + 3), AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ?';
