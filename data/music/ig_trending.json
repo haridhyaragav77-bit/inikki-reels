@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 23:42 UTC",
+ "updated": "2026-12-03 08:46 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -74,180 +74,180 @@
    "page": "https://www.instagram.com/reels/audio/1465004332404958/"
   },
   {
-   "id": "1260159821697398",
-   "title": "Pretty Thing (Instrumental)",
-   "artist": "Kiri T",
-   "ms": 153490,
-   "trending": null,
-   "type": "music",
-   "user": "kiri_thy",
-   "page": null
-  },
-  {
-   "id": "858485445945069",
-   "title": "Spooky Sludge Fest",
-   "artist": "TrackTribe",
-   "ms": 195820,
-   "trending": null,
-   "type": "music",
-   "user": "tracktribemusic",
-   "page": null
-  },
-  {
-   "id": "781490713807191",
-   "title": "Texas Blues Bender",
-   "artist": "TrackTribe",
-   "ms": 146810,
-   "trending": null,
-   "type": "music",
-   "user": "tracktribemusic",
-   "page": null
-  },
-  {
-   "id": "921215510424728",
-   "title": "Ileke",
-   "artist": "cloud cover",
-   "ms": 75480,
+   "id": "1847475149406897",
+   "title": "No Such Things (Reels Sound - Listicle)",
+   "artist": "POTG",
+   "ms": 35590,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1447810752986613",
-   "title": "Next To Me",
-   "artist": "Ross Lara",
-   "ms": 165329,
-   "trending": null,
-   "type": "music",
-   "user": "rosslara",
-   "page": null
-  },
-  {
-   "id": "1331498217689914",
-   "title": "Malandro Bom (feat. Quincas Moreira)",
-   "artist": "Andrea Marquee",
-   "ms": 203818,
-   "trending": null,
-   "type": "music",
-   "user": "andrea_marquee",
-   "page": null
-  },
-  {
-   "id": "1252605326574461",
-   "title": "Cruel Sister (Instrumental)",
-   "artist": "Azam Ali",
-   "ms": 256984,
-   "trending": null,
-   "type": "music",
-   "user": "azamaliofficial",
-   "page": null
-  },
-  {
-   "id": "1347463572929661",
-   "title": "We Have a Winner (Reels Sound - Reveal)",
-   "artist": "Reels Studio",
-   "ms": 14790,
+   "id": "1369481895363054",
+   "title": "The Funk Directive",
+   "artist": "Afterlight",
+   "ms": 62577,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "561304799937234",
-   "title": "Flags (Spanish) (Reels Sound - Reveal)",
-   "artist": "HME",
-   "ms": 21100,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "1600435281732867",
-   "title": "Retraced Steps",
-   "artist": "Fellow Travelers",
-   "ms": 63557,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "1278118490339435",
-   "title": "You Loved Me",
-   "artist": "Julia Gartha",
-   "ms": 154658,
-   "trending": null,
-   "type": "music",
-   "user": "juliagartha",
-   "page": null
-  },
-  {
-   "id": "436534122019802",
-   "title": "The Cairo Caper",
-   "artist": "Ecklectic Music",
-   "ms": 206510,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "924171149365228",
-   "title": "Club Vibes",
+   "id": "1518829925474349",
+   "title": "Hype Track (Spanish) (Reels Sound - Reveal)",
    "artist": "bbox",
-   "ms": 149380,
+   "ms": 18050,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1359930439684964",
-   "title": "Edge Of The World",
-   "artist": "Danny Peter Wolf",
-   "ms": 63340,
+   "id": "1048365170157427",
+   "title": "Speak On It",
+   "artist": "Jumbo",
+   "ms": 69280,
+   "trending": null,
+   "type": "music",
+   "user": "jumboisdr.ama",
+   "page": null
+  },
+  {
+   "id": "1443208593147913",
+   "title": "Cu L8r",
+   "artist": "Abi",
+   "ms": 191852,
+   "trending": null,
+   "type": "music",
+   "user": "derawatmusic",
+   "page": null
+  },
+  {
+   "id": "960890661733557",
+   "title": "Let's Go Feel The Music",
+   "artist": "JAGMAC",
+   "ms": 176864,
+   "trending": null,
+   "type": "music",
+   "user": "jagmacmusic",
+   "page": null
+  },
+  {
+   "id": "354116211024264",
+   "title": "The Distance (Instrumental)",
+   "artist": "GEEZ",
+   "ms": 131413,
+   "trending": null,
+   "type": "music",
+   "user": "geezllc",
+   "page": null
+  },
+  {
+   "id": "2151330525232964",
+   "title": "Chickadee",
+   "artist": "Nick Gallant",
+   "ms": 179990,
+   "trending": null,
+   "type": "music",
+   "user": "nickgallant78",
+   "page": null
+  },
+  {
+   "id": "1584833362099111",
+   "title": "Wrongful Place (Instrumental)",
+   "artist": "GEEZ",
+   "ms": 153230,
+   "trending": null,
+   "type": "music",
+   "user": "geezllc",
+   "page": null
+  },
+  {
+   "id": "1571388740412893",
+   "title": "Shop Till U Drop (Reels Sound - Reveal)",
+   "artist": "Giulio Cercato",
+   "ms": 22050,
+   "trending": null,
+   "type": "music",
+   "user": "giuliocercato",
+   "page": null
+  },
+  {
+   "id": "1205279273994769",
+   "title": "Fable",
+   "artist": "Symphonic Planet",
+   "ms": 225580,
+   "trending": null,
+   "type": "music",
+   "user": "symphonicplanet",
+   "page": null
+  },
+  {
+   "id": "2212928879281429",
+   "title": "Slow Blooming",
+   "artist": "cloud cover",
+   "ms": 70040,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "226065877006928",
-   "title": "Vayam",
-   "artist": "Satish Raghunathan",
-   "ms": 172040,
+   "id": "768252612510434",
+   "title": "House Of Terrors (feat. Molly Monahan) (Reels Sound - Reveal)",
+   "artist": "Daria Novo",
+   "ms": 28350,
    "trending": null,
    "type": "music",
-   "user": "satish.composer",
+   "user": "darianovomusic",
    "page": null
   },
   {
-   "id": "542678798769932",
-   "title": "Avalon",
-   "artist": "Ross Lara",
-   "ms": 256090,
+   "id": "536156135032109",
+   "title": "Looking For You (feat. Kianna)",
+   "artist": "Giulio Cercato",
+   "ms": 175881,
    "trending": null,
    "type": "music",
-   "user": "rosslara",
+   "user": "giuliocercato",
    "page": null
   },
   {
-   "id": "1204808248441855",
-   "title": "Attitude Is Everything",
-   "artist": "Company Money",
-   "ms": 17800,
+   "id": "667025948686455",
+   "title": "Colors (Instrumental)",
+   "artist": "Yosi Mesbah",
+   "ms": 186122,
    "trending": null,
    "type": "music",
-   "user": "companymoneymusic",
+   "user": "yosimesbah",
    "page": null
   },
   {
-   "id": "1044505611502259",
-   "title": "Vanishing Sky",
-   "artist": "Fellow Travelers",
-   "ms": 61640,
+   "id": "1548820336134198",
+   "title": "Accusations For Sale",
+   "artist": "Juke Blake",
+   "ms": 184322,
+   "trending": null,
+   "type": "music",
+   "user": "jukeblake",
+   "page": null
+  },
+  {
+   "id": "2132229260944143",
+   "title": "Good Karma (feat. Sbvce)",
+   "artist": "Baegod",
+   "ms": 164238,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "779001237639514",
+   "title": "Weather Compliments (Reels Sound - Reaction)",
+   "artist": "POTG",
+   "ms": 15470,
    "trending": null,
    "type": "music",
    "user": null,
@@ -386,9 +386,9 @@
     "Milale Akela Me",
     "म्हारा सरस्यू का सा फूल मत जाज्यो मोंन्ह",
     "Thok Dele Bani",
-    "Pretty Thing (Instrumental)",
-    "Spooky Sludge Fest",
-    "Texas Blues Bender"
+    "No Such Things (Reels Sound - Listicle)",
+    "The Funk Directive",
+    "Hype Track (Spanish) (Reels Sound - Reve"
    ]
   },
   "music 'Monica'": {
@@ -396,7 +396,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=WpRp2v0tVssQ7kNvwGudZJP&_nc_oc=Adr16uy4aIn2oHw24mOUTIDG_fcm2qRzDSpFoSIQx2OL1iOowgbLISHZZuvGv7ZV8ts&_nc_zt=24&_nc_ht=scontent-iad3-1.xx&edm=AOP_XFkEAAAA&_nc_gid=UsNlEwH95ejCqep9jymCrg&oh=00_AQUeSGTrpokZ2IKA3FkLL3ps6xc",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwH8eU76&_nc_oc=AdrKCjkd2_UcasIt-r3sD0nwfsAtGdFNPcTe09lUs2mqelgJmMEVfrlA60-WK4y4cEk&_nc_zt=24&_nc_ht=scontent-iad6-1.xx&edm=AOP_XFkEAAAA&_nc_gid=7S21iaZzQ2SrjtSUHsfH_w&oh=00_AQXR4RnxS6dMSNx130ra-tfSBGD",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
