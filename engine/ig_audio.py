@@ -182,9 +182,12 @@ def brief_lines(limit=15):
     liked = {str(v) for v in cfg().get("approved") or []}
     if only():                                    # Harish, 2 Dec: only the songs he approved, each for the moods it fits
         moods = moods_of()
-        names = {str(s.get("id")): s for s in d.get("songs", []) if s.get("id")}
+        names = {str(r.get("id")): r for r in log_rows() if r.get("id")}
+        names.update({str(s.get("id")): s for s in d.get("songs", []) if s.get("id")})
+        secs = {str(k): v for k, v in (cfg().get("seconds") or {}).items()}
         L = [f"- id {i} · {(names.get(i) or {}).get('song') or 'approved song'} ({(names.get(i) or {}).get('film') or ''}) · fits: "
-             f"{', '.join(moods.get(i) or []) or 'no mood set: do not use'}" for i in sorted(liked)]
+             f"{', '.join(moods.get(i) or []) or 'no mood set: do not use'}"
+             + (f" · {secs[i]} s (a music-only reel no longer than this)" if i in secs else "") for i in sorted(liked)]
         L.append("- Write \"ig_audio\": {\"id\": \"<id>\", \"song\": \"<name>\", \"mood\": \"<the reel's mood>\"}; the mood must be one the song fits. "
                  "No approved song fits the reel, or it already plays today: {\"none\": \"why\"} (the reel keeps our own music). "
                  "Never any other song, not even a famous one: Instagram's uploads of film songs are often spoofs.")
@@ -263,7 +266,8 @@ def blocked():
     return {str(v) for v in cfg().get("blocked") or []}
 
 
-MOODS = ["mass", "hype", "rivalry", "celebration", "romance", "feel_good", "soft", "tense", "sad", "emotional", "comedy", "nostalgia"]
+MOODS = ["mass", "hype", "rivalry", "celebration", "romance", "feel_good", "soft", "tense", "sad", "emotional", "comedy", "nostalgia",
+         "fun", "dance", "villain", "action"]   # 3 Dec: the moods of Harish's new songs
 
 
 def log_rows():

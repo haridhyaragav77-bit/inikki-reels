@@ -26,7 +26,7 @@ Harish's hard rules are never undone by numbers (AGENT.md 8.4). Soft rules are t
 - Structure: title → hook → the points in 2-4 beats → the turn → payoff → the loop back to the hook. Tamil + Tanglish subtitles, the spoken word lit, in their own band.
 - Music follows the story (intrigue → tension → release) and changes on a beat at the turn.
 - **Hard rules (Harish):** #22 music clearly under the voice but present; the voice natural, paced, loud and clear · #25 several points allowed, each clear, worth it and in plain words; the hook says what the reel is about · #26 graphics drawn fresh for each reel, each screen shows exactly its line; a person gets a person-style visual (portrait card, name, role), never a grid or diagram for its own sake · #27 a real person behind a character is introduced by who they are ("Bommi is based on Bhargavi, Gopinath's wife") · #28 seamless loop: the last line runs straight into the hook, never ends on a dangling word · #29 no word said twice in a row; listen back and redo.
-- Soft rule (#30, test on 1 in 5, from 30 Nov, until 10 reels): the last screen shows an easy 1/2/3 choice about the reel's point, on screen and as the pinned first comment; the voice does not read it.
+- Retired 3 Dec (#30, the 1/2/3 choice on the last screen and in the first comment): Meta never recommends a reel that asks for a reply. **Hard rule (#34, Harish 3 Dec): no asks anywhere** (screen, caption, first comment, voice): no tag, send, share, comment, follow, vote, save, "1 or 2", 👇. A question that asks nothing back is fine.
 - Soft rule (#31, from 30 Nov, judged after 10 breakdowns): at least 4 of 5 breakdowns on Tamil films; Hollywood only when it is in this week's Tamil news. #33 (from 1 Dec): the bank follows it too, at least 3 of its 4 on Tamil films, and a failed breakdown is replaced by a Tamil one.
 - Avoid (#19): "whose eyes tell the story" angles with no fact the viewer can check on screen.
 
@@ -49,7 +49,7 @@ Harish's hard rules are never undone by numbers (AGENT.md 8.4). Soft rules are t
 
 ## Paused series (rules kept short until they return)
 - movie-recommendations (Watch This Next): one film per screen with its plot beat; **hard rule #23**: a little longer, paced to reading speed, a motion-graphics plot beat per film, no spoilers.
-- guess-the-movie: 3 clues → lock-your-answer countdown → reveal → "Clue 1, 2 or 3? Comment." (Guess #3 reached 104K views: play-along travels.)
+- guess-the-movie: 3 clues → lock-your-answer countdown → reveal (Guess #3 reached 104K views: play-along travels; since 3 Dec no "comment" ask, the countdown is the play-along).
 - artwork-quote, viral-story: paused; no rules kept.
 
 ## Metrics that decide "good"

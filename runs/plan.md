@@ -38,14 +38,14 @@ Branding Expert → Virality Advisor. Plan the lineup the brief asks for, with s
   Trailer breakdowns: 5.13.
 - **Fresh first (Harish, 25 Nov):** write a new reel for every slot today. A breakdown slot gets a breakdown written today,
   never a bank plan re-used and never a film posted in the last 21 days. The bank and reserves are back-ups only.
-- Pictures are the film's own official stills, posters and trailer frames (5.11): official YouTube frames and posters
-  for the approved looks; for the older looks, trailer moments from the shot list in `data/trailers.json`.
+- Pictures are the film's own official stills and trailer frames (5.11): official YouTube frames maxres1-3 for the
+  approved looks, never a poster or a YouTube thumbnail (maxresdefault), breakdown pictures inside our frame (Harish, 3 Dec); for the older looks, trailer moments from the shot list in `data/trailers.json`.
 - "Ideas from Harish" in the brief are leads: use one if it passes the worth-it test (5.7).
 - Check every plan: `for f in plans/$TODAY/*.json; do python -m engine.plancheck "$f" | tail -n 3; done`. Fix what it reports.
 - **Every update is a viral scene (Harish, 2 Dec), reserves too.** A crazy hook with an emoji burst, ONE playful scene that
   fits the story (match, fight, tug, race, rocket, speedo, levelup), different from today's other updates and the last 3,
-  an approved song that fits the mood or none, and a cover where the stars' faces are big with no poster word cut at the
-  card's edges (look at the title picture; crop it, or zoom a trailer frame onto the faces). The build is in skill
+  an approved song that fits the mood and covers the reel, the face badge title with our own number as the hero
+  (reference plans/reference/update-badge.json), exact numbers with a source line, and no ask anywhere (Harish, 3 Dec: stay green). The build is in skill
   `plan-reel`; the plan check refuses anything less.
 - For each film under "Trailers to get" in the brief, find its official YouTube trailer and add "Film = link" to
   `data/notes/trailer_links.md`.

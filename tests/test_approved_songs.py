@@ -82,7 +82,7 @@ ig_audio.log_rows = lambda: rows + [{"id": "555", "song": "New Hit", "film": "F"
 waiting = [x["id"] for x in ig_audio.to_hear()]
 check(waiting == ["555"], "suggestions wait for his yes; a blocked or approved song is never suggested again")
 ig_audio.log_rows = keep_rows
-check("tense" in ig_audio.uncovered_moods() and "romance" not in ig_audio.uncovered_moods(), "suggestions start with moods no song covers")
+check("emotional" in ig_audio.uncovered_moods() and "tense" not in ig_audio.uncovered_moods(), "suggestions start with moods no song covers (3 Dec: tense is covered now, emotional is not)")
 plancheck.day_plans = lambda rid, days=1: [{"id": "2026-12-02-update-y", "ig_audio": {"id": "27243064078706294"}}]
 E = plancheck.check_song(dict(base, ig_audio={"id": "27243064078706294", "song": "Pesamale", "mood": "romance"}), "2026-12-03-update-test")
 check(E and "variety" in E[0], "yesterday's song is refused when another approved song fits the mood")

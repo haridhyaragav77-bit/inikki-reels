@@ -1033,6 +1033,66 @@ def check_fun_scene(plan, tpl, screens, rid):
     return E, W
 
 
+_SCREEN_TEXT = ("text", "lines", "question", "sub", "cta", "note", "kicker", "heading", "result", "tag", "label", "echo",
+                "shout", "slam_text", "phrase", "recap", "save", "unlocks", "name")
+
+
+def _texts(x, key=None):
+    """Every piece of words a viewer reads in a plan part (screens, caption, first comment), not the spoken lines."""
+    if isinstance(x, str):
+        return [x] if key in _SCREEN_TEXT or key is None else []
+    if isinstance(x, list):
+        return [t for v in x for t in _texts(v, key)]
+    if isinstance(x, dict):
+        return [t for k, v in x.items() for t in _texts(v, k)]
+    return []
+
+
+def check_stay_green(plan, tpl, screens, rid):
+    """Harish, 3 Dec: Instagram stopped recommending the page for unoriginal content (the 08:30 update: YouTube's thumbnail,
+    which is the official poster, and "TAG YOUR FRIDAY GANG"). From config stay_green.since, for every series:
+    no YouTube thumbnail as a picture (only frames from inside the video: maxres1/2/3, or official stills); no ask on screen,
+    in the caption or in the first comment (Meta never recommends engagement bait; a plain question is fine); a movie
+    update opens on the face badge (title hook "badge", or a VS of two badges); an Instagram song covers a music-only reel."""
+    G = ENGINE.get("stay_green") or {}
+    if not G or plan.get("reference") or plan.get("dropped") or rid[:10] < str(G.get("since", "9999")):
+        return []
+    E = []
+    bad = {str(f) for f in G.get("thumbnail_frames") or []}
+    for k, a in (plan.get("assets") or {}).items():
+        fr = str(((a or {}).get("fetch") or {}).get("frame") or "")
+        src = str((a or {}).get("src") or "")
+        if fr in bad or any(src.endswith(f"_{b}.jpg") for b in bad):
+            E.append(f"Pictures: '{k}' is YouTube's thumbnail ({fr or src.rsplit('_', 1)[-1]}): that is the official poster, the art "
+                     "Instagram matches most (Harish, 3 Dec). Use a frame from inside the video (maxres1, maxres2, maxres3) or an official still.")
+    pats = [re.compile(x, re.I) for x in G.get("asks") or []]
+    pk = plan.get("package") or {}
+    for where, texts in (("on screen", _texts(screens)), ("in the caption", _texts(pk.get("caption"))),
+                         ("in the first comment", _texts(pk.get("first_comment")))):
+        for t in texts:
+            hit = next((m.group(0) for p in pats for m in [p.search(t)] if m), None)
+            if hit:
+                E.append(f"No asks: \"{t}\" {where} asks people to act (\"{hit}\"). Meta never shows a reel that asks for tags, sends, "
+                         "comments, follows or votes to non-followers (Harish, 3 Dec). Ask a plain question, or state a fact "
+                         "(the end card's \"note\", e.g. \"IN CINEMAS 4 DEC\").")
+                break
+    if plan.get("series") in (G.get("badge_series") or []) and screens:
+        t = screens[0]
+        if t.get("kind") == "title" and not t.get("vs") and t.get("hook") != "badge":
+            E.append("Hook: a movie update opens on the face badge: the title has \"hook\": \"badge\", the film's face from a trailer "
+                     "frame (\"image\", \"still_face\" 0.6), \"film_name\", our own \"number\" as the hero and 1-2 \"lines\" "
+                     "(plans/reference/update-badge.json). Never a big poster card (Harish, 3 Dec).")
+    a = plan.get("ig_audio")
+    secs = (((ENGINE.get("music") or {}).get("ig_audio") or {}).get("seconds") or {})
+    voiced = bool((plan.get("voice") or {}).get("on"))
+    if isinstance(a, dict) and a.get("id") and not voiced and str(a["id"]) in secs:
+        long = sum(float(x.get("dur") or 0) for x in screens)
+        if long and float(secs[str(a["id"])]) < long - 0.5:
+            E.append(f"Song: {a.get('song') or a['id']} lasts {secs[str(a['id'])]} s, the reel {long:.0f} s; a music-only reel needs a "
+                     "song that covers it (Harish, 3 Dec: too short). Take a longer approved song of the same mood.")
+    return E
+
+
 def check_cover(plan, screens, rid):
     """Harish, 2 Dec: the thumbnails were weak, the actors too small, and poster words were cut at the card's edges.
     A movie update's title picture (the cover) is cropped to the stars' faces with no poster word inside (its asset's
@@ -1231,6 +1291,7 @@ def check_look(plan, series):
     E += check_pacing(plan, tpl, screens, rid)
     # the hook rules (Harish, 1 Dec): emoji on the hook, VS opener for a versus angle, a credited song
     E += check_hook(plan, screens, rid)
+    E += check_stay_green(plan, tpl, screens, rid)
     # every update its own viral scene (Harish, 2 Dec: like the tennis match, a different one each time)
     fe, fw = check_fun_scene(plan, tpl, screens, rid)
     E += fe

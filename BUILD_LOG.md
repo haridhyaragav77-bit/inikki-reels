@@ -1,5 +1,19 @@
 # Build log (plain words, newest first)
 
+## 3 Dec 17:00 — Stay green, for the whole agent: 14 approved songs, the rules in the plan check
+Harish approved the rules and, after hearing each song as Instagram plays it, 11 more songs. Now code, not memory:
+- The plan check (`check_stay_green`, from 4 Dec, every series): refuses a YouTube thumbnail (`maxresdefault` = the poster),
+  any ask on screen, in the caption or the first comment (tag, send, comment, follow, vote, "1 or 2", 👇), a movie update
+  without the face badge, and an Instagram song shorter than a music-only reel. Test `tests/test_stay_green.py`.
+- Songs: 14 approved, each with its moods and length (`music.ig_audio.seconds`); 13 uploads blocked (voice-over intros:
+  Instagram cannot start a song later, so Vaathi Coming and Aalaporan cannot be trimmed; Hukum, Kaavaalaa, weak Badass uploads).
+  All in the song log. The brief lists each song with its name and length. Still no song for sad, emotional, comedy, nostalgia.
+- The 15 breakdowns in the bank were all made before the rules (thumbnails, "Send this to...", "Comment 1, 2 or 3"):
+  none of them fills a slot now (`post.stale_bank`), and the brief counts only bank reels that pass.
+- Rules written down: AGENT.md 5.2, 5.3, 5.4, 5.5, 5.10 #13, 5.11; templates/README; playbook #34 (no asks; #30 retired);
+  the movie-updates, breaking and breakdown series cards; skills plan-reel and score-reel; the Plan and Refresh run cards.
+  The brand sign-off "SEND TO THAT FRIEND" is retired. Reference plan: `plans/reference/update-badge.json`.
+
 ## 3 Dec 14:00 — Stay green: face badge hook, no asks, no words on words; tonight's reels remade
 Harish (13:16): Instagram stopped recommending the page for "unoriginal content" (the 08:30 Vrushakarma update). Causes found:
 every plan used YouTube's thumbnail (the official poster) as its main picture; every update ended with a tag/send/comment ask

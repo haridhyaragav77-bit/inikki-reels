@@ -562,6 +562,22 @@ def repeat(x):
         return False
 
 
+def stale_bank(x, date=None):
+    """A bank reel made before the stay-green rules (Harish, 3 Dec: YouTube thumbnails, "send this", "comment 1, 2 or 3")
+    never posts: its plan is checked as if planned today (plancheck.check_stay_green). Fail soft: a reel with no plan
+    file here (an older bank entry) is judged by its made reel's own checks, as before."""
+    f = ROOT / "plans" / "bank" / f"{x['reel_id']}.json"
+    if not f.exists():
+        return False
+    try:
+        from . import plancheck
+        p = json.loads(f.read_text(encoding="utf-8"))
+        rid = (date or today()) + str(p.get("id") or x["reel_id"])[10:]
+        return bool(plancheck.check_stay_green(p, p.get("template"), p.get("screens") or [], rid))
+    except Exception:
+        return True
+
+
 def pick_filler(day, bank, t, skip=(), series=None, now=None, for_id=None):
     """Who fills a slot at time t whose own reel is held, failed or missing. Fresh first (Harish, 25 Nov; AGENT.md 12.3):
     (1) a reel made today that missed its own time (same series first), (2) a reserve meant for this slot or of this
@@ -585,7 +601,8 @@ def pick_filler(day, bank, t, skip=(), series=None, now=None, for_id=None):
         next((x for x in reserves if x.get("series") == series or not series), None)     # slot's series unknown: any reserve (made today)
     if mine:
         return "reserve", mine
-    b = next((x for x in bank.reels("ready") if x.get("drive_reel") and x["reel_id"] not in skip and long_enough(x) and not repeat(x)), None)
+    b = next((x for x in bank.reels("ready") if x.get("drive_reel") and x["reel_id"] not in skip and long_enough(x) and not repeat(x)
+              and not stale_bank(x, day.date)), None)
     if b:
         return "bank", b
     return ("reserve", reserves[0]) if reserves else (None, None)

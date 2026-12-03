@@ -50,7 +50,7 @@ breakdown_variety:                 # 30 Nov audit (Harish: "breakdowns and motio
   music_days: 7          # a track comes back in this series after 7 days (AGENT.md 5.4; Drive library: data/music/library.json)
   hero_repeat_max: 2     # the same hero kind (scene, board, climb, track, layers, detail) at most 2 breakdowns in a row
   scene_overlap_max: 0.6 # a scene this alike (same ground and pictures) to one in the last 4 breakdowns is refused
-  end_formulas: ["comment-la sollunga", "adhanaala thaan solrom", "comment pannunga", "share pannunga", "கமெண்ட்ல சொல்லுங்க", "அதனால தான் சொல்றோம்"]
+  end_formulas: ["adhanaala thaan solrom", "idhu dhaan cinema", "அதனால தான் சொல்றோம்", "இது தான் சினிமா"]   # Harish, 3 Dec: no asks ("comment pannunga", "share pannunga" retired)
   end_formula_max: 1     # each closing formula at most once in the last 4 breakdowns
   angle_per_day: true    # the two breakdowns of a day take different angles (30 Nov: both were "what was real")
 source_rotation: 1   # days: a breakdown may not draw on the same source (lead.inspired_by) as another breakdown of today or the day before (plan check)

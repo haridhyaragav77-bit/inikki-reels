@@ -153,6 +153,15 @@ originality:                    # Instagram's Original Content Guidelines (Haris
   still_screens_max: 2          # and on at most this many screens
   sources_in_caption: true      # the caption names where the facts came from ("Figures: ...")
 
+stay_green:                     # Harish, 3 Dec: Instagram stopped recommending the page ("unoriginal content"); AGENT.md 5.10 #13
+  since: "2026-12-04"           # plans for this day on (engine/plancheck.py check_stay_green)
+  thumbnail_frames: [maxresdefault, hqdefault, sddefault, mqdefault, default, hq720]   # YouTube's designed thumbnails = posters
+  badge_series: [movie-updates] # the title is the face badge (hook: badge) or a VS of two badges; our number is the hero
+  # Meta never recommends a reel that asks for tags, shares, comments, follows or votes. A plain question is fine.
+  asks: ['\btag(ging)?\s+(your|a|an|that|the|them|him|her|someone|us|me|friends?)\b', '\b(send|share|forward)\s+(this|it|to|with|your)\b',
+         '\bcomment(s|ing)?\b', '\bfollow\s+(for|us|me|@)', '\bvote\b', '\btype\s+\w+\s+(below|if|in)\b', '\bdrop\s+(a|your|an)\b',
+         '\b\d\s+or\s+\d\b', '\byes\s+or\s+no\b', '\bname\s+it\b', '👇', '\blink in bio\b', '\bsave\s+(this|it|for)\b']
+
 hashtags:                       # Harish, 1 Dec: different, topic-specific tags on every post (AGENT.md 5.5, engine/plancheck.py)
   since: "2026-12-01"
   max: 5                        # Instagram counts at most a few; more reads as spam
@@ -257,14 +266,45 @@ music:
     voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
     music_only: { audio_volume: 100, video_volume: 30 }  # a music-only reel: the song leads at full, our sound effects underneath (Harish, 1 Dec: louder song on updates, it is a hook)
     trending_max: 25
-    blocked: ["30245449658409016", "25293677783624070", "26739005155780582"]   # Harish: songs he heard and did not want, never attached. 1 Dec: Veezha Veera (a spoof upload); 2 Dec: Don'u Don'u Don'u (a spoof upload), Raga of Revenge ("a bad song")
+    blocked: ["30245449658409016", "25293677783624070", "26739005155780582", "1153376040181495", "938895674260737", "3444085495898814", "29239271975726851", "831589665893109", "27626677230299787", "26067873022817525", "25414933568191435", "32298633736394708", "131436226680166", "569733272330603"]   # Harish: songs he heard and did not want, never attached. 1 Dec: Veezha Veera (a spoof upload); 2 Dec: Don'u Don'u Don'u (a spoof upload), Raga of Revenge ("a bad song"); 3 Dec, heard as Instagram plays them: Hukum x4 (voice-over intro), Badass 46 s and 20 s, Aalaporan x2, Vaathi Coming (voice intro; Instagram cannot start a song later), Kaavaalaa, a Vikramarkudu upload
     approved_only: true          # Harish, 2 Dec ("again a spoof song... never use spoofs"): only a song he heard and approved goes on a reel, by its id; no search, no title match, no backup outside this list
     approved_since: "2026-12-02"
-    approved: ["27243064078706294", "27399615783071878", "24561201036911060"]  # Pesamale (Harish, 1 Dec: liked it; 2 Dec: fine on the Scene reel); God Mode, Karuppu (on the Scene vs O.M reel he called a great job, 1 Dec); Pavazha Malli (2 Dec)
+    approved: ["27243064078706294", "27399615783071878", "24561201036911060",
+               "1248636753214119", "642807903890630", "396887086158147", "657855598598590", "784135173503683", "25438091749199286",
+               "26330788493205427", "25848987354705173", "415355463357631", "32619968294317839", "637121142256424"]
+    # Harish, 3 Dec, after listening to each Instagram audio: Monica (Coolie), Megham Karukatha, Katchi Sera, Arabic Kuthu,
+    # Naa Ready Mega Mix and the short Naa Ready, Rowdy Baby (short), Rolex bgm, Vikram bgm, Badass (61 s), Kanimaa.
+    # Earlier: Pesamale (Harish, 1 Dec: liked it; 2 Dec: fine on the Scene reel); God Mode, Karuppu (on the Scene vs O.M reel he called a great job, 1 Dec); Pavazha Malli (2 Dec)
     moods:                       # Harish, 2 Dec: "songs that don't even fit": a plan names the reel's mood (ig_audio.mood) and the song must fit it
       "27243064078706294": [romance, feel_good]                  # Pesamale
       "27399615783071878": [mass, hype, rivalry, celebration]    # God Mode (Karuppu)
       "24561201036911060": [romance, feel_good, soft]            # Pavazha Malli
+      "1248636753214119": [fun, dance, celebration]              # Monica (Coolie), 94 s
+      "642807903890630": [soft, feel_good, romance]              # Megham Karukatha (Thiruchitrambalam), 60 s
+      "396887086158147": [romance, feel_good]                    # Katchi Sera (Sai Abhyankkar), 39 s
+      "657855598598590": [celebration, dance, fun]               # Arabic Kuthu (Beast), 26 s
+      "784135173503683": [mass, hype, celebration]               # Naa Ready Mega Mix (Leo), 71 s
+      "25438091749199286": [mass, hype]                          # Naa Ready (Leo), 13 s: short reels only
+      "26330788493205427": [fun, dance]                          # Rowdy Baby (Maari 2), 11 s: short reels only
+      "25848987354705173": [villain, tense, mass, action]        # Rolex / Vikram bgm, 73 s
+      "415355463357631": [tense, action, rivalry]                # Vikram bgm, 41 s
+      "32619968294317839": [villain, tense, rivalry]             # Badass (Leo), 61 s
+      "637121142256424": [celebration, dance, feel_good]         # Kanimaa (Retro), 45 s
+    seconds:                     # Harish, 3 Dec: "the song is too short" — a song plays only on a music-only reel it covers
+      "27243064078706294": 60
+      "27399615783071878": 60
+      "24561201036911060": 60
+      "1248636753214119": 94
+      "642807903890630": 60
+      "396887086158147": 39
+      "657855598598590": 26
+      "784135173503683": 71
+      "25438091749199286": 13
+      "26330788493205427": 11
+      "25848987354705173": 73
+      "415355463357631": 41
+      "32619968294317839": 61
+      "637121142256424": 45
     to_hear: []                  # suggestions now live in the song log (song_log, status to_hear), with Harish's answers
     song_log: niches/tamil-cinema/knowledge/song_log.csv   # Harish, 2 Dec: "keep finding more, suggest more, let me approve, keep a log"
     suggest_per_day: 3           # the Refresh run adds up to 3 new hits to hear, moods the approved songs do not cover first
