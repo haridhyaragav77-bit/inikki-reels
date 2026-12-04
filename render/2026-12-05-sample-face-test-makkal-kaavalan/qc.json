@@ -1,0 +1,40 @@
+{
+ "pass": true,
+ "problems": [],
+ "warnings": [],
+ "checks": {
+  "sound_in_first_half_second": {
+   "ok": true,
+   "db": -12.7
+  },
+  "no_silence_over_1s": {
+   "ok": true,
+   "at": []
+  },
+  "no_frozen_picture_over_1s": {
+   "ok": true,
+   "at": []
+  },
+  "no_black_frames": {
+   "ok": true,
+   "at": []
+  },
+  "length": {
+   "ok": true,
+   "seconds": 21.3,
+   "range": [
+    18,
+    35
+   ]
+  },
+  "loudness": {
+   "ok": true,
+   "lufs": -13.1
+  },
+  "no_text_overlap": {
+   "ok": true,
+   "pairs": []
+  }
+ },
+ "fixed": []
+}
