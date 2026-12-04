@@ -94,13 +94,11 @@
    "src": "engine/.cache/stills/hell_or_high_water/JQoqsKoJVDw_maxres2.jpg"
   },
   "infernal": {
-   "src": "engine/.cache/stills/infernal_affairs/3lLaYujX6lA_maxresdefault.jpg",
-   "crop": [
-    0.0,
-    0.0,
-    0.74,
-    0.78
-   ]
+   "src": "engine/.cache/stills/infernal_affairs/3lLaYujX6lA_maxres1.jpg",
+   "fetch": {
+    "youtube": "3lLaYujX6lA",
+    "frame": "maxres1"
+   }
   },
   "chaser": {
    "src": "engine/.cache/stills/the_chaser/0FI9-4zgq4w_maxres3.jpg"
@@ -325,13 +323,13 @@
      "watch": "NETFLIX"
     }
    ],
-   "cta": "SAVE FOR THE WEEKEND",
    "sfx": [
     {
      "at": 1.0,
      "type": "pop"
     }
-   ]
+   ],
+   "note": "4 FILMS · ALL STREAMING IN INDIA"
   }
  ],
  "package": {
@@ -339,7 +337,7 @@
    "Loved Vikram Vedha? 4 films where nobody is fully good.",
    "Nayattu (Netflix), The Chaser (Prime Video), Hell or High Water (Prime Video), Infernal Affairs (Netflix). Letterboxd 3.7 to 4.1; Oscar nominations, Korea's best film, and the original of The Departed.",
    "Which one are you starting with?",
-   "Save this for the weekend. Send it to your movie-night friend.",
+   "Figures: Letterboxd ratings; where to watch from JustWatch India.",
    "இந்த வாரம் பார்க்க நாலு படம்."
   ],
   "hashtags": [

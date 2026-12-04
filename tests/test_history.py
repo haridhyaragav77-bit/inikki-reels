@@ -19,8 +19,9 @@ def main():
     fresh["screens"][0]["film"] = "IRUVAR"          # Nayakan went to the bank on 2 Dec
     check(H.repeat_of(fresh) is None, "a film not done yet passes")
     check(H.repeat_of(vv) is None, "plans made before 30 Nov stay as they were")
-    leo = json.load(open("plans/2026-11-29/2026-11-29-breakdown-leo-comic-book-roots.json", encoding="utf-8"))
-    leo["id"] = "2026-11-30-breakdown-leo-again"
+    # Leo went to the bank on 4 Dec, so The Matrix (also failed to render on 29 Nov, never posted) is the example
+    leo = json.load(open("plans/2026-11-29/2026-11-29-breakdown-matrix-will-smith-no.json", encoding="utf-8"))
+    leo["id"] = "2026-11-30-breakdown-matrix-again"
     check(H.repeat_of(leo) is None, "a plan that failed and never posted can be made again the next day")
 
     # parts: PART 2/3 within a week of part 1 is allowed
