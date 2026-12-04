@@ -5,7 +5,10 @@ import { W, H, clamp, lerp, prog, ep, E, rng, cue, beatPulse, nearestBeat, shake
 import { endCard, chipsRow, subtitles, soundOn } from '../_shared/motion.js';
 
 const TEAL = '#78E0D0', YEL = '#F8C028', NAVY = '#0A0F18';
-const SUB_Y = 1415;                                   // subtitles' own band when the reel has a voice
+const SUB_Y = 1462;                                   // subtitles' own band when the reel has a voice (just above the bottom safe line)
+// A voiced reel (Harish, 4 Dec: subtitles never on anything): every playful scene is drawn a little smaller from the top
+// (LIFT_K around LIFT_TOP), so it ends above the subtitle band; the background stays full size.
+const LIFT = new Set(['number', 'bars', 'ladder', 'match', 'fight', 'tug', 'race', 'rocket', 'speedo', 'levelup']), LIFT_K = .86, LIFT_TOP = 330;
 
 // OUR OWN BACKDROP (plan "backdrop": "ours", Harish 1 Dec 2026, Instagram's original-content rule): every screen is
 // drawn by us; the film's still appears only as a small framed piece of evidence for a few seconds, never edge to edge,
@@ -13,6 +16,16 @@ const SUB_Y = 1415;                                   // subtitles' own band whe
 const ours = env => env.plan.backdrop === 'ours';
 const voicedPlan = env => !!(env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false);
 function ownBg(env, ctx, lt, o = {}) {
+  if (!env._lifted) ownBase(env, ctx, lt);   // a lifted scene's base is drawn once, full size, by build()
+  if (o.word) {
+    const size = fitSize(env, ctx, o.word, 'Anton', 400, W * 1.1, o.wordSize || 560, 200);
+    ctx.save(); ctx.translate(W / 2 + Math.sin(lt * .4) * 18, o.wordY ?? 1250); ctx.rotate(-.06);
+    txt(ctx, o.word, 0, 0, { size, family: 'Anton', weight: 400, color: rgba(TEAL, .075 * ep(lt, 0, .6)), free: true });
+    ctx.restore();
+  }
+  if (!env._lifted) dust(env, ctx, lt + 3, { n: 8, color: TEAL, alpha: .14, min: 2, max: 5, seed: 7 });
+}
+function ownBase(env, ctx, lt) {
   fill(ctx, NAVY);
   radial(ctx, W * .18, H * .22, 950, [[0, 'rgba(120,224,208,.20)'], [1, 'rgba(10,15,24,0)']]);
   radial(ctx, W * .9, H * .74, 900, [[0, 'rgba(248,192,40,.11)'], [1, 'rgba(10,15,24,0)']]);
@@ -20,13 +33,6 @@ function ownBg(env, ctx, lt, o = {}) {
   const off = (lt * 5) % 64;                       // slow drift: a calm backdrop (Harish, 1 Dec: fewer things moving)
   for (let y = -64; y < H + 64; y += 64) for (let x = 32; x < W; x += 64) ctx.fillRect(x, y + off, 4, 4);
   ctx.restore();
-  if (o.word) {
-    const size = fitSize(env, ctx, o.word, 'Anton', 400, W * 1.1, o.wordSize || 560, 200);
-    ctx.save(); ctx.translate(W / 2 + Math.sin(lt * .4) * 18, o.wordY ?? 1250); ctx.rotate(-.06);
-    txt(ctx, o.word, 0, 0, { size, family: 'Anton', weight: 400, color: rgba(TEAL, .075 * ep(lt, 0, .6)), free: true });
-    ctx.restore();
-  }
-  dust(env, ctx, lt + 3, { n: 8, color: TEAL, alpha: .14, min: 2, max: 5, seed: 7 });
 }
 // the film's still as a small framed tile, in for a moment and then away (o.show seconds, at most 3)
 function evidence(env, ctx, img, lt, o = {}) {
@@ -175,7 +181,7 @@ function burst(env, ctx, lt, s, hit) {
   const list = Array.isArray(b.emoji) ? b.emoji : [b.emoji || '🔥'];
   const n = Math.max(3, Math.min(9, b.n || 7)), r = rng(strHash(env.plan.id || env.plan.reel_id || 'x'));
   const voiced = env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false;   // the subtitles own the band below the lines (4 Dec)
-  const lastY = s.lines[s.lines.length - 1].y, rowY = voiced && s.hook === 'badge' ? 770 : Math.min(1490, lastY + 125);
+  const lastY = s.lines[s.lines.length - 1].y, rowY = voiced ? (s.vs ? 470 : 770) : Math.min(1490, lastY + 125);
   const corners = Math.min(2, n - 3), row = n - corners, spots = [];
   for (let j = 0; j < row; j++) spots.push([150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, rowY + (r() - .5) * 26]);
   if (corners > 0) spots.push([140, 330]);
@@ -198,6 +204,12 @@ const KINDS = {
     if (ours(env) && s.vs && s.lines && s.lines.length) {      // the lines start below the cards' name pills (Harish, 3 Dec: no words on words)
       const pills = (s.vs_y ?? 720) + 250 + 40, top = s.lines[0].y - .82 * (s.lines[0].size || 100), dy = Math.max(0, pills - top);
       if (dy) s = { ...s, lines: s.lines.map(l => ({ ...l, y: l.y + dy })) };
+      const over = voicedPlan(env) ? s.lines[s.lines.length - 1].y - 1300 : 0;   // voiced: the lines end above the subtitles
+      if (over > 0) s = { ...s, lines: s.lines.map((l, k) => ({ ...l, y: l.y - over * (k + 1) / s.lines.length, size: Math.min(l.size || 100, k ? 74 : 92) })) };
+    }
+    if (voicedPlan(env) && !s.vs && s.lines && s.lines.length) {   // any other title: its lines end above the subtitles (4 Dec)
+      const over = s.lines[s.lines.length - 1].y - 1300;
+      if (over > 0) s = { ...s, lines: s.lines.map(l => ({ ...l, y: l.y - over })) };
     }
     return (ctx, lt, t) => {
       const [sx, sy] = shake(lt, [hit, hit + .35], 12);
@@ -667,7 +679,7 @@ const KINDS = {
         grad(ctx, 0, 0, 0, H, [[0, 'rgba(10,15,24,.85)'], [.5, 'rgba(10,15,24,.45)'], [1, 'rgba(10,15,24,.92)']]);
         bands(ctx, lt);
       }
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: voiced ? null : s.sub, accent: TEAL });
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: voiced ? null : s.sub, accent: TEAL, mascot: voiced ? [930, 500, .5] : undefined });
     };
   },
 };
@@ -675,7 +687,14 @@ const KINDS = {
 export async function build(env, plan, tl) {
   const screens = plan.screens.map((s, i) => {
     const T = tl.screens[i];
-    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .34 } : null, draw: KINDS[s.kind](env, s, i, T) };
+    const inner = KINDS[s.kind](env, s, i, T);
+    const draw = voicedPlan(env) && LIFT.has(s.kind) ? (ctx, lt, t) => {
+      ownBase(env, ctx, lt); dust(env, ctx, lt + 3, { n: 8, color: TEAL, alpha: .14, min: 2, max: 5, seed: 7 });
+      env._lifted = true; ctx.save();
+      ctx.translate(W / 2, LIFT_TOP); ctx.scale(LIFT_K, LIFT_K); ctx.translate(-W / 2, -LIFT_TOP);
+      try { inner(ctx, lt, t); } finally { ctx.restore(); env._lifted = false; }
+    } : inner;
+    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .34 } : null, draw };
   });
   const lastStart = tl.screens[tl.screens.length - 1].start;
   return {
