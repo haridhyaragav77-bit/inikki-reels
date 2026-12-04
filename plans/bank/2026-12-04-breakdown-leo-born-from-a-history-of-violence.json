@@ -1,0 +1,315 @@
+{
+  "series": "film-breakdown",
+  "template": "stage",
+  "fps": 30,
+  "length_s": [
+    50,
+    90
+  ],
+  "voice": {
+    "on": true,
+    "voice": "ta-IN-ValluvarNeural",
+    "rate": "+40%",
+    "pitch": "-2Hz"
+  },
+  "subtitles": true,
+  "captions": "tamil_tanglish_subtitles",
+  "drive_folder": "finished",
+  "id": "2026-12-04-breakdown-leo-born-from-a-history-of-violence",
+  "design": "royal",
+  "length_reason": "One point (Leo was born from A History of Violence, and Lokesh says so on screen), told as the title, his words, the family tree and the shared start: about 55 s.",
+  "lead": {
+    "topic": "Leo: a tribute that is printed at the start of the film",
+    "angle": "behind_the_scenes",
+    "point": "Leo opens by thanking another film: Lokesh calls it his tribute to A History of Violence, a 2005 film from a 1997 graphic novel.",
+    "insight": "Leo (2023) acknowledges David Cronenberg's A History of Violence (2005) in its opening credits. Lokesh Kanagaraj told Variety that Leo is his tribute and that the film was born from the mark A History of Violence left on him. Cronenberg's film is itself adapted from the 1997 graphic novel by John Wagner and Vince Locke. Both start with a quiet café owner whose past may not be what it seems; the rest of Leo is Lokesh's own world.",
+    "why_now": "Evergreen bank reel; a Tamil blockbuster not broken down before (change #31: Tamil first).",
+    "technique": "",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leo_(2023_Indian_film) (credits acknowledge A History of Violence; the 1997 graphic novel by John Wagner and Vince Locke behind it; Parthiban runs a café)",
+      "https://ca.news.yahoo.com/leo-bloody-sweet-director-lokesh-061014671.html (Variety interview: 'It is my tribute to David Cronenberg'; the film was born from it)",
+      "https://amp.scroll.in/reel/1057750/scroll_in (the acknowledgement is in the opening credits)",
+      "https://filmcompanion.in/features/tamil-features/how-similar-is-leo-to-a-history-of-violence-thalapathy-vijay-lokesh-kanagaraj-trisha-david-cronenberg (how the two films compare)"
+    ],
+    "inspired_by": "own idea (facts checked 4 Dec by web search)",
+    "spoilers": "None: only the shared premise (a quiet café owner with a possible past), shown in the trailer; no twist, no ending."
+  },
+  "worth_it": {
+    "learn": "Leo openly thanks a 2005 Hollywood film in its own credits.",
+    "stop": "The film tells you its source in the first minute.",
+    "why_now": "Leo songs still trend on Instagram; people rewatch it often.",
+    "send_to": "The friend who calls every Lokesh film a copy.",
+    "best_angle": "Yes: a credited tribute, not a copy, said in plain words."
+  },
+  "music": {
+    "sections": [
+      {
+        "track": "lib_aaditya_investigates",
+        "from": 48.9,
+        "screen": 0,
+        "mood": "tension (a hidden past)"
+      }
+    ],
+    "duck": 0.32,
+    "level_db": -20,
+    "xfade": 0.8,
+    "fade_out": 1.2,
+    "note": "Fresh tension track from the brief; if only free tracks may play, Make swaps it for a free one (or drops it). Harish 13 Nov: music under the voice, never over it."
+  },
+  "assets": {
+    "key": {
+      "src": "engine/.cache/stills/leo/Po3jStA673E_maxres1.jpg",
+      "fetch": {
+        "youtube": "Po3jStA673E",
+        "frame": "maxres1"
+      },
+      "crop": [
+        0.2,
+        0.0,
+        0.6,
+        1.0
+      ]
+    },
+    "s1": {
+      "src": "engine/.cache/stills/leo/Po3jStA673E_maxres1.jpg",
+      "fetch": {
+        "youtube": "Po3jStA673E",
+        "frame": "maxres1"
+      }
+    },
+    "s2": {
+      "src": "engine/.cache/stills/leo/Po3jStA673E_maxres2.jpg",
+      "fetch": {
+        "youtube": "Po3jStA673E",
+        "frame": "maxres2"
+      }
+    },
+    "s3": {
+      "src": "engine/.cache/stills/leo/Po3jStA673E_maxres3.jpg",
+      "fetch": {
+        "youtube": "Po3jStA673E",
+        "frame": "maxres3"
+      }
+    }
+  },
+  "screens": [
+    {
+      "kind": "title",
+      "image": "key",
+      "film": "LEO",
+      "type": "IT THANKS ANOTHER FILM",
+      "fy": 0.4,
+      "slam_at": 0.1,
+      "voice": "லியோ படம் ஆரம்பிக்கும் போதே ஒரு நன்றி வருது. அதுவும் ஒரு ஹாலிவுட் படத்துக்கு.",
+      "voice_tg": "Leo padam aarambikkum podhe oru nandri varudhu. Adhuvum oru Hollywood padathukku.",
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "impact"
+        }
+      ],
+      "src": [
+        2
+      ]
+    },
+    {
+      "kind": "quote",
+      "in": "whip",
+      "src": [
+        1
+      ],
+      "image": "s2",
+      "voice": "டைரக்டர் லோகேஷ் கனகராஜ் சொல்றார், லியோ என்னோட ட்ரிப்யூட். அந்த படம் தான் இந்த கதைக்கு விதை.",
+      "voice_tg": "Director Lokesh Kanagaraj solraar, Leo ennoda tribute. Andha padam thaan indha kadhaikku vidhai.",
+      "name": "LOKESH KANAGARAJ",
+      "role": "DIRECTOR · LEO",
+      "phrase": "\"MY TRIBUTE\"",
+      "source": "VARIETY · 2023",
+      "cues": {
+        "name": "லோகேஷ்",
+        "phrase": "ட்ரிப்யூட்."
+      },
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "layers",
+      "in": "push",
+      "src": [
+        0
+      ],
+      "heading": "WHERE LEO COMES FROM",
+      "voice": "முதல்ல ஒரு காமிக் புக் நாவல். அதுல இருந்து டேவிட் க்ரோனன்பர்க்கோட ஹாலிவுட் படம். அப்புறம் தான் நம்ம லியோ.",
+      "voice_tg": "Mudhalla oru comic book novel. Adhula irundhu David Cronenberg-oda Hollywood padam. Appuram thaan namma Leo.",
+      "layers": [
+        {
+          "label": "A GRAPHIC NOVEL",
+          "sub": "1997",
+          "cue": {
+            "word": "காமிக்"
+          }
+        },
+        {
+          "label": "A HISTORY OF VIOLENCE",
+          "sub": "CRONENBERG · 2005",
+          "cue": {
+            "word": "க்ரோனன்பர்க்கோட"
+          }
+        },
+        {
+          "label": "LEO",
+          "sub": "LOKESH · 2023",
+          "cue": {
+            "word": "லியோ."
+          }
+        }
+      ],
+      "split_cue": {
+        "word": "அப்புறம்"
+      },
+      "slam_text": "LEO",
+      "sfx": [
+        {
+          "at": {
+            "word": "லியோ."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "source",
+      "in": "push",
+      "src": [
+        0,
+        3
+      ],
+      "heading": "THE SAME START",
+      "voice": "ரெண்டு படத்துலயும் ஒரு அமைதியான கஃபே ஓனர். அவனுக்கு ஒரு மறைஞ்ச பழைய வாழ்க்கை இருக்குமோ? மீதி எல்லாம் லோகேஷோட சொந்த உலகம்.",
+      "voice_tg": "Rendu padathulayum oru amaidhiyaana cafe owner. Avanukku oru maranja pazhaya vaazhkkai irukkumo? Meedhi ellaam Lokesh-oda sondha ulagam.",
+      "left": {
+        "title": "HISTORY OF VIOLENCE",
+        "beats": [
+          {
+            "label": "A QUIET CAFE OWNER",
+            "cue": {
+              "word": "கஃபே"
+            }
+          },
+          {
+            "label": "A HIDDEN PAST?",
+            "cue": {
+              "word": "மறைஞ்ச"
+            }
+          }
+        ]
+      },
+      "right": {
+        "title": "LEO",
+        "beats": [
+          {
+            "label": "A QUIET CAFE OWNER",
+            "cue": {
+              "word": "ஓனர்."
+            }
+          },
+          {
+            "label": "A HIDDEN PAST?",
+            "cue": {
+              "word": "இருக்குமோ?"
+            }
+          },
+          {
+            "label": "LOKESH'S OWN WORLD",
+            "cue": {
+              "word": "சொந்த"
+            }
+          }
+        ]
+      },
+      "slam_text": "SAME START",
+      "slam_cue": {
+        "word": "உலகம்."
+      },
+      "sfx": [
+        {
+          "at": {
+            "word": "உலகம்."
+          },
+          "type": "impact"
+        }
+      ],
+      "tail": 0.12,
+      "lead": 0.05
+    },
+    {
+      "kind": "end",
+      "in": "zoom",
+      "bg": "s3",
+      "voice": "ஒரு காமிக், ஒரு ஹாலிவுட் கிளாசிக், ஒரு லியோ.",
+      "voice_tg": "Oru comic, oru Hollywood classic, oru Leo.",
+      "echo": "A COMIC, A CLASSIC, A LEO",
+      "question": [
+        {
+          "text": "A COMIC",
+          "size": 110
+        },
+        {
+          "text": "A CLASSIC",
+          "size": 110,
+          "color": "#F8C028"
+        },
+        {
+          "text": "A TRIBUTE",
+          "size": 110
+        }
+      ],
+      "sub": "",
+      "tail": 0.35,
+      "lead": 0.05,
+      "sfx": [
+        {
+          "at": 0.8,
+          "type": "pop"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "caption": [
+      "Leo opens by thanking another film.",
+      "Lokesh Kanagaraj told Variety that Leo is his tribute to David Cronenberg's A History of Violence (2005), which itself came from a 1997 graphic novel. Both start with a quiet café owner; the rest is Lokesh's own world.",
+      "A tribute, said on screen.",
+      "Sources: Wikipedia, Variety, Scroll, Film Companion."
+    ],
+    "hashtags": [
+      "#Leo",
+      "#LokeshKanagaraj",
+      "#ThalapathyVijay",
+      "#AHistoryOfViolence"
+    ],
+    "cover": "LEO · IT THANKS ANOTHER FILM",
+    "slot": "20:00",
+    "first_comment": "A History of Violence (2005) starred Viggo Mortensen and was directed by David Cronenberg."
+  },
+  "slot_reason": "Bank breakdown (evergreen): a Tamil blockbuster, its credited Hollywood source (change #31).",
+  "virality": {
+    "value": 7,
+    "hook": 7,
+    "send_trigger": 7,
+    "comment_trigger": 6,
+    "save_value": 5,
+    "pacing": 7,
+    "loop": 7,
+    "timely": 4,
+    "original": 6,
+    "total_100": 62
+  },
+  "ig_audio": {
+    "id": "25438091749199286",
+    "song": "Naa Ready",
+    "mood": "mass"
+  }
+}

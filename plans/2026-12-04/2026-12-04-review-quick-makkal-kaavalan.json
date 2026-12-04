@@ -1,0 +1,264 @@
+{
+ "id": "2026-12-04-review-quick-makkal-kaavalan",
+ "series": "movie-review",
+ "template": "verdict",
+ "fps": 30,
+ "length_s": [
+  20,
+  45
+ ],
+ "lead": {
+  "topic": "Makkal Kaavalan (Manikandan, dir. Santhosh Kumar, prod. Pa. Ranjith): what the first reviews say",
+  "film": "Makkal Kaavalan",
+  "critics": [
+   {
+    "outlet": "Only Kollywood",
+    "critic": "Only Kollywood",
+    "rating": "3.3/5",
+    "quote": "an impactful caste drama"
+   },
+   {
+    "outlet": "Filmibeat Tamil",
+    "critic": "Filmibeat Tamil",
+    "rating": "3/5",
+    "quote": "Manikandan's acting is mass (translated)"
+   }
+  ],
+  "sources": [
+   "https://www.onlykollywood.com/makkal-kaavalan-movie-review/",
+   "https://tamil.filmibeat.com/reviews/manikandans-makkal-kaavalan-movie-review-187923.html"
+  ]
+ },
+ "worth_it": {
+  "deciding_this_week": "Yes: out today, first weekend.",
+  "quotes": "Real, short, named; each links to its review.",
+  "spoilers": "None. Only the set-up: a cop in training."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_night_pulse",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "tense, serious"
+   }
+  ],
+  "level_db": -15,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "title": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres3.jpg"
+  },
+  "a2": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres2.jpg"
+  },
+  "a3": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres1.jpg"
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "title",
+   "fx": 0.5,
+   "fy": 0.35,
+   "dur": 2.9,
+   "film": "MAKKAL KAAVALAN",
+   "type": "QUICK REVIEW",
+   "sfx": [
+    {
+     "at": 0.12,
+     "type": "impact"
+    },
+    {
+     "at": 0.6,
+     "type": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "stars",
+   "in": "flash",
+   "image": "a2",
+   "dur": 4.6,
+   "heading": "EARLY RATING",
+   "score": 3.2,
+   "out_of": 5,
+   "verdict": "WAIT",
+   "line": "WAIT FOR OTT",
+   "basis": "2 EARLY REVIEWS",
+   "sfx": [
+    {
+     "at": 1.9,
+     "type": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "scale",
+   "in": "whip",
+   "image": "a3",
+   "dur": 5.4,
+   "works_label": "WORKS",
+   "not_label": "DOESN'T",
+   "works": [
+    "MANIKANDAN",
+    "STRONG THEME",
+    "INTERVAL BLOCK"
+   ],
+   "not": [
+    "FAMILIAR BEATS"
+   ],
+   "sfx": [
+    {
+     "at": 0.5,
+     "type": "pop"
+    },
+    {
+     "at": 0.95,
+     "type": "pop"
+    },
+    {
+     "at": 1.4,
+     "type": "pop"
+    },
+    {
+     "at": 1.85,
+     "type": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "critics",
+   "in": "push",
+   "image": "a2",
+   "dur": 6.4,
+   "heading": "WHAT CRITICS SAY",
+   "cards": [
+    {
+     "outlet": "ONLY KOLLYWOOD",
+     "critic": "Only Kollywood",
+     "quote": "an impactful caste drama",
+     "rating": "3.3/5"
+    },
+    {
+     "outlet": "FILMIBEAT TAMIL",
+     "critic": "Filmibeat Tamil",
+     "quote": "Manikandan's acting is mass (translated)",
+     "rating": "3/5"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.7,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "who",
+   "in": "whip",
+   "image": "title",
+   "fx": 0.4,
+   "fy": 0.35,
+   "dur": 3.6,
+   "heading": "WATCH IT IF YOU LOVE",
+   "chips": [
+    [
+     "SOCIAL DRAMA",
+     "COP STORY"
+    ],
+    [
+     "MANIKANDAN",
+     "PA. RANJITH"
+    ]
+   ],
+   "sfx": [
+    {
+     "at": 0.5,
+     "type": "pop"
+    },
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "title",
+   "dur": 3.8,
+   "echo": "MAKKAL KAAVALAN · QUICK REVIEW",
+   "question": [
+    {
+     "text": "FIRST",
+     "size": 130
+    },
+    {
+     "text": "WEEKEND PICK?",
+     "size": 110,
+     "color": "#F8C028"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ],
+   "note": "IN CINEMAS NOW · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan: worth the ticket? The first reviews are in.",
+   "Manikandan plays a cop in training in this caste drama from debut director Santhosh Kumar, produced by Pa. Ranjith. Only Kollywood 3.3/5, Filmibeat Tamil 3/5; both praise Manikandan, some beats feel familiar.",
+   "In cinemas from today, 4 Dec.",
+   "Figures: Only Kollywood and Filmibeat Tamil reviews, 4 Dec.",
+   "மக்கள் காவலன் — பார்க்கலாமா? முதல் விமர்சனங்கள்."
+  ],
+  "hashtags": [
+   "#MakkalKaavalan",
+   "#Manikandan",
+   "#PaRanjith",
+   "#TamilMovieReview"
+  ],
+  "cover": "MAKKAL KAAVALAN · QUICK REVIEW",
+  "slot": "17:00",
+  "first_comment": "The censor board cleared the film only on the eve of release."
+ },
+ "drive_folder": "2026-12-04",
+ "rating": {
+  "kind": "quick",
+  "critics": [
+   {
+    "name": "Only Kollywood",
+    "outlet": "Only Kollywood",
+    "stars": 3.3,
+    "quote": "an impactful caste drama",
+    "src": 0
+   },
+   {
+    "name": "Filmibeat Tamil",
+    "outlet": "Filmibeat Tamil",
+    "stars": 3,
+    "quote": "Manikandan's acting is mass (translated)",
+    "src": 1
+   }
+  ],
+  "score": 3.2,
+  "verdict": "WAIT"
+ },
+ "ig_audio": {
+  "none": "The tense and mass songs (Rolex theme, Badass, Vikram theme) already play today; Naa Ready (13 s) is shorter than the reel."
+ }
+}

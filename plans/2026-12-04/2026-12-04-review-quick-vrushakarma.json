@@ -1,0 +1,335 @@
+{
+ "id": "2026-12-04-review-quick-vrushakarma",
+ "series": "movie-review",
+ "template": "verdict",
+ "fps": 30,
+ "length_s": [
+  20,
+  45
+ ],
+ "lead": {
+  "topic": "Vrushakarma (Naga Chaitanya, dir. Karthik Dandu; Tamil version too): what the first reviews say",
+  "film": "Vrushakarma",
+  "critics": [
+   {
+    "outlet": "123telugu",
+    "critic": "123telugu",
+    "rating": "3.25/5",
+    "quote": "Naga Chaitanya impresses"
+   },
+   {
+    "outlet": "Telugucinema.com",
+    "critic": "Telugucinema",
+    "rating": "3/5",
+    "quote": "engages to the most part"
+   },
+   {
+    "outlet": "Track Tollywood",
+    "critic": "Track Tollywood",
+    "rating": "3/5",
+    "quote": "a decent watch"
+   },
+   {
+    "outlet": "M9 News",
+    "critic": "M9 News",
+    "rating": "2.5/5",
+    "quote": "mystic works, devotion falters"
+   }
+  ],
+  "sources": [
+   "https://www.123telugu.com/reviews/naga-chaitanyas-vrushakarma-telugu-movie-review-and-rating.html",
+   "https://telugucinema.com/reviews/vrushakarma-review-naga-chaitanyas-adventure-thriller-has-its-moments",
+   "https://tracktollywood.com/vrushakarma-review-naga-chaitanya",
+   "https://www.m9.news/reviews/vrushakarma-movie-review-rating/"
+  ]
+ },
+ "worth_it": {
+  "deciding_this_week": "Yes: out today, first weekend.",
+  "quotes": "Real, short, named; each links to its review.",
+  "spoilers": "None. Only the genre: a mythology mystery adventure."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "mysterious, epic"
+   }
+  ],
+  "level_db": -15,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "title": {
+   "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxres3.jpg",
+   "crop": [
+    0.0,
+    0.08,
+    0.92,
+    0.92
+   ]
+  },
+  "a2": {
+   "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxres2.jpg",
+   "crop": [
+    0.0,
+    0.08,
+    0.92,
+    0.92
+   ]
+  },
+  "a3": {
+   "src": "engine/.cache/stills/vrushakarma/K509sDpjjVk_maxres1.jpg",
+   "crop": [
+    0.0,
+    0.08,
+    0.92,
+    0.92
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "title",
+   "fx": 0.5,
+   "fy": 0.35,
+   "dur": 2.9,
+   "film": "VRUSHAKARMA",
+   "type": "QUICK REVIEW",
+   "sfx": [
+    {
+     "at": 0.12,
+     "type": "impact"
+    },
+    {
+     "at": 0.6,
+     "type": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "stars",
+   "in": "flash",
+   "image": "a2",
+   "dur": 4.6,
+   "heading": "EARLY RATING",
+   "score": 2.9,
+   "out_of": 5,
+   "verdict": "WAIT",
+   "line": "WAIT FOR OTT",
+   "basis": "4 EARLY REVIEWS",
+   "sfx": [
+    {
+     "at": 1.9,
+     "type": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "scale",
+   "in": "whip",
+   "image": "a3",
+   "dur": 5.4,
+   "works_label": "WORKS",
+   "not_label": "DOESN'T",
+   "works": [
+    "NAGA CHAITANYA",
+    "FIRST HALF",
+    "CAVE SCENES"
+   ],
+   "not": [
+    "SLOW 2ND HALF",
+    "VFX"
+   ],
+   "sfx": [
+    {
+     "at": 0.5,
+     "type": "pop"
+    },
+    {
+     "at": 0.95,
+     "type": "pop"
+    },
+    {
+     "at": 1.4,
+     "type": "pop"
+    },
+    {
+     "at": 1.85,
+     "type": "pop"
+    },
+    {
+     "at": 2.3,
+     "type": "tick"
+    }
+   ]
+  },
+  {
+   "kind": "critics",
+   "in": "push",
+   "image": "a2",
+   "dur": 6.4,
+   "heading": "WHAT CRITICS SAY",
+   "cards": [
+    {
+     "outlet": "123TELUGU",
+     "critic": "123telugu",
+     "quote": "Naga Chaitanya impresses",
+     "rating": "3.25/5"
+    },
+    {
+     "outlet": "TELUGUCINEMA.COM",
+     "critic": "Telugucinema",
+     "quote": "engages to the most part",
+     "rating": "3/5"
+    },
+    {
+     "outlet": "TRACK TOLLYWOOD",
+     "critic": "Track Tollywood",
+     "quote": "a decent watch",
+     "rating": "3/5"
+    },
+    {
+     "outlet": "M9 NEWS",
+     "critic": "M9 News",
+     "quote": "mystic works, devotion falters",
+     "rating": "2.5/5"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.7,
+     "type": "whoosh"
+    },
+    {
+     "at": 3.15,
+     "type": "whoosh"
+    },
+    {
+     "at": 4.6,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "who",
+   "in": "whip",
+   "image": "title",
+   "fx": 0.4,
+   "fy": 0.35,
+   "dur": 3.6,
+   "heading": "WATCH IT IF YOU LOVE",
+   "chips": [
+    [
+     "MYTH THRILLER",
+     "ADVENTURE"
+    ],
+    [
+     "NAGA CHAITANYA",
+     "MYSTERY"
+    ]
+   ],
+   "sfx": [
+    {
+     "at": 0.5,
+     "type": "pop"
+    },
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "title",
+   "dur": 3.8,
+   "echo": "VRUSHAKARMA · QUICK REVIEW",
+   "question": [
+    {
+     "text": "FIRST",
+     "size": 130
+    },
+    {
+     "text": "WEEKEND PICK?",
+     "size": 110,
+     "color": "#F8C028"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ],
+   "note": "IN CINEMAS NOW · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Vrushakarma: worth the ticket? The first reviews are in.",
+   "Naga Chaitanya's fantasy adventure thriller, also out in Tamil. 123telugu 3.25/5, Telugucinema 3/5, Track Tollywood 3/5, M9 2.5/5: a strong first half, a long second half.",
+   "In cinemas from today, 4 Dec.",
+   "Figures: 123telugu, Telugucinema, Track Tollywood and M9 News reviews, 4 Dec.",
+   "வ்ருஷகர்மா — பார்க்கலாமா? முதல் விமர்சனங்கள்."
+  ],
+  "hashtags": [
+   "#Vrushakarma",
+   "#NagaChaitanya",
+   "#TamilMovieReview",
+   "#FantasyThriller"
+  ],
+  "cover": "VRUSHAKARMA · QUICK REVIEW",
+  "slot": "17:00",
+  "first_comment": "The reviews are of the Telugu original; the Tamil version is the same film, dubbed."
+ },
+ "drive_folder": "2026-12-04",
+ "rating": {
+  "kind": "quick",
+  "critics": [
+   {
+    "name": "123telugu",
+    "outlet": "123telugu",
+    "stars": 3.25,
+    "quote": "Naga Chaitanya impresses",
+    "src": 0
+   },
+   {
+    "name": "Telugucinema",
+    "outlet": "Telugucinema.com",
+    "stars": 3,
+    "quote": "engages to the most part",
+    "src": 1
+   },
+   {
+    "name": "Track Tollywood",
+    "outlet": "Track Tollywood",
+    "stars": 3,
+    "quote": "a decent watch",
+    "src": 2
+   },
+   {
+    "name": "M9 News",
+    "outlet": "M9 News",
+    "stars": 2.5,
+    "quote": "mystic works, devotion falters",
+    "src": 3
+   }
+  ],
+  "score": 2.9,
+  "verdict": "WAIT"
+ },
+ "ig_audio": {
+  "none": "The tense songs (Rolex theme, Badass, Vikram theme) already play today; Naa Ready (13 s) is shorter than the reel."
+ }
+}
