@@ -1,0 +1,296 @@
+{
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "length_s": [
+  50,
+  90
+ ],
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "id": "2026-12-04-breakdown-thupparivaalan-chennai-sherlock",
+ "design": "noir",
+ "length_reason": "One point (Kaniyan is Mysskin's Holmes, Mano his Watson, and the name is a Sangam poet's), told as the case board, the name, and Mysskin's own words: about 50 s.",
+ "lead": {
+  "topic": "Thupparivaalan: Mysskin's Sherlock Holmes in Chennai",
+  "angle": "inspiration",
+  "point": "Thupparivaalan's Kaniyan is Mysskin's Sherlock Holmes and Mano his Watson, but the hero's name comes from a Tamil Sangam poet.",
+  "insight": "Mysskin's Thupparivaalan (2017) is loosely inspired by Arthur Conan Doyle's Sherlock Holmes: Vishal plays the detective Kaniyan Poongundran and Prasanna his friend Mano, a Watson-type role. The first case starts with a boy's dead dog. Mysskin said the leads are inspired by Holmes and Watson, not based on them. Kaniyan Poongundran shares his name with the Sangam poet Kaniyan Poongundranar, who wrote 'Yaadhum oore yaavarum kelir' (Purananuru 192).",
+  "why_now": "Mysskin's Train with Vijay Sethupathi opens today. Tamil film.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Thupparivaalan (2017; Mysskin; loosely inspired by Sherlock Holmes; Vishal as Kaniyan, Prasanna as Mano; the case of a boy's dog)",
+   "https://www.thenewsminute.com/flix/vishal-prasanna-play-sherlock-watson-type-roles-thupparivaalan-62365 (Sherlock-Watson type roles; Mysskin: inspired, not based)",
+   "https://www.deccanchronicle.com/entertainment/kollywood/190517/thupparivaalan-is-a-quirky-film-mysskin.html (Mysskin on Holmes and Poe)",
+   "https://milliblog.com/?p=16763 (the name Kaniyan Poongundran and the Sangam poet)"
+  ],
+  "inspired_by": "own idea (facts from Wikipedia and Mysskin's 2017 interviews)"
+ },
+ "worth_it": {
+  "learn": "Who Kaniyan and Mano really are, and where the hero's name comes from.",
+  "stop": "Tamil cinema's own Sherlock Holmes.",
+  "why_now": "Mysskin's Train is out today.",
+  "send_to": "The friend who loves Sherlock or Mysskin.",
+  "best_angle": "Yes: the Holmes link is known; the Sangam name is not."
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_16_missing_girl_investigation",
+    "from": 65.3,
+    "screen": 0,
+    "mood": "suspense (brief: fresh for breakdowns); every free track played in the last 7 days, so Make swaps it for a free one or drops it"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/thupparivaalan/FSDUhmOn6bY_maxres1.jpg",
+   "fetch": {
+    "youtube": "FSDUhmOn6bY",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.82
+   ]
+  },
+  "s2": {
+   "src": "engine/.cache/stills/thupparivaalan/FSDUhmOn6bY_maxres2.jpg",
+   "fetch": {
+    "youtube": "FSDUhmOn6bY",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.82
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s1",
+   "film": "THUPPARIVAALAN",
+   "type": "CHENNAI'S SHERLOCK HOLMES",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "துப்பறிவாளன் கணியன், நம்ம ஊரு ஷெர்லாக் ஹோம்ஸ். மிஷ்கினே அதை ஒத்துக்கிட்டார்.",
+   "voice_tg": "Thupparivaalan Kaniyan, namma ooru Sherlock Holmes. Mysskin-e adhai othukittaar.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "board",
+   "in": "zoom",
+   "src": [
+    0,
+    1
+   ],
+   "heading": "THE CASE FILE",
+   "voice": "லண்டன்ல ஹோம்ஸ் கூட டாக்டர் வாட்சன். சென்னையில கணியன் கூட மனோ. விஷால் தான் ஹோம்ஸ், பிரசன்னா தான் வாட்சன். முதல் கேஸ், ஒரு சின்ன பையனோட செத்துப்போன நாய்.",
+   "voice_tg": "London-la Holmes kooda Doctor Watson. Chennai-la Kaniyan kooda Mano. Vishal thaan Holmes, Prasanna thaan Watson. Mudhal case, oru chinna paiyanoda sethuppona naai.",
+   "center": {
+    "label": "KANIYAN",
+    "sub": "VISHAL"
+   },
+   "clues": [
+    {
+     "label": "HOLMES",
+     "sub": "LONDON",
+     "cue": {
+      "word": "லண்டன்ல"
+     }
+    },
+    {
+     "label": "MANO = WATSON",
+     "sub": "PRASANNA",
+     "cue": {
+      "word": "மனோ."
+     }
+    },
+    {
+     "label": "CASE 1: A DOG",
+     "sub": "A BOY'S PET",
+     "cue": {
+      "word": "நாய்."
+     }
+    }
+   ],
+   "slam_text": "SAME DUO. NEW CITY.",
+   "slam_cue": {
+    "word": "நாய்."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "நாய்."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "chain",
+   "in": "push",
+   "src": [
+    0,
+    3
+   ],
+   "heading": "WHERE THE NAME COMES FROM",
+   "voice": "ஆனா ஹீரோ பேரு இங்கிலீஷ் இல்ல. கணியன் பூங்குன்றன். யாதும் ஊரே யாவரும் கேளிர், அப்படின்னு எழுதின சங்க புலவர் பேரு அது.",
+   "voice_tg": "Aana hero peru English illa. Kaniyan Poongundran. Yaadhum oore yaavarum kelir, appadinnu ezhudhina Sanga pulavar peru adhu.",
+   "steps": [
+    {
+     "label": "KANIYAN POONGUNDRAN",
+     "cue": {
+      "word": "பூங்குன்றன்."
+     }
+    },
+    {
+     "label": "YAADHUM OORE",
+     "cue": {
+      "word": "யாதும்"
+     }
+    },
+    {
+     "label": "A SANGAM POET",
+     "cue": {
+      "word": "புலவர்"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "word": "புலவர்"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "quote",
+   "in": "whip",
+   "src": [
+    1
+   ],
+   "voice": "மிஷ்கின் சொன்னார், ஹோம்ஸும் வாட்சனும் இன்ஸ்பிரேஷன் மட்டும் தான். கதை, முழுக்க அவரோட சொந்தம்.",
+   "voice_tg": "Mysskin sonnaar, Holmes-um Watson-um inspiration mattum thaan. Kadhai, muzhukka avaroda sondham.",
+   "name": "MYSSKIN",
+   "role": "DIRECTOR",
+   "phrase": "INSPIRED BY HOLMES, NOT BASED",
+   "source": "THE NEWS MINUTE · 2017",
+   "cues": {
+    "name": {
+     "word": "மிஷ்கின்"
+    },
+    "phrase": {
+     "word": "இன்ஸ்பிரேஷன்"
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "இன்ஸ்பிரேஷன்"
+     },
+     "type": "pop"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s2",
+   "voice": "இன்னைக்கு மிஷ்கினோட ட்ரெயின் ரிலீஸ். ஆனா அவரோட ஹீரோக்கள்ல, ஒருத்தர் தனி.",
+   "voice_tg": "Innaikku Mysskin-oda Train release. Aana avaroda herokkalla, oruthar thani.",
+   "echo": "THUPPARIVAALAN · CHENNAI'S SHERLOCK",
+   "question": [
+    {
+     "text": "HOLMES OR",
+     "size": 130
+    },
+    {
+     "text": "KANIYAN?",
+     "size": 150,
+     "color": "#F8C868"
+    }
+   ],
+   "sub": "",
+   "note": "MYSSKIN'S TRAIN · IN CINEMAS TODAY",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Thupparivaalan (2017) is Mysskin's Sherlock Holmes in Chennai: Vishal is the detective Kaniyan, Prasanna his friend Mano, a Watson-type role.",
+   "But the hero's name is Tamil: Kaniyan Poongundranar is the Sangam poet who wrote 'Yaadhum oore yaavarum kelir'.",
+   "Mysskin said the pair are inspired by Holmes and Watson, not based on them (The News Minute). His Train opens today.",
+   "Holmes or Kaniyan?",
+   "Sources: Wikipedia, The News Minute, Deccan Chronicle, Milliblog."
+  ],
+  "hashtags": [
+   "#Thupparivaalan",
+   "#Mysskin",
+   "#Vishal",
+   "#SherlockHolmes"
+  ],
+  "cover": "THUPPARIVAALAN · CHENNAI'S SHERLOCK",
+  "slot": "21:30",
+  "first_comment": "Kaniyan Poongundranar's line is Purananuru 192."
+ },
+ "slot_reason": "Late-night evergreen breakdown at 21:30 (BEFORE YOU SLEEP): Mysskin's detective on the day his Train is released. Tamil film.",
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 7,
+  "original": 7,
+  "total_100": 71
+ },
+ "ig_audio": {
+  "id": "32619968294317839",
+  "song": "Badass",
+  "mood": "tense"
+ }
+}

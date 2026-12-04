@@ -1,0 +1,233 @@
+{
+ "id": "2026-12-04-update-scene-netflix-5-languages",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "scene",
+  "new_event": "Suriya's Scene, in theatres since 6 Nov, streams on Netflix from today, 4 Dec, in five languages (Tamil, Hindi, Telugu, Malayalam, Kannada).",
+  "first_source": {
+   "by": "Netflix India",
+   "link": "https://www.youtube.com/watch?v=1Zydh3CSMYA"
+  },
+  "topic": "Scene lands on Netflix today in 5 languages",
+  "facts": [
+   "Netflix streams Scene from 4 Dec in Tamil, Hindi, Telugu, Malayalam and Kannada (Sacnilk; Filmibeat)",
+   "Theatrical release 6 Nov 2026 (Khaleej Times; Esquire India)",
+   "Netflix India's Scene trailer: 1,305,498 views at 05:40 IST 4 Dec (official upload)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/news/suriyas-scene-to-stream-on-netflix-from-december-4-in-five-languages",
+   "https://www.filmibeat.com/tamil/news/2026/scene-ott-release-date-when-where-to-watch-suriya-naslen-nazriya-nazim-film-online-539735.html",
+   "https://www.khaleejtimes.com/scene-ott-release-date-suriya-nazriya-nazim-naslen-jithu-madhavan",
+   "https://www.youtube.com/watch?v=1Zydh3CSMYA"
+  ],
+  "angle_type": "what_next",
+  "analysis": "Our own: 28 days from theatres to Netflix."
+ },
+ "worth_it": {
+  "fan_opens_because": "Everyone who missed Scene in theatres can watch it at home from today.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/scene/1Zydh3CSMYA_maxres1.jpg",
+   "fetch": {
+    "youtube": "1Zydh3CSMYA",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.3,
+    0.12,
+    0.45,
+    0.85
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "SCENE LEVEL UP 🚀",
+     "size": 96
+    },
+    {
+     "text": "NETFLIX FROM TODAY",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🚀",
+     "🔥",
+     "🍿"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "SCENE",
+   "number": {
+    "value": 5,
+    "unit": " LANGUAGES",
+    "money": false
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "levelup",
+   "in": "whip",
+   "dur": 7.0,
+   "kicker": "THEATRES → NETFLIX",
+   "name": "SCENE",
+   "level": 28,
+   "label": "DAYS AFTER RELEASE",
+   "unlocks": [
+    "TAMIL",
+    "HINDI · TELUGU",
+    "MALAYALAM · KANNADA"
+   ],
+   "shout": "NOW STREAMING",
+   "color": "#E05050",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 3.6,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "NETFLIX TRAILER VIEWS",
+   "value": 13.1,
+   "unit": " LAKH",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "NETFLIX INDIA · 4 DEC"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 1,
+   "bg_word": "HYPE"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "SCENE · ON NETFLIX",
+   "question": [
+    {
+     "text": "TONIGHT'S",
+     "size": 130
+    },
+    {
+     "text": "WATCH?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Suriya · Nazriya · Naslen · Jithu Madhavan",
+   "bg_word": "?",
+   "note": "ON NETFLIX FROM TODAY · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Scene is on Netflix from today, 4 Dec, in Tamil, Hindi, Telugu, Malayalam and Kannada (Sacnilk, Filmibeat).",
+   "Suriya, Nazriya and Naslen's film came to theatres on 6 Nov: 28 days to streaming.",
+   "Friday night sorted?",
+   "Figures: Sacnilk, Filmibeat, Khaleej Times; trailer views from Netflix India's upload, 4 Dec 05:40."
+  ],
+  "cover": "SCENE · ON NETFLIX TODAY",
+  "first_comment": "It streams in five languages, Tamil first.",
+  "hashtags": [
+   "#Scene",
+   "#Suriya",
+   "#NetflixIndia",
+   "#JithuMadhavan"
+  ],
+  "slot": "11:00"
+ },
+ "slot_reason": "Late morning (TODAY): the day's OTT drop, the update from outside the theatre releases. Not the 08:30 'out now' slot, which goes to the films in cinemas.",
+ "virality": {
+  "value": 7,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 6,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 9,
+  "original": 6,
+  "total_100": 68
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "637121142256424",
+  "song": "Kanimaa",
+  "mood": "celebration"
+ },
+ "source_line": "SOURCE: SACNILK · FILMIBEAT · 4 DEC"
+}

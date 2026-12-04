@@ -1,0 +1,230 @@
+{
+ "id": "2026-12-04-update-makkal-kaavalan-30-lakh-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan's trailer passed 30 lakh views (3,044,849 at 05:40 IST 4 Dec) on release day, after the last-minute censor clearance.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
+  },
+  "topic": "Makkal Kaavalan: 30 lakh views on release day",
+  "facts": [
+   "Trailer: 2,459,253 views 05:50 IST 3 Dec; 3,044,849 views 05:40 IST 4 Dec (official upload)",
+   "CBFC clearance at the last minute; releases 4 Dec (DT Next)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=_kmYit57O_4",
+   "https://www.dtnext.in/entertainment/cinema/makkal-kaavalan-release-in-doubt-as-censor-board-seeks-changes-to-key-scene"
+  ],
+  "angle_type": "momentum",
+  "analysis": "Our own: 5.8 lakh new views in one day."
+ },
+ "worth_it": {
+  "fan_opens_because": "The film nearly missed its date; its trailer kept climbing anyway.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres3.jpg",
+   "fetch": {
+    "youtube": "_kmYit57O_4",
+    "frame": "maxres3"
+   },
+   "crop": [
+    0.25,
+    0.0,
+    0.55,
+    0.9
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "30 LAKH MADNESS 🔥",
+     "size": 96
+    },
+    {
+     "text": "CLEARED. OUT TODAY.",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🔥",
+     "🚨",
+     "🎬"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "MAKKAL KAAVALAN",
+   "number": {
+    "value": 30.4,
+    "unit": " LAKH VIEWS",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "speedo",
+   "in": "whip",
+   "dur": 6.0,
+   "kicker": "TRAILER VIEWS · RELEASE DAY",
+   "value": 30.4,
+   "max": 35,
+   "unit": " LAKH",
+   "money": false,
+   "decimals": 1,
+   "label": "MAKKAL KAAVALAN",
+   "note": "YESTERDAY: 24.6 LAKH",
+   "redline": 24.6,
+   "bg_word": "SPEED",
+   "sfx": [
+    {
+     "at": 0.4,
+     "type": "riser"
+    },
+    {
+     "at": 2.4,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "NEW VIEWS IN 24 HOURS",
+   "value": 5.8,
+   "unit": " LAKH",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "3 DEC 6 AM → 4 DEC 6 AM"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 1,
+   "bg_word": "BUZZ"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "MAKKAL KAAVALAN · 30 LAKH",
+   "question": [
+    {
+     "text": "RANJITH'S",
+     "size": 130
+    },
+    {
+     "text": "NEXT HIT?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Manikandan · Santhosh Kumar · Pa Ranjith",
+   "bg_word": "?",
+   "note": "IN CINEMAS TODAY · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan got its censor clearance at the last minute and is in cinemas today (DT Next).",
+   "Its trailer: 24.6 lakh views yesterday morning, 30.4 lakh today.",
+   "Pa Ranjith's next hit?",
+   "Figures: the official YouTube upload, 3 and 4 Dec about 05:45."
+  ],
+  "cover": "MAKKAL KAAVALAN · 30 LAKH",
+  "first_comment": "Pa Ranjith's Neelam Studios produced it with Birla Studios.",
+  "hashtags": [
+   "#MakkalKaavalan",
+   "#Manikandan",
+   "#PaRanjith",
+   "#Kollywood"
+  ]
+ },
+ "slot_reason": "Reserve: release-day only; fills any empty update slot.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 61
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "657855598598590",
+  "song": "Arabic Kuthu",
+  "mood": "celebration"
+ },
+ "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM",
+ "reserve": true
+}

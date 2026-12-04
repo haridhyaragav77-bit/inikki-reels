@@ -1,0 +1,244 @@
+{
+ "id": "2026-12-04-update-aasa-aththaan-vs-respectaa-fight",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "pocket-novel",
+  "new_event": "Two big songs dropped within a minute of each other at 17:00 on 3 Dec: Pocket Novel's 'Aasa Aththaan' (GV Prakash) has 56.3 lakh views, Scene's 'Respectaa' (Sushin Shyam) 9.8 lakh, at 05:40 IST 4 Dec.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=x_gMjS-JiJ0"
+  },
+  "topic": "Same hour, two songs: Aasa Aththaan knocks out Respectaa",
+  "facts": [
+   "Aasa Aththaan video song: 5,634,952 views at 05:40 IST 4 Dec (official upload, Think Music India, posted 3 Dec 17:01)",
+   "Respectaa video song: 976,395 views at 05:40 IST 4 Dec (official upload, Sony Music South, posted 3 Dec 17:00)",
+   "Pocket Novel releases 14 Jan 2027 (Outlook India; The Hollywood Reporter India)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=x_gMjS-JiJ0",
+   "https://www.youtube.com/watch?v=DdyGfq0-2uo",
+   "https://www.outlookindia.com/art-entertainment/south-cinema/pocket-novel-release-date-vijay-sethupathi-malavika-mohanan-film-with-thiagarajan-kumararaja-pongal-2027-release"
+  ],
+  "angle_type": "same_start_different_road",
+  "analysis": "Our own: Aasa Aththaan has about 5.8 times Respectaa's views in the same 13 hours.",
+  "note": "DRAFT for 18:00: Refresh, update both view counts (and swap in the day's fresher news if hotter, e.g. day-1 talk for Train or Makkal Kaavalan)."
+ },
+ "worth_it": {
+  "fan_opens_because": "Two songs came out in the same minute; one is running away with it.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/pocket-novel/x_gMjS-JiJ0_maxres2.jpg",
+   "fetch": {
+    "youtube": "x_gMjS-JiJ0",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.3,
+    0.0,
+    0.45,
+    0.85
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "SONG FIGHT 🥊 KNOCKOUT!",
+     "size": 96
+    },
+    {
+     "text": "SAME HOUR, 5X THE VIEWS",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🥊",
+     "🔥",
+     "🎵"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "AASA ATHTHAAN",
+   "number": {
+    "value": 56.3,
+    "unit": " LAKH VIEWS",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "fight",
+   "in": "whip",
+   "dur": 7.0,
+   "heading": "VIEWS · FIRST 13 HOURS",
+   "bg_word": "FIGHT",
+   "left": {
+    "name": "AASA ATH.",
+    "color": "#F8C028"
+   },
+   "right": {
+    "name": "RESPECTAA",
+    "color": "#40B0F0"
+   },
+   "rounds": [
+    {
+     "label": "YOUTUBE VIEWS",
+     "left": 56.3,
+     "right": 9.8,
+     "win": "left",
+     "unit": " L",
+     "money": false
+    }
+   ],
+   "result": "AASA ATHTHAAN WINS 🥊",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "AASA ATHTHAAN VS RESPECTAA",
+   "value": 5.8,
+   "unit": "X THE VIEWS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "SAME HOUR · 3 DEC 5 PM"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 1,
+   "bg_word": "GAP"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "AASA ATHTHAAN VS RESPECTAA",
+   "question": [
+    {
+     "text": "ON REPEAT",
+     "size": 130
+    },
+    {
+     "text": "ALREADY?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Pocket Novel · Scene",
+   "bg_word": "?",
+   "note": "POCKET NOVEL · IN CINEMAS 14 JAN"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Two songs dropped at 17:00 yesterday: Pocket Novel's Aasa Aththaan (GV Prakash) and Scene's Respectaa (Sushin Shyam).",
+   "By this morning: Aasa Aththaan 56.3 lakh views, Respectaa 9.8 lakh.",
+   "Which one is on repeat for you?",
+   "Figures: the official YouTube uploads, 4 Dec about 05:40."
+  ],
+  "cover": "SONG FIGHT · AASA ATHTHAAN VS RESPECTAA",
+  "first_comment": "Pocket Novel opens on 14 Jan for Pongal.",
+  "hashtags": [
+   "#AasaAththaan",
+   "#PocketNovel",
+   "#GVPrakash",
+   "#Respectaa"
+  ],
+  "slot": "18:00"
+ },
+ "slot_reason": "Evening (TONIGHT): DRAFT; the Refresh run rewrites it with the day's fresh news. The update from outside today's releases (a Pongal film's song).",
+ "virality": {
+  "value": 6,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 6,
+  "total_100": 66
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "1248636753214119",
+  "song": "Monica",
+  "mood": "fun"
+ },
+ "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM"
+}

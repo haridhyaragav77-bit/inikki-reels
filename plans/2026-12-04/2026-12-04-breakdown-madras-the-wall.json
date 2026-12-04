@@ -1,0 +1,366 @@
+{
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "length_s": [
+  50,
+  90
+ ],
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "id": "2026-12-04-breakdown-madras-the-wall",
+ "design": "spotlight",
+ "length_reason": "One point (the fight is over a wall, and Ranjith saw such fights for real), told as the wall, the man who painted walls, and why a wall matters: about 50 s.",
+ "lead": {
+  "topic": "Madras: the real villain is a wall",
+  "angle": "real_story",
+  "point": "In Madras the fight is over a wall, and Pa Ranjith, once a signboard artist, saw people fight over walls for real.",
+  "insight": "Madras (2014) is built around two political groups in North Chennai fighting over one wall and whose painting goes on it. Pa. Ranjith worked as a signboard artist painting walls, and told IANS he had seen people fight over a wall. He told Behindwoods the film is about the politics of walls that parties reserve for painting.",
+  "why_now": "Pa. Ranjith's Neelam Studios co-produces Makkal Kaavalan, out today after a last-minute censor clearance (DT Next). Tamil film.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Madras_(film) (2014; Karthi; two groups in North Chennai fight over a wall)",
+   "https://www.business-standard.com/article/news-ians/ranjith-s-work-as-signboard-artist-inspired-madras-114092500214_1.html (IANS: signboard artist; 'I've seen people fight over a wall')",
+   "https://behindwoods.com/tamil-director/pa-ranjith/an-exclusive-interview-with-madras-director-paranjith.html (the politics of walls parties reserve for painting)",
+   "https://www.dtnext.in/entertainment/cinema/makkal-kaavalan-release-in-doubt-as-censor-board-seeks-changes-to-key-scene (Makkal Kaavalan cleared, out 4 Dec)"
+  ],
+  "inspired_by": "own idea (facts from Ranjith's 2014 interviews)"
+ },
+ "worth_it": {
+  "learn": "Madras's wall fight came from what Ranjith saw while painting walls for a living.",
+  "stop": "The villain of Madras is a wall.",
+  "why_now": "Ranjith's Makkal Kaavalan is out today.",
+  "send_to": "The friend who loves Madras or North Chennai films.",
+  "best_angle": "Yes: everyone remembers the wall; few know where it came from."
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_revolt",
+    "from": 25.6,
+    "screen": 0,
+    "mood": "tension (brief: fresh for breakdowns); every free track played in the last 7 days, so Make swaps it for a free one or drops it"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/madras/-SzlsRBPPCg_maxres2.jpg",
+   "fetch": {
+    "youtube": "-SzlsRBPPCg",
+    "frame": "maxres2"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/madras/-SzlsRBPPCg_maxres3.jpg",
+   "fetch": {
+    "youtube": "-SzlsRBPPCg",
+    "frame": "maxres3"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/madras/-SzlsRBPPCg_maxres1.jpg",
+   "fetch": {
+    "youtube": "-SzlsRBPPCg",
+    "frame": "maxres1"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s1",
+   "film": "MADRAS",
+   "type": "THE VILLAIN IS A WALL",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "மெட்ராஸ் படத்தோட வில்லன் ஒரு மனுஷன் இல்ல. ஒரு சுவர்.",
+   "voice_tg": "Madras padathoda villain oru manushan illa. Oru suvar.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0
+   ]
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    0,
+    2
+   ],
+   "heading": "ONE WALL. TWO SIDES.",
+   "ground": "city",
+   "voice": "வட சென்னையில ரெண்டு கட்சி ஆளுங்க. நடுவுல ஒரே ஒரு சுவர். அதுல யாரோட படம் வரையணும்? அதுக்குத்தான் இந்த மொத்த சண்டை.",
+   "voice_tg": "Vada Chennai-la rendu katchi aalunga. Naduvula ore oru suvar. Adhula yaaroda padam varaiyanum? Adhukkuthaan indha mottha sandai.",
+   "props": [
+    {
+     "id": "left",
+     "icon": "crowd",
+     "x": 0.14,
+     "y": 0.72,
+     "size": 0.9,
+     "color": "accent",
+     "cue": {
+      "word": "ரெண்டு"
+     },
+     "enter": "slide",
+     "label": "SIDE A"
+    },
+    {
+     "id": "right",
+     "icon": "crowd",
+     "x": 0.86,
+     "y": 0.72,
+     "size": 0.9,
+     "flip": true,
+     "color": "second",
+     "cue": {
+      "word": "கட்சி"
+     },
+     "enter": "slide",
+     "label": "SIDE B"
+    },
+    {
+     "id": "wall",
+     "icon": "building",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 1.4,
+     "color": "white",
+     "cue": {
+      "word": "சுவர்."
+     },
+     "enter": "rise",
+     "label": "THE WALL",
+     "label_at": "below",
+     "acts": [
+      {
+       "do": "shake",
+       "cue": {
+        "word": "சண்டை."
+       }
+      }
+     ]
+    },
+    {
+     "id": "face",
+     "icon": "person",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.6,
+     "color": "accent",
+     "cue": {
+      "word": "படம்"
+     },
+     "enter": "pop",
+     "label": "WHOSE FACE?",
+     "label_at": "above",
+     "acts": [
+      {
+       "do": "light",
+       "cue": {
+        "word": "வரையணும்?"
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "left",
+     "to": "wall",
+     "cue": {
+      "word": "அதுக்குத்தான்"
+     },
+     "style": "string"
+    },
+    {
+     "from": "right",
+     "to": "wall",
+     "cue": {
+      "word": "மொத்த"
+     },
+     "style": "string"
+    }
+   ],
+   "focus": {
+    "on": "wall",
+    "to": 1.3,
+    "cue": {
+     "word": "நடுவுல"
+    },
+    "d": 0.8
+   },
+   "slam_text": "ONE WALL. TWO SIDES.",
+   "slam_cue": {
+    "word": "சண்டை."
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "சண்டை."
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "quote",
+   "in": "whip",
+   "src": [
+    1
+   ],
+   "voice": "இது கற்பனை இல்ல. பா. ரஞ்சித், சைன்போர்டு ஆர்டிஸ்டா சுவர்ல படம் வரைஞ்சவர். ஒரு சுவருக்காக மக்கள் அடிச்சுக்கிறத, அவரே நேர்ல பார்த்திருக்கார்.",
+   "voice_tg": "Idhu karpanai illa. Pa. Ranjith, signboard artist-aa suvarla padam varainjavar. Oru suvarukkaaga makkal adichukkiradha, avare nerla paarthirukkaar.",
+   "name": "PA. RANJITH",
+   "role": "DIRECTOR · ONCE A SIGNBOARD ARTIST",
+   "phrase": "SEEN PEOPLE FIGHT OVER A WALL",
+   "source": "IANS · 2014",
+   "cues": {
+    "name": {
+     "word": "ரஞ்சித்,"
+    },
+    "phrase": {
+     "word": "அடிச்சுக்கிறத,"
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "அடிச்சுக்கிறத,"
+     },
+     "type": "pop"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "meter",
+   "in": "push",
+   "src": [
+    2
+   ],
+   "heading": "WHAT A WALL IS WORTH",
+   "label": "THE WALL",
+   "voice": "சென்னையில கட்சிகள் சுவர்களை முன்னாடியே பிடிச்சு வெச்சுக்கும். அந்த சுவர் தான் விளம்பரம். அதுவே கௌரவம். அதனால, ஒரு சுவர் உயிரையே வாங்குற அளவுக்கு போகுது.",
+   "voice_tg": "Chennai-la katchigal suvargalai munnaadiye pidichu vechukkum. Andha suvar thaan vilambaram. Adhuve gauravam. Adhanaala, oru suvar uyiraiye vaangura alavukku pogudhu.",
+   "levels": [
+    {
+     "label": "AN ADVERT",
+     "value": 40,
+     "cue": {
+      "word": "விளம்பரம்."
+     }
+    },
+    {
+     "label": "PRIDE",
+     "value": 75,
+     "cue": {
+      "word": "கௌரவம்."
+     }
+    },
+    {
+     "label": "A LIFE",
+     "value": 100,
+     "cue": {
+      "word": "உயிரையே"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "word": "உயிரையே"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s2",
+   "voice": "ஒரு சுவர், ஒரு ஊரையே ரெண்டா பிரிக்குது.",
+   "voice_tg": "Oru suvar, oru ooraiye rendaa pirikkudhu.",
+   "echo": "MADRAS · THE VILLAIN IS A WALL",
+   "question": [
+    {
+     "text": "A WALL",
+     "size": 130
+    },
+    {
+     "text": "WORTH A WAR?",
+     "size": 140,
+     "color": "#F8C868"
+    }
+   ],
+   "sub": "",
+   "note": "RANJITH PAINTED WALLS HIMSELF",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "The villain of Madras (2014) is a wall: two groups in North Chennai fight over whose painting goes on it.",
+   "Pa. Ranjith once worked as a signboard artist painting walls, and told IANS he had seen people fight over a wall. He called the film a story about the politics of walls that parties reserve (Behindwoods).",
+   "Ranjith's Makkal Kaavalan, which his Neelam Studios co-produced, is in cinemas today.",
+   "A wall worth a war?",
+   "Sources: Wikipedia, IANS via Business Standard, Behindwoods, DT Next."
+  ],
+  "hashtags": [
+   "#Madras",
+   "#PaRanjith",
+   "#Karthi",
+   "#NorthChennai"
+  ],
+  "cover": "MADRAS · THE VILLAIN IS A WALL",
+  "slot": "20:00",
+  "first_comment": "Ranjith studied at the College of Fine Arts before he painted signboards."
+ },
+ "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT): Pa. Ranjith's best-known wall, on the day his Makkal Kaavalan is released. Tamil film.",
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 7,
+  "original": 7,
+  "total_100": 71
+ },
+ "ig_audio": {
+  "id": "25848987354705173",
+  "song": "Rolex theme",
+  "mood": "tense"
+ }
+}

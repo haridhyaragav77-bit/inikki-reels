@@ -1,0 +1,252 @@
+{
+ "id": "2026-12-04-update-train-vs-makkal-kaavalan-out-today",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan got its censor clearance at the last minute and opens today, 4 Dec, with Mysskin's Train (Vijay Sethupathi). Trailer views at 05:40 IST: Train 90.8 lakh, Makkal Kaavalan 30.4 lakh (up from 24.6 lakh 24 hours earlier).",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
+  },
+  "topic": "Out today: Train vs Makkal Kaavalan, the trailer tug of war",
+  "facts": [
+   "Makkal Kaavalan trailer: 3,044,849 views at 05:40 IST 4 Dec (official upload, Think Music India); 2,459,253 at 05:50 IST 3 Dec",
+   "Train official trailer: 9,079,638 views at 05:40 IST 4 Dec (official upload)",
+   "Makkal Kaavalan cleared by CBFC at the last minute, releases 4 Dec as planned (DT Next, Manikandan confirmed)",
+   "Train opens 4 Dec (releases.yaml, confirmed: The Hollywood Reporter India + Pinkvilla)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=_kmYit57O_4",
+   "https://www.youtube.com/watch?v=RpjvbsqyUUQ",
+   "https://www.dtnext.in/entertainment/cinema/makkal-kaavalan-release-in-doubt-as-censor-board-seeks-changes-to-key-scene",
+   "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release"
+  ],
+  "angle_type": "same_start_different_road",
+  "analysis": "Our own: Train's trailer has about 3 times Makkal Kaavalan's views; Makkal Kaavalan added 5.8 lakh in a day."
+ },
+ "worth_it": {
+  "fan_opens_because": "Two big Tamil films open today, and Makkal Kaavalan's censor clearance came only at the last minute.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/makkal-kaavalan/_kmYit57O_4_maxres3.jpg",
+   "fetch": {
+    "youtube": "_kmYit57O_4",
+    "frame": "maxres3"
+   },
+   "crop": [
+    0.25,
+    0.0,
+    0.55,
+    0.9
+   ]
+  },
+  "s2": {
+   "src": "engine/.cache/stills/train/RpjvbsqyUUQ_maxres2.jpg",
+   "fetch": {
+    "youtube": "RpjvbsqyUUQ",
+    "frame": "maxres2"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "CENSOR SHOWDOWN WON 🔥",
+     "size": 96
+    },
+    {
+     "text": "OUT TODAY WITH TRAIN",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🔥",
+     "🎬",
+     "💥"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "MAKKAL KAAVALAN",
+   "number": {
+    "value": 30.4,
+    "unit": " LAKH VIEWS",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "tug",
+   "in": "whip",
+   "dur": 7.0,
+   "heading": "TRAILER VIEWS · 4 DEC 6 AM",
+   "bg_word": "CLASH",
+   "left": {
+    "name": "TRAIN",
+    "color": "#40B0F0"
+   },
+   "right": {
+    "name": "MAKKAL K.",
+    "color": "#F8C028"
+   },
+   "rounds": [
+    {
+     "label": "TRAILER VIEWS",
+     "left": 90.8,
+     "right": 30.4,
+     "win": "left",
+     "unit": " L",
+     "money": false
+    }
+   ],
+   "result": "TRAIN PULLS AHEAD 💪",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "MAKKAL KAAVALAN · LAST 24 HOURS",
+   "value": 5.8,
+   "unit": " LAKH NEW VIEWS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "24.6 L → 30.4 L"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 1,
+   "bg_word": "BUZZ"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN VS MAKKAL KAAVALAN",
+   "question": [
+    {
+     "text": "WHICH ONE",
+     "size": 130
+    },
+    {
+     "text": "FIRST?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Train · Makkal Kaavalan · in cinemas today",
+   "bg_word": "?",
+   "note": "BOTH IN CINEMAS TODAY · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Out today: Mysskin's Train with Vijay Sethupathi, and Manikandan's Makkal Kaavalan, which got its censor clearance at the last minute (DT Next).",
+   "Trailer views this morning: Train 90.8 lakh, Makkal Kaavalan 30.4 lakh, up 5.8 lakh in a day.",
+   "Which one is first on your list?",
+   "Figures: the official YouTube uploads, 4 Dec about 05:40."
+  ],
+  "cover": "OUT TODAY · TRAIN VS MAKKAL KAAVALAN",
+  "first_comment": "Makkal Kaavalan's certificate came only hours before release day.",
+  "hashtags": [
+   "#Train",
+   "#MakkalKaavalan",
+   "#VijaySethupathi",
+   "#Manikandan"
+  ],
+  "slot": "08:30"
+ },
+ "slot_reason": "First morning slot (TODAY): both films are out today ('out now' takes 08:30), and the censor clearance is fresh news (DT Next).",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 9,
+  "original": 6,
+  "total_100": 68
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "415355463357631",
+  "song": "Vikram theme",
+  "mood": "rivalry"
+ },
+ "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM"
+}

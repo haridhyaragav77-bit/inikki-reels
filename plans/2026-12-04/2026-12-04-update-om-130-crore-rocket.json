@@ -1,0 +1,239 @@
+{
+ "id": "2026-12-04-update-om-130-crore-rocket",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "om",
+  "new_event": "O.M: Operation Mole (Dhanush, Mammootty) reached about ₹129.8 crore gross worldwide in 12 days (Sacnilk), after ₹106 crore on day 6 and ₹122 crore on day 10 (Filmibeat).",
+  "topic": "OM's climb to ₹130 crore",
+  "facts": [
+   "Day 12 worldwide gross ₹129.80 crore; India net ₹81.89 crore (Sacnilk)",
+   "Day 6: past ₹106 crore worldwide (Filmibeat)",
+   "Day 7: ₹111.1 crore worldwide (Filmibeat week 1 report)",
+   "Day 10: past ₹122 crore worldwide (Filmibeat)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/quicknews/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_12",
+   "https://www.filmibeat.com/tamil/news/2026/om-box-office-collection-day-10-dhanush-mammootty-film-crosses-122-crore-worldwide-539707.html",
+   "https://www.filmibeat.com/tamil/news/2026/om-box-office-collection-day-6-dhanush-mammootty-film-crosses-106-cr-worldwide-india-net-nears-66-cr-539315.html"
+  ],
+  "angle_type": "record",
+  "analysis": "Our own: about ₹24 crore added between day 6 and day 12."
+ },
+ "worth_it": {
+  "fan_opens_because": "OM is still climbing as the new Friday films arrive; fans want the latest number.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/om/aGSOpb_6kv8_maxres2.jpg",
+   "fetch": {
+    "youtube": "aGSOpb_6kv8",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.25,
+    0.0,
+    0.5,
+    0.9
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "OM ROCKETS 🚀",
+     "size": 96
+    },
+    {
+     "text": "₹130 CR IN 12 DAYS",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🚀",
+     "🔥",
+     "💰"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "O.M: OPERATION MOLE",
+   "number": {
+    "value": 129.8,
+    "unit": " CR",
+    "money": true,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "rocket",
+   "in": "whip",
+   "dur": 7.0,
+   "kicker": "WORLDWIDE GROSS",
+   "unit": " CR",
+   "money": true,
+   "max": 140,
+   "stops": [
+    {
+     "label": "DAY 6",
+     "value": 106
+    },
+    {
+     "label": "DAY 10",
+     "value": 122
+    },
+    {
+     "label": "DAY 12",
+     "value": 129.8
+    }
+   ],
+   "result": "STILL CLIMBING 🚀",
+   "bg_word": "ROCKET",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.2,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "INDIA NET · 13 DAYS",
+   "value": 81.89,
+   "unit": " CR",
+   "money": true,
+   "land": 1.5,
+   "tag": [
+    "SACNILK"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 2,
+   "bg_word": "NET"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "OM · ₹129.8 CR",
+   "question": [
+    {
+     "text": "₹150 CR",
+     "size": 130
+    },
+    {
+     "text": "NEXT?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Dhanush · Mammootty · Sai Pallavi",
+   "bg_word": "?",
+   "note": "DAY 12 · ₹129.8 CR WORLDWIDE"
+  }
+ ],
+ "package": {
+  "caption": [
+   "O.M: Operation Mole has reached about ₹129.8 crore gross worldwide in 12 days (Sacnilk).",
+   "Day 6: ₹106 crore. Day 10: ₹122 crore. India net: ₹81.89 crore.",
+   "Does it cross ₹150 crore?",
+   "Figures: Sacnilk, Filmibeat."
+  ],
+  "cover": "OM · ₹130 CR CLIMB",
+  "first_comment": "OM crossed ₹100 crore worldwide in its first six days.",
+  "hashtags": [
+   "#OM",
+   "#Dhanush",
+   "#Mammootty",
+   "#BoxOffice"
+  ],
+  "slot": "12:30"
+ },
+ "slot_reason": "Afternoon (AFTER WORK): box office, a third film today; the trade numbers are the freshest found (day 12). Refresh may swap in a newer day if reported.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 6,
+  "total_100": 61
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "27399615783071878",
+  "song": "God Mode",
+  "mood": "hype"
+ },
+ "source_line": "SOURCE: SACNILK · FILMIBEAT · 3 DEC"
+}

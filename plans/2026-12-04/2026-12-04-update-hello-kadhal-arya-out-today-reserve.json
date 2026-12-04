@@ -1,0 +1,249 @@
+{
+ "id": "2026-12-04-update-hello-kadhal-arya-out-today-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  15,
+  30
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "hello-kadhal",
+  "new_event": "Arya's Hello Kadhal opens today, 4 Dec; its trailer has 22.3 lakh views at 05:40 IST.",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=w_xelqOAdRk"
+  },
+  "topic": "Hello Kadhal out today: Arya's romance trailer at 22 lakh",
+  "facts": [
+   "Hello Kadhal trailer: 2,225,231 views at 05:40 IST 4 Dec (official upload)",
+   "Train trailer 9,079,638 and Makkal Kaavalan trailer 3,044,849 views at the same time (official uploads)",
+   "Opens 4 Dec (releases.yaml, confirmed: AP7AM + NewKerala)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=w_xelqOAdRk",
+   "https://www.ap7am.com/en/137639/aryas-romantic-entertainer-hello-kaadhal-to-hit-screens-on-december-4"
+  ],
+  "angle_type": "what_next",
+  "analysis": "Our own: the date-night pick among today's releases."
+ },
+ "worth_it": {
+  "fan_opens_because": "Friday date night: the romance among today's releases.",
+  "spoilers": "None.",
+  "voice": "Off: updates are music-only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/hello-kadhal/w_xelqOAdRk_maxres2.jpg",
+   "fetch": {
+    "youtube": "w_xelqOAdRk",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.3,
+    0.0,
+    0.45,
+    0.9
+   ]
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "still_s": 2.8,
+   "lines": [
+    {
+     "text": "DATE NIGHT KING 👑",
+     "size": 96
+    },
+    {
+     "text": "HELLO KADHAL OUT TODAY",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "💘",
+     "🔥",
+     "🎬"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "image": "s1",
+   "film_name": "HELLO KADHAL",
+   "number": {
+    "value": 22.3,
+    "unit": " LAKH VIEWS",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "still_face": 0.6
+  },
+  {
+   "kind": "race",
+   "in": "whip",
+   "dur": 7.0,
+   "heading": "TODAY'S RELEASES · TRAILER VIEWS",
+   "bg_word": "RACE",
+   "lanes": [
+    {
+     "name": "TRAIN",
+     "value": 90.8,
+     "color": "#40B0F0",
+     "unit": " L",
+     "money": false,
+     "decimals": 1
+    },
+    {
+     "name": "MAKKAL K.",
+     "value": 30.4,
+     "color": "#8BE38F",
+     "unit": " L",
+     "money": false,
+     "decimals": 1
+    },
+    {
+     "name": "HELLO KADHAL",
+     "value": 22.3,
+     "color": "#F06090",
+     "unit": " L",
+     "money": false,
+     "decimals": 1
+    }
+   ],
+   "result": "THE DATE-NIGHT PICK 💘",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "TAMIL FILMS IN CINEMAS TODAY",
+   "value": 3,
+   "unit": " FILMS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "TRAIN · MAKKAL K. · HELLO KADHAL"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "bg_word": "FRIDAY"
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "HELLO KADHAL · OUT TODAY",
+   "question": [
+    {
+     "text": "DATE NIGHT",
+     "size": 130
+    },
+    {
+     "text": "SORTED?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Arya · Nikhila Vimal · Vaishnavi Chaitanya",
+   "bg_word": "?",
+   "note": "IN CINEMAS TODAY · 4 DEC"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Arya's Hello Kadhal is in cinemas from today, 4 Dec.",
+   "Its trailer has 22.3 lakh views this morning.",
+   "Friday date night?",
+   "Figures: the official YouTube upload, 4 Dec about 05:40."
+  ],
+  "cover": "HELLO KADHAL · OUT TODAY",
+  "first_comment": "Hello Kadhal also releases in Telugu as Hello Prema.",
+  "hashtags": [
+   "#HelloKadhal",
+   "#Arya",
+   "#NikhilaVimal",
+   "#DateNight"
+  ]
+ },
+ "slot_reason": "Reserve: evergreen for today only (release day); fills any empty update slot.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 5,
+  "total_100": 61
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "642807903890630",
+  "song": "Megham Karukatha",
+  "mood": "romance"
+ },
+ "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM",
+ "reserve": true
+}
