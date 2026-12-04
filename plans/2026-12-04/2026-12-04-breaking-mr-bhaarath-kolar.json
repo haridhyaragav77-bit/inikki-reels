@@ -1,0 +1,273 @@
+{
+ "id": "2026-12-04-breaking-mr-bhaarath-kolar",
+ "series": "breaking-news",
+ "template": "flash",
+ "fps": 30,
+ "length_s": [
+  15,
+  25
+ ],
+ "badge": "NEW SONG",
+ "when": "4 DEC",
+ "ticker": "MR. BHAARATH · KOLAR LYRIC VIDEO OUT · PRANAV MUNIRAJ · LOKESH KANAGARAJ PRESENTS · IN CINEMAS 11 DEC",
+ "post_at": "2026-12-04T17:55:00+05:30",
+ "lead": {
+  "film": "mr-bhaarath",
+  "new_event": "The Kolar lyric video from Mr. Bhaarath went up on Think Music India at 17:00 IST, 4 Dec.",
+  "topic": "Mr. Bhaarath's Kolar lyric video is out, a week before the film opens on 11 Dec",
+  "facts": [
+   "Kolar lyric video posted by Think Music India, 4 Dec 17:00 IST (first source; checked the link opens on the official channel)",
+   "A Pranav Muniraj musical (song key art); Niranjan writes and directs; Lokesh Kanagaraj presents under G Squad (IANS)",
+   "In cinemas 11 Dec, moved from 1 Oct (IANS, 6 Nov); title inspired by Rajinikanth's 1986 Mr. Bharath (DT Next)"
+  ],
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=GoJs4jFgbCs"
+  },
+  "sources": [
+   "https://www.youtube.com/watch?v=GoJs4jFgbCs",
+   "https://www.newkerala.com/news/a/director-niranjans-mr-bhaarath-now-hit-screens-december-894.htm",
+   "https://www.dtnext.in/entertainment/cinema/lokesh-kanagarajs-production-gets-rajini-starrer-mr-bhaarath-as-title-815799"
+  ],
+  "visuals": [
+   "Lyric video frames: the HEYY wave, the HEART VAARANE card (YouTube's thumbnail not used, Harish 3 Dec)"
+  ],
+  "note": "Not the first song (La La La came earlier); Kolar is new today and the film opens in a week. Mr. Bhaarath has no other reel today. Breaking reels today: 1 of 2."
+ },
+ "worth_it": {
+  "confirmed": "Yes: the official upload on Think Music India (on the first_sources list) is its own proof; the link opens on @thinkmusicofficial.",
+  "today": "Out at 17:00 today, one week before release; a Lokesh Kanagaraj-presented film.",
+  "stills": "Lyric video frames only."
+ },
+ "voice": {
+  "on": false
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "playful lift"
+   }
+  ],
+  "level_db": -12.5,
+  "xfade": 0.5,
+  "fade_out": 1.0
+ },
+ "ig_audio": {
+  "id": "657855598598590",
+  "song": "Arabic Kuthu",
+  "mood": "fun"
+ },
+ "assets": {
+  "key": {
+   "src": "engine/.cache/stills/mr-bhaarath/GoJs4jFgbCs_maxres1.jpg",
+   "fetch": {
+    "youtube": "GoJs4jFgbCs",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.3,
+    0.0,
+    0.42,
+    1.0
+   ]
+  },
+  "wave": {
+   "src": "engine/.cache/stills/mr-bhaarath/GoJs4jFgbCs_maxres1.jpg",
+   "fetch": {
+    "youtube": "GoJs4jFgbCs",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.2,
+    0.0,
+    0.62,
+    1.0
+   ]
+  },
+  "heart": {
+   "src": "engine/.cache/stills/mr-bhaarath/GoJs4jFgbCs_maxres3.jpg",
+   "fetch": {
+    "youtube": "GoJs4jFgbCs",
+    "frame": "maxres3"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    0.6,
+    1.0
+   ]
+  },
+  "poster": {
+   "src": "engine/.cache/stills/mr-bhaarath/GoJs4jFgbCs_maxres3.jpg",
+   "fetch": {
+    "youtube": "GoJs4jFgbCs",
+    "frame": "maxres3"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "key",
+   "fx": 0.5,
+   "fy": 0.35,
+   "dur": 3.2,
+   "film": "MR. BHAARATH",
+   "what": "KOLAR SONG OUT",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.8,
+     "type": "glitch"
+    }
+   ],
+   "poster": "poster",
+   "poster_tag": "KOLAR"
+  },
+  {
+   "kind": "team",
+   "in": "glitch",
+   "image": "wave",
+   "fx": 0.5,
+   "dur": 4.2,
+   "heading": "THE TEAM",
+   "gap": 0.55,
+   "people": [
+    {
+     "name": "PRANAV MUNIRAJ",
+     "role": "MUSIC"
+    },
+    {
+     "name": "NIRANJAN",
+     "role": "DIRECTOR"
+    },
+    {
+     "name": "SAMYUKTHA",
+     "role": "STARRING"
+    },
+    {
+     "name": "LOKESH KANAGARAJ",
+     "role": "PRESENTS"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.85,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.95,
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "kind": "fact",
+   "in": "glitch",
+   "image": "heart",
+   "fx": 0.3,
+   "fy": 0.4,
+   "zoom": 1.2,
+   "dur": 3.4,
+   "lines": [
+    "TITLE FROM RAJINI'S",
+    "1986 MR. BHARATH"
+   ],
+   "source": "Source: DT Next",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.55,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "date",
+   "in": "glitch",
+   "image": "wave",
+   "fx": 0.45,
+   "dur": 3.8,
+   "month": "DECEMBER",
+   "day": 11,
+   "year": "2026",
+   "land": 1.0,
+   "line": "IN THEATRES · ONE WEEK TO GO",
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "riser"
+    },
+    {
+     "at": 1.0,
+     "type": "impact"
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "poster",
+   "dur": 3.6,
+   "echo": "BREAKING · MR. BHAARATH: KOLAR OUT",
+   "question": [
+    {
+     "text": "KOLAR:",
+     "size": 130
+    },
+    {
+     "text": "WEEK'S EARWORM?",
+     "size": 110,
+     "color": "#E5484D"
+    }
+   ],
+   "note": "IN CINEMAS 11 DEC",
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Kolar, the new song from Mr. Bhaarath, is out.",
+   "A Pranav Muniraj musical, written and directed by Niranjan, presented by Lokesh Kanagaraj's G Squad.",
+   "Mr. Bhaarath reaches cinemas on 11 December.",
+   "Figures: Think Music India (4 Dec 17:00), IANS (6 Nov), DT Next.",
+   "மிஸ்டர் பாரத் — கோலார் பாடல்."
+  ],
+  "hashtags": [
+   "#mrbhaarath",
+   "#kolar",
+   "#lokeshkanagaraj",
+   "#pranavmuniraj",
+   "#tamilcinema"
+  ],
+  "cover": "BREAKING · MR. BHAARATH: KOLAR OUT",
+  "slot": "as soon as rendered",
+  "first_comment": "The film's title nods to Rajinikanth's 1986 Mr. Bharath."
+ }
+}
