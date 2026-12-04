@@ -358,6 +358,11 @@ def main(plan_path, work):
                 print(f"voice: spoken {tempo:.2f}x faster to fit {longest} s", file=sys.stderr)
 
     # 2. timeline
+    import yaml       # the pacing looks (config/engine.yaml pacing.templates)
+    _root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    with open(os.path.join(_root, "config", "engine.yaml"), encoding="utf-8") as fh:
+        ENGINE = yaml.safe_load(fh) or {}
+    paced = plan.get("template") in ((ENGINE.get("pacing") or {}).get("templates") or [])
     t = 0.0
     tl = []
     voice_audio = {}
@@ -369,7 +374,10 @@ def main(plan_path, work):
             v = decode(mp3, ch=1)
             vd = len(v) / SR
             voice_audio[i] = v
-            dur = max(s.get("min", 0.0), lead + vd + s.get("tail", 0.3))
+            # a look with a reading pace (bulletin) keeps its planned seconds as the floor: the voice may lengthen a
+            # screen, never cut it below the time to read it (Harish, 4 Dec: voiced movie updates)
+            floor = float(s["dur"]) if paced and s.get("dur") else 0.0
+            dur = max(s.get("min", 0.0), floor, lead + vd + s.get("tail", 0.3))
             entry["voice_at"] = round(t + lead, 3)
             entry["voice_end"] = round(t + lead + vd, 3)
             entry["words"] = [{"w": w["w"], "t": round(t + lead + w["t"], 3), "d": round(w["d"], 3)} for w in words]

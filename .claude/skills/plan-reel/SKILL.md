@@ -27,10 +27,12 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   (where to watch in India, checked on JustWatch today) and a reason of 6 words or fewer. Add each film to
   niches/tamil-cinema/knowledge/recommended_log.csv.
 - Movie updates, reserves too (Harish, 2 Dec; the plan check refuses less): a viral scene each, like the tennis match.
-  Copy plans/reference/update-badge.json (Harish, 3 Dec: stay green). title (hook: "badge") → ONE playful scene →
-  at most one `number` → end, about 20-24 s. The title: the film's face in a small round badge for under 3 s ("image",
-  "still_face" 0.5-0.7), "film_name" typed by us, 2 short lines in capitals with a hype word and one emoji, "burst",
-  and "number" {value, unit, money, decimals}: our own number is the hero. A versus angle: title.vs (two badges).
+  Copy plans/reference/update-own.json (Harish, 4 Dec: no film picture, our voice, our finding). title (hook: "badge",
+  no "image") → ONE playful scene → at most one `number` → end, about 22-32 s. No "assets". Every screen speaks: Tamil
+  "voice" + Tanglish "voice_tg" (same word count), our take in 6-12 words, never reading the screen; "voice": {"on": true,
+  "provider": "microsoft", "voice": "ta-IN-ValluvarNeural"}. lead.finding: our own number that no source states. The
+  title: "film_name" typed by us, 2 short lines in capitals with a hype word and one emoji, "burst",
+  and "number" {value, unit, money, decimals}: our own number is the hero. A versus angle: title.vs (left and right names, no images).
   Scene (templates/README.md, bulletin) by the story: head to head → match, fight or tug (1-3 rounds, names ≤10,
   labels ≤16); 3-4 rivals → race; a climb over time → rocket; one big number vs a record → speedo; a milestone →
   levelup. Never the scene of another update today or of the last 3 (the brief lists them). Views and likes: money: false.
@@ -43,7 +45,9 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   source ("Figures: ..."). The first comment is a plain question or a fact.
   Fixing an older voiced plan: never change its voice lines (one take: the whole reel is bought again); add
   "voice_drop": [{"ta": "<the Tamil words, exactly>", "tg": "<the Tanglish words>"}] to the screen to cut an ask out.
-- Updates and breaking: music-only, no spoilers, 2 trusted sources in lead.sources.
+- Updates (Harish, 4 Dec, AGENT.md 5.10 #14): no film picture at all, our voice on every screen (Tamil "voice" + Tanglish
+  "voice_tg", free Microsoft voice), lead.finding = our own number no source states. Copy plans/reference/update-own.json.
+  Breaking: music-only. No spoilers, 2 trusted sources in lead.sources.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.
   List every review in "rating" (stars as the critic gave them, else a verbal word), run the plan check: it prints the

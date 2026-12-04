@@ -52,6 +52,45 @@ check(not plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"]), "a s
 check(not plancheck.check_stay_green(dict(flagged, id="2026-12-03-update-x"), "bulletin", flagged["screens"], "2026-12-03-update-x"),
       "plans before 4 Dec are not held by the new rule")
 
+# 4 Dec (AGENT.md 5.10 #14): Instagram flagged these three movie updates; from 5 Dec an update shows no film picture,
+# speaks on every screen (free Microsoft voice) and carries our own finding.
+for n in ("update-hello-kadhal-arya-out-today-reserve", "update-train-vs-makkal-kaavalan-out-today", "update-scene-netflix-5-languages"):
+    p = json.loads(Path(f"plans/2026-12-04/2026-12-04-{n}.json").read_text(encoding="utf-8"))
+    p["id"] = p["id"].replace("2026-12-04", "2026-12-05")
+    E = plancheck.check_stay_green(p, "bulletin", p["screens"], p["id"])
+    check(any("No film pictures" in e for e in E) and any("no voice line" in e for e in E) and any("finding" in e for e in E),
+          f"the flagged {n} is refused from 5 Dec (picture, no voice, no finding)")
+own = json.loads(Path("plans/reference/update-own.json").read_text(encoding="utf-8"))
+own = dict(own, id="2026-12-05-update-own", reference=False)
+E = plancheck.check_stay_green(own, "bulletin", own["screens"], own["id"])
+check(not E, "the new reference update (no picture, our voice, our finding) passes" + (f": {E}" if E else ""))
+q = copy.deepcopy(own); q["voice"]["provider"] = "elevenlabs"
+check(any("Microsoft" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "updates use the free voice, never ElevenLabs credits")
+q = copy.deepcopy(own); q["lead"]["finding"] = q["lead"]["facts"][0]
+check(any("word for word" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a finding copied from a source is refused")
+
+# 4 Dec face test: one free Commons photo of the actor, credited, at most one a day, until 18 Dec
+face = json.loads(Path("plans/samples/2026-12-05-sample-face-test-makkal-kaavalan.json").read_text(encoding="utf-8"))
+face = dict(face, sample=False)
+check(not plancheck.check_own_update(face, face["screens"]), "a face test with a credited Commons photo passes")
+q = copy.deepcopy(face); q["assets"]["face"]["fetch"] = {"youtube": "_kmYit57O_4", "frame": "maxres2"}
+check(any("Wikimedia Commons only" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test with a trailer frame is refused")
+q = copy.deepcopy(face); q["package"]["caption"] = q["package"]["caption"][:-1]
+check(any("credit" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test without the credit in the caption is refused")
+q = copy.deepcopy(face); q["id"] = "2026-12-19-update-face"
+check(any("not running" in e for e in plancheck.check_own_update(q, q["screens"])), "the face test stops after its end date")
+
+import importlib.util, yaml, sys, types
+try:
+    import PIL  # the test box on GitHub has no picture library; press_author needs none
+except ImportError:
+    sys.modules["PIL"] = types.SimpleNamespace(Image=None, ImageFilter=None)
+_spec = importlib.util.spec_from_file_location("assets", "engine/render/assets.py"); A = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(A)
+_press = yaml.safe_load(open("config/engine.yaml", encoding="utf-8"))["stay_green"]["face_test"]["press_authors"]
+check(A.press_author("Time of india", _press), "a 'free' photo credited to Time of india is refused as a press photo")
+check(A.press_author("Behindwoods", _press) and A.press_author("Lyca Productions", _press), "film sites and studios are refused too")
+check(not A.press_author("Vinoth Kumar", _press) and not A.press_author("Prestonee", _press), "a photographer's own work passes")
+
 from engine import post
 import tempfile
 real_root = post.ROOT

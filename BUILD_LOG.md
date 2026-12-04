@@ -1,5 +1,14 @@
 # Build log (plain words, newest first)
 
+## 4 Dec 19:00 — Updates become our own: no film pictures, our voice, our finding
+Harish: all three 4 Dec updates were flagged ("This content may not be original to you"; the account is not recommended to non-followers).
+- Root cause: the flag is on the whole account, judged over about 30 days, so per-reel fixes looked like failures. The three flagged reels
+  were movie updates whose biggest picture was a face from the official trailer, with no voice; breakdowns use frames too but were not
+  flagged, because our narration and story surround them. Sacnilk was not the trigger (none of the three used it).
+- From 5 Dec every movie update: no film picture at all, our voice on every screen in the free Microsoft voice (0 ElevenLabs credits) with
+  subtitles, our own finding in lead.finding; 2 updates a day. Plan check `check_own_update`, reference `plans/reference/update-own.json`,
+  AGENT.md 5.10 #14. Next: the Engine's own trackers (YouTube API views, Wikipedia page views) so findings come from our data.
+
 ## 3 Dec 16:30 — Timed jobs never hold posting again; the dispatcher renewed twice a day
 - Security: GitHub prints the account that last touched a schedule on every timed run (`haridhyaragav77-bit`, Harish's account from before the 30 Nov move), and the look-around held a whole day's posting for it. A timed run now always counts as GitHub's clock; anyone starting a job by hand, by a push or a comment still holds posting.
 - Tokens (audit): the dispatcher grows about 38,000 tokens per hourly wake (392,000 by 15:38 IST). A second renewal at 14:47 IST halves that. Workshop chats are the biggest single spend: one task per Workshop chat (AGENT.md 15.1, workshop skill).

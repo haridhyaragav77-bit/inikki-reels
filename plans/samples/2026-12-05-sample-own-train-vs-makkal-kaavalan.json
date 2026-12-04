@@ -1,0 +1,242 @@
+{
+ "id": "2026-12-05-sample-own-train-vs-makkal-kaavalan",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 4 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan got its censor clearance at the last minute and opens today, 4 Dec, with Mysskin's Train (Vijay Sethupathi). Trailer views at 05:40 IST: Train 90.8 lakh, Makkal Kaavalan 30.4 lakh (up from 24.6 lakh 24 hours earlier).",
+  "first_source": {
+   "by": "Think Music India",
+   "link": "https://www.youtube.com/watch?v=_kmYit57O_4"
+  },
+  "topic": "Out today: Train vs Makkal Kaavalan, the trailer tug of war",
+  "facts": [
+   "Makkal Kaavalan trailer: 3,044,849 views at 05:40 IST 4 Dec (official upload, Think Music India); 2,459,253 at 05:50 IST 3 Dec",
+   "Train official trailer: 9,079,638 views at 05:40 IST 4 Dec (official upload)",
+   "Makkal Kaavalan cleared by CBFC at the last minute, releases 4 Dec as planned (DT Next, Manikandan confirmed)",
+   "Train opens 4 Dec (releases.yaml, confirmed: The Hollywood Reporter India + Pinkvilla)"
+  ],
+  "sources": [
+   "https://www.youtube.com/watch?v=_kmYit57O_4",
+   "https://www.youtube.com/watch?v=RpjvbsqyUUQ",
+   "https://www.dtnext.in/entertainment/cinema/makkal-kaavalan-release-in-doubt-as-censor-board-seeks-changes-to-key-scene",
+   "https://www.hollywoodreporterindia.com/features/insight/train-mysskin-vijay-sethupathi-action-thriller-locks-december-2026-release"
+  ],
+  "angle_type": "same_start_different_road",
+  "analysis": "Our own: Train's trailer has about 3 times Makkal Kaavalan's views; Makkal Kaavalan added 5.8 lakh in a day.",
+  "finding": "Makkal Kaavalan's trailer gained 5.8 lakh views in 24 hours (our two readings, 24.6 lakh to 30.4 lakh), while Train's trailer still has 3 times its total."
+ },
+ "worth_it": {
+  "fan_opens_because": "Two big Tamil films open today, and Makkal Kaavalan's censor clearance came only at the last minute.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.4,
+   "lines": [
+    {
+     "text": "TRAILER ROCKET 🚀",
+     "size": 96
+    },
+    {
+     "text": "CENSOR CLEARED, STILL CLIMBING",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🔥",
+     "🎬",
+     "💥"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "MAKKAL KAAVALAN",
+   "number": {
+    "value": 5.8,
+    "unit": " LAKH IN 24 H",
+    "money": false,
+    "decimals": 1
+   },
+   "land": 1.5,
+   "voice": "ஒரே நாள்ல 5.8 லட்சம் புது வியூஸ்.",
+   "voice_tg": "Ore naalla 5.8 latcham pudhu views."
+  },
+  {
+   "kind": "tug",
+   "in": "whip",
+   "dur": 7.0,
+   "heading": "TRAILER VIEWS · 4 DEC 6 AM",
+   "bg_word": "CLASH",
+   "left": {
+    "name": "TRAIN",
+    "color": "#40B0F0"
+   },
+   "right": {
+    "name": "MAKKAL K.",
+    "color": "#F8C028"
+   },
+   "rounds": [
+    {
+     "label": "TRAILER VIEWS",
+     "left": 90.8,
+     "right": 30.4,
+     "win": "left",
+     "unit": " L",
+     "money": false
+    }
+   ],
+   "result": "TRAIN PULLS AHEAD 💪",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.0,
+     "type": "impact"
+    }
+   ],
+   "voice": "ஆனா ட்ரெயின் ட்ரெய்லர் மூணு மடங்கு முன்னாடி.",
+   "voice_tg": "Aana Train trailer moonu madangu munnaadi."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.5,
+   "kicker": "MAKKAL KAAVALAN · LAST 24 HOURS",
+   "value": 5.8,
+   "unit": " LAKH NEW VIEWS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "24.6 L → 30.4 L"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "decimals": 1,
+   "bg_word": "BUZZ",
+   "voice": "சென்சார் கடைசி நிமிஷம் வந்தும், ஓட்டம் நிக்கல.",
+   "voice_tg": "Censor kadaisi nimisham vandhum, ottam nikkala."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.4,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN VS MAKKAL KAAVALAN",
+   "question": [
+    {
+     "text": "WHICH ONE",
+     "size": 130
+    },
+    {
+     "text": "FIRST?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Train · Makkal Kaavalan · in cinemas today",
+   "bg_word": "?",
+   "note": "BOTH IN CINEMAS TODAY · 4 DEC",
+   "voice": "ரெண்டும் இன்னைக்கு தியேட்டர்ல. உங்க முதல் சாய்ஸ்?",
+   "voice_tg": "Rendum innaikku theatre-la. Unga mudhal choice?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Out today: Mysskin's Train with Vijay Sethupathi, and Manikandan's Makkal Kaavalan, which got its censor clearance at the last minute (DT Next).",
+   "Trailer views this morning: Train 90.8 lakh, Makkal Kaavalan 30.4 lakh, up 5.8 lakh in a day.",
+   "Which one is first on your list?",
+   "Figures: the official YouTube uploads, 4 Dec about 05:40."
+  ],
+  "cover": "OUT TODAY · TRAIN VS MAKKAL KAAVALAN",
+  "first_comment": "Makkal Kaavalan's certificate came only hours before release day.",
+  "hashtags": [
+   "#Train",
+   "#MakkalKaavalan",
+   "#VijaySethupathi",
+   "#Manikandan"
+  ],
+  "slot": "sample (not posted)"
+ },
+ "slot_reason": "First morning slot (TODAY): both films are out today ('out now' takes 08:30), and the censor clearance is fresh news (DT Next).",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 9,
+  "original": 6,
+  "total_100": 68
+ },
+ "backdrop": "ours",
+ "ig_audio": {
+  "id": "415355463357631",
+  "song": "Vikram theme",
+  "mood": "rivalry"
+ },
+ "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM",
+ "sample": true,
+ "subtitles": true
+}
