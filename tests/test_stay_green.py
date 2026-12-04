@@ -80,7 +80,11 @@ check(any("credit" in e for e in plancheck.check_own_update(q, q["screens"])), "
 q = copy.deepcopy(face); q["id"] = "2026-12-19-update-face"
 check(any("not running" in e for e in plancheck.check_own_update(q, q["screens"])), "the face test stops after its end date")
 
-import importlib.util, yaml
+import importlib.util, yaml, sys, types
+try:
+    import PIL  # the test box on GitHub has no picture library; press_author needs none
+except ImportError:
+    sys.modules["PIL"] = types.SimpleNamespace(Image=None, ImageFilter=None)
 _spec = importlib.util.spec_from_file_location("assets", "engine/render/assets.py"); A = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(A)
 _press = yaml.safe_load(open("config/engine.yaml", encoding="utf-8"))["stay_green"]["face_test"]["press_authors"]
 check(A.press_author("Time of india", _press), "a 'free' photo credited to Time of india is refused as a press photo")
