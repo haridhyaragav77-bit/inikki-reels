@@ -328,15 +328,11 @@ def _voice(res, plan, series, work, local, notes, drive=None):
         else:
             notes.append(f"Voice could not be recorded ({r.get('error')}). This reel is the silent version with music and full on-screen text.")
             res["voice_failed"] = True
-    # a look with a reading pace (bulletin) keeps its planned seconds as the floor: the voice may lengthen a screen,
-    # never cut it below the time to read it (Harish, 4 Dec: voiced updates)
-    paced = plan.get("template") in ((ENGINE.get("pacing") or {}).get("templates") or [])
     if clips:
         for (i, _), c in zip(lines, clips):
             s = res["screens"][i]
             s["dur_planned"] = s.get("dur")
-            floor = max(float(s.get("min_dur", 1.2)), float(s["dur"]) if paced and s.get("dur") else 0.0)
-            s["dur"] = round(max(floor, c["seconds"] + float(s.get("pause", 0.34))), 2)
+            s["dur"] = round(max(float(s.get("min_dur", 1.2)), c["seconds"] + float(s.get("pause", 0.34))), 2)
             s["say_dur"] = c["seconds"]
             res["voice_clips"].append({"screen": i, "file": c["file"], "seconds": c["seconds"]})
 

@@ -12,6 +12,11 @@ WORD_S = 0.34          # seconds a Tamil word takes at the page's voice speed (m
 
 
 def timeline(plan):
+    import yaml       # the pacing looks (config/engine.yaml pacing.templates)
+    _root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    with open(os.path.join(_root, "config", "engine.yaml"), encoding="utf-8") as fh:
+        ENGINE = yaml.safe_load(fh) or {}
+    paced = plan.get("template") in ((ENGINE.get("pacing") or {}).get("templates") or [])
     t, tl = 0.0, []
     for i, s in enumerate(plan["screens"]):
         lead = s.get("lead", 0.45 if i == 0 else 0.12)
@@ -22,7 +27,7 @@ def timeline(plan):
             for k, w in enumerate(words):
                 e["words"].append({"w": w, "t": round(t + lead + k * WORD_S, 3), "d": round(WORD_S * .9, 3)})
             e["voice_end"] = round(t + lead + len(words) * WORD_S, 3)
-            dur = max(s.get("min", 0.0), lead + len(words) * WORD_S + s.get("tail", 0.3))
+            dur = max(s.get("min", 0.0), float(s["dur"]) if paced and s.get("dur") else 0.0, lead + len(words) * WORD_S + s.get("tail", 0.3))   # as audio.py
         else:
             dur = float(s.get("dur", 3.0))
         e["end"] = round(t + dur, 3)
