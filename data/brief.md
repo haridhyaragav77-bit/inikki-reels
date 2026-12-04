@@ -1,10 +1,14 @@
-# Brief · plan run · 2026-12-04 (written 2026-12-04 05:14 IST)
+# Brief · refresh run · 2026-12-04 (written 2026-12-04 16:13 IST)
 
 Switch: **run** · Phase: **live** · Respect mode: **off** · Approval: autopilot
 Control Room settings copied to data/control/: switch.json, overrides.yaml, feedback.jsonl, commands.jsonl
 
 ## To do
-1. Plan 6 reel(s) for 2026-12-04 at the slots below, plus 2 reserve(s) ("reserve": true). Save each to plans/2026-12-04/<reel_id>.json and check it with: python -m engine.plancheck <file>.
+1. Breaking check: the top stories are below.
+2. Fresh evening updates (Harish, 19 Nov): rewrite the movie-updates plans for 18:00 in plans/2026-12-04/ with news from today (since the morning run): new films, new numbers, new announcements, checked in 2 sources, variety rule. Keep a morning plan only if it is still the day's strongest story. Same file name per slot, so Make renders the new one.
+3. Breakdown bank: 3 of 4 ready that pass the stay-green rules (AGENT.md 5.10 #13). Add 1 breakdown plan to plans/bank/ (frames from inside the video, never maxresdefault; no asks).
+4. Feedback: nothing new.
+5. Write the daily digest (6 lines, each one fact in 12 words at most, AGENT.md 16.4) to data/out/digest.md.
 
 ## Harish's standing rules (set in the Control Room; follow them in every plan, AGENT.md 8.4)
 - every series: Every reel names a catchy, trending Tamil song from Instagram's list in the brief ("ig_audio"), so it posts with a credited song. Never film music inside the file: only our own free tracks. On updates the song is the hook: pick the catchiest one that fits. (2026-12-01)
@@ -39,11 +43,11 @@ News that may move a date (check in 2 sources; if it moved, change the date in r
 - Scene (calendar: 2026-12-04): "Scene OTT release date announced: When and where to watch Suriya, Nazriya's Rs 300 crore Tamil action come"
 Releasing TODAY: Hello Kadhal, Hide And Silk, Makkal Kaavalan, Scene, Train, Vrushakarma. Its 'out now' update takes the first morning slot (08:30, else the next open one). A release on its day is never breaking news.
 REVIEWS DUE (they stay on even when extras are off):
-- QUICK REVIEW (movie-review) for Hello Kadhal: Plan run: keep 17:00 free; the Refresh run writes it. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
-- QUICK REVIEW (movie-review) for Makkal Kaavalan: Plan run: keep 17:00 free; the Refresh run writes it. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
-- QUICK REVIEW (movie-review) for Scene: Plan run: keep 17:00 free; the Refresh run writes it. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
-- QUICK REVIEW (movie-review) for Train: Plan run: keep 17:00 free; the Refresh run writes it. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
-- QUICK REVIEW (movie-review) for Vrushakarma: Plan run: keep 17:00 free; the Refresh run writes it. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
+- QUICK REVIEW (movie-review) for Hello Kadhal: Refresh run writes it for 17:00 from the earliest credible reviews (at least 2 named critics or outlets; first The Hindu, Cinema Express, The Times of India). It must post today. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
+- QUICK REVIEW (movie-review) for Makkal Kaavalan: Refresh run writes it for 17:00 from the earliest credible reviews (at least 2 named critics or outlets; first The Hindu, Cinema Express, The Times of India). It must post today. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
+- QUICK REVIEW (movie-review) for Scene: Refresh run writes it for 17:00 from the earliest credible reviews (at least 2 named critics or outlets; first The Hindu, Cinema Express, The Times of India). It must post today. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
+- QUICK REVIEW (movie-review) for Train: Refresh run writes it for 17:00 from the earliest credible reviews (at least 2 named critics or outlets; first The Hindu, Cinema Express, The Times of India). It must post today. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
+- QUICK REVIEW (movie-review) for Vrushakarma: Refresh run writes it for 17:00 from the earliest credible reviews (at least 2 named critics or outlets; first The Hindu, Cinema Express, The Times of India). It must post today. A 'rating' block, the 'stars' screen and the answer GO / WAIT / SKIP (templates/README.md, Verdict).
 Too late, skipped (do not plan them): Delivery Boy (Trusted), Minnum Oar Iravu (Quick and Trusted), Mouna Mozhigal (Quick and Trusted). A Quick Review posts on release day only; a Trusted Review only inside its window.
 
 ## What the channels we study teach (AGENT.md 10.3)
@@ -54,21 +58,22 @@ Breakdowns lead with one specific detail or a true story (AGENT.md 5.7). Pattern
 Today: at least 3 different films, and one update from outside the top films (smaller film, OTT drop, another-language or Hollywood release in Tamil Nadu, industry story). Use the news watch's lower-ranked stories too.
 
 ## Playful scenes (every update and reserve: ONE of its own; skill plan-reel, templates/README.md)
-- Last 3 updates: match, speedo, race · today so far: none
-- Free to use: fight, tug, rocket, levelup
+- Last 3 updates: match, speedo, race · today so far: tug, levelup, rocket, fight
+- Free to use: match, fight, tug, race, rocket, speedo, levelup
 
 ## Breakdown designs used lately (the next breakdown names another kit in "design" and a different build; AGENT.md 5.8)
+- 2026-12-04-breakdown-thupparivaalan-chennai-sherlock: kit noir · board → chain → quote
+- 2026-12-04-breakdown-madras-the-wall: kit spotlight · scene → quote → meter
 - 2026-12-03-breakdown-soorarai-pottru-real-maara: kit neon · quote → layers → scene
 - 2026-12-03-breakdown-lubber-pandhu-village-rivals: kit forest · layers → quote → source
-- 2026-12-03-breakdown-jailer-cameo-map: kit royal · scene → quote → detail → timeline
-- 2026-12-02-breakdown-sarpatta-real-clans: kit paper · board → quote → detail → layers
+- Cooling now (refused in the next breakdown): meter (used in 2026-12-04-breakdown-madras-the-wall), chain (used in 2026-12-04-breakdown-thupparivaalan-chennai-sherlock)
 - Hero visual drawn for the film: scene (the scene builder, templates/README.md), or board, climb, track, layers, detail.
-- Music played by breakdowns in the last 7 days (refused): lib_will_do_anything_for_you, lib_maan_karate_theme, lib_the_chase_anxious, lib_inikki_original_rise, lib_inikki_original_night_pulse, lib_father_son_drama, inikki_night_pulse, inikki_rise, the_story, giant_emerges, climax_theme, lone_wolf, true_love, suspects, hunt_begins, under_attack, plan_is_on
-- Fresh music for breakdowns (track · from): suspense: lib_16_missing_girl_investigation (from 65.3), lib_memories (from 43.3), lib_pookie_gaja (from 13.8) | tension: lib_revolt (from 25.6), lib_mama_s_boy (from 18.7), lib_aaditya_investigates (from 48.9) | emotional: lib_pothidu_poda (from 23.7), lib_mother_s_explanation (from 37.8), lib_oor_makkal (from 71.6) | confident: lib_powerhouse_x_disco (from 1.6), lib_sandhanam_theme_background_score (from 58.0), lib_kakki_sattai_theme_music (from 25.7) | stinger: lib_hyderabad_v_mumbai_2 (from 38.0), lib_rajasekar_s_lab (from 51.6), lib_gaja_entry (from 21.8)
-- Hero visual: the last 2 breakdowns were 'layers': the next one is drawn as scene, board, climb, track, detail
+- Music played by breakdowns in the last 7 days (refused): lib_16_missing_girl_investigation, lib_revolt, lib_will_do_anything_for_you, lib_maan_karate_theme, lib_the_chase_anxious, lib_inikki_original_rise, lib_inikki_original_night_pulse, lib_father_son_drama, inikki_night_pulse, inikki_rise, the_story, giant_emerges, climax_theme, lone_wolf, true_love, suspects, hunt_begins, under_attack, plan_is_on
+- Fresh music for breakdowns (track · from): suspense: lib_memories (from 43.3), lib_pookie_gaja (from 13.8), lib_the_tragedy (from 74.4) | tension: lib_mama_s_boy (from 18.7), lib_aaditya_investigates (from 48.9), lib_riots (from 28.9) | emotional: lib_pothidu_poda (from 23.7), lib_mother_s_explanation (from 37.8), lib_oor_makkal (from 71.6) | confident: lib_powerhouse_x_disco (from 1.6), lib_sandhanam_theme_background_score (from 58.0), lib_kakki_sattai_theme_music (from 25.7) | stinger: lib_hyderabad_v_mumbai_2 (from 38.0), lib_rajasekar_s_lab (from 51.6), lib_gaja_entry (from 21.8)
+- Angles taken today: inspiration, real_story (a second breakdown today takes another angle)
 
 ## Breakdown films already done (engine/history.py; the plan check refuses a repeat)
-- Breakdown films already done (38; the plan check refuses them again, except a declared part 2/3 within a week): 96, Aaranya Kaandam, Amaran, Anbe Sivam, Aramm, Asuran, F1, Jai Bhim, Jailer, Jigarthanda, Joker, Kaithi, Karnan, Lubber Pandhu, Maaveeran, Maharaja, Master, Memento, Mission: Impossible – Fallout, Nayakan, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Sarpatta Parambarai, Se7en, Soodhu Kavvum, Super Deluxe, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
+- Breakdown films already done (40; the plan check refuses them again, except a declared part 2/3 within a week): 96, Aaranya Kaandam, Amaran, Anbe Sivam, Aramm, Asuran, F1, Jai Bhim, Jailer, Jigarthanda, Joker, Kaithi, Karnan, Lubber Pandhu, Maaveeran, Madras, Maharaja, Master, Memento, Mission: Impossible – Fallout, Nayakan, Parasite, Pariyerum Perumal, Peranbu, Pizza, Ratsasan, Sarpatta Parambarai, Se7en, Soodhu Kavvum, Super Deluxe, Taxi Driver, Thani Oruvan, The Prestige, The Shawshank Redemption, Thupparivaalan, Viduthalai, Vikram, Vikram Vedha, Virumaandi, Whiplash
 
 ## Trending Tamil songs on Instagram (the series in music.ig_audio.series): attached from Instagram when posted, like "Use audio" by hand. Name one whose mood fits: "ig_audio": {"song": "<song>", "film": "<film>"} (or its key in the music, as before). Not the same song twice in a day. The file keeps our own music (the fallback).
 - id 1248636753214119 · Monica (Coolie) · fits: fun, dance, celebration · 94 s (a music-only reel no longer than this)
@@ -117,6 +122,18 @@ Lubber Pandhu [oP88LHBukW8], Master [1_iUFT3nWHk], Maaveeran [EcNACt-LOi0], Amar
 Flex slot: plan one trailer-breakdown (AGENT.md 5.13) for the newest of these that is a new release.
 Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-review (Quick Review) on release days, trusted-review 1-4 days after a release. Turned off by Harish: artwork-quote.
 
+## Today's reels
+| slot | reel | series | state | note |
+| --- | --- | --- | --- | --- |
+| 08:30 | 2026-12-04-update-train-vs-makkal-kaavalan-out-today | movie-updates | posted |  |
+| 11:00 | 2026-12-04-update-scene-netflix-5-languages | movie-updates | posted |  |
+| 12:30 | 2026-12-04-update-hello-kadhal-arya-out-today-reserve | movie-updates | posted |  |
+| 12:30 | 2026-12-04-update-om-130-crore-rocket | movie-updates | skipped | Inspection: no_text_overlap A reserve took its slot. |
+| 18:00 | 2026-12-04-update-aasa-aththaan-vs-respectaa-fight | movie-updates | ready |  |
+| 20:00 | 2026-12-04-breakdown-madras-the-wall | film-breakdown | ready |  |
+| 21:30 | 2026-12-04-breakdown-thupparivaalan-chennai-sherlock | film-breakdown | ready |  |
+| - | 2026-12-04-update-makkal-kaavalan-30-lakh-reserve | movie-updates | ready |  |
+
 ## Yesterday's numbers (per reach; colour against the series median)
 | reel | series | views | skip | watch | share | follow |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -124,6 +141,14 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 | 2026-12-03-update-jailer-2-all-time-no1 | movie-updates | 781 | 50.2% green | 34.1% green | 0.0% grey | - grey |
 | 2026-11-25-breakdown-whiplash-short-first | film-breakdown | 174 | 58.4% green | 19.7% amber | 1.4% green | - grey |
 | 2026-12-03-breakdown-jailer-cameo-map | film-breakdown | 225 | 61.9% amber | 26.1% green | 0.0% red | - grey |
+
+## Early numbers (2 hours after posting)
+- 2026-12-03-update-friday-trailer-race: 15 views, share 0.0%, skip 66.7%
+- 2026-11-25-breakdown-whiplash-short-first: 153 views, share 0.8%, skip 52.6%
+- 2026-12-03-breakdown-jailer-cameo-map: 282 views, share 0.0%, skip 57.9%
+- 2026-12-04-update-train-vs-makkal-kaavalan-out-today: 144 views, share 0.0%, skip 52.3%
+- 2026-12-04-update-scene-netflix-5-languages: 12 views, share 0.0%, skip 62.5%
+- 2026-12-04-update-hello-kadhal-arya-out-today-reserve: 136 views, share 0.0%, skip 70.2%
 
 ## News now: hot and important first (no AI; rank = importance + heat; heat = how fast people like it against the page's usual; FIRST SOURCE = the official upload, its own proof). Movie updates pick from the top (AGENT.md 10.2)
 - [16.0] Makkal Kaavalan Trailer | Manikandan | Santhosh Kumar | Pa Ranjith | Nivas | In Cinemas from Dec 4 · 6 src (3 trusted) · FIRST SOURCE Think Music India 21:09 https://www.youtube.com/watch?v=_kmYit57O_4 · heat 14.29x (1536784 views)
@@ -144,12 +169,14 @@ Flex slots 11:00, 17:00: trailer-breakdown when a new trailer lands, movie-revie
 - #33 · 1 Dec 2026 · series (film-breakdown) · #31 ("at least 4 of 5 breakdowns on Tamil films") covered only planned reels, so the back-up bank stayed Hollywood → the bank
 
 ## Open alerts
+- 2026-12-04 06:11 IST: 1 reel(s) held for 2026-12-04
+- 2026-12-04 05:50 IST: Health check: 1 thing(s) need a look
 - 2026-12-03 23:44 IST: Drive storage is getting full
 - 2026-12-03 16:43 IST: A note from the thinking run
 
 ## Money and limits
 - Images ₹0 of ₹500 this month
-- Runner minutes: 3247 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
+- Runner minutes: 4681 used this month. No limit (the repository is public): plan the full day, reserves included, nothing held back for minutes.
 - Storage: 11.28 GB of 15 GB
 
 Plan forms: templates/<template>/plan_form.json · motion library: rules/motion.md · check: python -m engine.plancheck <file>
