@@ -183,7 +183,9 @@ function burst(env, ctx, lt, s, hit) {
   const voiced = env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false;   // the subtitles own the band below the lines (4 Dec)
   const lastY = s.lines[s.lines.length - 1].y, rowY = voiced ? (s.vs ? 470 : 770) : Math.min(1490, lastY + 125);
   const corners = Math.min(2, n - 3), row = n - corners, spots = [];
-  for (let j = 0; j < row; j++) spots.push([150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, rowY + (r() - .5) * 26]);
+  const flank = voiced && s.hook === 'badge' && env.img[s.image];   // a face in the badge (face test, 4 Dec): the emojis flank it, never on it
+  for (let j = 0; j < row; j++) spots.push(flank ? [j % 2 ? 965 : 115, 500 + 300 * (row < 3 ? .5 : Math.floor(j / 2) / Math.max(1, Math.ceil(row / 2) - 1))]
+    : [150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, rowY + (r() - .5) * 26]);
   if (corners > 0) spots.push([140, 330]);
   if (corners > 1) spots.push([940, 330]);
   spots.forEach(([x, y], j) => {
@@ -238,12 +240,12 @@ const KINDS = {
       } else if (ours(env) && s.hook === 'badge') {
         // badge (top) -> the film's name (stays) -> our number, huge, in the middle -> what it means -> emoji row
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y ?? 1250 });
-        const show = img ? Math.min(3, s.still_s ?? 2.8) : .25, by = 590;   // no picture (4 Dec): the name at once
-        badge(env, ctx, img, lt, { y: by, d: s.badge_d ?? 430, face: s.still_face ?? .6, fx: s.fx, fy: s.fy, show, key: s.image });
+        const show = img ? Math.min(3, s.still_s ?? 2.8) : .25, by = img && voicedPlan(env) ? 640 : 590;   // voiced: clear of TURN SOUND ON   // no picture (4 Dec): the name at once
+        badge(env, ctx, img, lt, { y: by, d: s.badge_d ?? (voicedPlan(env) ? 340 : 430), face: s.still_face ?? .6, fx: s.fx, fy: s.fy, show, key: s.image });
         if (lt > .15) ring(ctx, W / 2, by, lt - .2, { color: TEAL, r0: 200, r1: 520, w: 8, alpha: .5 });
         // the film's name: a pill under the badge, then, once the badge leaves, big in its place
         const nm = s.film_name || '', grow = ep(lt, show - .25, show + .25, E.outBack);
-        if (nm && grow <= 0) pill(ctx, nm, W / 2, by + 275, lt - .35, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
+        if (nm && grow <= 0 && !(img && voicedPlan(env))) pill(ctx, nm, W / 2, by + 275, lt - .35, { size: 38, bg: TEAL, color: NAVY, ls: .1 });
         if (nm && grow > 0) slam(ctx, nm, W / 2, by + 40, lt - show + .25, { size: fitSize(env, ctx, nm, 'Anton', 400, 860, 140, 60), family: 'Anton', weight: 400, color: '#fff', from: 1.6, glow: rgba(TEAL, .5), glowBlur: 40 });
         const hero = s.number || {}, land = s.land ?? 1.5, ny = 1060;
         if (hero.value != null) {

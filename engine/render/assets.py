@@ -27,6 +27,12 @@ def get(url, out):
                     "-A", UA, "-o", out, url], check=True)
 
 
+def press_author(artist, names):
+    """The press name in a photo's credit, if any (whole words, any case), else ''."""
+    a = " " + re.sub(r"[^a-z0-9]+", " ", str(artist).lower()) + " "
+    return next((n for n in names if " " + re.sub(r"[^a-z0-9]+", " ", str(n).lower()).strip() + " " in a), "")
+
+
 def commons(key, title, dst):
     """A Wikimedia Commons photo (face test, AGENT.md 5.10 #14): read its licence first; only a free licence
     (config stay_green.face_test.free_licenses) is fetched, else the reel is held. The licence and author are kept
@@ -47,6 +53,9 @@ def commons(key, title, dst):
     meta = info.get("extmetadata") or {}
     lic = str((meta.get("LicenseShortName") or {}).get("value") or "").strip()
     artist = re.sub(r"<[^>]+>", "", str((meta.get("Artist") or {}).get("value") or "")).strip()
+    press = press_author(artist, ((cfg.get("stay_green") or {}).get("face_test") or {}).get("press_authors") or [])
+    if press:
+        raise SystemExit(f"asset '{key}': {title} is credited to '{artist}' ({press}): a press photo, not a free one; the face test holds this reel")
     if not lic or not any(lic.lower().startswith(x) for x in free):
         raise SystemExit(f"asset '{key}': {title} has licence '{lic or 'unknown'}', not a free one; the face test holds this reel")
     url = info.get("thumburl") or info.get("url")

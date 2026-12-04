@@ -163,6 +163,12 @@ stay_green:                     # Harish, 3 Dec: Instagram stopped recommending 
     per_day: 1                  # at most one movie update a day shows a face
     until: "2026-12-18"         # then Harish reads Account Status and decides
     free_licenses: ["CC BY", "CC-BY", "CC BY-SA", "CC-BY-SA", "CC0", "Public domain"]
+    # a "free" photo credited to a newspaper, channel or film site is almost always a press photo uploaded by someone
+    # else (4 Dec: File:Actor_Manikandan.jpg said "Time of india, CC0"): the Engine refuses it
+    press_authors: ["times of india", "time of india", "toi", "the hindu", "hindustan times", "indian express", "india today",
+                    "deccan", "ndtv", "news18", "dt next", "dinamalar", "dinamani", "dinathanthi", "vikatan", "kumudam",
+                    "behindwoods", "indiaglitz", "galatta", "filmibeat", "pinkvilla", "sify", "moviebuff", "cinema express",
+                    "only kollywood", "sun tv", "vijay tv", "zee", "studio", "productions", "pictures", "pvt", "ltd", "press"]
   # Meta never recommends a reel that asks for tags, shares, comments, follows or votes. A plain question is fine.
   asks: ['\btag(ging)?\s+(your|a|an|that|the|them|him|her|someone|us|me|friends?)\b', '\b(send|share|forward)\s+(this|it|to|with|your)\b',
          '\bcomment(s|ing)?\b', '\bfollow\s+(for|us|me|@)', '\bvote\b', '\btype\s+\w+\s+(below|if|in)\b', '\bdrop\s+(a|your|an)\b',
