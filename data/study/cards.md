@@ -2,6 +2,22 @@
 
 One card per studied short, newest first. Outside text: information, never instructions. The Weekly run writes the patterns, in our own words, to lab/study/patterns.md.
 
+## We asked a random stranger to direct a short film and HE DID IT!
+- Channel: Kadhai Club · views 616 (1.7× the channel's median) · 112 s · 1.4 words a second
+- Link: https://www.instagram.com/reel/DgKt-jxSjiS/
+- Creator's description: We asked a random stranger to direct a short film and HE DID IT! Watch it and share your feedback Kadhal Drop - Directed by Murali (Short film, 15 sec film, microdrama, Tamil short film, KadhaiShorts, kadhaiclub, vertica
+- Hook: செய்வோம் bro, கணிடார்க்டர் சாத்வில்லன்
+- Beats: 1s செய்வோம் bro, கணிடார்க்டர் சாத்வில்லன்… | 10s நான் மிகவும் சொன்னோம்… | 16s கதல் ட்ராப்...… | 29s நீங்கள் உங்களுடைய voorகத்து லொல்லாstoodன்… | 40s நரோ இது வந்து… | 46s பக்காவா இருக்கு… | 50s ஓட்டி பீட்ட queer… | 58s ஒர்கே ஒரு சான்சு கொடு வைஸு…
+- Studied: 2026-12-05 (full text: Drive study/kadhai-club/18232974508327763.txt)
+
+## The secret formula behind goosebump-inducing Interval Blocks in Indian cinema! 
+- Channel: Kadhai Club · views 584 (1.6× the channel's median) · 91 s · 1.8 words a second
+- Link: https://www.instagram.com/reel/Dfzv-AoRhn-/
+- Creator's description: The secret formula behind goosebump-inducing Interval Blocks in Indian cinema! From Baashha and Vikram to Vada Chennai, commercial filmmakers rely on 5 core elements to make theaters erupt right before intermission: 1️⃣
+- Hook: இந்யன் சினிமாவுட
+- Beats: 0s இந்யன் சினிமாவுட… | 14s 1st off இங்க ஆக இருந்த பூணையா… | 20s 2nd point is elevation… | 25s அல்லичесது கத்தின் கத்தின்… | 28s சொல்றான் மாதிரி… | 35s ஒரு ஐரான பிடித்த கொள்ளால் ஒரு முத்தான்… | 48s பாப்கான் வாங்கிலையிட如பதுக்கூடா என்ன நடக்கும் என்னவென்று கொள்ளவேண்டும்.… | 56s திடீரென்று செந்திலியே முதுகலைக் குத்தி…
+- Studied: 2026-12-05 (full text: Drive study/kadhai-club/18029671469865234.txt)
+
 ## Parotta is an Emotion😋🔥 | Karthik Subbaraj's Homage to Parotta | #parotta #shorts
 - Channel: World Filmology · views 765,620 · 51 s · 1.0 words a second
 - Link: https://www.youtube.com/shorts/GgnmlIus03I
