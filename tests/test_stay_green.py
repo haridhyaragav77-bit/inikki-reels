@@ -69,6 +69,17 @@ check(any("Microsoft" in e for e in plancheck.check_stay_green(q, "bulletin", q[
 q = copy.deepcopy(own); q["lead"]["finding"] = q["lead"]["facts"][0]
 check(any("word for word" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a finding copied from a source is refused")
 
+# 4 Dec face test: one free Commons photo of the actor, credited, at most one a day, until 18 Dec
+face = json.loads(Path("plans/samples/2026-12-05-sample-face-test-makkal-kaavalan.json").read_text(encoding="utf-8"))
+face = dict(face, sample=False)
+check(not plancheck.check_own_update(face, face["screens"]), "a face test with a credited Commons photo passes")
+q = copy.deepcopy(face); q["assets"]["face"]["fetch"] = {"youtube": "_kmYit57O_4", "frame": "maxres2"}
+check(any("Wikimedia Commons only" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test with a trailer frame is refused")
+q = copy.deepcopy(face); q["package"]["caption"] = q["package"]["caption"][:-1]
+check(any("credit" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test without the credit in the caption is refused")
+q = copy.deepcopy(face); q["id"] = "2026-12-19-update-face"
+check(any("not running" in e for e in plancheck.check_own_update(q, q["screens"])), "the face test stops after its end date")
+
 from engine import post
 import tempfile
 real_root = post.ROOT

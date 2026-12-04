@@ -27,6 +27,38 @@ def get(url, out):
                     "-A", UA, "-o", out, url], check=True)
 
 
+def commons(key, title, dst):
+    """A Wikimedia Commons photo (face test, AGENT.md 5.10 #14): read its licence first; only a free licence
+    (config stay_green.face_test.free_licenses) is fetched, else the reel is held. The licence and author are kept
+    next to the picture ("<file>.credit.json") and printed for the plan's caption credit."""
+    import urllib.parse, yaml
+    if not re.fullmatch(r"File:[^/\\]{1,200}\.(jpe?g|png|webp)", str(title), re.I):
+        raise SystemExit(f"asset '{key}': not a Commons file name: {str(title)[:80]}")
+    cfg = yaml.safe_load(open(os.path.join(ROOT, "config", "engine.yaml"), encoding="utf-8")) or {}
+    free = [str(x).lower() for x in (((cfg.get("stay_green") or {}).get("face_test") or {}).get("free_licenses") or [])]
+    api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata"
+           "&iiurlwidth=1280&titles=" + urllib.parse.quote(title))
+    tmp = tempfile.mktemp(suffix=".json")
+    get(api, tmp)
+    pages = (json.load(open(tmp, encoding="utf-8")).get("query") or {}).get("pages") or {}
+    os.remove(tmp)
+    info = next(iter(pages.values()), {}).get("imageinfo") or [{}]
+    info = info[0]
+    meta = info.get("extmetadata") or {}
+    lic = str((meta.get("LicenseShortName") or {}).get("value") or "").strip()
+    artist = re.sub(r"<[^>]+>", "", str((meta.get("Artist") or {}).get("value") or "")).strip()
+    if not lic or not any(lic.lower().startswith(x) for x in free):
+        raise SystemExit(f"asset '{key}': {title} has licence '{lic or 'unknown'}', not a free one; the face test holds this reel")
+    url = info.get("thumburl") or info.get("url")
+    out = tempfile.mktemp(suffix=".jpg")
+    get(url, out)
+    Image.open(out).convert("RGB").save(dst, quality=93)
+    os.remove(out)
+    credit = f"Photo: {artist or 'unknown author'}, {lic}, Wikimedia Commons"
+    json.dump({"file": title, "license": lic, "artist": artist, "credit": credit}, open(dst + ".credit.json", "w", encoding="utf-8"))
+    print(f"commons: {title} · {credit}", flush=True)
+
+
 def main(plan_path):
     plan = json.load(open(plan_path, encoding="utf-8"))
     made = []
@@ -38,6 +70,10 @@ def main(plan_path):
             continue
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         f = a.get("fetch")
+        if f and "commons" in f:                 # Harish, 4 Dec face test: a free photo, licence checked here
+            commons(key, f["commons"], dst)
+            made.append(key)
+            continue
         if not f:
             m = re.match(r"(.+?)_(maxresdefault|maxres[123]|sddefault|hqdefault)\.jpg$", os.path.basename(dst))
             if not m:

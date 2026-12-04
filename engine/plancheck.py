@@ -1121,13 +1121,16 @@ def check_own_update(plan, screens):
     our own finding: a number we measured or worked out that no source states."""
     E = []
     pics = sorted(k for k, a in (plan.get("assets") or {}).items() if a)
+    if plan.get("face_test"):
+        E += check_face_test(plan, screens)
+        pics = []
     if pics or plan.get("images"):
         E.append(f"No film pictures (Harish, 4 Dec): drop {', '.join(pics) or 'images'}. A movie update shows no trailer frame, "
                  "still, badge face or VS face; the film's name in our type does the job (plans/reference/update-own.json).")
     for n, s in enumerate(screens, 1):
         if not isinstance(s, dict):
             continue
-        if s.get("image") or any(isinstance(s.get("vs", {}).get(k), dict) and s["vs"][k].get("image") for k in ("left", "right")):
+        if not plan.get("face_test") and (s.get("image") or any(isinstance(s.get("vs", {}).get(k), dict) and s["vs"][k].get("image") for k in ("left", "right"))):
             E.append(f"Screen {n}: it shows a film picture (\"image\"); remove it (Harish, 4 Dec).")
         if not str(s.get("voice") or "").strip() or not str(s.get("voice_tg") or "").strip():
             E.append(f"Screen {n}: no voice line. Every update screen speaks our take: Tamil \"voice\" and Tanglish \"voice_tg\" "
@@ -1144,6 +1147,39 @@ def check_own_update(plan, screens):
                  "a gap, a rank), which no source states. The title and the first voice line lead with it (Harish, 4 Dec).")
     elif f in facts:
         E.append("Our finding: lead.finding repeats a source's fact word for word; work out something of our own from the facts.")
+    return E
+
+
+def check_face_test(plan, screens):
+    """Harish, 4 Dec: a test of whether a free photo of the actor gets flagged. At most stay_green.face_test.per_day movie
+    updates a day, until its end date; the only picture is the actor's face in the title badge, from Wikimedia Commons
+    ("fetch": {"commons": "File:..."}; the Engine checks the licence at Make), credited in the caption."""
+    F = ((ENGINE.get("stay_green") or {}).get("face_test") or {})
+    rid = str(plan.get("id") or "")
+    if not F or rid[:10] > str(F.get("until", "")):
+        return ["Face test: it is not running (stay_green.face_test, until). Drop \"face_test\" and the picture."]
+    E = []
+    for k, a in (plan.get("assets") or {}).items():
+        f = (a or {}).get("fetch") or {}
+        if not str(f.get("commons") or "").startswith("File:") or set(f) - {"commons"}:
+            E.append(f"Face test: picture '{k}' must come from Wikimedia Commons only (\"fetch\": {{\"commons\": \"File:...\"}}), "
+                     "never a trailer frame, poster, still, press photo or a picture from a search.")
+        if not str((a or {}).get("credit") or "").strip():
+            E.append(f"Face test: picture '{k}' needs its \"credit\" (\"Photo: <author>, <licence>, Wikimedia Commons\").")
+        elif str(a["credit"]).strip() not in " ".join(str(x) for x in ((plan.get("package") or {}).get("caption") or [])):
+            E.append(f"Face test: the caption must carry the photo credit word for word: {a['credit']}")
+    if len(plan.get("assets") or {}) != 1:
+        E.append("Face test: exactly one picture, the actor's face.")
+    for n, s in enumerate(screens, 1):
+        if not isinstance(s, dict):
+            continue
+        if n > 1 and s.get("image"):
+            E.append(f"Screen {n}: in a face test the face is only in the title badge.")
+        if n == 1 and not (s.get("hook") == "badge" and s.get("image")):
+            E.append("Face test: the title is hook \"badge\" with the face as its \"image\".")
+    others = [p for p in day_plans(rid, 0) if p.get("face_test") and p.get("id") != rid and p.get("series") == plan.get("series")]
+    if len(others) >= int(F.get("per_day", 1)):
+        E.append(f"Face test: already {len(others)} today ({others[0].get('id')}); at most {F.get('per_day', 1)} a day.")
     return E
 
 
