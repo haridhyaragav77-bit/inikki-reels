@@ -11,6 +11,7 @@ const SUB_Y = 1415;                                   // subtitles' own band whe
 // drawn by us; the film's still appears only as a small framed piece of evidence for a few seconds, never edge to edge,
 // and the end card has no poster.
 const ours = env => env.plan.backdrop === 'ours';
+const voicedPlan = env => !!(env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false);
 function ownBg(env, ctx, lt, o = {}) {
   fill(ctx, NAVY);
   radial(ctx, W * .18, H * .22, 950, [[0, 'rgba(120,224,208,.20)'], [1, 'rgba(10,15,24,0)']]);
@@ -192,7 +193,7 @@ const KINDS = {
   title(env, s, i, T) {
     const img = env.img[s.image], hit = s.slam_at ?? .1;
     if (ours(env) && s.hook === 'badge' && s.lines) {          // lines under the hero number, one row each (Harish, 3 Dec)
-      s = { ...s, lines: s.lines.slice(0, 2).map((l, k) => ({ ...l, size: Math.min(l.size || 90, k ? 74 : 96), y: 1230 + k * 112 })) };
+      s = { ...s, lines: s.lines.slice(0, 2).map((l, k) => ({ ...l, size: Math.min(l.size || 90, k ? 74 : 96), y: (voicedPlan(env) ? 1200 : 1230) + k * (voicedPlan(env) ? 100 : 112) })) };   // voiced: clear of the subtitles (4 Dec)
     }
     if (ours(env) && s.vs && s.lines && s.lines.length) {      // the lines start below the cards' name pills (Harish, 3 Dec: no words on words)
       const pills = (s.vs_y ?? 720) + 250 + 40, top = s.lines[0].y - .82 * (s.lines[0].size || 100), dy = Math.max(0, pills - top);
