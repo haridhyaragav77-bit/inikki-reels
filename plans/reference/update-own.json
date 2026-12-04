@@ -105,7 +105,9 @@
    },
    "land": 1.5,
    "voice": "ஒரே காலையில, மக்கள் காவலன் ட்ரெய்லர் 12 மடங்கு முன்னாடி.",
-   "voice_tg": "Ore kaalaiyila, Makkal Kaavalan trailer 12 madangu munnaadi."
+   "voice_tg": "Ore kaalaiyila, Makkal Kaavalan trailer 12 madangu munnaadi.",
+   "image": "face",
+   "still_face": 0.6
   },
   {
    "kind": "race",
@@ -231,7 +233,8 @@
    "Tomorrow is a crowded Friday: Makkal Kaavalan, Train, Hello Kadhal and Vrushakarma are dated for 4 Dec.",
    "Trailer race this morning: Makkal Kaavalan 24.6 lakh views, Vrushakarma's Tamil trailer 2 lakh. Makkal Kaavalan still waits for its censor certificate (reports, 2 Dec).",
    "Which is your first show?",
-   "Figures: the official uploads, 3 Dec about 05:50."
+   "Figures: the official uploads, 3 Dec about 05:50.",
+   "Photo: Wikimedia Commons"
   ],
   "cover": "FRIDAY TRAILER RACE · 4 DEC",
   "slot": "18:00",
@@ -265,5 +268,14 @@
   "id": "415355463357631",
   "song": "Vikram theme",
   "mood": "rivalry"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/manikandan.jpg",
+   "fetch": {
+    "commons": "person:Manikandan (actor)"
+   },
+   "credit": "Photo: Wikimedia Commons"
+  }
  }
 }

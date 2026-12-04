@@ -9,8 +9,9 @@ title_screen: "BREAKING · {FILM OR PERSON}: {WHAT}"
 per_day_max: 2
 trigger: watcher_or_brain_run
 template: flash         # its own look: red wash, live dot, headline slam, ticker (AGENT.md 6.6)
-visuals: mixed
-voice: false
+visuals: mixed          # never a poster (Harish, 4 Dec)
+voice: true             # Harish, 4 Dec: every reel speaks, in the free Microsoft voice
+voice_cfg: { provider: microsoft }
 length_s: [15, 25]
 image_cap_per_reel: 0
 proof_required: 2
@@ -18,12 +19,13 @@ story_shape: [title_screen, headline_slam, fact_1, fact_2, what_next, follow_pro
 meme_use: never
 success_metric: reach
 rules:
+  - "Every reel speaks (Harish, 4 Dec, AGENT.md 5.10 #15): voice {on: true, provider: microsoft, voice: ta-IN-ValluvarNeural}; every screen has Tamil 'voice' and Tanglish 'voice_tg' (same number of words, about 6-12, our take, never reading the screen word for word). The voice may lengthen a screen, never shorten it."
   - "Only real, confirmed, time-sensitive news."
   - "Speed (Harish, 29 Nov): a trailer, teaser, first look or release date on the official channel or account is posted within the hour. The official upload is its own proof: name it in lead.first_source {by, link}."
   - "Respect mode overrides: deaths and tragedies are handled as tributes, never as 'breaking'."
   - "Always scout the official stills and trailer frames first. Never a poster or a YouTube thumbnail on screen (Harish, 3 Dec: designed art is what Instagram matches as unoriginal); the face goes in the round badge, our own date or number leads."
-  - "No visuals at all: lead with the biggest name (director, music director or star) and their picture, e.g. NEW MANI RATNAM FILM."
-captions: none
+  - "No visuals at all: lead with the biggest name (director, music director or star) in our type, e.g. NEW MANI RATNAM FILM; never a poster (Harish, 4 Dec)."
+captions: subtitles
 music: stinger            # hits on frame 1 with the headline
 motion_presets: [live_dot, headline_slam, fact_blocks, ticker, glitch_cut, still_reframe]
 worth_it_extra:

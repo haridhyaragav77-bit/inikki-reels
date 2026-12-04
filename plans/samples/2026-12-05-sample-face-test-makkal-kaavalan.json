@@ -208,7 +208,7 @@
    "Trailer views this morning: Train 90.8 lakh, Makkal Kaavalan 30.4 lakh, up 5.8 lakh in a day.",
    "Which one is first on your list?",
    "Figures: the official YouTube uploads, 4 Dec about 05:40.",
-   "Photo: Wikimedia Commons (author and licence checked by the Engine)"
+   "Photo: Wikimedia Commons"
   ],
   "cover": "OUT TODAY · TRAIN VS MAKKAL KAAVALAN",
   "first_comment": "Makkal Kaavalan's certificate came only hours before release day.",
@@ -242,14 +242,13 @@
  "source_line": "SOURCE: OFFICIAL YOUTUBE UPLOADS · 4 DEC, 5:40 AM",
  "sample": true,
  "subtitles": true,
- "face_test": true,
  "assets": {
   "face": {
-   "src": "engine/.cache/stills/commons/Actor_Manikandan.jpg",
+   "src": "engine/.cache/stills/commons/manikandan.jpg",
    "fetch": {
-    "commons": "File:Actor_Manikandan.jpg"
+    "commons": "person:Manikandan (actor)"
    },
-   "credit": "Photo: Wikimedia Commons (author and licence checked by the Engine)"
+   "credit": "Photo: Wikimedia Commons"
   }
  }
 }

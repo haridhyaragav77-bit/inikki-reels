@@ -52,12 +52,14 @@
   "spoilers": "None. No plot beyond 'a murder mystery'."
  },
  "voice": {
-  "on": false
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural"
  },
  "music": {
   "sections": [
    {
-    "track": "whats_cookin",
+    "track": "inikki_night_pulse",
     "from": 0.0,
     "screen": 0,
     "mood": "quirky dark comedy"
@@ -67,32 +69,23 @@
   "fade_out": 1.0
  },
  "assets": {
-  "cast": {
-   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxresdefault.jpg",
-   "crop": [
-    0.25,
-    0.0,
-    0.5,
-    0.7
-   ]
-  },
-  "suriya_dance": {
-   "src": "engine/.cache/stills/scene/92HSSqE2VBU_maxres2.jpg"
+  "face": {
+   "src": "engine/.cache/stills/commons/suriya.jpg",
+   "fetch": {
+    "commons": "person:Suriya"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "glimpse"
   },
   "glimpse": {
-   "src": "engine/.cache/stills/scene/zt35WyMBaWo_maxres1.jpg"
-  },
-  "nazriya": {
-   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres2.jpg"
-  },
-  "naslen": {
-   "src": "engine/.cache/stills/scene/LM4ByXufv2w_maxres1.jpg"
+   "src": "engine/.cache/stills/scene/zt35WyMBaWo_maxres1.jpg",
+   "shows": "scene"
   }
  },
  "screens": [
   {
    "kind": "title",
-   "image": "cast",
+   "image": "face",
    "fx": 0.45,
    "fy": 0.35,
    "dur": 2.9,
@@ -107,12 +100,14 @@
      "at": 0.6,
      "type": "stamp"
     }
-   ]
+   ],
+   "voice": "சீன் படத்துக்கு நம்பகமான விமர்சகர்கள் தீர்ப்பு சொல்லிட்டாங்க.",
+   "voice_tg": "Scene padathukku nambagamaana vimarsagargal theerppu sollittaanga."
   },
   {
    "kind": "stars",
    "in": "flash",
-   "image": "suriya_dance",
+   "image": "glimpse",
    "dur": 4.6,
    "heading": "TRUSTED RATING",
    "score": 3.7,
@@ -125,12 +120,14 @@
      "at": 1.9,
      "type": "stamp"
     }
-   ]
+   ],
+   "voice": "மூணு விமர்சகர்கள் சேர்த்து 3.7 ஸ்டார். தியேட்டர்ல பார்க்கலாம்.",
+   "voice_tg": "Moonu vimarsagargal serthu 3.7 star. Theatrela paarkkalaam."
   },
   {
    "kind": "critics",
    "in": "push",
-   "image": "nazriya",
+   "image": "face",
    "dur": 6.4,
    "heading": "THE TRUSTED CRITICS",
    "cards": [
@@ -170,7 +167,9 @@
      "at": 4.6,
      "type": "whoosh"
     }
-   ]
+   ],
+   "voice": "ரெண்டு பேர் பாசிட்டிவ், ஒருத்தர் கலவையான விமர்சனம்.",
+   "voice_tg": "Rendu per positive, oruththar kalavaiyaana vimarsanam."
   },
   {
    "kind": "scale",
@@ -209,12 +208,14 @@
      "at": 2.3,
      "type": "tick"
     }
-   ]
+   ],
+   "voice": "சூர்யா நல்ல ஃபார்ம்ல இருக்கார், டார்க் காமெடி ஒர்க் ஆகுது. முதல் பாதி மட்டும் மெதுவா.",
+   "voice_tg": "Suriya nalla formla irukkaar, dark comedy work aagudhu. Mudhal paadhi mattum medhuvaa."
   },
   {
    "kind": "who",
    "in": "whip",
-   "image": "naslen",
+   "image": "glimpse",
    "fx": 0.4,
    "fy": 0.35,
    "dur": 3.6,
@@ -238,12 +239,14 @@
      "at": 0.8,
      "type": "pop"
     }
-   ]
+   ],
+   "voice": "டார்க் காமெடியும் மர்டர் மிஸ்டரியும் பிடிச்சா, இது உங்க படம்.",
+   "voice_tg": "Dark comedyum murder mysteryum pidichaa, idhu unga padam."
   },
   {
    "kind": "end",
    "in": "zoom",
-   "bg": "cast",
+   "bg": "face",
    "dur": 3.8,
    "echo": "SCENE · TRUSTED REVIEW",
    "question": [
@@ -257,13 +260,15 @@
      "color": "#F8C028"
     }
    ],
-   "cta": "SEND TO THAT FRIEND",
    "sfx": [
     {
      "at": 1.15,
      "type": "pop"
     }
-   ]
+   ],
+   "voice": "நீங்க பார்த்தாச்சா? உங்க தீர்ப்பு என்ன?",
+   "voice_tg": "Neenga paarthaachaa? Unga theerppu enna?",
+   "note": "IN CINEMAS NOW"
   }
  ],
  "package": {
@@ -271,8 +276,8 @@
    "Scene: worth the ticket? Most critics say yes.",
    "Suriya, Naslen and Nazriya in Jithu Madhavan's dark comedy. Times of India and Cinema Express 4/5, Hindustan Times 3.5/5; the slow first half is the common complaint.",
    "Seen it? Your verdict?",
-   "Send this to the friend you're going with.",
-   "ஸீன் — பார்க்கலாமா? விமர்சகர்கள் சொல்றது."
+   "ஸீன் — பார்க்கலாமா? விமர்சகர்கள் சொல்றது.",
+   "Photo: Wikimedia Commons"
   ],
   "hashtags": [
    "#TamilCinema",
@@ -283,7 +288,7 @@
   ],
   "cover": "SCENE · TRUSTED REVIEW",
   "slot": "17:00",
-  "first_comment": "Theatre-worthy or wait for Netflix? 1 or 2."
+  "first_comment": "Theatre-worthy, or one for the OTT day?"
  },
  "drive_folder": "reference-reels",
  "reference": true,

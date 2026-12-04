@@ -10,9 +10,10 @@ per_week: 3
 days: [fri, sat, sun]
 slots: ["15:30"]        # the story slot keeps one time every day (change #9)
 template: poster-wall   # its own look: one film per screen, full-bleed stills (AGENT.md 6.6)
-visuals: stills_first   # the recommended films' own official stills, posters and trailer frames (AGENT.md 5.11)
-voice: false            # music-led; voice can be switched on for one reel in the plan
-captions: none
+visuals: stills_first   # the recommended films' own trailer frames and official stills, never posters (Harish, 4 Dec; AGENT.md 5.11)
+voice: true             # Harish, 4 Dec: every reel speaks, in the free Microsoft voice
+voice_cfg: { provider: microsoft }
+captions: subtitles
 length_s: [20, 45]
 image_cap_per_reel: 0
 formats:
@@ -22,7 +23,7 @@ formats:
   - "One film you missed: a single hidden gem, longer look"
   - "Around the world: one film each from different countries"
   - "Director set (sometimes): the lesser-seen films of one director"
-per_film_screen: [poster_still, title, year_country, reason_6_words_max, letterboxd_rating, proof_award_or_fact, where_to_watch_india, plot_beat]
+per_film_screen: [trailer_still, title, year_country, reason_6_words_max, letterboxd_rating, proof_award_or_fact, where_to_watch_india, plot_beat]
 # Harish, 14 Nov 2026: a grander hook frame with a timely title, a plot beat after every film card, and a faster pace.
 timely_titles: true     # the title and its kicker come from the brief's Today lines (day, hour, season, a film in the news)
 pace: { since: "2026-11-15", title_s: 3.2, film_s: 7.4, single_film_s: 12.0, recap_s: 5.0 }   # seconds at most per screen; a film is its card (about 3.4 s) then its plot beat (Harish: reading pace, 13 Nov; a little faster, 14 Nov)
@@ -37,6 +38,7 @@ recommended_log: "../../knowledge/recommended_log.csv"
 meme_use: never
 success_metric: saves_and_sends
 rules:
+  - "Every reel speaks (Harish, 4 Dec, AGENT.md 5.10 #15): voice {on: true, provider: microsoft, voice: ta-IN-ValluvarNeural}; every screen has Tamil 'voice' and Tanglish 'voice_tg' (same number of words, about 6-12, our take, never reading the screen word for word). The voice may lengthen a screen, never shorten it."
   - "Recommend films most of our audience has not seen. Skip big-star Tamil blockbusters and world-famous hits that everyone knows."
   - "Mix Tamil hidden gems with other Indian languages and international films."
   - "Not tied to directors. A director set is allowed sometimes."

@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import traceback
 
@@ -34,6 +35,19 @@ def caption_of(plan):
         text = "\n\n".join(str(x).strip() for x in text if str(x).strip())
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (c.get("hashtags") or pk.get("hashtags") or []))
     text = str(text).strip()
+    for a in (plan.get("assets") or {}).values():     # a free Commons photo: the real author and licence, read by the Engine at Make
+        if not isinstance(a, dict) or not (a.get("fetch") or {}).get("commons") or not a.get("src"):
+            continue
+        cj = os.path.join(ROOT, str(a["src"]) + ".credit.json")
+        try:
+            real = str(json.load(open(cj, encoding="utf-8")).get("credit") or "").strip()
+        except Exception:
+            continue                                  # not made here: the plan's own credit line stays
+        mine = str(a.get("credit") or "").strip()
+        if not real:                                  # no free photo was found: the scene frame stood in, so no photo credit
+            text = re.sub(r"\n{3,}", "\n\n", text.replace(mine, "")).strip() if mine else text
+        elif real not in text:
+            text = text.replace(mine, real) if mine and mine in text else text + "\n\n" + real
     return (text + ("\n\n" + tags if tags else "")).strip(), (c.get("first_comment") or pk.get("first_comment") or "").strip()
 
 

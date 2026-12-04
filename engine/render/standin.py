@@ -16,7 +16,7 @@ def timeline(plan):
     _root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     with open(os.path.join(_root, "config", "engine.yaml"), encoding="utf-8") as fh:
         ENGINE = yaml.safe_load(fh) or {}
-    paced = plan.get("template") in ((ENGINE.get("pacing") or {}).get("templates") or [])
+    paced = plan.get("template") in (((ENGINE.get("pacing") or {}).get("templates") or []) + ((ENGINE.get("pacing") or {}).get("voice_keeps_length") or []))
     t, tl = 0.0, []
     for i, s in enumerate(plan["screens"]):
         lead = s.get("lead", 0.45 if i == 0 else 0.12)

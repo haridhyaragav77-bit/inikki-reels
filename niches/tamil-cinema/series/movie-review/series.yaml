@@ -10,9 +10,10 @@ per_day: 0              # flex: 1 on release days, max 2 on event days
 trigger: release_day
 slots: ["11:00", "17:00"]
 template: verdict       # its own look: violet scorecard, verdict stamp, critic cards (AGENT.md 6.6)
-visuals: mixed          # trailer clips + 1-2 AI hype art images
-voice: false
-length_s: [20, 45]       # music-only since change #5; content decides
+visuals: faces_and_scenes   # Harish, 4 Dec: the actor's free photo + trailer frames without the leads (AGENT.md 5.10 #15)
+voice: true             # Harish, 4 Dec: every reel speaks, in the free Microsoft voice
+voice_cfg: { provider: microsoft }
+length_s: [20, 45]       # content decides; the voice may lengthen a screen
 image_cap_per_reel: 2
 lead_sources: [release_calendar, trusted_critics, audience_talk_24h, trends]
 story_shape: [title_screen, stars_and_verdict, what_works, what_doesnt, critics_say, who_should_watch, comment_prompt]
@@ -20,12 +21,14 @@ rating: quick           # Harish, 22 Nov: an early star rating out of 5 from the
 meme_use: ending_only
 success_metric: saves_and_sends
 rules:
+  - "Every reel speaks (Harish, 4 Dec, AGENT.md 5.10 #15): voice {on: true, provider: microsoft, voice: ta-IN-ValluvarNeural}; every screen has Tamil 'voice' and Tanglish 'voice_tg' (same number of words, about 6-12, our take, never reading the screen word for word). The voice may lengthen a screen, never shorten it."
+  - "Faces, not posters (Harish, 4 Dec, AGENT.md 5.10 #15): the actor's face comes only from a free photo the Engine finds: an asset with fetch {commons: 'person:<the actor's English Wikipedia page>'}, credit 'Photo: Wikimedia Commons' (also the last caption line; the Engine puts in the real author and licence) and fallback: a scene frame of the plan. Trailer frames (maxres1/2/3 or clips) only with no lead actor in them, each marked shows: scene after you look at it. Never a poster, YouTube thumbnail or official still of the leads."
   - "Quote critics fairly and name them; mark audience talk as audience talk."
   - "No spoilers after the first 20 minutes of the film."
   - "No rating wars or star comparisons."
   - "The 'rating' block lists every review used (name, outlet, stars or a verbal word, a short quote, src); the 'stars' screen shows the score the plan check works out, and its answer: GO, WAIT or SKIP."
   - "Audience talk (first-day shows, social posts) is a chip on its own, never part of the score."
-captions: none
+captions: subtitles
 music: confident_mid      # starts on frame 1; lifts when the verdict stamps down
 motion_presets: [verdict_stamp, works_vs_not, critic_cards, audience_meter, still_reframe]
 worth_it_extra:

@@ -17,7 +17,7 @@ You are the Brain of iNiKKi Reels for this one run. Rules: CLAUDE.md and AGENT.m
   earliest credible reviews, it must post today; a Trusted Review once all 3 trusted reviewers are in; AGENT.md 10.5) and a "releases tomorrow" reel. Researcher: check the
   next 14 days' dates and any "News that may move a date" (2 sources); fix `niches/<niche>/knowledge/releases.yaml`.
 - Script Writer: when the brief says "Fresh evening updates", rewrite tonight's movie-updates plans with today's news
-  (skill `plan-reel`: crazy hook and burst, its own playful scene, an approved song that fits and covers the reel, no film picture, our voice on every screen (free Microsoft voice), our own finding (lead.finding) as the hero, no asks; the variety rule, 2 sources each); keep a morning plan only if it is still the strongest story.
+  (skill `plan-reel`: crazy hook and burst, its own playful scene, an approved song that fits and covers the reel, the actor's face only from a free photo, never a poster, our voice on every screen (free Microsoft voice), our own finding (lead.finding) as the hero, no asks; the variety rule, 2 sources each); keep a morning plan only if it is still the strongest story.
   Strongest = highest in the brief's "News now" (importance + heat: what people are already liking, Harish 29 Nov); industry news competes for the same slots.
 - Analyst (light): flag rising reels and red metrics from the brief; add one follow-up lead for tomorrow.
 - Music scout (Harish, 2 Dec: "keep finding more, suggest more songs, let me approve, keep a log"): add up to 3 new hit

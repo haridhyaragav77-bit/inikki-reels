@@ -66,13 +66,15 @@
   "proof": "Letterboxd ratings and one award or famous fact per film."
  },
  "voice": {
-  "on": false
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural"
  },
  "music": {
   "sections": [
    {
-    "track": "varun_intro",
-    "from": 0.4,
+    "track": "inikki_rise",
+    "from": 0.0,
     "screen": 0,
     "mood": "bold, catchy, punchy (a hook)"
    }
@@ -134,7 +136,9 @@
      "type": "impact"
     }
    ],
-   "kicker": "SATURDAY NIGHT WATCHLIST"
+   "kicker": "SATURDAY NIGHT WATCHLIST",
+   "voice": "விக்ரம் வேதா பிடிச்சிருந்தா, இந்த நாலு படமும் பாருங்க.",
+   "voice_tg": "Vikram Vedha pidichirundhaa, indha naalu padamum paarunga."
   },
   {
    "kind": "film",
@@ -173,7 +177,9 @@
     "THREE COPS",
     "FRAMED FOR A DEATH",
     "HUNTED BY THEIR OWN FORCE"
-   ]
+   ],
+   "voice": "நாயாட்டு: மூணு போலீஸ், சொந்த டிபார்ட்மெண்ட்டே அவங்கள வேட்டையாடுது.",
+   "voice_tg": "Nayattu: moonu police, sondha departmente avangala vettaiyaadudhu."
   },
   {
    "kind": "film",
@@ -212,7 +218,9 @@
     "AN EX-COP",
     "A MISSING WOMAN",
     "ONE NIGHT TO FIND HER"
-   ]
+   ],
+   "voice": "தி சேசர்: ஒரு எக்ஸ் போலீஸ், ஒரே ராத்திரி, காணாம போன ஒரு பொண்ணு.",
+   "voice_tg": "The Chaser: oru ex police, ore raaththiri, kaanaama pona oru ponnu."
   },
   {
    "kind": "film",
@@ -251,7 +259,9 @@
     "TWO BROTHERS",
     "ROB THE BANK TAKING THEIR RANCH",
     "ONE OLD RANGER FOLLOWS"
-   ]
+   ],
+   "voice": "ஹெல் ஆர் ஹை வாட்டர்: பேங்க் கொள்ளையடிக்கிற ரெண்டு அண்ணன் தம்பி, பின்னாடி ஒரு வயசான ரேஞ்சர்.",
+   "voice_tg": "Hell or High Water: bank kollaiyadikkira rendu annan thambi, pinnaadi oru vayasaana ranger."
   },
   {
    "kind": "film",
@@ -290,7 +300,9 @@
     "A COP INSIDE THE GANG",
     "A GANGSTER INSIDE THE POLICE",
     "EACH HUNTS THE OTHER"
-   ]
+   ],
+   "voice": "இன்ஃபெர்னல் அஃபேர்ஸ்: கேங்க்ல ஒரு போலீஸ், போலீஸ்ல ஒரு கேங்ஸ்டர்.",
+   "voice_tg": "Infernal Affairs: gangla oru police, policela oru gangster."
   },
   {
    "kind": "recap",
@@ -329,7 +341,9 @@
      "type": "pop"
     }
    ],
-   "note": "4 FILMS · ALL STREAMING IN INDIA"
+   "note": "4 FILMS · ALL STREAMING IN INDIA",
+   "voice": "இந்த வீக்கெண்ட் லிஸ்ட் ரெடி, நாலும் இந்தியாவில ஸ்ட்ரீம் ஆகுது.",
+   "voice_tg": "Indha weekend list ready, naalum Indhiyaavila stream aagudhu."
   }
  ],
  "package": {
