@@ -58,27 +58,52 @@ for n in ("update-hello-kadhal-arya-out-today-reserve", "update-train-vs-makkal-
     p = json.loads(Path(f"plans/2026-12-04/2026-12-04-{n}.json").read_text(encoding="utf-8"))
     p["id"] = p["id"].replace("2026-12-04", "2026-12-05")
     E = plancheck.check_stay_green(p, "bulletin", p["screens"], p["id"])
-    check(any("No film pictures" in e for e in E) and any("no voice line" in e for e in E) and any("finding" in e for e in E),
-          f"the flagged {n} is refused from 5 Dec (picture, no voice, no finding)")
+    check(any("lead actor's face" in e or "not from inside a trailer" in e for e in E) and any("no voice line" in e for e in E)
+          and any("finding" in e for e in E), f"the flagged {n} is refused from 5 Dec (trailer face, no voice, no finding)")
 own = json.loads(Path("plans/reference/update-own.json").read_text(encoding="utf-8"))
 own = dict(own, id="2026-12-05-update-own", reference=False)
 E = plancheck.check_stay_green(own, "bulletin", own["screens"], own["id"])
-check(not E, "the new reference update (no picture, our voice, our finding) passes" + (f": {E}" if E else ""))
+check(not E, "the reference update (the actor's free photo, our voice, our finding) passes" + (f": {E}" if E else ""))
 q = copy.deepcopy(own); q["voice"]["provider"] = "elevenlabs"
 check(any("Microsoft" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "updates use the free voice, never ElevenLabs credits")
 q = copy.deepcopy(own); q["lead"]["finding"] = q["lead"]["facts"][0]
 check(any("word for word" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a finding copied from a source is refused")
 
-# 4 Dec face test: one free Commons photo of the actor, credited, at most one a day, until 18 Dec
-face = json.loads(Path("plans/samples/2026-12-05-sample-face-test-makkal-kaavalan.json").read_text(encoding="utf-8"))
-face = dict(face, sample=False)
-check(not plancheck.check_own_update(face, face["screens"]), "a face test with a credited Commons photo passes")
-q = copy.deepcopy(face); q["assets"]["face"]["fetch"] = {"youtube": "_kmYit57O_4", "frame": "maxres2"}
-check(any("Wikimedia Commons only" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test with a trailer frame is refused")
-q = copy.deepcopy(face); q["package"]["caption"] = q["package"]["caption"][:-1]
-check(any("credit" in e for e in plancheck.check_own_update(q, q["screens"])), "a face test without the credit in the caption is refused")
-q = copy.deepcopy(face); q["id"] = "2026-12-19-update-face"
-check(any("not running" in e for e in plancheck.check_own_update(q, q["screens"])), "the face test stops after its end date")
+# 4 Dec (AGENT.md 5.10 #15): updates and reviews show the actor's face only from a free photo, trailer frames only without
+# the leads, never a poster; every reel speaks.
+q = copy.deepcopy(own); q["assets"]["face"]["fetch"] = {"youtube": "_kmYit57O_4", "frame": "maxres2"}
+check(any("lead actor's face" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "the actor's face from a trailer frame is refused")
+q["assets"]["face"]["shows"] = "scene"; del q["assets"]["face"]["credit"]
+check(not plancheck.check_faces(dict(q, lead=dict(q["lead"], no_free_face="no photo on Wikipedia")), q["screens"]),
+      "a trailer frame with no lead in it passes")
+q = copy.deepcopy(own); q["package"]["caption"] = q["package"]["caption"][:-1]
+check(any("credit" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a free photo without the credit in the caption is refused")
+q = copy.deepcopy(own); q["assets"] = {"poster": {"src": "engine/.cache/stills/x/poster_01.jpg", "shows": "scene"}}
+check(any("is a poster" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a poster is refused")
+q = copy.deepcopy(own); q["assets"]["face"]["fallback"] = "nothing"
+check(any("falls back" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a fallback must be another picture of the plan")
+for n in ("review-quick", "review-trusted", "breaking", "watch-loved-vikram-vedha"):
+    path = next(Path("plans/reference").glob(n + "*.json"))
+    r = dict(json.loads(path.read_text(encoding="utf-8")), reference=False)
+    r["id"] = "2026-12-05-" + r["id"][11:]
+    E = plancheck.check_stay_green(r, r.get("template"), r["screens"], r["id"])
+    check(not E, f"the reference {path.stem} speaks and follows the picture rule" + (f": {E}" if E else ""))
+old = dict(json.loads(Path("plans/2026-12-04/2026-12-04-review-quick-makkal-kaavalan.json").read_text(encoding="utf-8")), id="2026-12-05-review-x")
+E = plancheck.check_stay_green(old, "verdict", old["screens"], old["id"])
+check(any("no voice line" in e for e in E) and any("Pictures:" in e for e in E), "yesterday's kind of review (music only, trailer faces) is refused from 5 Dec")
+
+# the Engine puts the real author and licence of the free photo into the caption; without a photo the credit goes
+from engine import make
+import os
+cap_plan = copy.deepcopy(own); cap_plan["assets"]["face"]["src"] = "engine/.cache/test-credit/face.jpg"
+cj = os.path.join(make.ROOT, "engine/.cache/test-credit/face.jpg.credit.json"); os.makedirs(os.path.dirname(cj), exist_ok=True)
+json.dump({"credit": "Photo: A. Photographer, CC BY-SA 4.0, Wikimedia Commons"}, open(cj, "w"))
+c, _ = make.caption_of(cap_plan)
+check("Photo: A. Photographer, CC BY-SA 4.0, Wikimedia Commons" in c and "Photo: Wikimedia Commons\n" not in c + "\n", "the caption carries the photo's real author and licence")
+json.dump({"credit": "", "fallback": "x"}, open(cj, "w"))
+c, _ = make.caption_of(cap_plan)
+check("Photo:" not in c, "no photo credit when the scene frame stood in")
+os.remove(cj)
 
 import importlib.util, yaml, sys, types
 try:
@@ -86,7 +111,7 @@ try:
 except ImportError:
     sys.modules["PIL"] = types.SimpleNamespace(Image=None, ImageFilter=None)
 _spec = importlib.util.spec_from_file_location("assets", "engine/render/assets.py"); A = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(A)
-_press = yaml.safe_load(open("config/engine.yaml", encoding="utf-8"))["stay_green"]["face_test"]["press_authors"]
+_press = yaml.safe_load(open("config/engine.yaml", encoding="utf-8"))["stay_green"]["free_photos"]["press_authors"]
 check(A.press_author("Time of india", _press), "a 'free' photo credited to Time of india is refused as a press photo")
 check(A.press_author("Behindwoods", _press) and A.press_author("Lyca Productions", _press), "film sites and studios are refused too")
 check(not A.press_author("Vinoth Kumar", _press) and not A.press_author("Prestonee", _press), "a photographer's own work passes")

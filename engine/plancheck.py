@@ -40,7 +40,7 @@ LOOK_KINDS = {
 # the playful scenes of the bulletin look (Harish, 1-2 Dec): every update has one, a different one each time
 FUN_SCENES = ("match", "fight", "tug", "race", "rocket", "speedo", "levelup")
 LAST_KIND = {"poster-wall": "recap"}          # every other look ends on "end"
-SPEAKS = {"stage"}                            # looks that carry a voice: TURN SOUND ON + Tamil and Tanglish subtitles
+SPEAKS = {"stage", "verdict", "flash", "poster-wall"}   # looks that carry a voice: TURN SOUND ON + Tamil and Tanglish subtitles (4 Dec: the subtitle band)
 TRANSITIONS = {"whip", "push", "zoom", "flash", "glitch", "wipe", "cut"}
 SOUNDS = {"whoosh", "impact", "stamp", "tick", "pop", "glitch", "riser"}
 DATED_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$")
@@ -1097,6 +1097,17 @@ def check_stay_green(plan, tpl, screens, rid):
                 E.append(f"Screen {n}: voice_drop '{(d or {}).get('ta')}' is not word for word in its Tamil voice line, so it cannot be cut out.")
     if plan.get("series") in (G.get("own_series") or []) and rid[:10] >= str(G.get("own_since", "9999")):
         E += check_own_update(plan, screens)
+    if plan.get("series") in ((G.get("speaks") or {}).get("series") or []) and rid[:10] >= str((G.get("speaks") or {}).get("since", "9999")):
+        E += check_speaks(plan, screens)
+    if plan.get("series") in ((G.get("faces") or {}).get("series") or []) and rid[:10] >= str((G.get("faces") or {}).get("since", "9999")):
+        E += check_faces(plan, screens)
+    if rid[:10] >= str((G.get("faces") or {}).get("since", "9999")):
+        for k, a in (plan.get("assets") or {}).items():
+            if a and not (a.get("fetch") or {}).get("commons") and is_poster(k, a):
+                E.append(f"Pictures: '{k}' is a poster. Posters are what Instagram matches first (Harish, 4 Dec): never on any reel.")
+        for n, x in enumerate(screens, 1):
+            if isinstance(x, dict) and (x.get("poster") or x.get("posters")) and plan.get("template") != "poster-wall":
+                E.append(f"Screen {n}: no poster (Harish, 4 Dec); lead with a frame from inside the trailer or our own type.")
     if plan.get("series") in (G.get("badge_series") or []) and screens:
         t = screens[0]
         if t.get("kind") == "title" and not t.get("vs") and t.get("hook") != "badge":
@@ -1116,30 +1127,10 @@ def check_stay_green(plan, tpl, screens, rid):
 
 def check_own_update(plan, screens):
     """Harish, 4 Dec (AGENT.md 5.10 #14): Instagram stopped recommending the whole account; the three flagged reels were
-    movie updates led by a face from the official trailer, with no voice. Breakdowns with frames but our narration were not
-    flagged. So a movie update carries no film picture at all, our voice on every screen (the free Microsoft voice), and
-    our own finding: a number we measured or worked out that no source states."""
+    movie updates led by a face from the official trailer, with no voice. So a movie update speaks our take on every screen
+    (check_speaks) and leads with our own finding: a number we measured or worked out that no source states. Its pictures
+    follow check_faces (5.10 #15)."""
     E = []
-    pics = sorted(k for k, a in (plan.get("assets") or {}).items() if a)
-    if plan.get("face_test"):
-        E += check_face_test(plan, screens)
-        pics = []
-    if pics or plan.get("images"):
-        E.append(f"No film pictures (Harish, 4 Dec): drop {', '.join(pics) or 'images'}. A movie update shows no trailer frame, "
-                 "still, badge face or VS face; the film's name in our type does the job (plans/reference/update-own.json).")
-    for n, s in enumerate(screens, 1):
-        if not isinstance(s, dict):
-            continue
-        if not plan.get("face_test") and (s.get("image") or any(isinstance(s.get("vs", {}).get(k), dict) and s["vs"][k].get("image") for k in ("left", "right"))):
-            E.append(f"Screen {n}: it shows a film picture (\"image\"); remove it (Harish, 4 Dec).")
-        if not str(s.get("voice") or "").strip() or not str(s.get("voice_tg") or "").strip():
-            E.append(f"Screen {n}: no voice line. Every update screen speaks our take: Tamil \"voice\" and Tanglish \"voice_tg\" "
-                     "(Harish, 4 Dec: narration makes it our own work).")
-    v = plan.get("voice") if isinstance(plan.get("voice"), dict) else {}
-    if not v.get("on"):
-        E.append("Voice: a movie update speaks (\"voice\": {\"on\": true, \"provider\": \"microsoft\", \"voice\": \"ta-IN-ValluvarNeural\"}).")
-    elif str(v.get("provider") or "") != "microsoft":
-        E.append("Voice: updates use the free Microsoft voice (\"provider\": \"microsoft\"), so they cost no ElevenLabs credits.")
     f = str((plan.get("lead") or {}).get("finding") or "").strip()
     facts = " ".join(str(x) for x in (plan.get("lead") or {}).get("facts") or [])
     if not f or not re.search(r"\d", f):
@@ -1150,36 +1141,71 @@ def check_own_update(plan, screens):
     return E
 
 
-def check_face_test(plan, screens):
-    """Harish, 4 Dec: a test of whether a free photo of the actor gets flagged. At most stay_green.face_test.per_day movie
-    updates a day, until its end date; the only picture is the actor's face in the title badge, from Wikimedia Commons
-    ("fetch": {"commons": "File:..."}; the Engine checks the licence at Make), credited in the caption."""
-    F = ((ENGINE.get("stay_green") or {}).get("face_test") or {})
-    rid = str(plan.get("id") or "")
-    if not F or rid[:10] > str(F.get("until", "")):
-        return ["Face test: it is not running (stay_green.face_test, until). Drop \"face_test\" and the picture."]
+def check_speaks(plan, screens):
+    """Harish, 4 Dec (AGENT.md 5.10 #15): every reel speaks: our take in the free Microsoft voice on every screen, Tamil
+    "voice" and Tanglish "voice_tg", with subtitles in their own band. Narration is what makes a reel our own work."""
     E = []
-    for k, a in (plan.get("assets") or {}).items():
-        f = (a or {}).get("fetch") or {}
-        if not str(f.get("commons") or "").startswith("File:") or set(f) - {"commons"}:
-            E.append(f"Face test: picture '{k}' must come from Wikimedia Commons only (\"fetch\": {{\"commons\": \"File:...\"}}), "
-                     "never a trailer frame, poster, still, press photo or a picture from a search.")
-        if not str((a or {}).get("credit") or "").strip():
-            E.append(f"Face test: picture '{k}' needs its \"credit\" (\"Photo: <author>, <licence>, Wikimedia Commons\").")
-        elif str(a["credit"]).strip() not in " ".join(str(x) for x in ((plan.get("package") or {}).get("caption") or [])):
-            E.append(f"Face test: the caption must carry the photo credit word for word: {a['credit']}")
-    if len(plan.get("assets") or {}) != 1:
-        E.append("Face test: exactly one picture, the actor's face.")
     for n, s in enumerate(screens, 1):
-        if not isinstance(s, dict):
+        if isinstance(s, dict) and (not str(s.get("voice") or "").strip() or not str(s.get("voice_tg") or "").strip()):
+            E.append(f"Screen {n}: no voice line. Every screen speaks our take: Tamil \"voice\" and Tanglish \"voice_tg\" "
+                     "(Harish, 4 Dec: narration makes it our own work).")
+    v = plan.get("voice") if isinstance(plan.get("voice"), dict) else {}
+    if not v.get("on"):
+        E.append("Voice: this reel speaks (\"voice\": {\"on\": true, \"provider\": \"microsoft\", \"voice\": \"ta-IN-ValluvarNeural\"}).")
+    elif str(v.get("provider") or "") != "microsoft":
+        E.append("Voice: use the free Microsoft voice (\"provider\": \"microsoft\"), so it costs no ElevenLabs credits.")
+    if plan.get("subtitles") is False:
+        E.append("Voice: the subtitles stay on (remove \"subtitles\": false).")
+    return E
+
+
+POSTER = re.compile(r"poster|first[_-]?look|title[_-]?card", re.I)
+VIDEO_FRAME = re.compile(r"_maxres[123]\.jpg$|\.(mp4|mov|webm)$", re.I)
+
+
+def is_poster(key, a):
+    return bool(POSTER.search(str(key)) or POSTER.search(str((a or {}).get("src") or "")))
+
+
+def check_faces(plan, screens):
+    """Harish, 4 Dec (AGENT.md 5.10 #15): posters and the lead actors' faces from the trailer are what Instagram flags on
+    updates and reviews. Every picture is either the actor's face from a free Wikimedia Commons photo ("fetch":
+    {"commons": "File:..."}, the Engine checks the licence and refuses press photos at Make), credited in the caption, or a
+    frame or clip from inside a trailer that shows no lead actor ("shows": "scene": a place, a crowd, an object, an action
+    shot). The reel shows the actor's face, unless lead.no_free_face says why no free photo exists."""
+    E, faces = [], 0
+    cap = " ".join(str(x) for x in ((plan.get("package") or {}).get("caption") or []))
+    for k, a in (plan.get("assets") or {}).items():
+        a = a or {}
+        f = a.get("fetch") or {}
+        if f.get("commons"):
+            faces += 1
+            if not re.match(r"(File|person):\S", str(f["commons"])) or set(f) - {"commons"}:
+                E.append(f"Pictures: '{k}' names its free photo as \"fetch\": {{\"commons\": \"person:<the actor's English Wikipedia "
+                         "page>\"}} (the Engine finds the page's photo and checks its licence) or {\"commons\": \"File:...\"}, and nothing else.")
+            fb = a.get("fallback")
+            if fb == "none" and plan.get("template") != "bulletin":
+                E.append(f"Pictures: '{k}' may fall back to \"none\" only on an update (the badge then shows the name alone).")
+            elif fb and fb != "none" and (fb == k or fb not in (plan.get("assets") or {})):
+                E.append(f"Pictures: '{k}' falls back to '{fb}', which is not another picture of this plan.")
+            if not str(a.get("credit") or "").strip():
+                E.append(f"Pictures: '{k}' needs its \"credit\" (\"Photo: <author>, <licence>, Wikimedia Commons\").")
+            elif str(a["credit"]).strip() not in cap:
+                E.append(f"Pictures: the caption must carry the photo credit word for word: {a['credit']}")
             continue
-        if n > 1 and s.get("image"):
-            E.append(f"Screen {n}: in a face test the face is only in the title badge.")
-        if n == 1 and not (s.get("hook") == "badge" and s.get("image")):
-            E.append("Face test: the title is hook \"badge\" with the face as its \"image\".")
-    others = [p for p in day_plans(rid, 0) if p.get("face_test") and p.get("id") != rid and p.get("series") == plan.get("series")]
-    if len(others) >= int(F.get("per_day", 1)):
-        E.append(f"Face test: already {len(others)} today ({others[0].get('id')}); at most {F.get('per_day', 1)} a day.")
+        if is_poster(k, a):
+            continue                              # refused for every series by check_stay_green
+        video = bool(VIDEO_FRAME.search(str(a.get("src") or ""))) or str(f.get("frame") or "") in ("maxres1", "maxres2", "maxres3") \
+            or bool(a.get("clip") or f.get("clip"))
+        if not video:
+            E.append(f"Pictures: '{k}' is not from inside a trailer. Updates and reviews show the actor's face only from a free "
+                     "Commons photo, and otherwise frames from inside the trailer (maxres1/2/3 or a clip), never an official still.")
+        elif a.get("shows") != "scene":
+            E.append(f"Pictures: '{k}' is a trailer frame; it may show places, crowds, objects or action, never a lead actor's face "
+                     "(Harish, 4 Dec). Check the frame and mark it \"shows\": \"scene\", or use the actor's Commons photo.")
+    if not faces and not str((plan.get("lead") or {}).get("no_free_face") or "").strip():
+        E.append("Pictures: show the actor's face from a free Wikimedia Commons photo (title \"image\"), or say in "
+                 "lead.no_free_face why none exists (Harish, 4 Dec).")
     return E
 
 

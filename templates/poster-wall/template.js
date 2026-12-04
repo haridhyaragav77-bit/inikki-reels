@@ -2,11 +2,13 @@
 // its own still blurred behind it (never an empty background), big number, title, year / language / country, a short reason.
 import { W, H, clamp, lerp, prog, ep, E, rng, cue, beatPulse, nearestBeat, shake, fill, grad, radial, cover, framed, rrect,
   txt, setFont, fitSize, slam, wordsIn, pill, dust, tint, sweep, ring, streak, flash, vignette, grain, rgba, filtered } from '../_shared/runtime.js';
-import { endCard, chipsRow, mascot, handle } from '../_shared/motion.js';
+import { endCard, chipsRow, mascot, handle, subtitles, soundOn, voiced, lifted, fullFrame, SUB_BAND_Y } from '../_shared/motion.js';
 
 const SKY = '#7CC4FA', INK = '#0B1220', CREAM = '#F4EFE6';
 
-function blurBg(env, ctx, key, lt, o = {}) {
+// From 5 Dec every reel speaks (AGENT.md 5.10 #15): voiced, each screen's content is lifted above the subtitle band.
+function blurBg(env, ctx, key, lt, o = {}) { fullFrame(env, ctx, () => blurBase(env, ctx, key, lt, o)); }
+function blurBase(env, ctx, key, lt, o) {
   const bg = env.memo('blur:' + key, () => filtered(env.img[key], 'blur(18px) brightness(.5) saturate(1.25)', .45));
   fill(ctx, INK); cover(ctx, bg, 0, 0, W, H, { zoom: 1.35 + .06 * Math.sin(lt * .4), fx: o.fx ?? .5 });
   grad(ctx, 0, 0, 0, H, [[0, 'rgba(11,18,32,.65)'], [.5, 'rgba(11,18,32,.2)'], [1, 'rgba(11,18,32,.85)']]);
@@ -57,7 +59,8 @@ const KINDS = {
       blurBg(env, ctx, keys[0], lt);
       // the poster wall: two tilted rows that drift against each other, so the frame is alive from the first frame
       const pw = 330, ph = 480, gap = 28, span = (pw + gap) * wall.length;
-      [[430, -1, 0], [1500, 1, 2]].forEach(([y, dir, off], row) => {
+      (voiced(env) ? [[430, -1, 0]] : [[430, -1, 0], [1500, 1, 2]]).forEach(   // voiced: no row under the subtitles
+        ([y, dir, off], row) => {
         ctx.save(); ctx.translate(W / 2, y); ctx.rotate(-.07);
         const drift = (lt * 46 * dir + row * 190) % span;
         wall.forEach((k, j) => {
@@ -83,7 +86,8 @@ const KINDS = {
       slam(ctx, s.lines[1], W / 2, y2, lt - hit - .42, { size: s2, family: 'Anton', weight: 400, color: SKY, glow: rgba(SKY, .75), glowBlur: 60, from: 2.2 });
       ring(ctx, W / 2, mid, lt - hit, { color: '#fff', r0: 80, r1: 900, w: 14, alpha: .5 });
       ring(ctx, W / 2, mid, lt - hit - .42, { color: SKY, r0: 80, r1: 980, w: 22 });
-      if (s.tag) pill(ctx, String(s.tag).toUpperCase(), W / 2, 1300, lt - hit - 1.0, { size: 36, bg: SKY, color: INK, ls: .1 });
+      if (s.tag) pill(ctx, String(s.tag).toUpperCase(), W / 2, 1300, lt - Math.max(hit + 1.0, voiced(env) ? 2.9 : 0), {   // voiced: after TURN SOUND ON
+        size: 36, bg: SKY, color: INK, ls: .1 });
       sweep(ctx, lt, .95, .9, { alpha: .2 });
       ctx.restore();
       flash(ctx, lt, hit, { alpha: .5, d: .22 }); flash(ctx, lt, hit + .42, { alpha: .35, d: .22, color: SKY });
@@ -194,7 +198,17 @@ const KINDS = {
 export async function build(env, plan, tl) {
   const screens = plan.screens.map((s, i) => {
     const T = tl.screens[i];
-    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .36 } : null, draw: KINDS[s.kind](env, s, i, T) };
+    const draw = KINDS[s.kind](env, s, i, T);
+    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .36 } : null,
+      draw: s.kind === 'title' || s.kind === 'end' ? draw : lifted(env, draw) };   // the title keeps its own layout (no lower row when voiced)
   });
-  return { screens, post: (ctx) => { vignette(env, ctx, .65); grain(env, ctx, .075); } };
+  return {
+    screens,
+    overlay: (ctx, t) => {
+      if (!voiced(env)) return;
+      soundOn(ctx, t, W / 2, 1300, { until: Math.min(2.8, tl.screens[0].end), accent: SKY });
+      subtitles(env, ctx, t, { cx: W / 2, y: SUB_BAND_Y, maxW: 840, accent: SKY });
+    },
+    post: (ctx) => { vignette(env, ctx, .65); grain(env, ctx, .075); },
+  };
 }

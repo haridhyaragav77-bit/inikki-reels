@@ -27,8 +27,8 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   (where to watch in India, checked on JustWatch today) and a reason of 6 words or fewer. Add each film to
   niches/tamil-cinema/knowledge/recommended_log.csv.
 - Movie updates, reserves too (Harish, 2 Dec; the plan check refuses less): a viral scene each, like the tennis match.
-  Copy plans/reference/update-own.json (Harish, 4 Dec: no film picture, our voice, our finding). title (hook: "badge",
-  no "image") → ONE playful scene → at most one `number` → end, about 22-32 s. No "assets". Every screen speaks: Tamil
+  Copy plans/reference/update-own.json (Harish, 4 Dec: the actor's free photo, our voice, our finding). title (hook: "badge",
+  "image": the face asset) → ONE playful scene → at most one `number` → end, about 22-32 s. Every screen speaks: Tamil
   "voice" + Tanglish "voice_tg" (same word count), our take in 6-12 words, never reading the screen; "voice": {"on": true,
   "provider": "microsoft", "voice": "ta-IN-ValluvarNeural"}. lead.finding: our own number that no source states. The
   title: "film_name" typed by us, 2 short lines in capitals with a hype word and one emoji, "burst",
@@ -38,16 +38,22 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   levelup. Never the scene of another update today or of the last 3 (the brief lists them). Views and likes: money: false.
   Numbers exact (6.8 stays 6.8: "decimals"), each with its unit; "source_line": "SOURCE: <WHO> · <DATE>".
   End: a question that asks nothing back, "note" a fact ("IN CINEMAS TOMORROW · 4 DEC"), no "cta".
-  The badge picture: a trailer frame (maxres1-3) or an official still with a clear face; download and look at it.
-  Never maxresdefault/hqdefault (YouTube's designed thumbnail = poster art), never a poster. The plan check refuses it.
+  The badge picture: the actor's face from a free photo (below, "Faces, not posters"). Never a trailer frame or still of
+  a lead, never maxresdefault/hqdefault (YouTube's designed thumbnail = poster art), never a poster. The plan check refuses it.
 - No asks, every series (Harish, 3 Dec: Meta never recommends engagement bait): on screen, in the caption, the first
   comment and the voice, never tag / send / share / comment / follow / vote / save / "1 or 2" / 👇. Caption line 4 is the
   source ("Figures: ..."). The first comment is a plain question or a fact.
   Fixing an older voiced plan: never change its voice lines (one take: the whole reel is bought again); add
   "voice_drop": [{"ta": "<the Tamil words, exactly>", "tg": "<the Tanglish words>"}] to the screen to cut an ask out.
-- Updates (Harish, 4 Dec, AGENT.md 5.10 #14): no film picture at all, our voice on every screen (Tamil "voice" + Tanglish
-  "voice_tg", free Microsoft voice), lead.finding = our own number no source states. Copy plans/reference/update-own.json.
-  Breaking: music-only. No spoilers, 2 trusted sources in lead.sources.
+- Every reel speaks (Harish, 4 Dec, AGENT.md 5.10 #15): updates, reviews, breaking news, recommendations. "voice": {"on":
+  true, "provider": "microsoft", "voice": "ta-IN-ValluvarNeural"}; every screen, the end too, has Tamil "voice" + Tanglish
+  "voice_tg" (same word count), our take in 6-12 words. Updates: lead.finding = our own number no source states.
+  Breaking: no spoilers, 2 trusted sources in lead.sources.
+- Faces, not posters (Harish, 4 Dec, AGENT.md 5.10 #15), updates and reviews: the actor's face is one asset
+  {"src": "engine/.cache/stills/commons/<actor>.jpg", "fetch": {"commons": "person:<the actor's English Wikipedia page>"},
+  "credit": "Photo: Wikimedia Commons", "fallback": "none" on an update, a scene frame of the plan on a review}; the credit is also the last caption
+  line (the Engine writes in the real author and licence). Every other picture is a trailer frame (maxres1-3) or clip with
+  no lead actor in it: download it, look, then mark it "shows": "scene". No poster on any reel, in any series.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from
   niches/tamil-cinema/knowledge/critics.yaml, at least 3). Copy plans/reference/review-quick.json or review-trusted.json.
   List every review in "rating" (stars as the critic gave them, else a verbal word), run the plan check: it prints the

@@ -157,11 +157,17 @@ stay_green:                     # Harish, 3 Dec: Instagram stopped recommending 
   since: "2026-12-04"           # plans for this day on (engine/plancheck.py check_stay_green)
   thumbnail_frames: [maxresdefault, hqdefault, sddefault, mqdefault, default, hq720]   # YouTube's designed thumbnails = posters
   badge_series: [movie-updates] # the title is hook: badge (or a VS); our number is the hero
-  own_series: [movie-updates]   # Harish, 4 Dec (AGENT.md 5.10 #14): no film picture, our voice (Microsoft, free) on every screen, lead.finding
+  own_series: [movie-updates]   # Harish, 4 Dec (AGENT.md 5.10 #14): our voice (Microsoft, free) on every screen, lead.finding
   own_since: "2026-12-05"
-  face_test:                    # Harish, 4 Dec: test whether a free photo of the actor gets flagged (AGENT.md 5.10 #14)
-    per_day: 1                  # at most one movie update a day shows a face
-    until: "2026-12-18"         # then Harish reads Account Status and decides
+  speaks:                       # Harish, 4 Dec (AGENT.md 5.10 #15): every reel speaks in the free Microsoft voice, with subtitles
+    since: "2026-12-05"         # breakdowns already speak (their own voice); Guess the Movie and Artwork wait for their new looks
+    series: [movie-updates, movie-review, trusted-review, breaking-news, movie-recommendations]
+  faces:                        # Harish, 4 Dec (AGENT.md 5.10 #15): posters and the leads' trailer faces are what gets flagged
+    since: "2026-12-05"
+    series: [movie-updates, movie-review, trusted-review]
+    # every picture is the actor's face from a free Wikimedia Commons photo (credited), or a frame from inside a trailer that
+    # shows no lead actor ("shows": "scene"); never a poster, a YouTube thumbnail or an official still of the leads
+  free_photos:                  # what the Engine accepts as a free photo (engine/render/assets.py commons)
     free_licenses: ["CC BY", "CC-BY", "CC BY-SA", "CC-BY-SA", "CC0", "Public domain"]
     # a "free" photo credited to a newspaper, channel or film site is almost always a press photo uploaded by someone
     # else (4 Dec: File:Actor_Manikandan.jpg said "Time of india, CC0"): the Engine refuses it
@@ -211,6 +217,7 @@ cover_rules:                    # Harish, 2 Dec: thumbnails weak, actors too sma
 pacing:                         # Harish, 1 Dec: readable but not slow (27 s was too slow, 18 s too fast)
   since: "2026-12-01"
   templates: [bulletin]
+  voice_keeps_length: [verdict, flash, poster-wall]   # 4 Dec: the voice may lengthen a screen, never cut it below its planned time
   words_per_s: 4.5              # on-screen words a viewer reads per second
   lead_s: 1.0                   # time for the eye to find the text
   min_screen_s: 2.5

@@ -242,3 +242,24 @@ export function chipsRow(ctx, items, x, y, lt, o = {}) {
   let cx = x - total / 2;
   items.forEach((s, k) => { pill(ctx, s, cx + ws[k] / 2, y, lt - k * (o.stagger ?? .12), o); cx += ws[k] + gap; });
 }
+
+// ---------------------------------------------------------------- the subtitle band (Harish, 4 Dec: every reel speaks)
+// A voiced reel keeps the bottom band (about y 1383 to 1541) for its subtitles only. lifted() wraps a screen's draw so its
+// content shrinks toward the top (LIFT_K around LIFT_TOP) and ends above the band; fullFrame() draws a background inside a
+// lifted screen at full size. Same numbers as the bulletin look (AGENT.md 5.10 #15).
+export const SUB_BAND_Y = 1462;
+const LIFT_K = .86, LIFT_TOP = 330;
+export const voiced = env => !!(env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false);
+export function lifted(env, draw) {
+  if (!voiced(env)) return draw;
+  return (ctx, lt, t) => {
+    env._lift = true; ctx.save();
+    ctx.translate(W / 2, LIFT_TOP); ctx.scale(LIFT_K, LIFT_K); ctx.translate(-W / 2, -LIFT_TOP);
+    try { draw(ctx, lt, t); } finally { ctx.restore(); env._lift = false; }
+  };
+}
+export function fullFrame(env, ctx, fn) {
+  if (!env._lift) return fn();
+  ctx.save(); ctx.translate(W / 2, LIFT_TOP); ctx.scale(1 / LIFT_K, 1 / LIFT_K); ctx.translate(-W / 2, -LIFT_TOP);
+  try { return fn(); } finally { ctx.restore(); }
+}

@@ -1,5 +1,18 @@
 # Build log (plain words, newest first)
 
+## 4 Dec 21:00 — Faces, not posters; every reel speaks (AGENT.md 5.10 #15)
+Harish: posters are the most sensitive picture, the flags come mostly from updates and reviews; the actor's face is fine from a
+generic photo, trailer clips are fine without the main characters; the Microsoft voice on every video makes it ours. From 5 Dec.
+- Updates and reviews: the actor's face only from a free photo. The plan names the actor's Wikipedia page ("commons": "person:..."),
+  the Engine finds its photo, checks the licence on Commons, refuses press photos, and writes the real author and licence into the
+  caption; no free photo → the plan's fallback scene frame, else the reel is held. Trailer frames only without the leads
+  ("shows": "scene"). No poster on any reel. Plan check `check_faces`; the face test became this rule.
+- Every reel speaks: updates, Quick and Trusted Reviews, Breaking News, Watch This Next, in the free Microsoft voice (`check_speaks`).
+  Verdict, Flash and Poster Wall got the subtitle band (shared `lifted`/`fullFrame` in motion.js; the ticker gives way); the voice
+  never cuts a screen below its planned time (`pacing.voice_keeps_length`). Guess the Movie and Artwork wait for their new looks.
+- References remade with voice and the new pictures: review-quick, review-trusted, breaking-inji-vellam-date, watch-loved-vikram-vedha,
+  update-own. Local renders checked frame by frame: nothing under the subtitles.
+
 ## 4 Dec 19:00 — Updates become our own: no film pictures, our voice, our finding
 Harish: all three 4 Dec updates were flagged ("This content may not be original to you"; the account is not recommended to non-followers).
 - Root cause: the flag is on the whole account, judged over about 30 days, so per-reel fixes looked like failures. The three flagged reels

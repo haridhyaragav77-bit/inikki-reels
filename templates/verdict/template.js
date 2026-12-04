@@ -1,12 +1,14 @@
 // VERDICT — Movie Review (First Verdict) look (AGENT.md 6.6): the film's still in a dark violet tint,
-// a verdict stamp that slams down, a works-vs-not balance scale, named critic cards, the star rating (22 Nov). Music-only.
+// a verdict stamp that slams down, a works-vs-not balance scale, named critic cards, the star rating (22 Nov).
+// From 5 Dec every review speaks (AGENT.md 5.10 #15): voiced, each screen's content is lifted above the subtitle band.
 import { W, H, clamp, lerp, prog, ep, E, rng, cue, beatPulse, nearestBeat, shake, fill, grad, radial, cover, framed, rrect,
   txt, setFont, fitSize, slam, wordsIn, pill, dust, tint, sweep, ring, streak, flash, vignette, grain, rgba, filtered, duotone } from '../_shared/runtime.js';
-import { endCard, chipsRow, mascot } from '../_shared/motion.js';
+import { endCard, chipsRow, mascot, subtitles, soundOn, voiced, lifted, fullFrame, SUB_BAND_Y } from '../_shared/motion.js';
 
 const VIO = '#A78BFA', DEEP = '#160F26', TICKET = '#F8C028', CREAM = '#F3EEFF', GOOD = '#78E0D0', BAD = '#E5484D';
 
-function violetBg(env, ctx, key, lt, o = {}) {
+function violetBg(env, ctx, key, lt, o = {}) { fullFrame(env, ctx, () => violetBase(env, ctx, key, lt, o)); }
+function violetBase(env, ctx, key, lt, o) {
   const im = env.memo('duo:' + key, () => duotone(env.img[key], '#120a22', '#B9A4FF', 1.2));
   fill(ctx, DEEP);
   cover(ctx, im, 0, 0, W, H, { zoom: (o.zoom || 1.15) + .06 * ep(lt, 0, 6, E.linear), fx: o.fx ?? .5, fy: o.fy ?? .45 });
@@ -45,7 +47,7 @@ const KINDS = {
       const [sx, sy] = shake(lt, [hit + .4], 12);
       ctx.save(); ctx.translate(sx, sy);
       violetBg(env, ctx, s.image, lt, { fx: s.fx, fy: s.fy, dim: .02, zoom: 1.08 });
-      grad(ctx, 0, H * .52, 0, H, [[0, 'rgba(22,15,38,0)'], [.5, 'rgba(22,15,38,.85)'], [1, DEEP]], [0, H * .52, W, H * .48]);
+      fullFrame(env, ctx, () => grad(ctx, 0, H * .52, 0, H, [[0, 'rgba(22,15,38,0)'], [.5, 'rgba(22,15,38,.85)'], [1, DEEP]], [0, H * .52, W, H * .48]));
       const f = fitSize(env, ctx, s.film, 'Anton', 400, 960, 260, 100);
       slam(ctx, s.film, W / 2, 1250, lt - hit, { size: f, family: 'Anton', weight: 400, color: TICKET, glow: rgba(TICKET, .5), glowBlur: 50 });
       ctx.save(); ctx.translate(W / 2, 1400); ctx.rotate(-.04);
@@ -161,7 +163,7 @@ const KINDS = {
   who(env, s, i, T) {
     return (ctx, lt, t) => {
       violetBg(env, ctx, s.image, lt, { fx: s.fx, fy: s.fy, dim: .35, zoom: 1.1 });
-      grad(ctx, 0, 700, 0, H, [[0, 'rgba(22,15,38,0)'], [.45, 'rgba(22,15,38,.92)'], [1, DEEP]], [0, 700, W, H - 700]);
+      fullFrame(env, ctx, () => grad(ctx, 0, 700, 0, H, [[0, 'rgba(22,15,38,0)'], [.45, 'rgba(22,15,38,.92)'], [1, DEEP]], [0, 700, W, H - 700]));
       wordsIn(ctx, s.heading, W / 2, 1150, lt - .05, { size: 84, family: 'Anton', weight: 400, color: CREAM, stagger: .07 });
       s.chips.forEach((row, k) => chipsRow(ctx, row, W / 2, 1290 + k * 100, lt - .5 - k * .3, { size: 40, bg: k ? VIO : TICKET, color: DEEP, stagger: .14 }));
       sweep(ctx, lt, .3, 1.1, { alpha: .14 });
@@ -170,7 +172,8 @@ const KINDS = {
   end(env, s, i, T) {
     return (ctx, lt, t) => {
       violetBg(env, ctx, s.bg, lt, { dim: .82 });
-      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: s.sub, accent: TICKET });
+      endCard(env, ctx, lt, t, { echo: s.echo, question: s.question, cta: s.cta, note: s.note, sub: s.sub, accent: TICKET,
+        ...(voiced(env) ? { mascot: [930, 500, .5], subY: 1330 } : {}) });   // voiced: clear of the subtitles
     };
   },
 };
@@ -178,7 +181,16 @@ const KINDS = {
 export async function build(env, plan, tl) {
   const screens = plan.screens.map((s, i) => {
     const T = tl.screens[i];
-    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .36 } : null, draw: KINDS[s.kind](env, s, i, T) };
+    const draw = KINDS[s.kind](env, s, i, T);
+    return { start: T.start, end: T.end, tin: s.in ? { type: s.in, d: s.in_d || .36 } : null, draw: s.kind === 'end' ? draw : lifted(env, draw) };
   });
-  return { screens, post: (ctx) => { vignette(env, ctx, .7); grain(env, ctx, .075); } };
+  return {
+    screens,
+    overlay: (ctx, t) => {
+      if (!voiced(env)) return;
+      soundOn(ctx, t, W / 2, 300, { until: Math.min(2.8, tl.screens[0].end), accent: TICKET });
+      subtitles(env, ctx, t, { cx: W / 2, y: SUB_BAND_Y, maxW: 840, accent: TICKET });
+    },
+    post: (ctx) => { vignette(env, ctx, .7); grain(env, ctx, .075); },
+  };
 }
