@@ -51,7 +51,7 @@ graphics from niches/tamil-cinema/motion_library.md → pictures last → music 
   Breaking: no spoilers, 2 trusted sources in lead.sources.
 - Faces, not posters (Harish, 4 Dec, AGENT.md 5.10 #15), updates and reviews: the actor's face is one asset
   {"src": "engine/.cache/stills/commons/<actor>.jpg", "fetch": {"commons": "person:<the actor's English Wikipedia page>"},
-  "credit": "Photo: Wikimedia Commons", "fallback": "<a scene frame of this plan>"}; the credit is also the last caption
+  "credit": "Photo: Wikimedia Commons", "fallback": "none" on an update, a scene frame of the plan on a review}; the credit is also the last caption
   line (the Engine writes in the real author and licence). Every other picture is a trailer frame (maxres1-3) or clip with
   no lead actor in it: download it, look, then mark it "shows": "scene". No poster on any reel, in any series.
 - Reviews (from 23 Nov): Quick Review (movie-review, release day) or Trusted Review (trusted-review, only reviewers from

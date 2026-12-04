@@ -1184,7 +1184,9 @@ def check_faces(plan, screens):
                 E.append(f"Pictures: '{k}' names its free photo as \"fetch\": {{\"commons\": \"person:<the actor's English Wikipedia "
                          "page>\"}} (the Engine finds the page's photo and checks its licence) or {\"commons\": \"File:...\"}, and nothing else.")
             fb = a.get("fallback")
-            if fb and (fb == k or fb not in (plan.get("assets") or {})):
+            if fb == "none" and plan.get("template") != "bulletin":
+                E.append(f"Pictures: '{k}' may fall back to \"none\" only on an update (the badge then shows the name alone).")
+            elif fb and fb != "none" and (fb == k or fb not in (plan.get("assets") or {})):
                 E.append(f"Pictures: '{k}' falls back to '{fb}', which is not another picture of this plan.")
             if not str(a.get("credit") or "").strip():
                 E.append(f"Pictures: '{k}' needs its \"credit\" (\"Photo: <author>, <licence>, Wikimedia Commons\").")

@@ -248,7 +248,8 @@
    "fetch": {
     "commons": "person:Manikandan (actor)"
    },
-   "credit": "Photo: Wikimedia Commons"
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
   }
  }
 }

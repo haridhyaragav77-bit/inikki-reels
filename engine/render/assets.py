@@ -81,7 +81,7 @@ def commons(key, title, dst):
 
 def main(plan_path):
     plan = json.load(open(plan_path, encoding="utf-8"))
-    made, later = [], []
+    made, later, dropped = [], [], []
     for key, a in plan.get("assets", {}).items():
         dst = os.path.realpath(os.path.join(ROOT, str(a["src"])))
         if not dst.startswith(CACHE):                     # a plan saves pictures only under engine/.cache (30 Nov audit)
@@ -98,6 +98,8 @@ def main(plan_path):
                     raise
                 print(f"asset '{key}': no free photo ({str(e)[:160]}); using '{a['fallback']}' instead", flush=True)
                 later.append((dst, a["fallback"]))
+                if a["fallback"] == "none":
+                    dropped.append(key)
                 continue
             made.append(key)
             continue
@@ -123,6 +125,9 @@ def main(plan_path):
         im.save(dst, quality=93); os.remove(tmp); made.append(key)
     assets = plan.get("assets", {})
     for dst, other in later:   # no free photo: the planned scene frame takes its place, and no photo credit is printed
+        if other == "none":        # an update: the badge shows the film's name alone (render.mjs reads dropped.json)
+            json.dump({"credit": "", "fallback": "none"}, open(dst + ".credit.json", "w", encoding="utf-8"))
+            continue
         src = os.path.realpath(os.path.join(ROOT, str((assets.get(other) or {}).get("src") or "")))
         if other not in assets or not os.path.exists(src):
             raise SystemExit(f"no free photo and no fallback picture '{other}'")
@@ -139,6 +144,8 @@ def main(plan_path):
     os.makedirs(work, exist_ok=True)
     with open(os.path.join(work, "faces.json"), "w", encoding="utf-8") as f:
         json.dump(found, f)
+    with open(os.path.join(work, "dropped.json"), "w", encoding="utf-8") as f:
+        json.dump(dropped, f)
     print(json.dumps({"ok": True, "fetched": made, "faces": len(found)}))
 
 

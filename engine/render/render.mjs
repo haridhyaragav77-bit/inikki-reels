@@ -32,6 +32,12 @@ const log = (...a) => console.log(`[${plan.id}]`, ...a);
 if (!fs.existsSync(path.join(ROOT, 'engine/.cache/fonts/fonts.local.css'))) execFileSync('python3', [path.join(ROOT, 'engine/tools/fetch_fonts.py')], { stdio: 'inherit' });
 execFileSync('python3', [path.join(ROOT, 'engine/render/assets.py'), planPath], { stdio: 'inherit' });
 // faces in each still (engine/faces.py, via assets.py): every crop keeps them in frame (Harish, 29 Nov)
+// no free photo and "fallback": "none" (an update, 4 Dec): the face is left out and the badge shows the film's name alone
+try { for (const k of JSON.parse(fs.readFileSync(path.join(work, 'dropped.json'), 'utf8'))) {
+  if (plan.assets) delete plan.assets[k];
+  for (const s of plan.screens || []) { if (s.image === k) delete s.image; if (s.bg === k) delete s.bg; }
+  log('no free photo for', k, '- the badge shows the name alone');
+} } catch (e) { /* nothing dropped */ }
 try { const fc = JSON.parse(fs.readFileSync(path.join(work, 'faces.json'), 'utf8')); for (const [k, f] of Object.entries(fc)) if (plan.assets && plan.assets[k]) plan.assets[k].faces = f; } catch (e) { /* no faces file: drawn as before */ }
 
 // 1. audio + timeline
