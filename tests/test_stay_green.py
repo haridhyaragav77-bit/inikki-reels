@@ -52,6 +52,23 @@ check(not plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"]), "a s
 check(not plancheck.check_stay_green(dict(flagged, id="2026-12-03-update-x"), "bulletin", flagged["screens"], "2026-12-03-update-x"),
       "plans before 4 Dec are not held by the new rule")
 
+# 4 Dec (AGENT.md 5.10 #14): Instagram flagged these three movie updates; from 5 Dec an update shows no film picture,
+# speaks on every screen (free Microsoft voice) and carries our own finding.
+for n in ("update-hello-kadhal-arya-out-today-reserve", "update-train-vs-makkal-kaavalan-out-today", "update-scene-netflix-5-languages"):
+    p = json.loads(Path(f"plans/2026-12-04/2026-12-04-{n}.json").read_text(encoding="utf-8"))
+    p["id"] = p["id"].replace("2026-12-04", "2026-12-05")
+    E = plancheck.check_stay_green(p, "bulletin", p["screens"], p["id"])
+    check(any("No film pictures" in e for e in E) and any("no voice line" in e for e in E) and any("finding" in e for e in E),
+          f"the flagged {n} is refused from 5 Dec (picture, no voice, no finding)")
+own = json.loads(Path("plans/reference/update-own.json").read_text(encoding="utf-8"))
+own = dict(own, id="2026-12-05-update-own", reference=False)
+E = plancheck.check_stay_green(own, "bulletin", own["screens"], own["id"])
+check(not E, "the new reference update (no picture, our voice, our finding) passes" + (f": {E}" if E else ""))
+q = copy.deepcopy(own); q["voice"]["provider"] = "elevenlabs"
+check(any("Microsoft" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "updates use the free voice, never ElevenLabs credits")
+q = copy.deepcopy(own); q["lead"]["finding"] = q["lead"]["facts"][0]
+check(any("word for word" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a finding copied from a source is refused")
+
 from engine import post
 import tempfile
 real_root = post.ROOT

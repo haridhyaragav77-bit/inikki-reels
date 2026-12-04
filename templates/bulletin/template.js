@@ -173,7 +173,8 @@ function burst(env, ctx, lt, s, hit) {
   const b = typeof s.burst === 'string' ? { emoji: s.burst } : (s.burst || {});
   const list = Array.isArray(b.emoji) ? b.emoji : [b.emoji || '🔥'];
   const n = Math.max(3, Math.min(9, b.n || 7)), r = rng(strHash(env.plan.id || env.plan.reel_id || 'x'));
-  const lastY = s.lines[s.lines.length - 1].y, rowY = Math.min(1490, lastY + 125);
+  const voiced = env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false;   // the subtitles own the band below the lines (4 Dec)
+  const lastY = s.lines[s.lines.length - 1].y, rowY = voiced && s.hook === 'badge' ? 770 : Math.min(1490, lastY + 125);
   const corners = Math.min(2, n - 3), row = n - corners, spots = [];
   for (let j = 0; j < row; j++) spots.push([150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, rowY + (r() - .5) * 26]);
   if (corners > 0) spots.push([140, 330]);
@@ -224,7 +225,7 @@ const KINDS = {
       } else if (ours(env) && s.hook === 'badge') {
         // badge (top) -> the film's name (stays) -> our number, huge, in the middle -> what it means -> emoji row
         ownBg(env, ctx, lt, { word: s.bg_word, wordY: s.bg_word_y ?? 1250 });
-        const show = Math.min(3, s.still_s ?? 2.8), by = 590;
+        const show = img ? Math.min(3, s.still_s ?? 2.8) : .25, by = 590;   // no picture (4 Dec): the name at once
         badge(env, ctx, img, lt, { y: by, d: s.badge_d ?? 430, face: s.still_face ?? .6, fx: s.fx, fy: s.fy, show, key: s.image });
         if (lt > .15) ring(ctx, W / 2, by, lt - .2, { color: TEAL, r0: 200, r1: 520, w: 8, alpha: .5 });
         // the film's name: a pill under the badge, then, once the badge leaves, big in its place

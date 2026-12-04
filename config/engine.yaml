@@ -156,7 +156,9 @@ originality:                    # Instagram's Original Content Guidelines (Haris
 stay_green:                     # Harish, 3 Dec: Instagram stopped recommending the page ("unoriginal content"); AGENT.md 5.10 #13
   since: "2026-12-04"           # plans for this day on (engine/plancheck.py check_stay_green)
   thumbnail_frames: [maxresdefault, hqdefault, sddefault, mqdefault, default, hq720]   # YouTube's designed thumbnails = posters
-  badge_series: [movie-updates] # the title is the face badge (hook: badge) or a VS of two badges; our number is the hero
+  badge_series: [movie-updates] # the title is hook: badge (or a VS); our number is the hero
+  own_series: [movie-updates]   # Harish, 4 Dec (AGENT.md 5.10 #14): no film picture, our voice (Microsoft, free) on every screen, lead.finding
+  own_since: "2026-12-05"
   # Meta never recommends a reel that asks for tags, shares, comments, follows or votes. A plain question is fine.
   asks: ['\btag(ging)?\s+(your|a|an|that|the|them|him|her|someone|us|me|friends?)\b', '\b(send|share|forward)\s+(this|it|to|with|your)\b',
          '\bcomment(s|ing)?\b', '\bfollow\s+(for|us|me|@)', '\bvote\b', '\btype\s+\w+\s+(below|if|in)\b', '\bdrop\s+(a|your|an)\b',

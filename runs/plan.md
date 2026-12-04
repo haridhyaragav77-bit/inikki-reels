@@ -44,8 +44,8 @@ Branding Expert → Virality Advisor. Plan the lineup the brief asks for, with s
 - Check every plan: `for f in plans/$TODAY/*.json; do python -m engine.plancheck "$f" | tail -n 3; done`. Fix what it reports.
 - **Every update is a viral scene (Harish, 2 Dec), reserves too.** A crazy hook with an emoji burst, ONE playful scene that
   fits the story (match, fight, tug, race, rocket, speedo, levelup), different from today's other updates and the last 3,
-  an approved song that fits the mood and covers the reel, the face badge title with our own number as the hero
-  (reference plans/reference/update-badge.json), exact numbers with a source line, and no ask anywhere (Harish, 3 Dec: stay green). The build is in skill
+  our voice on every screen (free Microsoft voice) and our own music, no film picture at all, the title with the film's name in our type
+  and our own finding (lead.finding) as the hero (reference plans/reference/update-own.json, Harish 4 Dec), exact numbers with a source line, and no ask anywhere (Harish, 3 Dec: stay green). The build is in skill
   `plan-reel`; the plan check refuses anything less.
 - For each film under "Trailers to get" in the brief, find its official YouTube trailer and add "Film = link" to
   `data/notes/trailer_links.md`.

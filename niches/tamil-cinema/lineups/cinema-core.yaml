@@ -1,5 +1,5 @@
 slots:
-  - { series: movie-updates, per_day: 3 }
+  - { series: movie-updates, per_day: 2 }   # Harish, 4 Dec (AGENT.md 5.10 #14)
   - { series: film-breakdown, per_day: 2, bank_target: 4 }
   - { story_slot: [ { series: guess-the-movie, days_per_week: 4 }, { series: movie-recommendations, days_per_week: 3, days: [fri, sat, sun] } ] }
 flex: [ { series: trailer-breakdown, trigger: new_trailer, max: 1 }, { series: movie-review, trigger: release_day, max: 2, always: true }, { series: trusted-review, trigger: trusted_critics_in, max: 2, always: true }, { series: artwork-quote, trigger: dull_streak } ]
