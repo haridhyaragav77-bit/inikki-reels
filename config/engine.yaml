@@ -286,7 +286,7 @@ music:
     voice_copy_always: true   # every reel gets its copy without our music, so Instagram's song can go on any reel
     min_score: 4              # how surely an Instagram audio is the film's own song (ig_audio.score); lower takes covers and mixes
     series: all               # Harish, 1 Dec: every series (was updates only, 30 Nov); with no free library yet, Instagram's own song is the reel's music
-    voiced: { audio_volume: 25, video_volume: 100 }      # a voiced reel: the voice leads, the song underneath
+    voiced: { audio_volume: 55, video_volume: 100 }      # a voiced reel: the voice leads, the song under it at 55% (Harish, 5 Dec: 50-65%; 25% was too quiet)
     music_only: { audio_volume: 100, video_volume: 30 }  # a music-only reel: the song leads at full, our sound effects underneath (Harish, 1 Dec: louder song on updates, it is a hook)
     trending_max: 25
     voiced_instrumental_only: true   # Harish, 5 Dec ("the Rajini update had Monica: a song with singing under our voiceover"): a reel

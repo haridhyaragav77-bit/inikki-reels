@@ -359,7 +359,7 @@ def configuration(ig, r):
     c = cfg()
     voiced = bool(r.get("voiced", True))
     vol = c.get("voiced" if voiced else "music_only") or {}
-    return {"audio_id": str(aid), "audio_volume": int(vol.get("audio_volume", 25 if voiced else 100)),
+    return {"audio_id": str(aid), "audio_volume": int(vol.get("audio_volume", 55 if voiced else 100)),
             "video_volume": int(vol.get("video_volume", 100 if voiced else 40))}
 
 

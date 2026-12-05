@@ -5,6 +5,7 @@ Harish: "the Rajini update had Monica, a song with singing, over the voiceover. 
 - It was a repeat: since every update speaks (5 Dec), each still got an approved sung song at 25% under the voice (all 6 of today's
   updates, and voiced breakdowns before: Badass, Naa Ready, Pavazha Malli). Now a reel that speaks takes only an instrumental song
   (Rolex/Vikram bgm, Vikram bgm) or none; the Post run drops a sung one even if a plan names it, and the plan check refuses it (AGENT.md 5.10 #17).
+- Song under the voice: 55% loud (was 25%; Harish: 50 to 65%).
 - Poster test: Wikipedia's page-image lookup returns only free pictures, so the poster is now read from the page's infobox.
 
 ## 5 Dec 18:00 — Why 4 reels were held today, fixed; the poster test
