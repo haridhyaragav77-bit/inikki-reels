@@ -157,6 +157,8 @@ stay_green:                     # Harish, 3 Dec: Instagram stopped recommending 
   since: "2026-12-04"           # plans for this day on (engine/plancheck.py check_stay_green)
   thumbnail_frames: [maxresdefault, hqdefault, sddefault, mqdefault, default, hq720]   # YouTube's designed thumbnails = posters
   badge_series: [movie-updates] # the title is hook: badge (or a VS); our number is the hero
+  poster_test:                  # Harish, 5 Dec (AGENT.md 5.10 #16): one update shows the film's poster with our Microsoft voice on
+    reels: [2026-12-05-update-avengers-doomsday-79-crore-speedo]   # every screen, to see if the voice alone keeps it original
   own_series: [movie-updates]   # Harish, 4 Dec (AGENT.md 5.10 #14): our voice (Microsoft, free) on every screen, lead.finding
   own_since: "2026-12-05"
   speaks:                       # Harish, 4 Dec (AGENT.md 5.10 #15): every reel speaks in the free Microsoft voice, with subtitles

@@ -183,15 +183,21 @@ function burst(env, ctx, lt, s, hit) {
   const voiced = env.plan.voice && env.plan.voice.on && env.plan.subtitles !== false;   // the subtitles own the band below the lines (4 Dec)
   const lastY = s.lines[s.lines.length - 1].y, rowY = voiced ? (s.vs ? 470 : 770) : Math.min(1490, lastY + 125);
   const corners = Math.min(2, n - 3), row = n - corners, spots = [];
-  const flank = voiced && s.hook === 'badge' && env.img[s.image];   // a face in the badge (face test, 4 Dec): the emojis flank it, never on it
-  for (let j = 0; j < row; j++) spots.push(flank ? [j % 2 ? 965 : 115, 500 + 300 * (row < 3 ? .5 : Math.floor(j / 2) / Math.max(1, Math.ceil(row / 2) - 1))]
-    : [150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, rowY + (r() - .5) * 26]);
+  const flank = voiced && s.hook === 'badge' && !s.vs && env.img[s.image];   // a VS title keeps its row above the badges (470)   // a face in the badge (face test, 4 Dec): the emojis flank it, never on it
+  // once the badge leaves, the film's name fills the width where the flank stood (5 Dec: 3 updates held for emojis on the name):
+  // the flank emojis glide down into a row under the name, clear of it and of the hero number
+  const leave = flank ? ep(lt, Math.min(3, s.still_s ?? 2.8) - .6, Math.min(3, s.still_s ?? 2.8) - .3, E.outCubic) : 0;
+  for (let j = 0; j < row; j++) {
+    const line = [150 + (760 - 40) * (row === 1 ? .5 : j / (row - 1)) + (r() - .5) * 30, (flank ? 790 : rowY) + (r() - .5) * 26];
+    const side = [j % 2 ? 965 : 115, 500 + 300 * (row < 3 ? .5 : Math.floor(j / 2) / Math.max(1, Math.ceil(row / 2) - 1))];
+    spots.push(flank ? [side[0] + (line[0] - side[0]) * leave, side[1] + (line[1] - side[1]) * leave, leave] : line);
+  }
   if (corners > 0) spots.push([140, 330]);
   if (corners > 1) spots.push([940, 330]);
-  spots.forEach(([x, y], j) => {
+  spots.forEach(([x, y, lv], j) => {
     const at = hit + .3 + j * .12, p = ep(lt, at, at + .35, E.outBack);
     if (p <= 0) return;
-    const sz = Math.round((b.size || 92) * (.85 + r() * .3)), fl = Math.sin(lt * 2.2 + j) * 6, rot = (r() - .5) * .5;
+    const sz = Math.round((b.size || 92) * (.85 + r() * .3) * (lv ? 1 - .3 * lv : 1)), fl = Math.sin(lt * 2.2 + j) * 6, rot = (r() - .5) * .5;
     ctx.save(); ctx.translate(x, y + fl); ctx.rotate(rot * (1 - p * .5)); ctx.scale(p, p);
     txt(ctx, list[j % list.length], 0, sz * .35, { size: sz, free: true }); ctx.restore();
   });

@@ -1141,8 +1141,10 @@ const KINDS = {
       props.forEach(p => {                                    // labels last, so no prop covers them
         if (!p.label || lt < p.lc) return;
         const v = state(p, Math.max(lt, p.c0 + .5), 0); if (!v) return;
-        const up = p.label_at === 'above', ly = v.y + (up ? -1 : 1) * (52 * (p.size || 1) * U + 30);
-        pill(ctx, p.label, clamp(v.x, 210, 770), clamp(ly, 420, 1260), lt - p.lc, { size: 32, bg: p.col, color: INK, ls: .08 });
+        const up = p.label_at === 'above', ly = v.y + (up ? -1 : 1) * (52 * (p.size || 1) * U + 30), lx = clamp(v.x, 210, 770), lyc = clamp(ly, 420, 1260);
+        // the slam word owns its band at the bottom (5 Dec: "4 MEN" sat under "13 DAYS" and held the reel): a label there steps aside once it lands
+        if (s.slam_text && lt > cs - .05 && ctx.getTransform().transformPoint(new DOMPoint(lx, lyc)).y > 1300 - 100 - 60) return;
+        pill(ctx, p.label, lx, lyc, lt - p.lc, { size: 32, bg: p.col, color: INK, ls: .08 });
       });
       ctx.restore();
       props.forEach(p => p.acts.forEach(ac => { if (ac.do === 'blast') flash(ctx, lt, ac.c, { alpha: .35, d: .3 }); }));

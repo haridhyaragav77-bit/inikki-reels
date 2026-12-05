@@ -80,6 +80,12 @@ q = copy.deepcopy(own); q["package"]["caption"] = q["package"]["caption"][:-1]
 check(any("credit" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a free photo without the credit in the caption is refused")
 q = copy.deepcopy(own); q["assets"] = {"poster": {"src": "engine/.cache/stills/x/poster_01.jpg", "shows": "scene"}}
 check(any("is a poster" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a poster is refused")
+q["experiment"] = "poster-voice"
+check(any("only for the reel named" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "the poster test is refused for a reel not named in the config")
+t = json.loads(Path("plans/2026-12-05/2026-12-05-update-avengers-doomsday-79-crore-speedo.json").read_text(encoding="utf-8"))
+check(not plancheck.check_stay_green(t, "bulletin", t["screens"], t["id"]), "the named poster test reel (5 Dec) passes, voiced on every screen")
+t["screens"][1]["voice"] = ""
+check(any("no voice line" in e for e in plancheck.check_stay_green(t, "bulletin", t["screens"], t["id"])), "the poster test still needs the voice on every screen")
 q = copy.deepcopy(own); q["assets"]["face"]["fallback"] = "nothing"
 check(any("falls back" in e for e in plancheck.check_stay_green(q, "bulletin", q["screens"], q["id"])), "a fallback must be another picture of the plan")
 for n in ("review-quick", "review-trusted", "breaking", "watch-loved-vikram-vedha"):

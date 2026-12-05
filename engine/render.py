@@ -106,6 +106,7 @@ def render_look(plan_path, plan, to_drive=None, drive=None, snap=None, local=Fal
         try:
             lost = visual.faces_report(plan, tl, final, work, faces_by) if faces_by else []
             notes_f = visual.fix_faces(plan, lost) if lost else []
+            notes_f += visual.fix_overlaps(plan, work)
         except Exception as e:
             print("faces check skipped:", str(e)[:120])
             lost, notes_f = [], []

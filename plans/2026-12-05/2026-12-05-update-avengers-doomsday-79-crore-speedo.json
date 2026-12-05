@@ -58,23 +58,17 @@
    "lines": [
     {
      "text": "MARVEL'S BIGGEST 🔥",
-     "size": 96
+     "size": 96,
+     "y": 1180
     },
     {
      "text": "₹79 CR BEFORE RELEASE",
      "size": 74,
      "color": "#F8C028",
-     "glow": "rgba(248,192,40,.5)"
+     "glow": "rgba(248,192,40,.5)",
+     "y": 1280
     }
    ],
-   "burst": {
-    "emoji": [
-     "🔥",
-     "🛡️",
-     "🎟️"
-    ],
-    "n": 7
-   },
    "sfx": [
     {
      "at": 0.1,
@@ -89,19 +83,14 @@
      "type": "pop"
     }
    ],
-   "hook": "badge",
-   "film_name": "AVENGERS: DOOMSDAY",
-   "number": {
-    "value": 79.05,
-    "unit": " CR",
-    "money": true,
-    "decimals": 2
-   },
-   "land": 1.5,
    "voice": "ரிலீஸ்க்கு முன்னாடியே, மார்வெல் இந்தியால புது ரெக்கார்ட்.",
    "voice_tg": "Releasekku munnaadiye, Marvel Indiala pudhu record.",
-   "image": "face",
-   "still_face": 0.6
+   "image": "poster",
+   "still_s": 3,
+   "still_x": 540,
+   "still_y": 770,
+   "still_w": 440,
+   "still_h": 640
   },
   {
    "kind": "speedo",
@@ -154,7 +143,9 @@
     }
    ],
    "voice": "நாங்க வகுத்தோம்: ஒரு டிக்கெட்டுக்கு சராசரி 609 ரூபாய்.",
-   "voice_tg": "Naanga vaguthom: oru ticketukku saraasari 609 roobaai."
+   "voice_tg": "Naanga vaguthom: oru ticketukku saraasari 609 roobaai.",
+   "image": "poster",
+   "still_s": 2.4
   },
   {
    "kind": "end",
@@ -178,7 +169,7 @@
      "color": "#F8C028"
     }
    ],
-   "sub": "Robert Downey Jr. · in Tamil too",
+   "sub": "AVENGERS: DOOMSDAY · in Tamil too",
    "bg_word": "?",
    "note": "IN CINEMAS 17 DEC",
    "voice": "17 டிசம்பருக்கு முன்னாடி நூறு கோடி தொடுமா?",
@@ -191,15 +182,15 @@
    "By our sum that is about ₹609 a ticket. The Tamil version alone had about ₹3.28 crore. It opens in India on 17 Dec, a day before the US.",
    "Does it touch ₹100 crore before day 1?",
    "Figures: Sacnilk, Business Today (1 Dec).",
-   "Photo: Wikimedia Commons"
+   "Poster: Marvel Studios"
   ],
   "cover": "DOOMSDAY · ₹79 CR ADVANCE",
-  "slot": "12:30",
+  "slot": "18:00",
   "first_comment": "Chennai made up about 59% of the Tamil version's advance (Sacnilk).",
   "hashtags": [
    "#AvengersDoomsday",
    "#Marvel",
-   "#RobertDowneyJr",
+   "#MarvelIndia",
    "#BoxOffice"
   ]
  },
@@ -225,13 +216,14 @@
   "mood": "mass"
  },
  "assets": {
-  "face": {
-   "src": "engine/.cache/stills/commons/robert-downey-jr.jpg",
+  "poster": {
+   "src": "engine/.cache/stills/posters/avengers_doomsday_poster.jpg",
    "fetch": {
-    "commons": "person:Robert Downey Jr."
+    "wiki_poster": "Avengers: Doomsday"
    },
-   "credit": "Photo: Wikimedia Commons",
-   "fallback": "none"
+   "credit": "Poster: Marvel Studios"
   }
- }
+ },
+ "experiment": "poster-voice",
+ "experiment_note": "Harish, 5 Dec: the film's poster with our Microsoft voice on every screen; watch for an 'unoriginal' flag on this reel only."
 }

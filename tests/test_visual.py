@@ -81,6 +81,14 @@ def main():
             check("the cover picture is saved", os.path.getsize(os.path.join(d, "cover.jpg")) > 5000)
     else:
         print("skip cover frames (no picture tools on this machine)")
+    # 5 Dec: emojis on a film's name held three updates; a clash that is only an emoji drops the burst and remakes
+    with tempfile.TemporaryDirectory() as d:
+        pl = {"screens": [{"kind": "title", "burst": "🔥🔥"}, {"kind": "end"}]}
+        open(os.path.join(d, "overlaps.json"), "w", encoding="utf-8").write(json.dumps([{"lines": "AVENGERS: DOOMSDAY | 🎟️", "y": 634}]))
+        check("an emoji on a word: the burst is dropped and the reel made again", visual.fix_overlaps(pl, d) and "burst" not in pl["screens"][0])
+        pl = {"screens": [{"kind": "title", "burst": "🔥"}]}
+        open(os.path.join(d, "overlaps.json"), "w", encoding="utf-8").write(json.dumps([{"lines": "13 DAYS | 4 MEN", "y": 1220}]))
+        check("words on words are not fixed by dropping emojis (still held)", not visual.fix_overlaps(pl, d) and pl["screens"][0].get("burst"))
     print("\nALL PASSED" if ok else "\nFAILED")
     sys.exit(0 if ok else 1)
 

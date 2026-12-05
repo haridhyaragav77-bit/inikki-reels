@@ -103,6 +103,19 @@ def main(plan_path):
                 continue
             made.append(key)
             continue
+        if f and "wiki_poster" in f:            # the poster test only (AGENT.md 5.10 #16): the film's own Wikipedia page picture
+            import urllib.parse
+            api = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=original&redirects=1&titles="
+                   + urllib.parse.quote(str(f["wiki_poster"]).strip()))
+            tmp = tempfile.mktemp(suffix=".json")
+            get(api, tmp)
+            pages = (json.load(open(tmp, encoding="utf-8")).get("query") or {}).get("pages") or {}
+            os.remove(tmp)
+            url = (next(iter(pages.values()), {}).get("original") or {}).get("source")
+            if not url or not url.startswith("https://upload.wikimedia.org/"):
+                raise SystemExit(f"asset '{key}': {f['wiki_poster']} has no poster on Wikipedia")
+            f = {"url": url}
+            print(f"poster: {key} from {url}", flush=True)
         if not f:
             m = re.match(r"(.+?)_(maxresdefault|maxres[123]|sddefault|hqdefault)\.jpg$", os.path.basename(dst))
             if not m:

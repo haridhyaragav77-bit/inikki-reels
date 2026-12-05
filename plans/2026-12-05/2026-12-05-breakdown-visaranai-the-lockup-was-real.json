@@ -220,14 +220,6 @@
     },
     "d": 0.8
    },
-   "counter": {
-    "from": 1,
-    "to": 13,
-    "unit": " DAYS",
-    "cue": {
-     "word": "பதிமூணு"
-    }
-   },
    "slam_text": "13 DAYS",
    "slam_cue": {
     "word": "நாள்"
