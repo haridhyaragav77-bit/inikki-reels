@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 16:48 UTC",
+ "updated": "2026-12-05 16:56 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -174,80 +174,80 @@
    "page": "https://www.instagram.com/reels/audio/1626735533860545/"
   },
   {
-   "id": "447646037424623",
-   "title": "Give It To Me",
-   "artist": "MontLee",
-   "ms": 129009,
-   "trending": null,
-   "type": "music",
-   "user": "itsmontlee",
-   "page": null
-  },
-  {
-   "id": "828258235726671",
-   "title": "Tipping Point",
-   "artist": "Lance Taber",
-   "ms": 223010,
-   "trending": null,
-   "type": "music",
-   "user": "lancetaber",
-   "page": null
-  },
-  {
-   "id": "1398334884175482",
-   "title": "Dream Catchers",
-   "artist": "Jumbo",
-   "ms": 177050,
-   "trending": null,
-   "type": "music",
-   "user": "jumboisdr.ama",
-   "page": null
-  },
-  {
-   "id": "1182825363379130",
-   "title": "Modern Funk (Reels Sound - Before And After)",
-   "artist": "POTG",
-   "ms": 15090,
+   "id": "980674321683308",
+   "title": "Silver Owl",
+   "artist": "cloud cover",
+   "ms": 59530,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "348366967619281",
-   "title": "Trading Time",
-   "artist": "Global Genius",
-   "ms": 202540,
+   "id": "1291916748096552",
+   "title": "After You've Gone",
+   "artist": "Sleeping Lion",
+   "ms": 184591,
    "trending": null,
    "type": "music",
-   "user": null,
+   "user": "sleepinglionmusic",
    "page": null
   },
   {
-   "id": "687126240156308",
-   "title": "Secret Forest",
-   "artist": "Paul Fowler",
-   "ms": 231347,
+   "id": "515619194034401",
+   "title": "Live The Dream",
+   "artist": "Lyle Workman",
+   "ms": 222645,
    "trending": null,
    "type": "music",
-   "user": null,
+   "user": "lyle.workman",
    "page": null
   },
   {
-   "id": "955358485491433",
-   "title": "We Fly High 10s",
+   "id": "632994919496594",
+   "title": "Picante",
+   "artist": "Symphonic Planet",
+   "ms": 209627,
+   "trending": null,
+   "type": "music",
+   "user": "symphonicplanet",
+   "page": null
+  },
+  {
+   "id": "1063338476351968",
+   "title": "Coffee Break",
    "artist": "Giulio Cercato",
-   "ms": 10694,
+   "ms": 58870,
    "trending": null,
    "type": "music",
-   "user": "giuliocercato",
+   "user": null,
    "page": null
   },
   {
-   "id": "3064539523719876",
-   "title": "Ye Wala Pakka Last (Last One, I Promise) (Reels Sound - Listicle)",
-   "artist": "POTG",
-   "ms": 13714,
+   "id": "774064811750469",
+   "title": "Hey Ma",
+   "artist": "Kolektivo",
+   "ms": 187870,
+   "trending": null,
+   "type": "music",
+   "user": "kolektivo_music",
+   "page": null
+  },
+  {
+   "id": "467217678947999",
+   "title": "To The Beat",
+   "artist": "Qdup",
+   "ms": 200417,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "1810464493454363",
+   "title": "Air Raid",
+   "artist": "Lightbox Music",
+   "ms": 58756,
    "trending": null,
    "type": "music",
    "user": null,
@@ -398,7 +398,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwFdkZUe&_nc_oc=AdqV86Sl9ix6MZ8jDYf7fT-vQIuJ8YtrzOKZSL78K4OqQ4ne92XMruAtrYvxOr1Lvog&_nc_zt=24&_nc_ht=scontent-sjc6-1.xx&edm=AOP_XFkEAAAA&_nc_gid=5b9NNrwtjqgZOYwuRPoQsQ&oh=00_AQXrPLgu6qFYro_hGOlchdKGgcF",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sjc3-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwH4N7BR&_nc_oc=AdrDeoqVXBiNNTAGhAdKN1wsQtR9SPDxU2EDP799V338yFwoWVf1gEiOjVYQk1jEyjc&_nc_zt=24&_nc_ht=scontent-sjc3-1.xx&edm=AOP_XFkEAAAA&_nc_gid=jz4Rz8F_-UhLawdTMJT8yw&oh=00_AQW6k2x9hJLlpJ4AXoSQu5pXynv",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
@@ -435,38 +435,6 @@
   "no type": "error: Missing required parameter \"audio_type\". To fix: send audio_type=music for Sound Collection royalty-free music, or audio_type=original_sound for original audio. Optional when product=ADS (audio_type i"
  },
  "beds": [
-  {
-   "id": "1867349154130793",
-   "title": "So Gone (Remix) Instrumental (Busta Rhymes) Monica",
-   "by": "bluesoleshoesphilly",
-   "song": "Monica",
-   "kind": "cover",
-   "seconds": 46
-  },
-  {
-   "id": "711597108593609",
-   "title": "Monica Pia Galullo_ Beethoven 3th Piano Concerto",
-   "by": "monicapiagalullo_pianist",
-   "song": "Monica",
-   "kind": "cover",
-   "seconds": 35
-  },
-  {
-   "id": "1130774814620869",
-   "title": "Monica J - Piano man",
-   "by": "monicaaa__j",
-   "song": "Monica",
-   "kind": "cover",
-   "seconds": 65
-  },
-  {
-   "id": "26454476994141947",
-   "title": "Christmas Time Is Here - Mónica Beltrán piano",
-   "by": "monica.beltran.aguilar",
-   "song": "Monica",
-   "kind": "cover",
-   "seconds": 58
-  },
   {
    "id": "3083373145286830",
    "title": "megham karukatha bgm",
