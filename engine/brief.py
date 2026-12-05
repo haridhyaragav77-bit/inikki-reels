@@ -600,7 +600,8 @@ def build(drive, run, date):
                 free = []
             L += ["", "## Music (1 Dec): film music, songs AND background scores, got the page flagged as not original. Only tracks "
                   "marked free to use go in the file: " + (", ".join(free) if free else "none yet (Harish adds them to Drive music/free)")
-                  + ". Every reel also names an Instagram song (\"ig_audio\") from the list above when one fits; with no free track "
+                  + ". Every reel also names an Instagram song (\"ig_audio\") from the list above when one fits (a reel that speaks: only an "
+                  "instrumental one, music.ig_audio.instrumental, else {\"none\": \"our voice leads\"}; Harish, 5 Dec); with no free track "
                   "the reel has voice and sound effects only, and a music-only reel needs its Instagram song."]
         elif (ENGINE.get("music") or {}).get("own_only"):
             L += ["", "## Our own music (every plan, the fallback when Instagram's song is not taken): never a film song in the file "

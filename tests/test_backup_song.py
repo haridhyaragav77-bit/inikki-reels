@@ -31,7 +31,7 @@ c = ig_audio.configuration(None, r)
 check(c and c["audio_id"] in ("111", "222") and c["audio_volume"] == 100, "the plan's song is not on Instagram: a backup song goes on")
 check(ig_audio.configuration(None, r)["audio_id"] == c["audio_id"], "the same reel always gets the same backup song")
 c2 = ig_audio.configuration(None, {"reel_id": "2026-12-02-breakdown-y", "series": "film-breakdown", "voiced": True})
-check(c2 and c2["audio_volume"] == 25 and c2["video_volume"] == 100, "a reel with no pick gets a backup song, under the voice")
+check(c2 and c2["audio_volume"] == 55 and c2["video_volume"] == 100, "a reel with no pick gets a backup song, under the voice")
 ig_audio.cfg = lambda: {"enabled": True, "series": "all", "backup": False}
 try:
     ig_audio.configuration(None, r)
