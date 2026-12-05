@@ -1,0 +1,237 @@
+{
+ "id": "2026-12-05-update-avengers-doomsday-79-crore-speedo",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "avengers-doomsday",
+  "new_event": "Avengers: Doomsday (in Indian cinemas 17 Dec, also in Tamil) had about ₹79.05 crore gross in advance sales from about 12.98 lakh tickets by 1 Dec, Marvel's biggest advance in India (Sacnilk, Business Today).",
+  "topic": "Avengers: Doomsday's record advance in India",
+  "facts": [
+   "₹79.05 Cr gross advance, about 12.98 lakh tickets, as of 1 Dec (Sacnilk; Business Today)",
+   "Marvel's biggest advance-booking film in India (Business Today)",
+   "Tamil version: about ₹3.28 Cr from 431 shows; Chennai ₹1.92 Cr (Sacnilk overall report)",
+   "India release 17 Dec, a day before the US (The Week)"
+  ],
+  "sources": [
+   "https://www.businesstoday.in/trending/box-office/story/avengers-doomsday-becomes-marvels-biggest-advance-booking-film-in-india-with-rs79-crore-570496-2026-12-01",
+   "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Overall_Advance_Booking_Report",
+   "https://www.theweek.in/news/entertainment/2026/11/16/avengers-doomsday-ticket-booking-india-release-date-screen-formats.html"
+  ],
+  "angle_type": "record",
+  "analysis": "Our own: ₹79.05 Cr ÷ 12.98 lakh tickets ≈ ₹609 a ticket.",
+  "finding": "The advance works out to about ₹609 a ticket on average (₹79.05 Cr ÷ 12.98 lakh tickets; our own sum)."
+ },
+ "worth_it": {
+  "fan_opens_because": "The biggest Hollywood film of the year in Tamil Nadu cinemas; a Marvel record before day 1.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "MARVEL'S BIGGEST 🔥",
+     "size": 96
+    },
+    {
+     "text": "₹79 CR BEFORE RELEASE",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🔥",
+     "🛡️",
+     "🎟️"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "AVENGERS: DOOMSDAY",
+   "number": {
+    "value": 79.05,
+    "unit": " CR",
+    "money": true,
+    "decimals": 2
+   },
+   "land": 1.5,
+   "voice": "ரிலீஸ்க்கு முன்னாடியே, மார்வெல் இந்தியால புது ரெக்கார்ட்.",
+   "voice_tg": "Releasekku munnaadiye, Marvel Indiala pudhu record.",
+   "image": "face",
+   "still_face": 0.6
+  },
+  {
+   "kind": "speedo",
+   "in": "whip",
+   "dur": 6.5,
+   "kicker": "ADVANCE · INDIA GROSS",
+   "value": 79.05,
+   "max": 100,
+   "unit": " CR",
+   "money": true,
+   "decimals": 2,
+   "label": "BEFORE DAY 1",
+   "note": "SACNILK · 1 DEC",
+   "redline": "MARVEL RECORD 🔥",
+   "bg_word": "SPEED",
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "whoosh"
+    },
+    {
+     "at": 2.2,
+     "type": "impact"
+    }
+   ],
+   "voice": "12.98 லட்சம் டிக்கெட் ஏற்கனவே விற்று போச்சு.",
+   "voice_tg": "12.98 latcham ticket erkanave vitru pochu."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "AVERAGE TICKET · OUR SUM",
+   "value": 609,
+   "unit": " RUPEES",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "₹79.05 CR ÷ 12.98 LAKH TICKETS"
+   ],
+   "bg_word": "TICKET",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "நாங்க வகுத்தோம்: ஒரு டிக்கெட்டுக்கு சராசரி 609 ரூபாய்.",
+   "voice_tg": "Naanga vaguthom: oru ticketukku saraasari 609 roobaai."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "DOOMSDAY · ₹79.05 CR",
+   "question": [
+    {
+     "text": "₹100 CR",
+     "size": 130
+    },
+    {
+     "text": "BEFORE DAY 1?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Robert Downey Jr. · in Tamil too",
+   "bg_word": "?",
+   "note": "IN CINEMAS 17 DEC",
+   "voice": "17 டிசம்பருக்கு முன்னாடி நூறு கோடி தொடுமா?",
+   "voice_tg": "17 Decemberukku munnaadi nooru kodi thodumaa?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Avengers: Doomsday had about ₹79.05 crore gross in advance sales in India from about 12.98 lakh tickets by 1 Dec, Marvel's biggest advance here.",
+   "By our sum that is about ₹609 a ticket. The Tamil version alone had about ₹3.28 crore. It opens in India on 17 Dec, a day before the US.",
+   "Does it touch ₹100 crore before day 1?",
+   "Figures: Sacnilk, Business Today (1 Dec).",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "DOOMSDAY · ₹79 CR ADVANCE",
+  "slot": "12:30",
+  "first_comment": "Chennai made up about 59% of the Tamil version's advance (Sacnilk).",
+  "hashtags": [
+   "#AvengersDoomsday",
+   "#Marvel",
+   "#RobertDowneyJr",
+   "#BoxOffice"
+  ]
+ },
+ "slot_reason": "Afternoon (AFTER WORK): today's update from outside the top Tamil films, a Hollywood release in Tamil Nadu. The advance figure is dated 1 Dec; Refresh may swap in a newer one.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 7,
+  "total_100": 61
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: SACNILK · BUSINESS TODAY · 1 DEC",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "25438091749199286",
+  "song": "Naa Ready",
+  "mood": "mass"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/robert-downey-jr.jpg",
+   "fetch": {
+    "commons": "person:Robert Downey Jr."
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ }
+}

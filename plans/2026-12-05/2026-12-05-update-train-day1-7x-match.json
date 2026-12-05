@@ -1,0 +1,257 @@
+{
+ "id": "2026-12-05-update-train-day1-7x-match",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train opened with about ₹1.90 crore net in India on day 1, 4 Dec (Sacnilk, The Week); Makkal Kaavalan, out the same day, about ₹27 lakh net (Sacnilk early estimate).",
+  "topic": "Friday's box office: Train vs Makkal Kaavalan",
+  "facts": [
+   "Train day 1: ₹1.90 Cr net, ₹2.18 Cr gross, 1,830 shows, 23% occupancy (Sacnilk; The Week: ₹1.90 Cr net, 1,830 shows)",
+   "Makkal Kaavalan day 1: about ₹27 L net, ₹31.86 L gross, 459 shows, 14% occupancy (Sacnilk early estimate)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/livetracker/Train_2026_Release-Week-Live",
+   "https://www.theweek.in/news/entertainment/2026/12/04/train-movie-box-office-vijay-sethupathi-day-one.html",
+   "https://www.sacnilk.com/quicknews/Makkal_Kaavalan_2026_Box_Office_Collection_Day_1"
+  ],
+  "angle_type": "versus",
+  "analysis": "Our own comparison: the two Friday films opened about 7 times apart (₹1.90 Cr vs ₹0.27 Cr net), and Train also had 4 times the shows; the reports gave each film alone, not side by side.",
+  "finding": "On the same Friday, Train's day-1 net is about 7 times Makkal Kaavalan's (₹1.90 Cr vs about ₹27 L; our own sum)."
+ },
+ "worth_it": {
+  "fan_opens_because": "The two Friday Tamil films' first numbers are in; fans want to know who won day 1.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "TRAIN WINS FRIDAY 🚂",
+     "size": 96
+    },
+    {
+     "text": "7X MAKKAL KAAVALAN'S DAY 1",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🚂",
+     "🔥",
+     "💰"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "TRAIN",
+   "number": {
+    "value": 1.9,
+    "unit": " CR",
+    "money": true,
+    "decimals": 2
+   },
+   "land": 1.5,
+   "voice": "வெள்ளிக்கிழமை ஓப்பனிங்ல, ட்ரெயின் ஏழு மடங்கு முன்னாடி.",
+   "voice_tg": "Vellikkizhamai openingla, Train ezhu madangu munnaadi.",
+   "image": "face",
+   "still_face": 0.6,
+   "vs": {
+    "left": "TRAIN",
+    "right": "MAKKAL K."
+   }
+  },
+  {
+   "kind": "match",
+   "in": "push",
+   "bg_word": "VS",
+   "left": {
+    "name": "TRAIN",
+    "color": "#F8C028"
+   },
+   "right": {
+    "name": "MAKKAL K.",
+    "color": "#78E0D0"
+   },
+   "rounds": [
+    {
+     "label": "DAY 1 NET",
+     "left": "₹1.90 CR",
+     "right": "₹0.27 CR",
+     "win": "left",
+     "money": true
+    },
+    {
+     "label": "SHOWS",
+     "left": "1,830",
+     "right": "459",
+     "win": "left"
+    },
+    {
+     "label": "OCCUPANCY",
+     "left": "23%",
+     "right": "14%",
+     "win": "left"
+    }
+   ],
+   "result": "TRAIN 3 · MAKKAL K. 0 🚂",
+   "dur": 9.4,
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    }
+   ],
+   "voice": "ஷோ, கூட்டம், வசூல். மூணு ரவுண்டும் ட்ரெயின் பக்கம்.",
+   "voice_tg": "Show, koottam, vasool. Moonu roundum Train pakkam."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "TRAIN VS MAKKAL K. · DAY 1 NET",
+   "value": 7,
+   "unit": "X THE NET",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "OUR SUM · SACNILK"
+   ],
+   "bg_word": "GAP",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "1.90 கோடியும் 27 லட்சமும்: நாங்க போட்ட கணக்கு, ஏழு மடங்கு.",
+   "voice_tg": "1.90 kodiyum 27 latchamum: naanga potta kanakku, ezhu madangu."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN · ₹1.90 CR DAY 1",
+   "question": [
+    {
+     "text": "SATURDAY",
+     "size": 130
+    },
+    {
+     "text": "CATCH-UP?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Vijay Sethupathi · Mysskin",
+   "bg_word": "?",
+   "note": "DAY 1 · 4 DEC · INDIA NET",
+   "voice": "இன்னைக்கு சனிக்கிழமை, மக்கள் காவலன் இடைவெளியை குறைக்குமா?",
+   "voice_tg": "Innaikku sanikkizhamai, Makkal Kaavalan idaiveliyai kuraikkumaa?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Friday's two Tamil releases, day 1 in India: Train about ₹1.90 crore net from 1,830 shows; Makkal Kaavalan about ₹27 lakh net from 459 shows (early estimate).",
+   "By our sum, Train's opening is about 7 times Makkal Kaavalan's. Mysskin's first film in six years, with Vijay Sethupathi.",
+   "Can Makkal Kaavalan close the gap on Saturday?",
+   "Figures: Sacnilk, The Week (4 Dec).",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "TRAIN VS MAKKAL K. · DAY 1",
+  "slot": "08:30",
+  "first_comment": "Train played 1,830 shows on day 1; Makkal Kaavalan 459.",
+  "hashtags": [
+   "#Train",
+   "#VijaySethupathi",
+   "#Mysskin",
+   "#MakkalKaavalan",
+   "#BoxOffice"
+  ]
+ },
+ "slot_reason": "First morning slot (TODAY): the freshest same-day story, the first day-1 numbers of Friday's two Tamil films. Train and Makkal Kaavalan were in recent updates, but day-1 box office is new news.",
+ "virality": {
+  "value": 7,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 9,
+  "original": 7,
+  "total_100": 69
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: SACNILK · THE WEEK · 4 DEC",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "784135173503683",
+  "song": "Naa Ready (Mega Mix)",
+  "mood": "hype"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/vijay-sethupathi.jpg",
+   "fetch": {
+    "commons": "person:Vijay Sethupathi"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ }
+}

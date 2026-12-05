@@ -1,0 +1,240 @@
+{
+ "id": "2026-12-05-update-om-133-crore-levelup-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "om",
+  "new_event": "O.M: Operation Mole reached about ₹133.75 crore gross worldwide in 14 days (Sacnilk; Telugurise), up from ₹131.85 crore after 13 days (Filmibeat).",
+  "topic": "OM after two weeks, and the road to ₹150 crore",
+  "facts": [
+   "14 days: ₹133.75 Cr worldwide gross; India net ₹84.11 Cr (Sacnilk; Telugurise)",
+   "13 days: ₹131.85 Cr worldwide (Filmibeat)",
+   "₹16.25 Cr more needed for ₹150 Cr (Telugurise)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/news/OM_Chapter_1_Udhiram_2026_Box_Office_Collection_Day_Wise_Worldwide",
+   "https://telugurise.com/en/om-movie-two-weeks-collection",
+   "https://www.filmibeat.com/tamil/news/2026/om-box-office-collection-day-13-dhanush-mammootty-film-crosses-131-crore-worldwide-540073.html"
+  ],
+  "angle_type": "record",
+  "analysis": "Our own: day 14 added ₹1.9 Cr gross (133.75 − 131.85); ₹16.25 Cr at that pace is about 9 days.",
+  "finding": "At day 14's pace (about ₹1.9 Cr gross a day), OM needs about 9 more days for ₹150 Cr (our own sum)."
+ },
+ "worth_it": {
+  "fan_opens_because": "OM is still running in its third week; fans want to know when it reaches ₹150 crore.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "OM SMASHES 2 WEEKS 🎮",
+     "size": 96
+    },
+    {
+     "text": "₹133.75 CR IN 14 DAYS",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🎮",
+     "🔥",
+     "💰"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "O.M: OPERATION MOLE",
+   "number": {
+    "value": 133.75,
+    "unit": " CR",
+    "money": true,
+    "decimals": 2
+   },
+   "land": 1.5,
+   "voice": "ரெண்டு வாரம் ஆச்சு, ஓஎம் இன்னும் நிக்கல.",
+   "voice_tg": "Rendu vaaram aachu, OM innum nikkala.",
+   "image": "face",
+   "still_face": 0.6
+  },
+  {
+   "kind": "levelup",
+   "in": "whip",
+   "dur": 6.2,
+   "kicker": "O.M · WORLDWIDE GROSS",
+   "name": "O.M",
+   "level": 14,
+   "label": "DAYS",
+   "unlocks": [
+    "₹133.75 CR 🌍",
+    "₹150 CR NEXT"
+   ],
+   "bg_word": "LEVEL",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 2.4,
+     "type": "impact"
+    },
+    {
+     "at": 3.6,
+     "type": "pop"
+    }
+   ],
+   "voice": "பதினாலு நாள்ல 133.75 கோடி. அடுத்த லெவல் 150.",
+   "voice_tg": "Padhinaalu naalla 133.75 kodi. Adutha level 150."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "TO ₹150 CR · OUR SUM",
+   "value": 9,
+   "unit": " MORE DAYS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "AT DAY 14'S ₹1.9 CR A DAY"
+   ],
+   "bg_word": "DAYS",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "இதே வேகத்துல, இன்னும் ஒன்பது நாள்ல 150 கோடி.",
+   "voice_tg": "Idhe vegathula, innum onbadhu naalla 150 kodi."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "OM · ₹133.75 CR",
+   "question": [
+    {
+     "text": "₹150 CR",
+     "size": 130
+    },
+    {
+     "text": "BY DAY 23?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Dhanush · Mammootty",
+   "bg_word": "?",
+   "note": "DAY 14 · ₹133.75 CR WORLDWIDE",
+   "voice": "இருபத்து மூணாவது நாள்ல, அந்த லெவல் அன்லாக் ஆகுமா?",
+   "voice_tg": "Irubathu moonaavadhu naalla, andha level unlock aagumaa?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "O.M: Operation Mole has about ₹133.75 crore gross worldwide after 14 days (Sacnilk).",
+   "Day 14 added about ₹1.9 crore. At that pace, by our sum, ₹150 crore is about 9 days away.",
+   "Does it get there by day 23?",
+   "Figures: Sacnilk, Telugurise, Filmibeat.",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "OM · ₹133.75 CR · LEVEL 14",
+  "slot": "12:30",
+  "first_comment": "OM's India net after 14 days: about ₹84.11 crore (Sacnilk).",
+  "hashtags": [
+   "#OM",
+   "#Dhanush",
+   "#Mammootty",
+   "#BoxOffice"
+  ]
+ },
+ "slot_reason": "Reserve: evergreen-ish box-office climb that fits any daytime slot if a planned update is held.",
+ "virality": {
+  "value": 6,
+  "hook": 6,
+  "send_trigger": 5,
+  "comment_trigger": 6,
+  "save_value": 4,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 6,
+  "original": 6,
+  "total_100": 58
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: SACNILK · TELUGURISE · 4 DEC",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "657855598598590",
+  "song": "Arabic Kuthu",
+  "mood": "celebration"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/dhanush.jpg",
+   "fetch": {
+    "commons": "person:Dhanush"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ },
+ "reserve": true
+}

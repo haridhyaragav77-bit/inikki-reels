@@ -1,0 +1,247 @@
+{
+ "id": "2026-12-05-update-rajini-birthday-rereleases-race",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "murattu-kaalai",
+  "new_event": "For Rajinikanth's 76th birthday (12 Dec), Murattu Kaalai (1980) returns to cinemas, 46 years later (Maalaimalar, Daily Thanthi, News Today), and Annamalai (1992) gets birthday shows (Daily Thanthi; Times of India: a 4K re-release on 11 Dec).",
+  "topic": "Rajini birthday week: two classics back in cinemas",
+  "facts": [
+   "Murattu Kaalai re-release for the birthday, after 46 years (Maalaimalar: 12 Dec; News Today: 11 Dec; Daily Thanthi: December)",
+   "Annamalai also screened for the birthday special shows (Daily Thanthi); 4K Dolby Atmos re-release on 11 Dec (Times of India, may be Europe)",
+   "Murattu Kaalai first released 20 Dec 1980, the year's highest-grossing Tamil film (Wikipedia)",
+   "Rajinikanth born 12 Dec 1950: 76 this year"
+  ],
+  "sources": [
+   "https://www.maalaimalar.com/cinema/cinemanews/rajini-birthday-celebration-murattu-kaalai-re-releases-in-theaters-after-46-years",
+   "https://www.dailythanthi.com/cinema/cinemanews/the-film-murattu-kaalai-is-set-to-be-re-released-to-mark-rajinikanths-birthday",
+   "https://newstodaynet.com/2026/12/01/murattu-kaalai-to-re-release-on-rajinikanths-birthday/",
+   "https://kiosknews.app/article/9b937b1fb105baaf",
+   "https://en.wikipedia.org/wiki/Murattu_Kaalai_(1980_film)"
+  ],
+  "angle_type": "what_next",
+  "analysis": "Our own: 46 + 34 = 80 years since the two films first came out.",
+  "finding": "The two re-releases are 80 years old between them (Murattu Kaalai 46, Annamalai 34; our own sum)."
+ },
+ "worth_it": {
+  "fan_opens_because": "Rajinikanth's birthday is next Saturday; fans plan their birthday shows a week ahead.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "HISTORY RETURNS 👑",
+     "size": 96
+    },
+    {
+     "text": "RAJINI BIRTHDAY WEEK",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "👑",
+     "🔥",
+     "🎬"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "MURATTU KAALAI",
+   "number": {
+    "value": 46,
+    "unit": " YEARS",
+    "money": false
+   },
+   "land": 1.5,
+   "voice": "46 வருஷம் கழிச்சு, முரட்டுக்காளை மறுபடியும் தியேட்டருக்கு வருது.",
+   "voice_tg": "46 varusham kazhichu, Murattukkaalai marubadiyum theatrukku varudhu.",
+   "image": "face",
+   "still_face": 0.6
+  },
+  {
+   "kind": "race",
+   "in": "whip",
+   "dur": 7.0,
+   "heading": "YEARS SINCE FIRST RELEASE",
+   "bg_word": "RACE",
+   "lanes": [
+    {
+     "name": "MURATTU K.",
+     "value": 46,
+     "color": "#F8C028",
+     "unit": " YRS",
+     "money": false
+    },
+    {
+     "name": "ANNAMALAI",
+     "value": 34,
+     "color": "#40B0F0",
+     "unit": " YRS",
+     "money": false
+    }
+   ],
+   "result": "BOTH BACK FOR 12 DEC 👑",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.0,
+     "type": "impact"
+    }
+   ],
+   "voice": "முரட்டுக்காளை 1980. அண்ணாமலை 1992. ரெண்டும் பிறந்தநாள் ஸ்பெஷல்.",
+   "voice_tg": "Murattukkaalai 1980. Annamalai 1992. Rendum birthday special."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "TWO FILMS · OUR SUM",
+   "value": 80,
+   "unit": " YEARS",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "46 + 34"
+   ],
+   "bg_word": "YEARS",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "நாங்க கூட்டினோம்: ரெண்டு படமும் சேர்த்து எண்பது வருஷம்.",
+   "voice_tg": "Naanga koottinom: rendu padamum serthu enbadhu varusham."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "RAJINI · 12 DEC",
+   "question": [
+    {
+     "text": "WHICH CLASSIC",
+     "size": 130
+    },
+    {
+     "text": "FIRST?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Murattu Kaalai · Annamalai",
+   "bg_word": "?",
+   "note": "RAJINIKANTH TURNS 76 · 12 DEC",
+   "voice": "ரஜினியோட எழுபத்தாறாவது பிறந்தநாளுக்கு, எந்த கிளாசிக் முதல்ல?",
+   "voice_tg": "Rajiniyoda ezhubathaaraavadhu birthdaykku, endha classic mudhalla?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Rajinikanth turns 76 on 12 Dec, and two classics come back for it: Murattu Kaalai (1980), 46 years after it first came out, and Annamalai (1992).",
+   "Reports differ on the exact day (11 or 12 Dec). By our sum the two films are 80 years old between them.",
+   "Which classic first?",
+   "Sources: Maalaimalar, Daily Thanthi, News Today, Times of India.",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "RAJINI WEEK · 2 CLASSICS BACK",
+  "slot": "18:00",
+  "first_comment": "Murattu Kaalai was the highest-grossing Tamil film of 1980.",
+  "hashtags": [
+   "#Rajinikanth",
+   "#MurattuKaalai",
+   "#Annamalai",
+   "#Rerelease"
+  ]
+ },
+ "slot_reason": "Evening (TONIGHT): the coming week's big fan date, built from the calendar (fill-the-day rule 2). DRAFT: Refresh, please rewrite with the day's fresh news, and confirm the re-release dates (11 or 12 Dec; Annamalai in India or only Europe).",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 7,
+  "comment_trigger": 7,
+  "save_value": 4,
+  "pacing": 6,
+  "loop": 6,
+  "timely": 6,
+  "original": 7,
+  "total_100": 62
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: MAALAIMALAR · DAILY THANTHI · NEWS TODAY",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "1248636753214119",
+  "song": "Monica",
+  "mood": "celebration"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/rajinikanth.jpg",
+   "fetch": {
+    "commons": "person:Rajinikanth"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ }
+}

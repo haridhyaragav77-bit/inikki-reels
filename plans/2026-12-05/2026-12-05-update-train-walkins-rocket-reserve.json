@@ -1,0 +1,243 @@
+{
+ "id": "2026-12-05-update-train-walkins-rocket-reserve",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "train",
+  "new_event": "Train's opening-day advance closed at ₹1.19 crore gross (Sacnilk), and the day ended at ₹2.18 crore gross (Sacnilk; The Week: ₹1.90 crore net).",
+  "topic": "Train's day 1: walk-ins beat the bookings",
+  "facts": [
+   "Advance for day 1: ₹1.19 Cr gross, 83,462 tickets (Sacnilk final advance; Popelyn)",
+   "Day 1: ₹2.18 Cr gross, ₹1.90 Cr net, 1,830 shows (Sacnilk; The Week)",
+   "Mysskin's first film as director in six years (DT Next)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/livetracker/Train_2026_Release-Week-Live",
+   "https://www.theweek.in/news/entertainment/2026/12/04/train-movie-box-office-vijay-sethupathi-day-one.html",
+   "https://popelyn.com/train-box-office-collection-day-1/",
+   "https://www.dtnext.in/entertainment/cinema/train-movie-review-mysskins-film-begins-on-an-intriguing-note-but-loses-steam-midway-2"
+  ],
+  "angle_type": "record",
+  "analysis": "Our own: ₹2.18 Cr ÷ ₹1.19 Cr = 1.83, so 83% more than the advance.",
+  "finding": "Train's day-1 gross ended 83% above its advance (₹2.18 Cr vs ₹1.19 Cr; our own sum): the walk-ins came."
+ },
+ "worth_it": {
+  "fan_opens_because": "Mysskin's comeback did better at the door than in the app; fans like a film that grows on the day.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "TRAIN SMASHES BOOKINGS 🚀",
+     "size": 96
+    },
+    {
+     "text": "WALK-INS BEAT BOOKINGS",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "🚀",
+     "🚂",
+     "🎟️"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "TRAIN",
+   "number": {
+    "value": 83,
+    "unit": "% MORE",
+    "money": false
+   },
+   "land": 1.5,
+   "voice": "புக்கிங்கை விட, தியேட்டர் வாசல்ல கூட்டம் அதிகம்.",
+   "voice_tg": "Bookingai vida, theatre vaasalla koottam adhigam.",
+   "image": "face",
+   "still_face": 0.6
+  },
+  {
+   "kind": "rocket",
+   "in": "whip",
+   "dur": 7.0,
+   "kicker": "TRAIN · DAY 1 GROSS",
+   "unit": " CR",
+   "money": true,
+   "max": 2.5,
+   "stops": [
+    {
+     "label": "ADVANCE",
+     "value": 1.19
+    },
+    {
+     "label": "DAY 1",
+     "value": 2.18
+    }
+   ],
+   "result": "WALK-INS ADDED ₹0.99 CR 🚀",
+   "bg_word": "ROCKET",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "riser"
+    },
+    {
+     "at": 4.2,
+     "type": "impact"
+    }
+   ],
+   "voice": "அட்வான்ஸ் 1.19 கோடி. நாள் முடிவுல 2.18 கோடி.",
+   "voice_tg": "Advance 1.19 kodi. Naal mudivula 2.18 kodi."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "DAY 1 OVER ADVANCE · OUR SUM",
+   "value": 83,
+   "unit": "% MORE",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "₹2.18 CR VS ₹1.19 CR GROSS"
+   ],
+   "bg_word": "WALK-IN",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "நாங்க கணக்கு பார்த்தோம்: அட்வான்ஸை விட 83 சதவீதம் அதிகம்.",
+   "voice_tg": "Naanga kanakku paarthom: advance-ai vida 83 sadhaveedham adhigam."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "TRAIN · ₹2.18 CR GROSS",
+   "question": [
+    {
+     "text": "MYSSKIN'S",
+     "size": 130
+    },
+    {
+     "text": "WEEKEND?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Vijay Sethupathi · Shruti Haasan",
+   "bg_word": "?",
+   "note": "IN CINEMAS SINCE 4 DEC",
+   "voice": "ஆறு வருஷம் கழிச்சு, மிஷ்கினுக்கு இந்த வீக்கெண்ட் சொந்தமா?",
+   "voice_tg": "Aaru varusham kazhichu, Mysskinukku indha weekend sondhamaa?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Train's opening-day advance closed at ₹1.19 crore gross; the day ended at ₹2.18 crore gross (Sacnilk).",
+   "By our sum that is 83% more at the door than in the booking apps. Mysskin's first film in six years, with Vijay Sethupathi.",
+   "Is this Mysskin's weekend?",
+   "Figures: Sacnilk, The Week (4 Dec).",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "TRAIN · WALK-INS +83%",
+  "slot": "18:00",
+  "first_comment": "Train sold 83,462 tickets in advance for day 1 (Sacnilk).",
+  "hashtags": [
+   "#Train",
+   "#Mysskin",
+   "#VijaySethupathi",
+   "#BoxOffice"
+  ]
+ },
+ "slot_reason": "Reserve: a second Train angle for any slot if a planned update is held (not the same day as the 08:30 Train update unless that one fails).",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 6,
+  "save_value": 3,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 7,
+  "original": 7,
+  "total_100": 61
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: SACNILK · THE WEEK · 4 DEC",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "32619968294317839",
+  "song": "Badass",
+  "mood": "rivalry"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/vijay-sethupathi.jpg",
+   "fetch": {
+    "commons": "person:Vijay Sethupathi"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ },
+ "reserve": true
+}

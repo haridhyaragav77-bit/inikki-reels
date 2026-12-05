@@ -1,0 +1,371 @@
+{
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "length_s": [
+  50,
+  90
+ ],
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "id": "2026-12-05-breakdown-visaranai-the-lockup-was-real",
+ "design": "paper",
+ "length_reason": "One point (the lock-up in Visaranai happened to a real auto driver), told as the man, the cell, the book and where it went: about 50 s.",
+ "lead": {
+  "topic": "Visaranai: the lock-up was real",
+  "angle": "real_story",
+  "point": "Visaranai's lock-up was real: auto driver Chandrakumar was held 13 days by Guntur police in 1983 and wrote it down as Lock Up.",
+  "insight": "Visaranai (2015) is adapted from Lock Up, a 2006 book by M. Chandrakumar, a Coimbatore auto driver. He says he was held in Guntur in 1983 with three friends for 13 days on a case of doubt, in a 10x10 ft room without air or light (Business Standard; Filmibeat). Vetrimaaran wrote the second half himself (Gulf News). The film premiered in competition at Venice, the first Tamil film to do so (Wikipedia).",
+  "why_now": "Saturday night, weekend binge; the custodial-thriller talk around this week's cop films (Makkal Kaavalan). Tamil film.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Visaranai (adapted from Lock Up; Venice competition, first Tamil film)",
+   "https://www.business-standard.com/article/beyond-business/m-chandrakumar-drives-an-auto-scripts-a-film-115091101315_1.html (auto driver; Guntur 1983; 13 days)",
+   "https://www.filmibeat.com/tamil/news/2016/visaranai-chandrakumar-shares-his-heart-wrenching-story-release-date-214057.html (10x10 ft room, no air, no light)",
+   "https://gulfnews.com/entertainment/south-indian/lock-up-gets-a-powerful-film-retelling-1.1664954 (second half is Vetrimaaran's fiction)"
+  ],
+  "inspired_by": "own idea (facts from Chandrakumar's interviews)"
+ },
+ "worth_it": {
+  "learn": "The first half of Visaranai happened to the man who wrote the book.",
+  "stop": "The lock-up in Visaranai was not made up.",
+  "why_now": "Weekend binge night; cop films in cinemas this week.",
+  "send_to": "The friend who still cannot forget Visaranai.",
+  "best_angle": "Yes: everyone remembers the cell; few know whose cell it was."
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_the_tragedy",
+    "from": 74.4,
+    "screen": 0,
+    "mood": "suspense (brief: fresh for breakdowns); every free track played in a breakdown in the last 7 days, so Make swaps it for a free one or drops it"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres2.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres2"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres3.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres3"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/visaranai/4mnzK2KIz9U_maxres1.jpg",
+   "fetch": {
+    "youtube": "4mnzK2KIz9U",
+    "frame": "maxres1"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s1",
+   "film": "VISARANAI",
+   "type": "THE LOCK-UP WAS REAL",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "விசாரணை படத்துல வர்ற லாக்கப், கற்பனை இல்ல. நிஜம்.",
+   "voice_tg": "Visaranai padathula varra lockup, karpanai illa. Nijam.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0
+   ]
+  },
+  {
+   "kind": "quote",
+   "in": "whip",
+   "src": [
+    1
+   ],
+   "voice": "எம். சந்திரகுமார், கோயம்புத்தூர் ஆட்டோ டிரைவர். 1983ல குண்டூர்ல வேலை பார்த்தப்போ, போலீஸ் அவரையும் மூணு நண்பர்களையும் பிடிச்சுட்டு போச்சு.",
+   "voice_tg": "M. Chandrakumar, Coimbatore auto driver. 1983-la Gunturla velai paarthappo, police avaraiyum moonu nanbargalaiyum pidichuttu pochu.",
+   "name": "M. CHANDRAKUMAR",
+   "role": "AUTO DRIVER · COIMBATORE",
+   "phrase": "HELD IN GUNTUR · 1983",
+   "source": "BUSINESS STANDARD · 2015",
+   "cues": {
+    "name": {
+     "word": "சந்திரகுமார்,"
+    },
+    "phrase": {
+     "word": "பிடிச்சுட்டு"
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "பிடிச்சுட்டு"
+     },
+     "type": "pop"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    1,
+    2
+   ],
+   "heading": "THE CELL",
+   "ground": "floor",
+   "voice": "பத்துக்கு பத்து அடி ரூம். காத்தும் இல்ல, வெளிச்சமும் இல்ல. சந்தேக கேஸ்ல, பதிமூணு நாள் அடி.",
+   "voice_tg": "Pathukku pathu adi room. Kaathum illa, velichamum illa. Sandhega casela, padhimoonu naal adi.",
+   "props": [
+    {
+     "id": "cell",
+     "icon": "lock",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.5,
+     "color": "white",
+     "cue": {
+      "word": "ரூம்."
+     },
+     "enter": "drop",
+     "label": "10 × 10 FT",
+     "label_at": "above"
+    },
+    {
+     "id": "men",
+     "icon": "person",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 0.6,
+     "count": 4,
+     "color": "accent",
+     "cue": {
+      "word": "சந்தேக"
+     },
+     "enter": "rise",
+     "label": "4 MEN",
+     "label_at": "below",
+     "acts": [
+      {
+       "do": "shake",
+       "cue": {
+        "word": "நாள்"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sun",
+     "icon": "sun",
+     "x": 0.15,
+     "y": 0.2,
+     "size": 0.7,
+     "color": "second",
+     "cue": {
+      "word": "காத்தும்"
+     },
+     "enter": "fade",
+     "acts": [
+      {
+       "do": "fade",
+       "cue": {
+        "word": "வெளிச்சமும்"
+       }
+      }
+     ]
+    },
+    {
+     "id": "clock",
+     "icon": "clock",
+     "x": 0.85,
+     "y": 0.2,
+     "size": 0.7,
+     "color": "red",
+     "cue": {
+      "word": "பதிமூணு"
+     },
+     "enter": "pop",
+     "label": "13 DAYS",
+     "label_at": "below"
+    }
+   ],
+   "focus": {
+    "on": "cell",
+    "to": 1.3,
+    "cue": {
+     "word": "ரூம்."
+    },
+    "d": 0.8
+   },
+   "counter": {
+    "from": 1,
+    "to": 13,
+    "unit": " DAYS",
+    "cue": {
+     "word": "பதிமூணு"
+    }
+   },
+   "slam_text": "13 DAYS",
+   "slam_cue": {
+    "word": "நாள்"
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "நாள்"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "layers",
+   "in": "push",
+   "src": [
+    1,
+    3
+   ],
+   "heading": "BOOK, THEN FILM",
+   "voice": "அவர் அதை 2006ல லாக்கப் என்ற புத்தகமா எழுதினார். படத்தோட முதல் பாதி அந்த புத்தகம். ரெண்டாம் பாதி வெற்றிமாறனோட கற்பனை.",
+   "voice_tg": "Avar adhai 2006-la Lockup endra puthagamaa ezhudhinaar. Padathoda mudhal paadhi andha puthagam. Rendaam paadhi Vetrimaaranoda karpanai.",
+   "layers": [
+    {
+     "label": "LOCK UP · 2006",
+     "sub": "FIRST HALF: HIS STORY",
+     "cue": {
+      "word": "முதல்"
+     }
+    },
+    {
+     "label": "VETRIMAARAN",
+     "sub": "SECOND HALF: FICTION",
+     "cue": {
+      "word": "ரெண்டாம்"
+     }
+    }
+   ],
+   "split_cue": {
+    "word": "படத்தோட"
+   },
+   "slam_text": "THE FIRST HALF HAPPENED",
+   "slam_cue": {
+    "word": "கற்பனை."
+   },
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "zoom",
+   "src": [
+    0
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "வெனிஸ்"
+   },
+   "label": "VENICE · 2015",
+   "label_cue": {
+    "word": "முதல்"
+   },
+   "heading": "FIRST TAMIL FILM IN COMPETITION",
+   "voice": "அந்த நிஜ கதை, வெனிஸ் திரைப்பட விழா போட்டிக்கு போன முதல் தமிழ் படம் ஆச்சு.",
+   "voice_tg": "Andha nija kadhai, Venice thiraippada vizha pottikku pona mudhal Tamil padam aachu.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "பதிமூணு நாள் வலியில இருந்து வந்த படம் இது.",
+   "voice_tg": "Padhimoonu naal valiyila irundhu vandha padam idhu.",
+   "echo": "VISARANAI · THE LOCK-UP WAS REAL",
+   "question": [
+    {
+     "text": "13 DAYS",
+     "size": 130
+    },
+    {
+     "text": "ONE BOOK",
+     "size": 140,
+     "color": "#F8C868"
+    }
+   ],
+   "sub": "",
+   "note": "LOCK UP · M. CHANDRAKUMAR · 2006",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "The lock-up in Visaranai (2015) was real. Auto driver M. Chandrakumar says Guntur police held him and three friends for 13 days in 1983, in a 10x10 ft room with no air or light.",
+   "He wrote it down as the book Lock Up (2006). The film's first half is his story; the second half is Vetrimaaran's own (Gulf News).",
+   "Visaranai became the first Tamil film in competition at Venice.",
+   "13 days, one book.",
+   "Sources: Business Standard, Filmibeat, Gulf News, Wikipedia."
+  ],
+  "hashtags": [
+   "#Visaranai",
+   "#Vetrimaaran",
+   "#Dinesh",
+   "#TrueStory"
+  ],
+  "cover": "VISARANAI · THE LOCK-UP WAS REAL",
+  "slot": "20:00",
+  "first_comment": "Chandrakumar's book Lock Up is about 160 pages long."
+ },
+ "slot_reason": "Evening evergreen breakdown at 20:00 (TONIGHT, weekend binge): a true story, written today. Tamil film.",
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 7,
+  "comment_trigger": 6,
+  "save_value": 7,
+  "pacing": 7,
+  "loop": 7,
+  "timely": 5,
+  "original": 8,
+  "total_100": 70
+ },
+ "ig_audio": {
+  "none": "No approved song fits a true story of police torture; our own music plays."
+ }
+}

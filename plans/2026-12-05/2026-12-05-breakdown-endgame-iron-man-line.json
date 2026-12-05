@@ -1,0 +1,413 @@
+{
+ "series": "film-breakdown",
+ "template": "stage",
+ "fps": 30,
+ "length_s": [
+  50,
+  90
+ ],
+ "voice": {
+  "on": true,
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+40%",
+  "pitch": "-2Hz"
+ },
+ "subtitles": true,
+ "captions": "tamil_tanglish_subtitles",
+ "drive_folder": "finished",
+ "id": "2026-12-05-breakdown-endgame-iron-man-line",
+ "design": "blueprint",
+ "length_reason": "One point (Tony's last line was not in the script), told as the first cut, the editor's idea, the reshoot and why it matters now: about 50 s.",
+ "lead": {
+  "topic": "Avengers: Endgame: the line that was not written",
+  "angle": "behind_the_scenes",
+  "point": "Tony Stark's 'I am Iron Man' was not in the script; editor Jeff Ford pitched it, and it was shot in reshoots.",
+  "insight": "In the first cut of Avengers: Endgame (2019), Tony snapped without a word. Editor Jeff Ford suggested answering Thanos's 'I am inevitable' with 'And I am Iron Man', a callback to the 2008 film; the Russos shot it in reshoots, reportedly one of the last things filmed (Slashfilm, AV Club, No Film School). Robert Downey Jr. returns as Doctor Doom in Avengers: Doomsday, out in India on 17 Dec with Marvel's biggest advance here (Business Today).",
+  "why_now": "Avengers: Doomsday opens in India on 17 Dec (in Tamil too) with ₹79 crore in advance sales; today's 12:30 update.",
+  "sources": [
+   "https://www.slashfilm.com/566106/tony-starks-final-scene-in-avengers-endgame/ (not in the original cut; added in reshoots)",
+   "https://avclub.com/tony-starks-big-avengers-endgame-moment-wasnt-in-the-s-1834476595 (Tony said nothing in that moment)",
+   "https://nofilmschool.com/Jeff-Ford-Avengers-Endgame (editor Jeff Ford's idea)",
+   "https://www.businesstoday.in/trending/box-office/story/avengers-doomsday-becomes-marvels-biggest-advance-booking-film-in-india-with-rs79-crore-570496-2026-12-01 (Doomsday advance)"
+  ],
+  "inspired_by": "own idea (facts from the Russos' and Ford's interviews)"
+ },
+ "worth_it": {
+  "learn": "The most famous line in Endgame came from the editing room, not the script.",
+  "stop": "Iron Man's last words were not written.",
+  "why_now": "Downey Jr. returns in Avengers: Doomsday on 17 Dec.",
+  "send_to": "The friend who cried at the snap.",
+  "best_angle": "Yes: everyone knows the line; few know it was added last."
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_powerhouse_x_disco",
+    "from": 1.6,
+    "screen": 0,
+    "mood": "confident (brief: fresh for breakdowns); every free track played in a breakdown in the last 7 days, so Make swaps it for a free one or drops it"
+   }
+  ],
+  "duck": 0.32,
+  "level_db": -20,
+  "xfade": 0.8,
+  "fade_out": 1.2,
+  "note": "Harish 13 Nov: music under the voice, never over it."
+ },
+ "assets": {
+  "s1": {
+   "src": "engine/.cache/stills/avengers-endgame/ee1172yeqyE_maxres2.jpg",
+   "fetch": {
+    "youtube": "ee1172yeqyE",
+    "frame": "maxres2"
+   }
+  },
+  "s2": {
+   "src": "engine/.cache/stills/avengers-endgame/ee1172yeqyE_maxres3.jpg",
+   "fetch": {
+    "youtube": "ee1172yeqyE",
+    "frame": "maxres3"
+   }
+  },
+  "s3": {
+   "src": "engine/.cache/stills/avengers-endgame/ee1172yeqyE_maxres1.jpg",
+   "fetch": {
+    "youtube": "ee1172yeqyE",
+    "frame": "maxres1"
+   }
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "s1",
+   "film": "AVENGERS: ENDGAME",
+   "type": "THE LINE NOBODY WROTE",
+   "fy": 0.4,
+   "slam_at": 0.1,
+   "voice": "அயர்ன் மேனோட கடைசி வசனம், ஸ்கிரிப்ட்லயே இல்ல.",
+   "voice_tg": "Iron Man-oda kadaisi vasanam, scriptlaye illa.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    }
+   ],
+   "src": [
+    0
+   ]
+  },
+  {
+   "kind": "scene",
+   "in": "zoom",
+   "src": [
+    1
+   ],
+   "heading": "THE FIRST CUT",
+   "ground": "grid",
+   "voice": "முதல் கட்ல, தானோஸ் தன்னை தவிர்க்க முடியாதவன்னு சொல்லுவான். டோனி ஒண்ணுமே பேசாம ஸ்னாப் பண்ணுவார்.",
+   "voice_tg": "Mudhal cut-la, Thanos thannai thavirkka mudiyaadhavannu solluvaan. Tony onnume pesaama snap pannuvaar.",
+   "props": [
+    {
+     "id": "thanos",
+     "icon": "crown",
+     "x": 0.75,
+     "y": 0.55,
+     "size": 1.2,
+     "color": "second",
+     "cue": {
+      "word": "தானோஸ்"
+     },
+     "enter": "drop",
+     "label": "THANOS",
+     "label_at": "below",
+     "acts": [
+      {
+       "do": "pulse",
+       "cue": {
+        "word": "சொல்லுவான்."
+       }
+      },
+      {
+       "do": "fade",
+       "cue": {
+        "word": "பண்ணுவார்."
+       }
+      }
+     ]
+    },
+    {
+     "id": "tony",
+     "icon": "person",
+     "x": 0.25,
+     "y": 0.6,
+     "size": 1.1,
+     "color": "accent",
+     "cue": {
+      "word": "டோனி"
+     },
+     "enter": "slide",
+     "label": "TONY",
+     "label_at": "below"
+    },
+    {
+     "id": "mic",
+     "icon": "mic",
+     "x": 0.25,
+     "y": 0.25,
+     "size": 0.6,
+     "color": "white",
+     "cue": {
+      "word": "ஒண்ணுமே"
+     },
+     "enter": "pop",
+     "acts": [
+      {
+       "do": "swap",
+       "icon": "cross",
+       "cue": {
+        "word": "பேசாம"
+       }
+      }
+     ]
+    },
+    {
+     "id": "snap",
+     "icon": "blast",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 1.0,
+     "color": "red",
+     "cue": {
+      "word": "ஸ்னாப்"
+     },
+     "enter": "pop",
+     "acts": [
+      {
+       "do": "blast",
+       "cue": {
+        "word": "பண்ணுவார்."
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "tony",
+     "to": "thanos",
+     "cue": {
+      "word": "ஸ்னாப்"
+     },
+     "style": "beam"
+    }
+   ],
+   "focus": {
+    "on": "tony",
+    "to": 1.3,
+    "cue": {
+     "word": "டோனி"
+    },
+    "d": 0.8
+   },
+   "slam_text": "NO WORDS",
+   "slam_cue": {
+    "word": "பேசாம"
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "ஸ்னாப்"
+     },
+     "type": "impact"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "quote",
+   "in": "whip",
+   "src": [
+    2
+   ],
+   "voice": "எடிட்டர் ஜெஃப் ஃபோர்ட், தானோஸ் வசனத்துக்கு பதிலா ஒரு வரி சொன்னார்: ஐ ஆம் அயர்ன் மேன்.",
+   "voice_tg": "Editor Jeff Ford, Thanos vasanathukku badhilaa oru vari sonnaar: I am Iron Man.",
+   "name": "JEFF FORD",
+   "role": "EDITOR · AVENGERS: ENDGAME",
+   "phrase": "AND I AM IRON MAN",
+   "source": "NO FILM SCHOOL · 2019",
+   "cues": {
+    "name": {
+     "word": "ஃபோர்ட்,"
+    },
+    "phrase": {
+     "word": "வரி"
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "word": "வரி"
+     },
+     "type": "pop"
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "source",
+   "in": "push",
+   "src": [
+    0,
+    1
+   ],
+   "heading": "SCRIPT VS FILM",
+   "voice": "ஸ்கிரிப்ட்ல இல்லாத வரி, ரீஷூட்ல எடுத்தாங்க. அது தான் கடைசியா ஷூட் பண்ண ஷாட்னு சொல்றாங்க.",
+   "voice_tg": "Scriptla illaadha vari, reshoot-la eduthaanga. Adhu thaan kadaisiyaa shoot panna shot-nu solraanga.",
+   "left": {
+    "title": "THE SCRIPT",
+    "beats": [
+     {
+      "label": "THANOS SPEAKS",
+      "cue": {
+       "word": "ஸ்கிரிப்ட்ல"
+      }
+     },
+     {
+      "label": "TONY: SILENCE",
+      "cue": {
+       "word": "இல்லாத"
+      }
+     }
+    ]
+   },
+   "right": {
+    "title": "THE RESHOOT",
+    "beats": [
+     {
+      "label": "THANOS SPEAKS",
+      "cue": {
+       "word": "ரீஷூட்ல"
+      }
+     },
+     {
+      "label": "I AM IRON MAN",
+      "cue": {
+       "word": "கடைசியா"
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "from": 0,
+     "to": 0,
+     "cue": {
+      "word": "எடுத்தாங்க."
+     }
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "cue": {
+      "word": "ஷாட்னு"
+     }
+    }
+   ],
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "detail",
+   "in": "zoom",
+   "src": [
+    3
+   ],
+   "image": "s2",
+   "spot": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "zoom": 1.5,
+   "cue": {
+    "word": "டூம்ஸ்டேல"
+   },
+   "label": "DOOMSDAY · 17 DEC",
+   "label_cue": {
+    "word": "79"
+   },
+   "heading": "DOWNEY JR. RETURNS AS DOOM",
+   "voice": "இப்போ டௌனி ஜூனியர் டூம்ஸ்டேல டாக்டர் டூமா திரும்ப வர்றார். இந்தியாவுல 79 கோடி அட்வான்ஸ் புக்கிங்.",
+   "voice_tg": "Ippo Downey Junior Doomsday-la Doctor Doom-aa thirumba varraar. Indiavula 79 kodi advance booking.",
+   "tail": 0.12,
+   "lead": 0.05
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "s3",
+   "voice": "ரசிகர்கள் கொண்டாடின அந்த நிமிஷம், கடைசி நிமிஷ ஐடியா.",
+   "voice_tg": "Rasigargal kondaadina andha nimisham, kadaisi nimisha idea.",
+   "echo": "ENDGAME · THE LINE NOBODY WROTE",
+   "question": [
+    {
+     "text": "NOT IN",
+     "size": 130
+    },
+    {
+     "text": "THE SCRIPT",
+     "size": 140,
+     "color": "#F8C868"
+    }
+   ],
+   "sub": "",
+   "note": "EDITOR JEFF FORD'S IDEA · ADDED IN RESHOOTS",
+   "tail": 0.35,
+   "lead": 0.05,
+   "sfx": [
+    {
+     "at": 0.8,
+     "type": "pop"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "caption": [
+   "Tony Stark's last words in Avengers: Endgame were not in the script. In the first cut he snapped without a word.",
+   "Editor Jeff Ford suggested answering Thanos's 'I am inevitable' with 'And I am Iron Man'; the Russos shot it in reshoots, reportedly one of the last things filmed.",
+   "Robert Downey Jr. returns as Doctor Doom in Avengers: Doomsday, in Indian cinemas on 17 Dec, in Tamil too.",
+   "The line nobody wrote.",
+   "Sources: Slashfilm, AV Club, No Film School, Business Today."
+  ],
+  "hashtags": [
+   "#AvengersEndgame",
+   "#IronMan",
+   "#RobertDowneyJr",
+   "#AvengersDoomsday"
+  ],
+  "cover": "ENDGAME · THE LINE NOBODY WROTE",
+  "slot": "21:30",
+  "first_comment": "'I am Iron Man' was also Tony's last line in the first Iron Man film (2008)."
+ },
+ "slot_reason": "Late-night evergreen breakdown at 21:30 (BEFORE YOU SLEEP): ties to the 12:30 Doomsday update. Hollywood film (the Tamil 4-of-5 rule holds: the last 4 breakdowns were Tamil).",
+ "virality": {
+  "value": 8,
+  "hook": 8,
+  "send_trigger": 8,
+  "comment_trigger": 7,
+  "save_value": 6,
+  "pacing": 7,
+  "loop": 8,
+  "timely": 7,
+  "original": 7,
+  "total_100": 73
+ },
+ "ig_audio": {
+  "id": "415355463357631",
+  "song": "Vikram theme",
+  "mood": "action"
+ }
+}

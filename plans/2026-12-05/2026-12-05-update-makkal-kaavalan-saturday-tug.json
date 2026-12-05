@@ -1,0 +1,250 @@
+{
+ "id": "2026-12-05-update-makkal-kaavalan-saturday-tug",
+ "series": "movie-updates",
+ "template": "bulletin",
+ "fps": 30,
+ "length_s": [
+  18,
+  35
+ ],
+ "dateline": "MOVIE UPDATE · 5 DEC 2026",
+ "lead": {
+  "film": "makkal-kaavalan",
+  "new_event": "Makkal Kaavalan's advance for day 2 (Saturday) stood at ₹56.59 lakh gross at 11:43 PM on 4 Dec, above the ₹44.84 lakh gross its opening day finished with (Sacnilk).",
+  "topic": "Makkal Kaavalan: Saturday's bookings beat Friday's",
+  "facts": [
+   "Opening day advance finished at ₹44.84 L gross from 34,224 tickets (Sacnilk overall advance report)",
+   "Day 2 advance: ₹56.59 L gross at 11:43 PM IST, 4 Dec (Sacnilk day-2 advance report)",
+   "Early audience reactions praise Manikandan as the cop (Sulekha IndiaPulse; Filmibeat X review)"
+  ],
+  "sources": [
+   "https://www.sacnilk.com/quicknews/Makkal_Kaavalan_2026_Second_Day_Advance_Booking_Report",
+   "https://www.sacnilk.com/quicknews/Makkal_Kaavalan_2026_Overall_Advance_Booking_Report",
+   "https://indiapulse.sulekha.com/entertainment/makkal-kaavalan-first-reactions-manikandan-wins-praise-as-a-cop-pushed-to-the-edge_post_28094",
+   "https://www.filmibeat.com/tamil/news/2026/makkal-kaavalan-x-review-what-audiences-are-saying-about-manikandan-action-drama-film-540213.html"
+  ],
+  "angle_type": "versus",
+  "analysis": "Our own: ₹56.59 L ÷ ₹44.84 L = 1.26, so 26% more.",
+  "finding": "Saturday's advance is 26% above the opening day's (₹56.59 L vs ₹44.84 L gross; our own sum), a sign word of mouth is working."
+ },
+ "worth_it": {
+  "fan_opens_because": "A small film whose second day sells more than its first is the weekend's feel-good story.",
+  "spoilers": "None.",
+  "voice": "On: our take, the free Microsoft voice (Harish, 4 Dec)."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural",
+  "rate": "+25%",
+  "pitch": "-2Hz"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "lib_inikki_original_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "ours, free to use"
+   }
+  ],
+  "level_db": -10.0,
+  "fade_out": 1.0
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "dur": 4.8,
+   "lines": [
+    {
+     "text": "SATURDAY BEATS FRIDAY 📈",
+     "size": 96
+    },
+    {
+     "text": "MAKKAL KAAVALAN BOOKINGS UP",
+     "size": 74,
+     "color": "#F8C028",
+     "glow": "rgba(248,192,40,.5)"
+    }
+   ],
+   "burst": {
+    "emoji": [
+     "📈",
+     "🔥",
+     "🎟️"
+    ],
+    "n": 7
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.9,
+     "type": "pop"
+    }
+   ],
+   "hook": "badge",
+   "film_name": "MAKKAL KAAVALAN",
+   "number": {
+    "value": 26,
+    "unit": "% UP",
+    "money": false
+   },
+   "land": 1.5,
+   "voice": "ரிலீஸ் நாளை விட, இன்னைக்கு புக்கிங் அதிகம்.",
+   "voice_tg": "Release naalai vida, innaikku booking adhigam.",
+   "image": "face",
+   "still_face": 0.6,
+   "vs": {
+    "left": "FRIDAY",
+    "right": "SATURDAY"
+   }
+  },
+  {
+   "kind": "tug",
+   "in": "whip",
+   "dur": 8.0,
+   "heading": "ADVANCE BOOKING · GROSS",
+   "bg_word": "PULL",
+   "left": {
+    "name": "FRIDAY",
+    "color": "#78E0D0"
+   },
+   "right": {
+    "name": "SATURDAY",
+    "color": "#F8C028"
+   },
+   "rounds": [
+    {
+     "label": "ADVANCE · GROSS",
+     "left": "₹44.8 L",
+     "right": "₹56.6 L",
+     "win": "right",
+     "money": true
+    }
+   ],
+   "result": "SATURDAY PULLS AHEAD 📈",
+   "sfx": [
+    {
+     "at": 0.4,
+     "type": "whoosh"
+    },
+    {
+     "at": 2.6,
+     "type": "impact"
+    }
+   ],
+   "voice": "வெள்ளி 44.8 லட்சம். சனி 56.6 லட்சம். கயிறு சனி பக்கம்.",
+   "voice_tg": "Velli 44.8 latcham. Sani 56.6 latcham. Kayiru Sani pakkam."
+  },
+  {
+   "kind": "number",
+   "in": "push",
+   "dur": 4.2,
+   "kicker": "SATURDAY VS FRIDAY ADVANCE",
+   "value": 26,
+   "unit": "% MORE",
+   "money": false,
+   "land": 1.5,
+   "tag": [
+    "OUR SUM · SACNILK"
+   ],
+   "bg_word": "UP",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.5,
+     "type": "impact"
+    }
+   ],
+   "voice": "நாங்க பார்த்தது: முதல் நாளை விட 26 சதவீதம் அதிகம்.",
+   "voice_tg": "Naanga paarthadhu: mudhal naalai vida 26 sadhaveedham adhigam."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "dur": 5.0,
+   "sfx": [
+    {
+     "at": 0.95,
+     "type": "pop"
+    }
+   ],
+   "echo": "MAKKAL KAAVALAN · DAY 2",
+   "question": [
+    {
+     "text": "WORD OF",
+     "size": 130
+    },
+    {
+     "text": "MOUTH?",
+     "size": 150,
+     "color": "#F8C028"
+    }
+   ],
+   "sub": "Manikandan · Pa. Ranjith's Neelam",
+   "bg_word": "?",
+   "note": "IN CINEMAS · DAY 2 TODAY",
+   "voice": "வாய்மொழி பேச்சு, சின்ன படத்தை வெள்ளிக்கு மேல தூக்குதா?",
+   "voice_tg": "Vaaimozhi pechu, chinna padathai vellikku mela thookkudhaa?"
+  }
+ ],
+ "package": {
+  "caption": [
+   "Makkal Kaavalan's Saturday is selling better than its Friday: ₹56.59 lakh gross in advance for day 2 by late on 4 Dec, against ₹44.84 lakh for the opening day.",
+   "By our sum that is 26% more. Early reactions praise Manikandan as the cop pushed to the edge.",
+   "Is word of mouth lifting a small film?",
+   "Figures: Sacnilk advance reports (4 Dec).",
+   "Photo: Wikimedia Commons"
+  ],
+  "cover": "MAKKAL KAAVALAN · SATURDAY UP 26%",
+  "slot": "11:00",
+  "first_comment": "Makkal Kaavalan is Santhosh Kumar's first film as director.",
+  "hashtags": [
+   "#MakkalKaavalan",
+   "#Manikandan",
+   "#PaRanjith",
+   "#TamilCinema"
+  ]
+ },
+ "slot_reason": "Late morning (TODAY): Saturday's bookings are today's news and fade by evening. Makkal Kaavalan was in recent updates, but the day-2 rise is new.",
+ "virality": {
+  "value": 6,
+  "hook": 7,
+  "send_trigger": 6,
+  "comment_trigger": 7,
+  "save_value": 3,
+  "pacing": 7,
+  "loop": 6,
+  "timely": 8,
+  "original": 7,
+  "total_100": 63
+ },
+ "backdrop": "ours",
+ "source_line": "SOURCE: SACNILK · 4 DEC, 11:43 PM",
+ "subtitles": true,
+ "ig_audio": {
+  "id": "396887086158147",
+  "song": "Katchi Sera",
+  "mood": "feel_good"
+ },
+ "assets": {
+  "face": {
+   "src": "engine/.cache/stills/commons/manikandan.jpg",
+   "fetch": {
+    "commons": "person:Manikandan (actor)"
+   },
+   "credit": "Photo: Wikimedia Commons",
+   "fallback": "none"
+  }
+ }
+}
