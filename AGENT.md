@@ -807,7 +807,7 @@ The Advisor will tell you plainly: changing topic on the same Instagram account 
 | Extras | On / off, and "up to N a day" per extra series | On |
 | Reserves | 0–3 back-up reels a day | 2 |
 | Language | Headline and voice language | Tanglish/English + Tamil, Tamil voice |
-| Budgets | Images per month, Lab share, storage cap | ₹500, 20%, 8 GB |
+| Budgets | Images per month, Lab share, storage cap | ₹500, 20%, 30 GB |
 | Active brand, niche, lineup | Pick from saved | inikki-reels, tamil-cinema, cinema-core |
 | Away mode | On / off | Off |
 | Safety rules | View. Edits need a typed confirmation. | Section 12.4 |
@@ -949,7 +949,7 @@ Drive: iNiKKi Reels/
 | Status files | Overwritten daily | — |
 
 ### 14.4 Storage safety
-- Agent cap 15 GB (Harish, 22 Nov: the Google account's free storage, shared with anything else in that account). Warning at 11 GB on the dashboard. At 13 GB the clean-up tightens (finished reels kept 14 days). The Usage tab shows the folder's size of 15 GB.
+- Agent cap 30 GB (Harish, 5 Dec: the Google account now has 30 GB, was 15; shared with anything else in that account). Clip library up to 10 GB, image library 4 GB. Warning at 22 GB on the dashboard. At 26 GB the clean-up tightens (finished reels kept 14 days). The Usage tab shows the folder's size of 30 GB.
 - Deleted files go to Drive's bin first, so mistakes can be recovered for 30 days.
 - Nothing in `reference-reels/`, `meme-bank/`, `music/` or `control/` is ever auto-deleted.
 - The monthly review reports space used and what was removed.
@@ -1318,7 +1318,7 @@ slots: ["08:30", "12:30", "15:30", "18:00", "20:00", "21:30"]
 flex_slots: ["11:00", "17:00"]
 timezone: Asia/Kolkata
 language: { headline: "tanglish_or_english", line2: "tamil", voice: "ta-IN-ValluvarNeural", subtitles: ["tanglish", "tamil"] }
-budgets: { images_inr_month: 500, lab_share: 0.20, storage_gb: 8, breaking_per_day: 2 }
+budgets: { images_inr_month: 500, lab_share: 0.20, storage_gb: 30, breaking_per_day: 2 }
 metric_priority: [skip_rate, watch_through, share_rate, follow_rate, like_rate, save_rate, comment_rate, repost_rate]
 learning: { test_share: 0.2, min_reels: 10, min_days: 14, max_changes_per_series_week: 3, auto_revert_drop: 0.20 }
 gates: { lead_min: 60, value_min_lead: 15, virality_min: 65, value_min_score: 6 }

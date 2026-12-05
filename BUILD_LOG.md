@@ -1,5 +1,8 @@
 # Build log (plain words, newest first)
 
+## 5 Dec 20:15 — Drive storage is now 30 GB
+- Cap 30 GB (was 15): warning at 22 GB, tighter clean-up at 26 GB, clip library 10 GB, image library 4 GB. Finished reels still kept 30 days. AGENT.md 14.4.
+
 ## 5 Dec 19:45 — A loud catchy beat under the voice; ElevenLabs credits spread over the month
 Harish: "a good catchy beat, loud enough; Tamil song covers without singing are very important; updates need not be Tamil.
 10,000 ElevenLabs credits a month: set it up with as little of me as possible."
