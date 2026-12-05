@@ -105,13 +105,16 @@ def main(plan_path):
             continue
         if f and "wiki_poster" in f:            # the poster test only (AGENT.md 5.10 #16): the film's own Wikipedia page picture
             import urllib.parse
-            api = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=original&redirects=1&titles="
-                   + urllib.parse.quote(str(f["wiki_poster"]).strip()))
-            tmp = tempfile.mktemp(suffix=".json")
-            get(api, tmp)
-            pages = (json.load(open(tmp, encoding="utf-8")).get("query") or {}).get("pages") or {}
-            os.remove(tmp)
-            url = (next(iter(pages.values()), {}).get("original") or {}).get("source")
+            def wiki(q):                        # the infobox picture (pageprops.page_image; pageimages gives only free ones)
+                tmp = tempfile.mktemp(suffix=".json")
+                get("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&" + q, tmp)
+                pages = (json.load(open(tmp, encoding="utf-8")).get("query") or {}).get("pages") or {}
+                os.remove(tmp)
+                return next(iter(pages.values()), {})
+            name = (wiki("prop=pageprops&ppprop=page_image&titles=" + urllib.parse.quote(str(f["wiki_poster"]).strip()))
+                    .get("pageprops") or {}).get("page_image")
+            url = ((wiki("prop=imageinfo&iiprop=url&titles=" + urllib.parse.quote("File:" + name)).get("imageinfo") or [{}])[0]
+                   .get("url")) if name else None
             if not url or not url.startswith("https://upload.wikimedia.org/"):
                 raise SystemExit(f"asset '{key}': {f['wiki_poster']} has no poster on Wikipedia")
             f = {"url": url}
