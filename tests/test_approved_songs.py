@@ -90,5 +90,20 @@ E = plancheck.check_song(dict(base, ig_audio={"id": "24561201036911060", "song":
 check(not E, "a song that did not play yesterday passes")
 plancheck.day_plans = _real_dp
 
+# Harish, 5 Dec: Monica (a song with singing) went under the Rajini voiceover. A reel that speaks takes only an
+# instrumental song; the Post run drops a sung one even when a plan names it.
+sung, bgm = "1248636753214119", "415355463357631"
+check(ig_audio.choice({"series": "movie-updates", "voiced": True, "ig_audio": {"id": sung, "mood": "fun"}}) is None,
+      "a sung song is never attached to a reel that speaks")
+check((ig_audio.choice({"series": "movie-updates", "voiced": True, "ig_audio": {"id": bgm, "mood": "tense"}}) or {}).get("id") == bgm,
+      "an instrumental song may go under the voice")
+check((ig_audio.choice({"series": "movie-updates", "voiced": False, "ig_audio": {"id": sung, "mood": "fun"}}) or {}).get("id") == sung,
+      "a music-only reel keeps its sung song")
+check(ig_audio.choice({"series": "movie-updates", "voice": {"on": True}, "ig_audio": {"id": sung}}) is None,
+      "a plan with its voice on counts as speaking")
+pl = {"id": "2026-12-06-update-x", "series": "movie-updates", "voice": {"on": True}, "ig_audio": {"id": sung, "mood": "fun"}}
+check(any("has singing" in e for e in plancheck.check_song(pl, pl["id"])),
+      "the plan check refuses a sung song on a reel that speaks")
+
 print("all passed" if not failed else f"{failed} failed")
 sys.exit(1 if failed else 0)

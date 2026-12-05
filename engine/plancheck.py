@@ -904,6 +904,11 @@ def check_song(plan, rid):
                              f"fits {mood} (Harish, 2 Dec: keep the songs diverse).")
     if not isinstance(a, dict) or not (a.get("id") or a.get("song")):
         return E
+    if c.get("voiced_instrumental_only") and (plan.get("voice") or {}).get("on") \
+            and str(a.get("id") or "") not in {str(v) for v in c.get("instrumental") or []}:
+        E.append(f"Song: {a.get('song') or a.get('id')} has singing, and this reel speaks: the words clash (Harish, 5 Dec: Monica under "
+                 "the Rajini voiceover). A reel with our voice takes only an instrumental song ("
+                 + ", ".join(str(v) for v in c.get("instrumental") or []) + ") or {\"none\": \"our voice leads\"}; our own free music plays.")
     if a.get("id") and str(a["id"]) in {str(v) for v in c.get("blocked") or []}:
         E.append(f"Song: '{a.get('song') or a['id']}' is on Harish's blocked list (a spoof or a song he did not want). Pick another.")
     if c.get("one_per_day", True):

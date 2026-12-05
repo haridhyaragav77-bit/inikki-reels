@@ -223,6 +223,23 @@ def for_series(sid):
     return ser == "all" or sid in (ser or [])
 
 
+def speaks(r):
+    """True when the reel has our voice (a made reel's "voiced", or its plan's voice.on)."""
+    if "voiced" in r:
+        return bool(r.get("voiced"))
+    return bool((r.get("voice") or {}).get("on")) if isinstance(r.get("voice"), dict) else False
+
+
+def instrumental():
+    """Songs with no singing (music.ig_audio.instrumental): the only ones that may go under our voice (Harish, 5 Dec)."""
+    return {str(v) for v in cfg().get("instrumental") or []}
+
+
+def sung_under_voice(r, aid):
+    """Harish, 5 Dec: a song with singing under our voiceover (Monica on the Rajini update) clashes with the words."""
+    return bool(cfg().get("voiced_instrumental_only")) and speaks(r) and str(aid or "") not in instrumental()
+
+
 def choice(r):
     """The plan's pick for this reel, or None."""
     if not enabled() or not for_series(r.get("series")):
@@ -232,6 +249,8 @@ def choice(r):
         a = {"search": a}
     if isinstance(a, dict) and a.get("none"):
         return None                               # the plan chose no song: the reel keeps our own music
+    if cfg().get("voiced_instrumental_only") and speaks(r) and not (isinstance(a, dict) and str(a.get("id") or "") in instrumental()):
+        return None                               # Harish, 5 Dec: a reel that speaks gets no sung song; our own free music plays
     if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")):
         return a
     if only():                                    # Harish, 2 Dec: a song only when the plan picked an approved one that fits
@@ -249,7 +268,7 @@ def backup(r, avoid=()):
     except (OSError, ValueError):
         return None
     skip = {str(v) for v in avoid} | blocked()
-    pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in skip]
+    pool = [x for x in d.get("songs") or [] if x.get("id") and str(x["id"]) not in skip and not sung_under_voice(r, x["id"])]
     if only():                                    # Harish, 2 Dec: approved songs only, and only one that fits the reel's mood
         ok, mood = {str(v) for v in cfg().get("approved") or []}, str((r.get("ig_audio") or {}).get("mood") or "") \
             if isinstance(r.get("ig_audio"), dict) else ""

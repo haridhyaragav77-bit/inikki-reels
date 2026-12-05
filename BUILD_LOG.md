@@ -1,5 +1,12 @@
 # Build log (plain words, newest first)
 
+## 5 Dec 19:00 — No singing under our voice; held reels posted
+Harish: "the Rajini update had Monica, a song with singing, over the voiceover. Make sure it never repeats."
+- It was a repeat: since every update speaks (5 Dec), each still got an approved sung song at 25% under the voice (all 6 of today's
+  updates, and voiced breakdowns before: Badass, Naa Ready, Pavazha Malli). Now a reel that speaks takes only an instrumental song
+  (Rolex/Vikram bgm, Vikram bgm) or none; the Post run drops a sung one even if a plan names it, and the plan check refuses it (AGENT.md 5.10 #17).
+- Poster test: Wikipedia's page-image lookup returns only free pictures, so the poster is now read from the page's infobox.
+
 ## 5 Dec 18:00 — Why 4 reels were held today, fixed; the poster test
 Harish: "we had multiple held reels today. Why? Fix it so it never repeats", and "post one update with the poster, just our voice".
 - Held: 3 updates (Avengers: Doomsday, O.M., Rajini's birthday re-releases) and the Visaranai breakdown, all for "text on text".
