@@ -1,0 +1,261 @@
+{
+ "id": "2026-12-05-breaking-train-sneak-peek",
+ "series": "breaking-news",
+ "template": "flash",
+ "fps": 30,
+ "length_s": [
+  15,
+  25
+ ],
+ "badge": "SNEAK PEEK",
+ "when": "5 DEC",
+ "ticker": "TRAIN · SNEAK PEEK OUT · VIJAY SETHUPATHI · MYSSKIN · SHRUTI HAASAN · KALAIPPULI S THANU · IN CINEMAS NOW",
+ "post_at": "2026-12-05T18:55:00+05:30",
+ "lead": {
+  "film": "train",
+  "new_event": "A sneak peek from Train went up on Saregama Tamil's official YouTube channel at 18:08 IST, 5 Dec, the day after the film opened.",
+  "topic": "Train's sneak peek is out, one day into its run",
+  "facts": [
+   "Sneak peek posted by Saregama Tamil, 5 Dec 18:08 IST (first source; checked the link opens on the official channel, @SaregamaTamil)",
+   "Mysskin directs Vijay Sethupathi and Shruti Haasan; Kalaippuli S Thanu produces (the upload's title)",
+   "Train opened in cinemas on Fri 4 Dec (releases.yaml, makers' announcement); Mysskin's first film as director in six years (DT Next)"
+  ],
+  "first_source": {
+   "by": "Saregama Tamil",
+   "link": "https://www.youtube.com/watch?v=KIP_mdXqpdE"
+  },
+  "sources": [
+   "https://www.youtube.com/watch?v=KIP_mdXqpdE",
+   "https://www.theweek.in/news/entertainment/2026/12/04/train-movie-box-office-vijay-sethupathi-day-one.html",
+   "https://www.dtnext.in/entertainment/cinema/train-movie-review-mysskins-film-begins-on-an-intriguing-note-but-loses-steam-midway-2"
+  ],
+  "visuals": [
+   "Sneak peek frames: the coach argument (maxres1), the officer under the signal lights (maxres2), the man in the turban (maxres3); letterbox cropped. YouTube's designed thumbnail not used."
+  ],
+  "note": "Train already had two box-office updates today; this is a new official drop, not a number. No spoilers: we name the clip, not what happens in it. Breaking reels today: 1 of 2."
+ },
+ "worth_it": {
+  "confirmed": "Yes: the official upload on Saregama Tamil (on the first_sources list) is its own proof; oEmbed shows author Saregama Tamil, @SaregamaTamil.",
+  "today": "Out at 18:08 today, the first Saturday of the film's run; fans deciding on a weekend show want to see it now.",
+  "stills": "Three sneak-peek frames, checked by eye; the title opens on the officer under the signal lights, not on a poster or thumbnail."
+ },
+ "voice": {
+  "on": true,
+  "provider": "microsoft",
+  "voice": "ta-IN-ValluvarNeural"
+ },
+ "music": {
+  "sections": [
+   {
+    "track": "inikki_rise",
+    "from": 0.0,
+    "screen": 0,
+    "mood": "urgent stinger"
+   },
+   {
+    "track": "lib_inikki_original_night_pulse",
+    "from": 54.8,
+    "screen": 2,
+    "mood": "night thriller"
+   }
+  ],
+  "level_db": -12.5,
+  "xfade": 0.5,
+  "fade_out": 1.0
+ },
+ "ig_audio": {
+  "id": "25848987354705173",
+  "song": "Rolex theme",
+  "mood": "tense"
+ },
+ "assets": {
+  "coach": {
+   "src": "engine/.cache/stills/train/KIP_mdXqpdE_maxres1.jpg",
+   "fetch": {
+    "youtube": "KIP_mdXqpdE",
+    "frame": "maxres1"
+   },
+   "crop": [
+    0.3,
+    0.13,
+    0.6,
+    0.74
+   ],
+   "shows": "scene"
+  },
+  "signal": {
+   "src": "engine/.cache/stills/train/KIP_mdXqpdE_maxres2.jpg",
+   "fetch": {
+    "youtube": "KIP_mdXqpdE",
+    "frame": "maxres2"
+   },
+   "crop": [
+    0.0,
+    0.13,
+    1.0,
+    0.74
+   ],
+   "shows": "scene"
+  },
+  "turban": {
+   "src": "engine/.cache/stills/train/KIP_mdXqpdE_maxres3.jpg",
+   "fetch": {
+    "youtube": "KIP_mdXqpdE",
+    "frame": "maxres3"
+   },
+   "crop": [
+    0.25,
+    0.13,
+    0.75,
+    0.74
+   ],
+   "shows": "scene"
+  }
+ },
+ "screens": [
+  {
+   "kind": "title",
+   "image": "signal",
+   "fx": 0.6,
+   "fy": 0.45,
+   "dur": 3.4,
+   "film": "TRAIN",
+   "what": "SNEAK PEEK OUT",
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "impact"
+    },
+    {
+     "at": 0.45,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.8,
+     "type": "glitch"
+    }
+   ],
+   "voice": "ட்ரெயின் ஸ்னீக் பீக் இப்போ தான் வந்திருக்கு.",
+   "voice_tg": "Train sneak peek ippo thaan vandhirukku."
+  },
+  {
+   "kind": "team",
+   "in": "glitch",
+   "image": "coach",
+   "fx": 0.6,
+   "dur": 4.2,
+   "heading": "THE TEAM",
+   "gap": 0.55,
+   "people": [
+    {
+     "name": "MYSSKIN",
+     "role": "DIRECTOR"
+    },
+    {
+     "name": "VIJAY SETHUPATHI",
+     "role": "STARRING"
+    },
+    {
+     "name": "SHRUTI HAASAN",
+     "role": "STARRING"
+    },
+    {
+     "name": "KALAIPPULI S THANU",
+     "role": "PRODUCER"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.85,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.4,
+     "type": "whoosh"
+    },
+    {
+     "at": 1.95,
+     "type": "whoosh"
+    }
+   ],
+   "voice": "மிஷ்கின் இயக்கம், விஜய் சேதுபதி, ஸ்ருதி ஹாசன் நடிப்பு.",
+   "voice_tg": "Mysskin iyakkam, Vijay Sethupathi, Shruti Haasan nadippu."
+  },
+  {
+   "kind": "fact",
+   "in": "glitch",
+   "image": "turban",
+   "fx": 0.55,
+   "fy": 0.4,
+   "zoom": 1.2,
+   "dur": 3.6,
+   "lines": [
+    "MYSSKIN'S FIRST FILM",
+    "IN SIX YEARS"
+   ],
+   "source": "Source: DT Next",
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.55,
+     "type": "impact"
+    }
+   ],
+   "voice": "ஆறு வருஷம் கழிச்சு மிஷ்கின் இயக்கின படம் இது.",
+   "voice_tg": "Aaru varusham kazhichu Mysskin iyakkina padam idhu."
+  },
+  {
+   "kind": "end",
+   "in": "zoom",
+   "bg": "coach",
+   "dur": 3.6,
+   "echo": "BREAKING · TRAIN: SNEAK PEEK OUT",
+   "question": [
+    {
+     "text": "WEEKEND SHOW:",
+     "size": 120
+    },
+    {
+     "text": "TRAIN?",
+     "size": 150,
+     "color": "#E5484D"
+    }
+   ],
+   "note": "IN CINEMAS NOW",
+   "sfx": [
+    {
+     "at": 1.15,
+     "type": "pop"
+    }
+   ],
+   "voice": "இந்த வீக்கெண்ட், தியேட்டர்ல ட்ரெயின் ஓடிட்டு இருக்கு.",
+   "voice_tg": "Indha weekend, theatrela Train oditu irukku."
+  }
+ ],
+ "package": {
+  "caption": [
+   "A sneak peek from Train is out, the day after the film opened.",
+   "Mysskin directs Vijay Sethupathi and Shruti Haasan; Kalaippuli S Thanu produces.",
+   "Train is in cinemas now.",
+   "Figures: Saregama Tamil (5 Dec 18:08), DT Next.",
+   "ட்ரெயின் — ஸ்னீக் பீக்."
+  ],
+  "hashtags": [
+   "#train",
+   "#mysskin",
+   "#vijaysethupathi",
+   "#shrutihaasan",
+   "#tamilcinema"
+  ],
+  "cover": "BREAKING · TRAIN: SNEAK PEEK OUT",
+  "slot": "as soon as rendered",
+  "first_comment": "Train is Mysskin's first film as director in six years."
+ }
+}
