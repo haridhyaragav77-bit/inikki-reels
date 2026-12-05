@@ -989,7 +989,7 @@ def check_hook(plan, screens, rid):
             E.append("Hook: make the title crazy, like TAMIL SONG WAR 🔥 or BOX OFFICE BEAST: use one of " + ", ".join(hype[:14])
                      + "... (Harish, 2 Dec).")
         b = t.get("burst")
-        if H.get("burst") and not (b and (isinstance(b, str) or (isinstance(b, dict) and b.get("emoji")))):
+        if H.get("burst") and plan.get("experiment") != "poster-voice" and not (b and (isinstance(b, str) or (isinstance(b, dict) and b.get("emoji")))):
             E.append("Hook: emojis pop all around the title (title.burst, e.g. \"🔥🔥💥\" or {\"emoji\": [\"🔥\", \"💥\"], \"n\": 7}) "
                      "(Harish, 2 Dec: multiple fire signs appear).")
     if H.get("versus_needs_vs") and (plan.get("lead") or {}).get("angle_type") == "versus" and not t.get("vs"):
@@ -1071,6 +1071,9 @@ def check_stay_green(plan, tpl, screens, rid):
     if not G or plan.get("reference") or plan.get("dropped") or rid[:10] < str(G.get("since", "9999")):
         return []
     E = []
+    test = poster_test(plan, rid, G)          # Harish, 5 Dec (AGENT.md 5.10 #16): one named update tests a poster with our voice
+    if isinstance(test, str):
+        return [test]
     bad = {str(f) for f in G.get("thumbnail_frames") or []}
     for k, a in (plan.get("assets") or {}).items():
         fr = str(((a or {}).get("fetch") or {}).get("frame") or "")
@@ -1100,15 +1103,15 @@ def check_stay_green(plan, tpl, screens, rid):
     if plan.get("series") in ((G.get("speaks") or {}).get("series") or []) and rid[:10] >= str((G.get("speaks") or {}).get("since", "9999")):
         E += check_speaks(plan, screens)
     if plan.get("series") in ((G.get("faces") or {}).get("series") or []) and rid[:10] >= str((G.get("faces") or {}).get("since", "9999")):
-        E += check_faces(plan, screens)
-    if rid[:10] >= str((G.get("faces") or {}).get("since", "9999")):
+        E += [] if test else check_faces(plan, screens)
+    if rid[:10] >= str((G.get("faces") or {}).get("since", "9999")) and not test:
         for k, a in (plan.get("assets") or {}).items():
             if a and not (a.get("fetch") or {}).get("commons") and is_poster(k, a):
                 E.append(f"Pictures: '{k}' is a poster. Posters are what Instagram matches first (Harish, 4 Dec): never on any reel.")
         for n, x in enumerate(screens, 1):
             if isinstance(x, dict) and (x.get("poster") or x.get("posters")) and plan.get("template") != "poster-wall":
                 E.append(f"Screen {n}: no poster (Harish, 4 Dec); lead with a frame from inside the trailer or our own type.")
-    if plan.get("series") in (G.get("badge_series") or []) and screens:
+    if plan.get("series") in (G.get("badge_series") or []) and screens and not test:
         t = screens[0]
         if t.get("kind") == "title" and not t.get("vs") and t.get("hook") != "badge":
             E.append("Hook: a movie update opens on the face badge: the title has \"hook\": \"badge\", the film's face from a trailer "
@@ -1123,6 +1126,18 @@ def check_stay_green(plan, tpl, screens, rid):
             E.append(f"Song: {a.get('song') or a['id']} lasts {secs[str(a['id'])]} s, the reel {long:.0f} s; a music-only reel needs a "
                      "song that covers it (Harish, 3 Dec: too short). Take a longer approved song of the same mood.")
     return E
+
+
+def poster_test(plan, rid, G):
+    """Harish, 5 Dec (AGENT.md 5.10 #16): does our voice alone make a poster reel our own? Only the reels named in
+    config stay_green.poster_test.reels may show the film's poster (a "wiki_poster" picture), and only with the voice on
+    every screen. Returns True for a named test reel, an error for a plan that asks for the test without being named,
+    else False."""
+    T = G.get("poster_test") or {}
+    asks = plan.get("experiment") == "poster-voice"
+    if rid in (T.get("reels") or []):
+        return True if asks else False
+    return "Experiment: the poster test is only for the reel named in config stay_green.poster_test (Harish, 5 Dec)." if asks else False
 
 
 def check_own_update(plan, screens):
@@ -1216,7 +1231,7 @@ def check_cover(plan, screens, rid):
     ("still_face" on the title). Returns (errors, notes); at Make it only notes (a planned reel is never held for this)."""
     C = ENGINE.get("cover_rules") or {}
     if not C or plan.get("dropped") or rid[:10] < str(C.get("since", "2026-12-03")) \
-            or plan.get("series") not in (C.get("series") or []):
+            or plan.get("series") not in (C.get("series") or []) or plan.get("experiment") == "poster-voice":
         return [], []
     t = screens[0] if screens else {}
     if t.get("kind") != "title" or t.get("vs") or not t.get("image"):

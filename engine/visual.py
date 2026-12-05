@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .settings import ENGINE
 from . import plancheck
@@ -177,6 +178,27 @@ def fix_faces(plan, lost):
             continue                                              # already centred there: nothing a new make would change
         s["fx"], s["fy"] = cx, cy
         notes.append(f"Screen {i + 1}: the face was out of the frame; the picture is now centred on it.")
+    return notes
+
+
+def fix_overlaps(plan, work):
+    """5 Dec: three updates were held because the title's emojis sat on the film's name. When every pair of lines that
+    sit on each other (overlaps.json) involves a lone emoji, the emojis are only decoration: take the title's burst away
+    and make the reel again, so a decoration never holds a reel. Real words on words still hold it."""
+    try:
+        pairs = json.loads((Path(work) / "overlaps.json").read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if not pairs:
+        return []
+    deco = lambda t: not re.search(r"[A-Za-z0-9\u0B80-\u0BFF]", t)
+    if not all(any(deco(x.strip()) for x in str(p.get("lines", "")).split(" | ")) for p in pairs):
+        return []
+    notes = []
+    for i, s in enumerate(plan.get("screens") or []):
+        if isinstance(s, dict) and s.get("burst"):
+            s.pop("burst")
+            notes.append(f"Screen {i + 1}: the emojis sat on the words; the reel is made without them.")
     return notes
 
 

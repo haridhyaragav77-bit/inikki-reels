@@ -1,5 +1,16 @@
 # Build log (plain words, newest first)
 
+## 5 Dec 18:00 — Why 4 reels were held today, fixed; the poster test
+Harish: "we had multiple held reels today. Why? Fix it so it never repeats", and "post one update with the poster, just our voice".
+- Held: 3 updates (Avengers: Doomsday, O.M., Rajini's birthday re-releases) and the Visaranai breakdown, all for "text on text".
+  Updates: the emojis stood beside the face badge and stayed there when the film's long name took the badge's place, so they sat on
+  the name (short names like TRAIN escaped). They now glide into a row under the name; a VS title keeps its row above. Visaranai:
+  the "4 MEN" label sat under the big "13 DAYS"; a scene's label now steps aside when the big word lands.
+- Never again: the fix-it loop now takes the emojis away and remakes the reel when the only clash is an emoji (words on words still hold).
+- Poster test (AGENT.md 5.10 #16): the Avengers: Doomsday update shows its Wikipedia poster, our Microsoft voice on every screen.
+  Only reels named in `stay_green.poster_test` may do this. Watch its post for a flag.
+- Also seen: ElevenLabs refused today ("failed or incomplete payment"); the free Microsoft voice spoke instead, so the breakdowns came out short.
+
 ## 4 Dec 21:00 — Faces, not posters; every reel speaks (AGENT.md 5.10 #15)
 Harish: posters are the most sensitive picture, the flags come mostly from updates and reviews; the actor's face is fine from a
 generic photo, trailer clips are fine without the main characters; the Microsoft voice on every video makes it ours. From 5 Dec.
