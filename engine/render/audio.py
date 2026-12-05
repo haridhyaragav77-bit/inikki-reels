@@ -478,7 +478,9 @@ def main(plan_path, work):
             c = 0.5 if e[i] > acc else 0.04  # fast attack, slow release
             acc += c * (e[i] - acc)
             sm[i] = acc
-        g = 1 - (1 - float(m.get("duck", 0.28))) * np.clip(sm * 1.5, 0, 1)
+        # Harish, 5 Dec: under the voice of an update the beat stays loud enough to feel (music.voiced_duck by series)
+        dk = m.get("duck", ((ENGINE.get("music") or {}).get("voiced_duck") or {}).get(plan.get("series"), 0.28))
+        g = 1 - (1 - float(dk)) * np.clip(sm * 1.5, 0, 1)
         gain = np.repeat(g, hop)
         gain = np.concatenate([gain, np.full(N - len(gain), gain[-1] if len(gain) else 1.0)])
         music *= gain[:, None].astype(np.float32)

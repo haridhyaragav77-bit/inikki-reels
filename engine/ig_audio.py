@@ -116,6 +116,10 @@ def refresh():
             res["songs"].append({"song": s.get("song"), "film": s.get("film"), "why": s.get("why"), "search": words,
                                  **({"id": hit[0]["id"], "title": hit[0]["title"], "artist": hit[0]["artist"] or hit[0].get("user")} if hit else {"found": False})})
         try:
+            res["beds"] = beds(ig)
+        except Exception as e:
+            print("beds not read:", str(e)[:160], file=sys.stderr)
+        try:
             candidates(ig)
         except Exception as e:
             print("song candidates not read:", str(e)[:160], file=sys.stderr)
@@ -231,13 +235,106 @@ def speaks(r):
 
 
 def instrumental():
-    """Songs with no singing (music.ig_audio.instrumental): the only ones that may go under our voice (Harish, 5 Dec)."""
-    return {str(v) for v in cfg().get("instrumental") or []}
+    """Songs with no singing: music.ig_audio.instrumental, plus the beds the Engine found (Harish, 5 Dec)."""
+    ids = {str(v) for v in cfg().get("instrumental") or []}
+    try:
+        ids |= {str(b.get("id")) for b in json.loads(OUT.read_text(encoding="utf-8")).get("beds") or []} if bed_cfg().get("auto") else set()
+    except (OSError, ValueError):
+        pass
+    return ids
 
 
 def sung_under_voice(r, aid):
     """Harish, 5 Dec: a song with singing under our voiceover (Monica on the Rajini update) clashes with the words."""
     return bool(cfg().get("voiced_instrumental_only")) and speaks(r) and str(aid or "") not in instrumental()
+
+
+INSTR = ("instrumental", "bgm", "flute", "piano", "violin", "guitar", "sax", "nadaswaram", "veena", "beat", "theme", "music only",
+         "background score", "keyboard", "drum")
+VOCAL = ("sings", "singing", "sung", "vocal", "lyric", "female version", "male version", "ft.", "feat", "rap ", "karaoke", "spoof",
+         "parody", "comedy", "funny", "meme", "troll", "slowed", "reverb", "mashup", "telugu", "hindi", "malayalam", "kannada")
+
+
+def bed_cfg():
+    return cfg().get("beds") or {}
+
+
+def is_bed(t, song=None):
+    """An instrumental take with no singing: names an instrument or "instrumental"/"bgm"/"beat", and (for a cover) the song."""
+    title = " " + str(t.get("title") or "").lower() + " " + str(t.get("artist") or "").lower() + " "
+    if any(w in title for w in VOCAL) or (t.get("ms") or 0) < int(bed_cfg().get("min_seconds", 15)) * 1000:
+        return False
+    if not any(w in title for w in INSTR):
+        return False
+    return not song or _key(song) in _key(title) or _key(song) in _key(t.get("user"))
+
+
+def beds(ig):
+    """Harish, 5 Dec: under our voice a catchy beat with no singing, loud enough. Every day: instrumental covers of the Tamil
+    hits (music.ig_audio.beds.songs, plus the trending list) and, for updates, Instagram's own instrumental beats. Saved in
+    ig_trending.json "beds"; a blocked id is never kept."""
+    B = bed_cfg()
+    if not B.get("auto"):
+        return []
+    songs = [str(s) for s in B.get("songs") or []]
+    try:
+        songs += [str(x.get("song") or "") for x in (load_yaml(niche_dir() / "knowledge" / "trending_songs.yaml") or {}).get("songs") or []]
+    except Exception:
+        pass
+    out, seen, bad = [], set(), blocked()
+    for song in [s for s in dict.fromkeys(songs) if s]:
+        for q in (f"{song} instrumental", f"{song} bgm", f"{song} flute", f"{song} piano", f"{song} violin"):
+            for kind in ("original_sound", "music"):
+                try:
+                    rows = search(ig, q, audio_type=kind, limit=8)
+                except Exception as e:
+                    print(f"  bed '{q}': error {str(e)[:100]}")
+                    rows = []
+                for t in rows:
+                    if t["id"] not in seen and t["id"] not in bad and is_bed(t, song):
+                        seen.add(t["id"])
+                        out.append({"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "song": song,
+                                    "kind": "cover", "seconds": (t.get("ms") or 0) // 1000})
+            if sum(1 for b in out if b["song"] == song) >= 3:
+                break
+    for q in B.get("beat_queries") or []:
+        try:
+            rows = search(ig, q, audio_type="music", limit=8)
+        except Exception as e:
+            print(f"  beat '{q}': error {str(e)[:100]}")
+            rows = []
+        for t in rows:
+            if t["id"] not in seen and t["id"] not in bad and is_bed(t):
+                seen.add(t["id"])
+                out.append({"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "song": "",
+                            "kind": "beat", "seconds": (t.get("ms") or 0) // 1000, "trending": bool(t.get("trending"))})
+    out = out[: int(B.get("max", 40))]
+    print(f"Beds under the voice: {sum(1 for b in out if b['kind'] == 'cover')} Tamil covers, {sum(1 for b in out if b['kind'] == 'beat')} beats")
+    return out
+
+
+def bed_for(r):
+    """The no-singing bed for a reel that speaks: a cover of its own song first, then any Tamil cover, then (updates) a beat.
+    Chosen by the reel id, so the same reel always gets the same bed (CLAUDE.md rule 2). None: our own free music plays."""
+    import hashlib
+    try:
+        found = [b for b in json.loads(OUT.read_text(encoding="utf-8")).get("beds") or [] if str(b.get("id")) not in blocked()]
+    except (OSError, ValueError):
+        return None
+    if not found or not bed_cfg().get("auto"):
+        return None
+    a = r.get("ig_audio") if isinstance(r.get("ig_audio"), dict) else {}
+    want = _key(a.get("song") or "")
+    rid = str(r.get("reel_id") or r.get("id") or "")
+    h = lambda b: hashlib.sha1(f"{rid}|{b['id']}".encode()).hexdigest()
+    beats_ok = r.get("series") in (bed_cfg().get("beat_series") or [])
+    for pool in ([b for b in found if b.get("kind") == "cover" and want and _key(b.get("song")) == want],
+                 [b for b in found if b.get("kind") == "cover"],
+                 [b for b in found if b.get("kind") == "beat" and beats_ok]):
+        if pool:
+            b = sorted(pool, key=h)[0]
+            return {"id": str(b["id"]), "title": b.get("title"), "bed": b.get("kind"), "mood": a.get("mood")}
+    return None
 
 
 def choice(r):
@@ -247,10 +344,10 @@ def choice(r):
     a = r.get("ig_audio")
     if isinstance(a, str):
         a = {"search": a}
-    if isinstance(a, dict) and a.get("none"):
+    if isinstance(a, dict) and a.get("none") and not (cfg().get("voiced_instrumental_only") and speaks(r)):
         return None                               # the plan chose no song: the reel keeps our own music
     if cfg().get("voiced_instrumental_only") and speaks(r) and not (isinstance(a, dict) and str(a.get("id") or "") in instrumental()):
-        return None                               # Harish, 5 Dec: a reel that speaks gets no sung song; our own free music plays
+        return bed_for(r)                         # Harish, 5 Dec: never a sung song under our voice; a catchy instrumental bed instead
     if isinstance(a, dict) and (a.get("id") or a.get("search") or a.get("song")):
         return a
     if only():                                    # Harish, 2 Dec: a song only when the plan picked an approved one that fits
@@ -330,7 +427,7 @@ def configuration(ig, r):
     if aid and str(aid) in blocked():
         aid, why = None, f"song {aid} is on Harish's blocked list"
     if only():                                    # Harish, 2 Dec: never a song he did not approve (no title match, no search)
-        if aid and str(aid) not in {str(v) for v in cfg().get("approved") or []}:
+        if aid and str(aid) not in {str(v) for v in cfg().get("approved") or []} | instrumental():   # beds: no singing, found by code
             aid, why = None, f"song {aid} is not on Harish's approved list"
         a = {k: v for k, v in a.items() if k not in ("song", "search")} if not aid else a
     try:

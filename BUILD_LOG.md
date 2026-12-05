@@ -1,5 +1,14 @@
 # Build log (plain words, newest first)
 
+## 5 Dec 19:45 — A loud catchy beat under the voice; ElevenLabs credits spread over the month
+Harish: "a good catchy beat, loud enough; Tamil song covers without singing are very important; updates need not be Tamil.
+10,000 ElevenLabs credits a month: set it up with as little of me as possible."
+- Under a reel that speaks: the Engine finds instrumental covers of the Tamil hits (flute, piano, violin, BGM) and, for updates,
+  Instagram's instrumental beats, every day, no approval needed. The Post run swaps the plan's sung song for its own cover, else
+  another cover, else a beat. 65% loud under the voice; our own music under an update's voice 60% (was 28%). AGENT.md 5.10 #17.
+- ElevenLabs: Dec 1-4 used about 3,100 credits (about 780 a day, 41 reels, many lines reused). 10,000 a month is about 330 a day:
+  the Engine now spreads the credits evenly and uses the half-price flash model on a small plan; the rest is the free Microsoft voice.
+
 ## 5 Dec 19:00 — No singing under our voice; held reels posted
 Harish: "the Rajini update had Monica, a song with singing, over the voiceover. Make sure it never repeats."
 - It was a repeat: since every update speaks (5 Dec), each still got an approved sung song at 25% under the voice (all 6 of today's

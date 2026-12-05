@@ -262,7 +262,10 @@ voice:
     output_format: mp3_44100_128
     settings: { stability: 0.45, similarity_boost: 0.8, style: 0.2, use_speaker_boost: true, speed: 1.1 }
     one_take: true                                   # the whole reel in one read, cut between lines (smooth, no stitching)
-    reserve_credits: 1000                            # below this the backup voice speaks until the credits renew
+    reserve_credits: 500                             # below this the backup voice speaks until the credits renew
+    pace_month: true                                 # Harish, 5 Dec (free plan, 10,000 a month): spread the credits evenly over the month
+    pace_slack: 300                                  # a day may go this far over its share, so one breakdown is not cut for a few words
+    economy_below_limit: 15000                       # on a plan this small, the flash model: about half the credits a line
 
 clips:
   max_height: 720
@@ -280,17 +283,27 @@ depth:
   threads: 2
 
 music:
+  voiced_duck: { movie-updates: 0.6 }   # Harish, 5 Dec: our own beat under an update's voice stays at 60% (was 28%), loud enough to feel
   ig_audio:                   # Harish, 30 Nov: "post with trendy music, like I would post manually". The Plan run picks a song from Instagram's own licensed library per reel (data/music/ig_trending.json, refreshed before each Plan and Refresh run); the Post run attaches it to the Trial Reel at upload, on a copy of the reel without our music. Refused: the reel keeps our own music (engine/ig_audio.py, AGENT.md 5.4)
     enabled: true             # 30 Nov, tested live: Instagram's "music" search has no Tamil film songs, but its original sounds do (the audio of the pages' reels that "Use audio" reuses): the film's own song is picked among them (ig_audio.pick: names the song and film, not a cover or mix) and Instagram took it on test Trial Reels with a clean copyright check
     backup: true              # Harish, 1 Dec ("auto, with a backup song"): a reel whose song is missing or not on Instagram gets one of the songs Instagram already took (ig_trending.json "songs"), chosen by the reel id
     voice_copy_always: true   # every reel gets its copy without our music, so Instagram's song can go on any reel
     min_score: 4              # how surely an Instagram audio is the film's own song (ig_audio.score); lower takes covers and mixes
     series: all               # Harish, 1 Dec: every series (was updates only, 30 Nov); with no free library yet, Instagram's own song is the reel's music
-    voiced: { audio_volume: 55, video_volume: 100 }      # a voiced reel: the voice leads, the song under it at 55% (Harish, 5 Dec: 50-65%; 25% was too quiet)
+    voiced: { audio_volume: 65, video_volume: 100 }      # a voiced reel: the voice leads, the beat under it at 65% (Harish, 5 Dec: 50-65%, loud enough to feel the beat)
     music_only: { audio_volume: 100, video_volume: 30 }  # a music-only reel: the song leads at full, our sound effects underneath (Harish, 1 Dec: louder song on updates, it is a hook)
     trending_max: 25
     voiced_instrumental_only: true   # Harish, 5 Dec ("the Rajini update had Monica: a song with singing under our voiceover"): a reel
     instrumental: ["25848987354705173", "415355463357631"]   # that speaks takes only a song with no singing (Rolex/Vikram bgm, Vikram bgm), else our own free music
+    beds:                     # Harish, 5 Dec: "a good catchy beat, loud enough; Tamil song covers without singing are very important; updates
+      auto: true              # need not be Tamil". The Engine finds instrumental covers (flute, piano, violin, BGM, beat) of these hits on
+      min_seconds: 15         # Instagram every day (engine/ig_audio.py beds) and puts them under a reel that speaks, no approval needed;
+      songs: [Monica, Megham Karukatha, Katchi Sera, Arabic Kuthu, Naa Ready, Rowdy Baby, Badass, Kanimaa, God Mode, Pesamale,
+              Pavazha Malli, Vaathi Coming, Hukum, Kaavaalaa, Chikitu, Why This Kolaveri Di, Aalaporan Thamizhan, Rolex theme]
+      words: [instrumental, bgm, flute, piano, violin, guitar, sax, nadaswaram, beat, theme, cover]   # one goes with the song's name
+      beat_series: [movie-updates]                   # these may also take a non-Tamil instrumental beat from Instagram's library
+      beat_queries: [hip hop beat, trap beat, phonk beat, drill beat, dance beat, edm beat, mass beat, cinematic beat]
+      max: 40                 # a blocked id (music.ig_audio.blocked) is never used
     blocked: ["30245449658409016", "25293677783624070", "26739005155780582", "1153376040181495", "938895674260737", "3444085495898814", "29239271975726851", "831589665893109", "27626677230299787", "26067873022817525", "25414933568191435", "32298633736394708", "131436226680166", "569733272330603"]   # Harish: songs he heard and did not want, never attached. 1 Dec: Veezha Veera (a spoof upload); 2 Dec: Don'u Don'u Don'u (a spoof upload), Raga of Revenge ("a bad song"); 3 Dec, heard as Instagram plays them: Hukum x4 (voice-over intro), Badass 46 s and 20 s, Aalaporan x2, Vaathi Coming (voice intro; Instagram cannot start a song later), Kaavaalaa, a Vikramarkudu upload
     approved_only: true          # Harish, 2 Dec ("again a spoof song... never use spoofs"): only a song he heard and approved goes on a reel, by its id; no search, no title match, no backup outside this list
     approved_since: "2026-12-02"

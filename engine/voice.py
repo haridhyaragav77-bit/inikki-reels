@@ -337,6 +337,9 @@ def elevenlabs_batch(plan, outdir, drive=None, reel_id=None, sub=None):
             if not (have or _cache_get(drive, name, out)):
                 todo.append(i)
         need = sum(len(texts[i]) for i in todo)
+        pace = pace_block(need, sub, drive) if todo else None    # only new lines count: a kept take costs nothing
+        if pace:
+            return {"ok": False, "skipped": True, "error": pace}
         if todo and sub is not None and sub["left"] - need < int(e.get("reserve_credits", 0)):
             return {"ok": False, "skipped": True, "error": f"ElevenLabs credits are nearly used up this month ({sub['left']} left, this reel needs about {need})"}
         spent = 0
@@ -397,6 +400,29 @@ def job_drive():
 _DRIVE = {}
 
 
+def pace_block(need, sub, drive):
+    """Harish, 5 Dec (the free plan, 10,000 credits a month): spread the month's credits evenly, so they never run out by
+    the 10th. Today may spend (left - reserve) / days until the credits renew; a reel that would pass it is spoken by the free
+    Microsoft voice. Returns the reason, or None. Lines already recorded cost nothing and are never blocked here."""
+    e = eleven()
+    if not e.get("pace_month") or not sub or not sub.get("resets"):
+        return None
+    try:
+        days = max(1, (dt.date.fromisoformat(sub["resets"]) - status.now().date()).days)
+    except ValueError:
+        return None
+    allow = (int(sub.get("left", 0)) - int(e.get("reserve_credits", 0))) / days
+    today = status.now().strftime("%Y-%m-%d")
+    try:
+        spent = sum(int(x.get("credits") or 0) for x in ledger(drive).get("recent") or [] if str(x.get("at", "")).startswith(today))
+    except Exception:
+        spent = 0
+    if need and spent + need > allow + int(e.get("pace_slack", 0)):
+        return (f"keeping ElevenLabs credits for the rest of the month ({spent} spent today, about {int(allow)} a day until "
+                f"{sub['resets']}; this reel needs up to {need})")
+    return None
+
+
 def main_voice(plan, outdir, drive=None, reel_id=None):
     """The ElevenLabs take of a reel's lines, when ElevenLabs is the voice to use and it answers.
     → (result or None, why). None means: the Microsoft voice speaks this reel; `why` says why in plain words."""
@@ -406,8 +432,9 @@ def main_voice(plan, outdir, drive=None, reel_id=None):
     sub, lv, p = subscription(), live(drive), dict(plan)
     if not p.get("voice") or str(p["voice"]).startswith(tuple(cfg().get("microsoft_prefixes") or ["ta-", "en-"])):
         p["voice"] = plan.get("elevenlabs_voice") or lv.get("elevenlabs_voice")     # a Microsoft name in a plan is for the backup only
-    if lv.get("quality") == "economy" and eleven().get("economy_models"):
-        p.setdefault("models", eleven()["economy_models"])
+    small = sub and sub.get("limit") and int(sub["limit"]) <= int(eleven().get("economy_below_limit", 0))
+    if (lv.get("quality") == "economy" or small) and eleven().get("economy_models"):
+        p.setdefault("models", eleven()["economy_models"])      # a small plan (the free 10,000 a month): about half the credits a line
     if lv.get("speed"):
         p.setdefault("speed", lv["speed"])
     r = elevenlabs_batch(p, outdir, drive, reel_id, sub)

@@ -70,7 +70,7 @@ def main():
           and r5["clips"][1]["words"][0]["t"] < 0.3)
     r6, _ = voice.main_voice(plan3, os.path.join(tmp, "el"), None, "reel-4")
     check("one take: the same reel again costs nothing", len(calls) == 4 and r6["credits"] == 0)
-    left["n"] = 900                                           # under the reserve: the backup must speak
+    left["n"] = 400                                           # under the reserve (500): the backup must speak
     r3, why = voice.main_voice({"lines": [{"text": "இன்னொரு புது வரி."}]}, os.path.join(tmp, "el"), None, "reel-2")
     check("near the end of the credits the backup voice is chosen", r3 is None and "credits" in why and len(calls) == 4)
     check("the reason is written in plain words", "backup voice (Microsoft)" in voice.backup_note(None, "reel-2", why))
@@ -80,6 +80,20 @@ def main():
     print("\nALL PASSED" if ok else "\nFAILED")
     sys.exit(0 if ok else 1)
 
+
+# Harish, 5 Dec (the free 10,000 credits a month): the credits are spread over the month; a kept take never counts
+import datetime as _dt
+from engine import voice as _v, status as _st
+_led = _v.ledger
+_v.ledger = lambda d: {"recent": [{"at": _st.now().strftime("%Y-%m-%d") + " 10:00", "credits": 250}]}
+_sub = {"left": 9000, "limit": 10000, "resets": (_st.now().date() + _dt.timedelta(days=25)).isoformat()}
+_e = _v.eleven
+_v.eleven = lambda: dict(_e(), pace_month=True, pace_slack=300, reserve_credits=500)
+assert _v.pace_block(300, _sub, None) is None, "a reel inside today's share is spoken by ElevenLabs"
+assert _v.pace_block(600, _sub, None), "a reel past today's share goes to the free voice"
+assert _v.pace_block(0, _sub, None) is None, "a kept take costs nothing and is never held back"
+_v.ledger, _v.eleven = _led, _e
+print("ok   ElevenLabs credits spread over the month")
 
 if __name__ == "__main__":
     main()
