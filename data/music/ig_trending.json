@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 10:42 UTC",
+ "updated": "2026-12-05 16:48 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -174,83 +174,83 @@
    "page": "https://www.instagram.com/reels/audio/1626735533860545/"
   },
   {
-   "id": "817786273127896",
-   "title": "Si Me Acompañas (feat. SONNEMM)",
-   "artist": "Lateral",
-   "ms": 154128,
+   "id": "447646037424623",
+   "title": "Give It To Me",
+   "artist": "MontLee",
+   "ms": 129009,
    "trending": null,
    "type": "music",
-   "user": "lateraloficial",
+   "user": "itsmontlee",
    "page": null
   },
   {
-   "id": "1260342399343927",
-   "title": "Sundays",
+   "id": "828258235726671",
+   "title": "Tipping Point",
+   "artist": "Lance Taber",
+   "ms": 223010,
+   "trending": null,
+   "type": "music",
+   "user": "lancetaber",
+   "page": null
+  },
+  {
+   "id": "1398334884175482",
+   "title": "Dream Catchers",
+   "artist": "Jumbo",
+   "ms": 177050,
+   "trending": null,
+   "type": "music",
+   "user": "jumboisdr.ama",
+   "page": null
+  },
+  {
+   "id": "1182825363379130",
+   "title": "Modern Funk (Reels Sound - Before And After)",
+   "artist": "POTG",
+   "ms": 15090,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "348366967619281",
+   "title": "Trading Time",
+   "artist": "Global Genius",
+   "ms": 202540,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "687126240156308",
+   "title": "Secret Forest",
+   "artist": "Paul Fowler",
+   "ms": 231347,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": null
+  },
+  {
+   "id": "955358485491433",
+   "title": "We Fly High 10s",
    "artist": "Giulio Cercato",
-   "ms": 56800,
+   "ms": 10694,
+   "trending": null,
+   "type": "music",
+   "user": "giuliocercato",
+   "page": null
+  },
+  {
+   "id": "3064539523719876",
+   "title": "Ye Wala Pakka Last (Last One, I Promise) (Reels Sound - Listicle)",
+   "artist": "POTG",
+   "ms": 13714,
    "trending": null,
    "type": "music",
    "user": null,
-   "page": null
-  },
-  {
-   "id": "466789795700938",
-   "title": "Solstice",
-   "artist": "Ella Joy Meir",
-   "ms": 152780,
-   "trending": null,
-   "type": "music",
-   "user": "ellajoymeir",
-   "page": null
-  },
-  {
-   "id": "1529312910840921",
-   "title": "Pista Electrica",
-   "artist": "Leo From Rio",
-   "ms": 201568,
-   "trending": null,
-   "type": "music",
-   "user": "leopoldnunan",
-   "page": null
-  },
-  {
-   "id": "1937531970985696",
-   "title": "Checkpoint",
-   "artist": "Summer Islands",
-   "ms": 57980,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "2494128447733314",
-   "title": "Rush Against The Clock",
-   "artist": "Bloom",
-   "ms": 62564,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": null
-  },
-  {
-   "id": "1020479519783410",
-   "title": "Bring It",
-   "artist": "Ruby Amanfu",
-   "ms": 151080,
-   "trending": null,
-   "type": "music",
-   "user": "rubyamanfu",
-   "page": null
-  },
-  {
-   "id": "814518113150997",
-   "title": "Ready Set Go Remix (JoAnna Janét, Johnny Houlihan)",
-   "artist": "Sleeping Lion",
-   "ms": 225244,
-   "trending": null,
-   "type": "music",
-   "user": "sleepinglionmusic",
    "page": null
   }
  ],
@@ -398,7 +398,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwGH_k5j&_nc_oc=AdoFCu-il2tvIEJcwiYwAZoZ-ut6xgpx7mr_7TNYZ5bwHxX30zvUFCIohjgMqe_qXfE&_nc_zt=24&_nc_ht=scontent-iad3-2.xx&edm=AOP_XFkEAAAA&_nc_gid=7BtsqZs2TW6mrtZxYdJC-Q&oh=00_AQUrsnUyBYogqasPsqJodIW0Dq1",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwFdkZUe&_nc_oc=AdqV86Sl9ix6MZ8jDYf7fT-vQIuJ8YtrzOKZSL78K4OqQ4ne92XMruAtrYvxOr1Lvog&_nc_zt=24&_nc_ht=scontent-sjc6-1.xx&edm=AOP_XFkEAAAA&_nc_gid=5b9NNrwtjqgZOYwuRPoQsQ&oh=00_AQXrPLgu6qFYro_hGOlchdKGgcF",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
@@ -433,5 +433,304 @@
    ]
   },
   "no type": "error: Missing required parameter \"audio_type\". To fix: send audio_type=music for Sound Collection royalty-free music, or audio_type=original_sound for original audio. Optional when product=ADS (audio_type i"
- }
+ },
+ "beds": [
+  {
+   "id": "1867349154130793",
+   "title": "So Gone (Remix) Instrumental (Busta Rhymes) Monica",
+   "by": "bluesoleshoesphilly",
+   "song": "Monica",
+   "kind": "cover",
+   "seconds": 46
+  },
+  {
+   "id": "711597108593609",
+   "title": "Monica Pia Galullo_ Beethoven 3th Piano Concerto",
+   "by": "monicapiagalullo_pianist",
+   "song": "Monica",
+   "kind": "cover",
+   "seconds": 35
+  },
+  {
+   "id": "1130774814620869",
+   "title": "Monica J - Piano man",
+   "by": "monicaaa__j",
+   "song": "Monica",
+   "kind": "cover",
+   "seconds": 65
+  },
+  {
+   "id": "26454476994141947",
+   "title": "Christmas Time Is Here - Mónica Beltrán piano",
+   "by": "monica.beltran.aguilar",
+   "song": "Monica",
+   "kind": "cover",
+   "seconds": 58
+  },
+  {
+   "id": "3083373145286830",
+   "title": "megham karukatha bgm",
+   "by": "josonjjames",
+   "song": "Megham Karukatha",
+   "kind": "cover",
+   "seconds": 29
+  },
+  {
+   "id": "1421438585592891",
+   "title": "Katchi Sera Bgm Violin - Shimon",
+   "by": "shimon_jasmine_rasheed_violin",
+   "song": "Katchi Sera",
+   "kind": "cover",
+   "seconds": 20
+  },
+  {
+   "id": "713163031020801",
+   "title": "Katchi Sera - Violin cover NRS",
+   "by": "violinram16",
+   "song": "Katchi Sera",
+   "kind": "cover",
+   "seconds": 60
+  },
+  {
+   "id": "29231129979852747",
+   "title": "Katchi Sera_Binesh Babu Violinist",
+   "by": "binesh_babu_violinist",
+   "song": "Katchi Sera",
+   "kind": "cover",
+   "seconds": 63
+  },
+  {
+   "id": "989698344997531",
+   "title": "Rowdy Baby Violin Cover - Binesh Babu",
+   "by": "binesh_babu_violinist",
+   "song": "Rowdy Baby",
+   "kind": "cover",
+   "seconds": 60
+  },
+  {
+   "id": "28787653124259060",
+   "title": "Idhu God Mode - Instrumental",
+   "by": "pianist_ram",
+   "song": "God Mode",
+   "kind": "cover",
+   "seconds": 28
+  },
+  {
+   "id": "27869015622768888",
+   "title": "Pesamale - Flute Cover X Joel",
+   "by": "iamjoelfernando",
+   "song": "Pesamale",
+   "kind": "cover",
+   "seconds": 57
+  },
+  {
+   "id": "27834145616253783",
+   "title": "Pesamale Violin Cover ~ Gayathiri Thiyagarajan",
+   "by": "gayathiri_thiyagarajan",
+   "song": "Pesamale",
+   "kind": "cover",
+   "seconds": 64
+  },
+  {
+   "id": "27965883389763723",
+   "title": "Pesamale Violin Version",
+   "by": "shravansridhar",
+   "song": "Pesamale",
+   "kind": "cover",
+   "seconds": 75
+  },
+  {
+   "id": "28428624670131968",
+   "title": "pesamale violin adhithyan violinist",
+   "by": "adhithyan_violinist_",
+   "song": "Pesamale",
+   "kind": "cover",
+   "seconds": 52
+  },
+  {
+   "id": "40025988783667208",
+   "title": "Pesamale Violin Cover",
+   "by": "seyorn_music",
+   "song": "Pesamale",
+   "kind": "cover",
+   "seconds": 76
+  },
+  {
+   "id": "27230187023237563",
+   "title": "Pavazha Malli Instrumental\nSong by Sai Abhyankkar,",
+   "by": "lifeatcodestax",
+   "song": "Pavazha Malli",
+   "kind": "cover",
+   "seconds": 91
+  },
+  {
+   "id": "26484109901230471",
+   "title": "JeyBGM - Pavazha Malli - JeyBGM",
+   "by": "ljeyash",
+   "song": "Pavazha Malli",
+   "kind": "cover",
+   "seconds": 54
+  },
+  {
+   "id": "27016654854609500",
+   "title": "Pavazha Malli Cinematic BGM by Sharan Acharya",
+   "by": "sharanacharya_",
+   "song": "Pavazha Malli",
+   "kind": "cover",
+   "seconds": 60
+  },
+  {
+   "id": "28731443733185113",
+   "title": "Hukum - Piano version",
+   "by": "pianist_ram",
+   "song": "Hukum",
+   "kind": "cover",
+   "seconds": 34
+  },
+  {
+   "id": "28907967562166914",
+   "title": "Original Audio - Hukum Piano - Anirudh",
+   "by": "nav_vyn",
+   "song": "Hukum",
+   "kind": "cover",
+   "seconds": 39
+  },
+  {
+   "id": "29867845056156813",
+   "title": "Hukum VIOLINIFied",
+   "by": "sv.hireish",
+   "song": "Hukum",
+   "kind": "cover",
+   "seconds": 77
+  },
+  {
+   "id": "220730530422928",
+   "title": "Kaavaalaa Flute BGM",
+   "by": "samyu.mohan",
+   "song": "Kaavaalaa",
+   "kind": "cover",
+   "seconds": 44
+  },
+  {
+   "id": "29462793800020882",
+   "title": "OM : Veezha Veera Orchestral BGM",
+   "by": "nadhbrothers",
+   "song": "Veezha Veera",
+   "kind": "cover",
+   "seconds": 93
+  },
+  {
+   "id": "27964440136489970",
+   "title": "Raga of Revenge (From \"DC\")  Instrumental",
+   "by": "debaratimitraofficial",
+   "song": "Raga of Revenge",
+   "kind": "cover",
+   "seconds": 38
+  },
+  {
+   "id": "27054821447493776",
+   "title": "Raga of revenge bgm 🔥",
+   "by": "nereus_salavadi",
+   "song": "Raga of Revenge",
+   "kind": "cover",
+   "seconds": 39
+  },
+  {
+   "id": "27090512920585278",
+   "title": "JeyBGM - DC - Raga of Revenge",
+   "by": "jey.bgm",
+   "song": "Raga of Revenge",
+   "kind": "cover",
+   "seconds": 60
+  },
+  {
+   "id": "27099379633029028",
+   "title": "Raga Of Revenge Bgm Cover",
+   "by": "_jeya_surya_v",
+   "song": "Raga of Revenge",
+   "kind": "cover",
+   "seconds": 42
+  },
+  {
+   "id": "4003093963296771",
+   "title": "Euphoria Rave (Instrumental)",
+   "by": "bbox",
+   "song": "",
+   "kind": "beat",
+   "seconds": 209,
+   "trending": false
+  },
+  {
+   "id": "523966117385305",
+   "title": "Big Leagues (Instrumental)",
+   "by": "Mike Floss",
+   "song": "",
+   "kind": "beat",
+   "seconds": 127,
+   "trending": false
+  },
+  {
+   "id": "1579921342191993",
+   "title": "Motive (Instrumental)",
+   "by": "Giulio Cercato",
+   "song": "",
+   "kind": "beat",
+   "seconds": 189,
+   "trending": false
+  },
+  {
+   "id": "1628848314386700",
+   "title": "Memphis Tires (Instrumental)",
+   "by": "Company Money",
+   "song": "",
+   "kind": "beat",
+   "seconds": 177,
+   "trending": false
+  },
+  {
+   "id": "1440685156697944",
+   "title": "Proud (Instrumental)",
+   "by": "d.higgs",
+   "song": "",
+   "kind": "beat",
+   "seconds": 212,
+   "trending": false
+  },
+  {
+   "id": "748675236641409",
+   "title": "Crown (Instrumental)",
+   "by": "Mike Floss",
+   "song": "",
+   "kind": "beat",
+   "seconds": 115,
+   "trending": false
+  },
+  {
+   "id": "1198038750753302",
+   "title": "Run It Up",
+   "by": "SugarBeats",
+   "song": "",
+   "kind": "beat",
+   "seconds": 203,
+   "trending": false
+  },
+  {
+   "id": "1846059299408059",
+   "title": "Traka (Instrumental)",
+   "by": "Tony Dark Eyes",
+   "song": "",
+   "kind": "beat",
+   "seconds": 121,
+   "trending": false
+  },
+  {
+   "id": "1410773440090812",
+   "title": "Unleashed (Instrumental)",
+   "by": "Indigoe",
+   "song": "",
+   "kind": "beat",
+   "seconds": 58,
+   "trending": false
+  }
+ ]
 }
