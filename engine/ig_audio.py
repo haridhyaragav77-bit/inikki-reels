@@ -260,8 +260,14 @@ def bed_cfg():
 
 
 def is_bed(t, song=None):
-    """An instrumental take with no singing: names an instrument or "instrumental"/"bgm"/"beat", and (for a cover) the song."""
+    """An instrumental take with no singing: names an instrument or "instrumental"/"bgm"/"beat", and (for a cover) the song.
+    "Monica (Coolie)": the film must be named too, so a pianist called Monica is not taken for the song."""
     title = " " + str(t.get("title") or "").lower() + " " + str(t.get("artist") or "").lower() + " "
+    if song and "(" in str(song):
+        name, film = str(song).split("(", 1)
+        if _key(film.rstrip(")")) not in _key(title) + _key(t.get("user")):
+            return False
+        song = name.strip()
     if any(w in title for w in VOCAL) or (t.get("ms") or 0) < int(bed_cfg().get("min_seconds", 15)) * 1000:
         return False
     if not any(w in title for w in INSTR):
@@ -283,7 +289,8 @@ def beds(ig):
         pass
     out, seen, bad = [], set(), blocked()
     for song in [s for s in dict.fromkeys(songs) if s]:
-        for q in (f"{song} instrumental", f"{song} bgm", f"{song} flute", f"{song} piano", f"{song} violin"):
+        name = song.split("(")[0].strip()
+        for q in (f"{name} instrumental", f"{name} bgm", f"{name} flute", f"{name} piano", f"{name} violin"):
             for kind in ("original_sound", "music"):
                 try:
                     rows = search(ig, q, audio_type=kind, limit=8)
@@ -293,9 +300,9 @@ def beds(ig):
                 for t in rows:
                     if t["id"] not in seen and t["id"] not in bad and is_bed(t, song):
                         seen.add(t["id"])
-                        out.append({"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "song": song,
+                        out.append({"id": t["id"], "title": t.get("title"), "by": t.get("user") or t.get("artist"), "song": name,
                                     "kind": "cover", "seconds": (t.get("ms") or 0) // 1000})
-            if sum(1 for b in out if b["song"] == song) >= 3:
+            if sum(1 for b in out if b["song"] == name) >= 3:
                 break
     for q in B.get("beat_queries") or []:
         try:

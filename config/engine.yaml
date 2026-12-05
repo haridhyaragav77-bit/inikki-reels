@@ -298,8 +298,10 @@ music:
     beds:                     # Harish, 5 Dec: "a good catchy beat, loud enough; Tamil song covers without singing are very important; updates
       auto: true              # need not be Tamil". The Engine finds instrumental covers (flute, piano, violin, BGM, beat) of these hits on
       min_seconds: 15         # Instagram every day (engine/ig_audio.py beds) and puts them under a reel that speaks, no approval needed;
-      songs: [Monica, Megham Karukatha, Katchi Sera, Arabic Kuthu, Naa Ready, Rowdy Baby, Badass, Kanimaa, God Mode, Pesamale,
+      songs: ["Monica (Coolie)", Megham Karukatha, Katchi Sera, Arabic Kuthu, Naa Ready, Rowdy Baby, Badass, Kanimaa, God Mode, Pesamale,
               Pavazha Malli, Vaathi Coming, Hukum, Kaavaalaa, Chikitu, Why This Kolaveri Di, Aalaporan Thamizhan, Rolex theme]
+      # "Song (Film)": a song whose name is also a person's name (Monica) counts only when the film is named too (5 Dec: four
+      # "Monica" hits were pianists called Monica)
       words: [instrumental, bgm, flute, piano, violin, guitar, sax, nadaswaram, beat, theme, cover]   # one goes with the song's name
       beat_series: [movie-updates]                   # these may also take a non-Tamil instrumental beat from Instagram's library
       beat_queries: [hip hop beat, trap beat, phonk beat, drill beat, dance beat, edm beat, mass beat, cinematic beat]
