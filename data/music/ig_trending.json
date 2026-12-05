@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 23:42 UTC",
+ "updated": "2026-12-05 10:42 UTC",
  "ok": true,
  "note": "Instagram's own licensed music (engine/ig_audio.py). Plans pick by mood: \"ig_audio\": {\"id\", \"title\", \"why\"}. Posted with the reel, never baked into the file.",
  "trending": [
@@ -14,16 +14,6 @@
    "page": "https://www.instagram.com/reels/audio/1148613481219104/"
   },
   {
-   "id": "1025160236570836",
-   "title": "Barat Leke",
-   "artist": "Ritesh Pandey, Priyanka Singh",
-   "ms": 216145,
-   "trending": null,
-   "type": "music",
-   "user": "ritesh_pandey_official",
-   "page": "https://www.instagram.com/reels/audio/1025160236570836/"
-  },
-  {
    "id": "1684470823328470",
    "title": "Happy New Year Babu (feat. Rohit Pichumar, Aarti hardoi, Yogesh Hardoi)",
    "artist": "Kabir singhora",
@@ -34,44 +24,14 @@
    "page": "https://www.instagram.com/reels/audio/1684470823328470/"
   },
   {
-   "id": "2419729408779850",
-   "title": "Mhare Songara Momaji",
-   "artist": "Kp Karlu, Kk Karlu",
-   "ms": 209576,
+   "id": "1025160236570836",
+   "title": "Barat Leke",
+   "artist": "Ritesh Pandey, Priyanka Singh",
+   "ms": 216145,
    "trending": null,
    "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/2419729408779850/"
-  },
-  {
-   "id": "1625723372053138",
-   "title": "Mujrim 307 (ft. Vaishali Choudhary)",
-   "artist": "Sompal Assaniya, Srishati Sharma, Heyy Veer, Kalakaar, Vaishali Choudhary",
-   "ms": 191093,
-   "trending": null,
-   "type": "music",
-   "user": "srishatisharmaofficial",
-   "page": "https://www.instagram.com/reels/audio/1625723372053138/"
-  },
-  {
-   "id": "228192271174638",
-   "title": "Bhala Hoa Mori Gagri Photi",
-   "artist": "Fareed Ayaz, Abu Muhammad Qawwal",
-   "ms": 797266,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/228192271174638/"
-  },
-  {
-   "id": "4304757853002071",
-   "title": "Veham",
-   "artist": "Balraj Singh",
-   "ms": 126792,
-   "trending": null,
-   "type": "music",
-   "user": null,
-   "page": "https://www.instagram.com/reels/audio/4304757853002071/"
+   "user": "ritesh_pandey_official",
+   "page": "https://www.instagram.com/reels/audio/1025160236570836/"
   },
   {
    "id": "2649880348774262",
@@ -84,14 +44,24 @@
    "page": "https://www.instagram.com/reels/audio/2649880348774262/"
   },
   {
-   "id": "2617008945419816",
-   "title": "Ek Mulakat Jaruri Hai Sanam",
-   "artist": "Dj Rahul Basti",
-   "ms": 299498,
+   "id": "1486654266866692",
+   "title": "Mhare Kul Ri Kuldevi",
+   "artist": "Kp Karlu, Kk Karlu",
+   "ms": 208126,
    "trending": null,
    "type": "music",
    "user": null,
-   "page": "https://www.instagram.com/reels/audio/2617008945419816/"
+   "page": "https://www.instagram.com/reels/audio/1486654266866692/"
+  },
+  {
+   "id": "2370628820359785",
+   "title": "Love is Blind (Feat. Jung Kook of BTS)",
+   "artist": "CODE KUNST, Jung Kook",
+   "ms": 198000,
+   "trending": null,
+   "type": "music",
+   "user": "code_kunst",
+   "page": "https://www.instagram.com/reels/audio/2370628820359785/"
   },
   {
    "id": "1484266167012708",
@@ -104,6 +74,16 @@
    "page": "https://www.instagram.com/reels/audio/1484266167012708/"
   },
   {
+   "id": "1838658410690029",
+   "title": "Manwa Na Maane (From \"Panchayat Season 5\")",
+   "artist": "Anurag Saikia, Omprakash Singh Yadav, Dr. Sagar",
+   "ms": 209642,
+   "trending": null,
+   "type": "music",
+   "user": "anuraag_psychaea",
+   "page": "https://www.instagram.com/reels/audio/1838658410690029/"
+  },
+  {
    "id": "1682781680024035",
    "title": "Sasuji Ro Jayo Pyaro Lage",
    "artist": "Manohar Lohar",
@@ -114,143 +94,163 @@
    "page": "https://www.instagram.com/reels/audio/1682781680024035/"
   },
   {
-   "id": "1462930005308845",
-   "title": "Jungle Ke Raja Sher",
-   "artist": "Tuntun Yadav",
-   "ms": 190898,
+   "id": "1091601170565337",
+   "title": "Galku",
+   "artist": "Ladu Gurjar",
+   "ms": 342920,
    "trending": null,
    "type": "music",
-   "user": "ahiran_tuntun_singer",
-   "page": "https://www.instagram.com/reels/audio/1462930005308845/"
+   "user": "singer_ladu_gurjar_official",
+   "page": "https://www.instagram.com/reels/audio/1091601170565337/"
   },
   {
-   "id": "1200542577286703",
-   "title": "Samba Bom 30s",
-   "artist": "Mike Block",
-   "ms": 28900,
+   "id": "1171506905275014",
+   "title": "Naginiya Banke",
+   "artist": "Raushan Rohi, Khushi Kakkar",
+   "ms": 262546,
    "trending": null,
    "type": "music",
-   "user": "blockcello",
-   "page": null
+   "user": "singerraushanrohi",
+   "page": "https://www.instagram.com/reels/audio/1171506905275014/"
   },
   {
-   "id": "776000891734816",
-   "title": "Needed You (Instrumental)",
-   "artist": "The Spinsters",
-   "ms": 148117,
+   "id": "3584490835055812",
+   "title": "Kurta Jhar Chalela",
+   "artist": "Sovita Pandey",
+   "ms": 221860,
+   "trending": null,
+   "type": "music",
+   "user": "sovipandey__07",
+   "page": "https://www.instagram.com/reels/audio/3584490835055812/"
+  },
+  {
+   "id": "2419729408779850",
+   "title": "Mhare Songara Momaji",
+   "artist": "Kp Karlu, Kk Karlu",
+   "ms": 209576,
    "trending": null,
    "type": "music",
    "user": null,
-   "page": null
+   "page": "https://www.instagram.com/reels/audio/2419729408779850/"
   },
   {
-   "id": "503541215044064",
-   "title": "A Chill Place",
-   "artist": "Sam Marshall",
-   "ms": 108104,
+   "id": "1772480730484929",
+   "title": "Mangala Driver 3",
+   "artist": "Arvind Ahari, Nishu Roat",
+   "ms": 511503,
    "trending": null,
    "type": "music",
-   "user": "sammarshallmusic",
+   "user": "arvind.ahari.7946",
+   "page": "https://www.instagram.com/reels/audio/1772480730484929/"
+  },
+  {
+   "id": "4151393511836808",
+   "title": "Ajas Tahare Lagi",
+   "artist": "Sonu Sargam Yadav",
+   "ms": 320547,
+   "trending": null,
+   "type": "music",
+   "user": "sonu_sargam_yadav9",
+   "page": "https://www.instagram.com/reels/audio/4151393511836808/"
+  },
+  {
+   "id": "996685773391794",
+   "title": "Dugo Nav Pa",
+   "artist": "Shravan Pal",
+   "ms": 202263,
+   "trending": null,
+   "type": "music",
+   "user": null,
+   "page": "https://www.instagram.com/reels/audio/996685773391794/"
+  },
+  {
+   "id": "1626735533860545",
+   "title": "Us Ladki Pe Kya Marna",
+   "artist": "Rakesh Mishra",
+   "ms": 234694,
+   "trending": null,
+   "type": "music",
+   "user": "rakeshmishra_official",
+   "page": "https://www.instagram.com/reels/audio/1626735533860545/"
+  },
+  {
+   "id": "817786273127896",
+   "title": "Si Me Acompañas (feat. SONNEMM)",
+   "artist": "Lateral",
+   "ms": 154128,
+   "trending": null,
+   "type": "music",
+   "user": "lateraloficial",
    "page": null
   },
   {
-   "id": "1200512693897959",
-   "title": "Feel Good",
+   "id": "1260342399343927",
+   "title": "Sundays",
    "artist": "Giulio Cercato",
-   "ms": 129486,
-   "trending": null,
-   "type": "music",
-   "user": "giuliocercato",
-   "page": null
-  },
-  {
-   "id": "1068857198463368",
-   "title": "Style (Instrumental)",
-   "artist": "Giulio Cercato",
-   "ms": 109955,
-   "trending": null,
-   "type": "music",
-   "user": "giuliocercato",
-   "page": null
-  },
-  {
-   "id": "566621786193500",
-   "title": "Holding Hands",
-   "artist": "Global Genius",
-   "ms": 178670,
+   "ms": 56800,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "997857804767464",
-   "title": "On The Floor",
-   "artist": "Chela Rivas",
-   "ms": 129701,
+   "id": "466789795700938",
+   "title": "Solstice",
+   "artist": "Ella Joy Meir",
+   "ms": 152780,
    "trending": null,
    "type": "music",
-   "user": "chelarivas",
+   "user": "ellajoymeir",
    "page": null
   },
   {
-   "id": "631091601792429",
-   "title": "Get Me Right",
-   "artist": "Doje",
-   "ms": 160038,
+   "id": "1529312910840921",
+   "title": "Pista Electrica",
+   "artist": "Leo From Rio",
+   "ms": 201568,
    "trending": null,
    "type": "music",
-   "user": "itsmontlee",
+   "user": "leopoldnunan",
    "page": null
   },
   {
-   "id": "638991324371511",
-   "title": "Tryout For The Tryouts",
-   "artist": "Trout Recording",
-   "ms": 202833,
+   "id": "1937531970985696",
+   "title": "Checkpoint",
+   "artist": "Summer Islands",
+   "ms": 57980,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "561053606536085",
-   "title": "Neon City",
-   "artist": "Ecklectic Music",
-   "ms": 174560,
+   "id": "2494128447733314",
+   "title": "Rush Against The Clock",
+   "artist": "Bloom",
+   "ms": 62564,
    "trending": null,
    "type": "music",
    "user": null,
    "page": null
   },
   {
-   "id": "1912599909261302",
-   "title": "Hot Summer Ready",
-   "artist": "Last Jerónimo",
-   "ms": 174050,
+   "id": "1020479519783410",
+   "title": "Bring It",
+   "artist": "Ruby Amanfu",
+   "ms": 151080,
    "trending": null,
    "type": "music",
-   "user": "lastjeronimo",
+   "user": "rubyamanfu",
    "page": null
   },
   {
-   "id": "962420062443637",
-   "title": "Letting Go",
-   "artist": "Lyle Workman",
-   "ms": 269380,
+   "id": "814518113150997",
+   "title": "Ready Set Go Remix (JoAnna Janét, Johnny Houlihan)",
+   "artist": "Sleeping Lion",
+   "ms": 225244,
    "trending": null,
    "type": "music",
-   "user": "lyle.workman",
-   "page": null
-  },
-  {
-   "id": "1476672759721200",
-   "title": "Movies",
-   "artist": "half.cool",
-   "ms": 162050,
-   "trending": null,
-   "type": "music",
-   "user": "half.cool",
+   "user": "sleepinglionmusic",
    "page": null
   }
  ],
@@ -382,15 +382,15 @@
    "first": "{\"audio_id\": \"1148613481219104\", \"duration_in_ms\": 199947, \"title\": \"Gawanawa Na Jaib Re\", \"display_artist\": \"Shilpi Raj\", \"audio_type\": \"music\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/1148613481219104/\", \"ig_username\": \"shilpi_raj_personal\", \"is_ads_eligible\": false}",
    "titles": [
     "Gawanawa Na Jaib Re",
-    "Barat Leke",
     "Happy New Year Babu (feat. Rohit Pichuma",
-    "Mhare Songara Momaji",
-    "Mujrim 307 (ft. Vaishali Choudhary)",
-    "Bhala Hoa Mori Gagri Photi",
-    "Veham",
+    "Barat Leke",
     "Dheere Dheere Naach",
-    "Ek Mulakat Jaruri Hai Sanam",
-    "Leeli Feeli"
+    "Mhare Kul Ri Kuldevi",
+    "Love is Blind (Feat. Jung Kook of BTS)",
+    "Leeli Feeli",
+    "Manwa Na Maane (From \"Panchayat Season 5",
+    "Sasuji Ro Jayo Pyaro Lage",
+    "Galku"
    ]
   },
   "music 'Monica'": {
@@ -398,7 +398,7 @@
     "audio"
    ],
    "rows": 10,
-   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwEIAWZX&_nc_oc=Adovw29dm7U92kZbXPrf-eMVp9MOIOulo0e2WXI2Jw4AYyKMZGfxkE56O9dq7UcCObA&_nc_zt=24&_nc_ht=scontent-iad6-1.xx&edm=AOP_XFkEAAAA&_nc_gid=SZa51IdZMY0VoMNu7g0yRQ&oh=00_AQXJirfrjuIdqXPioeIfh3QWCX6",
+   "first": "{\"audio_id\": \"2608427329186072\", \"duration_in_ms\": 173376, \"title\": \"Fun Factory\", \"cover_artwork_thumbnail_uri\": \"https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-1/301515911_425749562870944_7980048336663388167_n.jpg?stp=dst-jpg_s130x130_tt6&_nc_cat=1&ccb=1-7&_nc_sid=68a4df&_nc_ohc=6KB9cgfw2lkQ7kNvwGH_k5j&_nc_oc=AdoFCu-il2tvIEJcwiYwAZoZ-ut6xgpx7mr_7TNYZ5bwHxX30zvUFCIohjgMqe_qXfE&_nc_zt=24&_nc_ht=scontent-iad3-2.xx&edm=AOP_XFkEAAAA&_nc_gid=7BtsqZs2TW6mrtZxYdJC-Q&oh=00_AQUrsnUyBYogqasPsqJodIW0Dq1",
    "titles": [
     "Fun Factory",
     "Donde Esteras (feat. Sammy Arriaga)",
@@ -418,17 +418,17 @@
     "paging"
    ],
    "rows": 25,
-   "first": "{\"audio_id\": \"40654164094197525\", \"duration_in_ms\": 10848, \"title\": \"Original audio\", \"audio_type\": \"original_sound\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/40654164094197525/\", \"ig_username\": \"misal.bhai.voice\"}",
+   "first": "{\"audio_id\": \"40928897626695348\", \"duration_in_ms\": 14767, \"title\": \"Original audio\", \"audio_type\": \"original_sound\", \"on_platform_audio_preview_link\": \"https://www.instagram.com/reels/audio/40928897626695348/\", \"ig_username\": \"mrr.sunil097\"}",
    "titles": [
     "Original audio",
     "Original audio",
-    "Sapne Wali Neend - Vaibhav Dubey",
-    "✨दिसंबर_____🥹💔",
+    "Original audio",
+    "Bhaiyo Ri Amar Jodi (Ranbanka Rathoda ) ",
+    "Original audio",
+    "Gawanba Na Jaib Re",
     "Original audio",
     "Original audio",
-    "Original audio",
-    "Original audio",
-    "Original audio",
+    "Mix",
     "Original audio"
    ]
   },
