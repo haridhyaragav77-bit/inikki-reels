@@ -117,6 +117,8 @@ check(ig_audio.choice({"reel_id": "r1", "series": "movie-updates", "voiced": Fal
       "a music-only reel that chose no song keeps our own music")
 check(ig_audio.is_bed({"title": "Monica - Flute Cover", "ms": 30000}, "Monica") and not ig_audio.is_bed({"title": "Monica female version cover", "ms": 30000}, "Monica")
       and not ig_audio.is_bed({"title": "Monica", "ms": 30000}, "Monica"), "a bed names an instrument and never singing")
+check(not ig_audio.is_bed({"title": "Monica J - Piano man", "ms": 60000}, "Monica (Coolie)")
+      and ig_audio.is_bed({"title": "Monica flute cover | Coolie", "ms": 60000}, "Monica (Coolie)"), "a song with a person's name counts only with its film")
 ig_audio.OUT = _out
 
 print("all passed" if not failed else f"{failed} failed")
